@@ -1,0 +1,264 @@
+import { foundationsPath, pathLessons } from '../kavanah';
+import {
+  allRefs,
+  evalCondition,
+  Nusach,
+  resolveService,
+  ResolvedSection,
+  SERVICE_IDS,
+  ServiceId,
+  siddurContent,
+  SiddurSectionId,
+} from '../siddur';
+import type { SiddurFlags } from '../siddurFlags';
+
+const NUSACHIM: Nusach[] = ['ashkenaz', 'edot'];
+const SUN = 0;
+const MON = 1;
+const TUE = 2;
+const THU = 4;
+
+/** An ordinary summer weekday. */
+const plain: SiddurFlags = {
+  yaalehVeyavo: false,
+  alHanissim: null,
+  hallel: null,
+  hallelBracha: false,
+  tachanun: true,
+  rainPhrase: 'moridHatal',
+  rainRequest: 'tenBeracha',
+  aseretYemeiTeshuva: false,
+  aneinu: false,
+  omerDay: null,
+  isRestDay: false,
+};
+const flags = (over: Partial<SiddurFlags> = {}): SiddurFlags => ({
+  ...plain,
+  ...over,
+});
+
+function find(
+  n: Nusach,
+  service: ServiceId,
+  id: SiddurSectionId,
+  f: SiddurFlags = plain,
+  weekday = TUE,
+): ResolvedSection {
+  const r = resolveService(n, service, f, weekday).find((x) => x.section.id === id);
+  if (!r) throw new Error(`${n} ${service}: no section ${id}`);
+  return r;
+}
+
+describe('siddur structure', () => {
+  it.each(NUSACHIM)('%s: every service resolves with included sections', (n) => {
+    for (const service of SERVICE_IDS) {
+      const res = resolveService(n, service, plain, TUE);
+      expect(res.length).toBeGreaterThan(0);
+      expect(res.some((r) => r.include)).toBe(true);
+    }
+  });
+
+  it.each(NUSACHIM)('%s: section ids are unique within each service', (n) => {
+    for (const service of SERVICE_IDS) {
+      const ids = siddurContent(n).services[service].map((s) => s.id);
+      expect(new Set(ids).size).toBe(ids.length);
+    }
+  });
+
+  it.each(NUSACHIM)('%s: every service has an amidah where expected', (n) => {
+    for (const service of ['shacharit', 'mincha', 'maariv'] as const) {
+      expect(find(n, service, 'amidah').include).toBe(true);
+    }
+  });
+
+  it('kavanah lessons link to sections that exist in both nusachim', () => {
+    const ids = new Set(
+      NUSACHIM.flatMap((n) =>
+        Object.values(siddurContent(n).services)
+          .flat()
+          .map((s) => s.id),
+      ),
+    );
+    for (const l of pathLessons(foundationsPath)) {
+      if (l.relatedPrayer) expect(ids.has(l.relatedPrayer)).toBe(true);
+    }
+  });
+
+  it('uses the exact versions and ref spellings from the research', () => {
+    expect(siddurContent('edot').versions.he).toBe(' Shaliehsaboo Edition');
+    expect(siddurContent('ashkenaz').versions.he).toBe('The Metsudah siddur, 1981');
+    const ash = allRefs('ashkenaz');
+    expect(ash).toContain('Siddur Ashkenaz, Weekday, Minchah, Amida, Keduasha');
+    expect(ash).toContain('Siddur Ashkenaz, Weekday, Maariv, Amidah, Patriarchs');
+    const edot = allRefs('edot');
+    expect(edot).toContain('Siddur Edot HaMizrach, Weekday Shacharit, Amida');
+    expect(edot).toContain('Siddur Edot HaMizrach, Weekday Arvit, Amidah');
+  });
+
+  it('marks sections without free English as Hebrew only', () => {
+    expect(find('ashkenaz', 'shacharit', 'hallel').section.hebrewOnly).toBe(true);
+    expect(find('ashkenaz', 'meeinShalosh', 'meeinShalosh').section.hebrewOnly).toBe(true);
+    expect(find('edot', 'shacharit', 'torahReading').section.hebrewOnly).toBe(true);
+    expect(find('edot', 'shacharit', 'shema').section.hebrewOnly).toBeUndefined();
+  });
+});
+
+describe('conditions', () => {
+  it.each(NUSACHIM)('%s: Tachanun follows flags.tachanun', (n) => {
+    const id = n === 'ashkenaz' ? 'nefilatApayim' : 'vidui';
+    expect(find(n, 'shacharit', id).include).toBe(true);
+    expect(find(n, 'shacharit', id, flags({ tachanun: false })).include).toBe(false);
+    const minchaId = n === 'ashkenaz' ? 'tachanun' : 'vidui';
+    expect(find(n, 'mincha', minchaId, flags({ tachanun: false })).include).toBe(false);
+  });
+
+  it('Ashkenaz Monday/Thursday Tachanun additions only on Mon/Thu', () => {
+    expect(find('ashkenaz', 'shacharit', 'tachanunMonThu', plain, MON).include).toBe(true);
+    expect(find('ashkenaz', 'shacharit', 'tachanunMonThu', plain, TUE).include).toBe(false);
+    expect(
+      find('ashkenaz', 'shacharit', 'tachanunMonThu', flags({ tachanun: false }), MON).include,
+    ).toBe(false);
+  });
+
+  it.each(NUSACHIM)('%s: Torah reading only Mon/Thu on an ordinary weekday', (n) => {
+    const days = [0, 1, 2, 3, 4, 5].filter(
+      (d) => find(n, 'shacharit', 'torahReading', plain, d).include,
+    );
+    expect(days).toEqual([MON, THU]);
+    // Rosh Chodesh on a Sunday.
+    expect(find(n, 'shacharit', 'torahReading', flags({ yaalehVeyavo: true }), SUN).include).toBe(
+      true,
+    );
+  });
+
+  it.each(NUSACHIM)('%s: Hallel only when flagged', (n) => {
+    expect(find(n, 'shacharit', 'hallel').include).toBe(false);
+    expect(find(n, 'shacharit', 'hallel', flags({ hallel: 'partial' })).include).toBe(true);
+    expect(find(n, 'shacharit', 'hallel', flags({ hallel: 'full' })).include).toBe(true);
+  });
+
+  it.each(NUSACHIM)('%s: Omer counted in Maariv only during the Omer', (n) => {
+    expect(find(n, 'maariv', 'sefiratHaomer').include).toBe(false);
+    expect(find(n, 'maariv', 'sefiratHaomer', flags({ omerDay: 12 })).include).toBe(true);
+  });
+
+  it('evaluates any/nullable/weekday conditions', () => {
+    expect(evalCondition({ alHanissim: true }, flags({ alHanissim: 'purim' }), TUE)).toBe(true);
+    expect(evalCondition({ alHanissim: 'chanukah' }, flags({ alHanissim: 'purim' }), TUE)).toBe(
+      false,
+    );
+    expect(evalCondition({ alHanissim: false }, plain, TUE)).toBe(true);
+    expect(evalCondition({ rainPhrase: null }, flags({ rainPhrase: null }), TUE)).toBe(true);
+    expect(evalCondition({ any: [{ weekdays: [MON] }, { aneinu: true }] }, plain, TUE)).toBe(false);
+    expect(evalCondition({ any: [{ weekdays: [MON] }, { aneinu: true }] }, plain, MON)).toBe(true);
+  });
+});
+
+describe('Ashkenaz inserts by segment number', () => {
+  const keep = (id: SiddurSectionId, f: SiddurFlags, i: number, service: ServiceId = 'shacharit') =>
+    find('ashkenaz', service, id, f).segmentFilter!(i, '');
+
+  it("filters Ya'aleh V'Yavo (Temple Service 3) in and out", () => {
+    expect(keep('amidahTempleService', plain, 3)).toBe(false);
+    expect(keep('amidahTempleService', flags({ yaalehVeyavo: true }), 3)).toBe(true);
+    expect(keep('amidahTempleService', plain, 2)).toBe(true);
+    expect(keep('amidahTempleService', plain, 4)).toBe(true);
+  });
+
+  it('selects Morid HaTal vs Mashiv HaRuach, or neither', () => {
+    expect(keep('amidahDivineMight', plain, 3)).toBe(true);
+    expect(keep('amidahDivineMight', plain, 5)).toBe(false);
+    const winter = flags({ rainPhrase: 'mashivHaruach' });
+    expect(keep('amidahDivineMight', winter, 3)).toBe(false);
+    expect(keep('amidahDivineMight', winter, 5)).toBe(true);
+    const none = flags({ rainPhrase: null });
+    expect([3, 5].map((i) => keep('amidahDivineMight', none, i))).toEqual([false, false]);
+  });
+
+  it('selects Al HaNissim for Chanukah vs Purim', () => {
+    const ch = flags({ alHanissim: 'chanukah' });
+    expect([6, 7, 8].map((i) => keep('amidahThanksgiving', ch, i))).toEqual([true, true, false]);
+    const pu = flags({ alHanissim: 'purim' });
+    expect([6, 7, 8].map((i) => keep('amidahThanksgiving', pu, i))).toEqual([true, false, true]);
+    expect([6, 7, 8].map((i) => keep('amidahThanksgiving', plain, i))).toEqual([
+      false,
+      false,
+      false,
+    ]);
+  });
+
+  it('Aneinu at Mincha only on fast days', () => {
+    expect(keep('amidahResponseToPrayer', plain, 3, 'mincha')).toBe(false);
+    expect(keep('amidahResponseToPrayer', flags({ aneinu: true }), 3, 'mincha')).toBe(true);
+    expect(find('ashkenaz', 'shacharit', 'amidahResponseToPrayer').segmentFilter).toBeUndefined();
+  });
+});
+
+describe('Edot inserts by heading match', () => {
+  // Fixture shaped like the Shaliehsaboo markup (research "Markup notes").
+  const amidah = [
+    '<b>אַתָּה</b> גִבּוֹר לְעוֹלָם אֲדֹנָי, <small>בקיץ:</small> מוֹרִיד הַטָּל: <small>בחורף:</small> מַשִּׁיב הָרוּחַ',
+    '<small>בקיץ:</small>',
+    '<b>בָּרְכֵנוּ</b> יְהֹוָה אֱלֹהֵינוּ בְּכָל מַעֲשֵׂה יָדֵינוּ',
+    '<small>בחורף:</small>',
+    '<b>בָּרֵךְ</b> עָלֵינוּ יְהֹוָה אֱלֹהֵינוּ אֶת הַשָּׁנָה הַזֹּאת',
+    '<b>תְּקַע</b> בְּשׁוֹפָר גָּדוֹל לְחֵרוּתֵנוּ',
+    '<small>בראש חודש ובחול המועד:</small>',
+    '<b>אֱלֹהֵינוּ</b> וֵאלֹהֵי אֲבוֹתֵינוּ יַעֲלֶה וְיָבֹא',
+    '<small><small>בחנוכה:</small></small> בִּימֵי מַתִּתְיָה',
+    '<small>בפורים:</small> בִּימֵי מָרְדְּכַי וְאֶסְתֵּר',
+  ];
+  const kept = (service: ServiceId, f: SiddurFlags) => {
+    const filter = find('edot', service, 'amidah', f).segmentFilter!;
+    return amidah.filter((he, i) => filter(i + 1, he)).map((he) => amidah.indexOf(he));
+  };
+
+  it.each(['shacharit', 'mincha', 'maariv'] as const)(
+    '%s: summer Barchenu vs winter Barech Aleinu',
+    (service) => {
+      expect(kept(service, plain)).toEqual([0, 1, 2, 5]);
+      const winter = flags({
+        rainRequest: 'tenTalUmatar',
+        rainPhrase: 'mashivHaruach',
+      });
+      expect(kept(service, winter)).toEqual([0, 3, 4, 5]);
+    },
+  );
+
+  it("Ya'aleh V'Yavo and Al HaNissim follow the flags", () => {
+    expect(kept('shacharit', flags({ yaalehVeyavo: true }))).toEqual([0, 1, 2, 5, 6, 7]);
+    expect(kept('shacharit', flags({ alHanissim: 'chanukah' }))).toEqual([0, 1, 2, 5, 8]);
+    expect(kept('shacharit', flags({ alHanissim: 'purim' }))).toEqual([0, 1, 2, 5, 9]);
+  });
+
+  it('Avinu Malkeinu (Shacharit 74-106) only in the Ten Days', () => {
+    const f = find('edot', 'shacharit', 'amidah').segmentFilter!;
+    expect(f(80, 'אָבִינוּ מַלְכֵּנוּ')).toBe(false);
+    const asy = find(
+      'edot',
+      'shacharit',
+      'amidah',
+      flags({ aseretYemeiTeshuva: true }),
+    ).segmentFilter!;
+    expect(asy(80, 'אָבִינוּ מַלְכֵּנוּ')).toBe(true);
+  });
+});
+
+describe('allRefs', () => {
+  it.each(NUSACHIM)('%s: unique, prefixed, no cemetery Asher Yatzar', (n) => {
+    const refs = allRefs(n);
+    expect(new Set(refs).size).toBe(refs.length);
+    const prefix = n === 'ashkenaz' ? 'Siddur Ashkenaz, ' : 'Siddur Edot HaMizrach, ';
+    for (const r of refs) expect(r.startsWith(prefix)).toBe(true);
+    expect(refs.some((r) => r.includes('Etchem Badin'))).toBe(false);
+  });
+
+  it('drops segment refs covered by their node', () => {
+    const edot = allRefs('edot');
+    expect(edot).toContain('Siddur Edot HaMizrach, Preparatory Prayers, Morning Blessings');
+    expect(edot).not.toContain('Siddur Edot HaMizrach, Preparatory Prayers, Morning Blessings 5');
+    expect(allRefs('ashkenaz')).toContain(
+      'Siddur Ashkenaz, Weekday, Shacharit, Preparatory Prayers, Asher Yatzar',
+    );
+  });
+});

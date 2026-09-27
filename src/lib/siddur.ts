@@ -1,0 +1,260 @@
+// Weekday siddur structure: which Sefaria refs make up each service, and which sections and
+// inline inserts apply today. Pure TypeScript, no React. Data lives in src/content/siddur/.
+// Spec: .work/research/sefaria.md §B (versions, licences) and §C (refs, insert positions).
+import { ASHKENAZ } from '@/content/siddur/ashkenaz';
+import { EDOT } from '@/content/siddur/edot';
+import type { SiddurFlags } from './siddurFlags';
+
+export type Nusach = 'ashkenaz' | 'edot';
+
+export type ServiceId =
+  | 'shacharit'
+  | 'mincha'
+  | 'maariv'
+  | 'kriatShemaAlHamita'
+  | 'birkatHamazon'
+  | 'meeinShalosh'
+  | 'asherYatzar'
+  | 'brachotFood'
+  | 'tefilatHaderech';
+
+export const SERVICE_IDS: readonly ServiceId[] = [
+  'shacharit',
+  'mincha',
+  'maariv',
+  'kriatShemaAlHamita',
+  'birkatHamazon',
+  'meeinShalosh',
+  'asherYatzar',
+  'brachotFood',
+  'tefilatHaderech',
+];
+
+/**
+ * A section of a service. Ids are unique within a service; the same id is reused across
+ * services for the same prayer (e.g. `amidah` is where the Amidah starts in Shacharit,
+ * Mincha and Maariv), which is what kavanah lessons link to.
+ */
+export type SiddurSectionId =
+  // Preparatory prayers
+  | 'tzitzit'
+  | 'asherYatzar'
+  | 'torahBlessings'
+  | 'elokaiNeshama'
+  | 'morningBlessings'
+  | 'hodu'
+  | 'pesukeiDezimra'
+  | 'offerings'
+  // Shema
+  | 'barchu'
+  | 'shema'
+  // Amidah (`amidah` is its first blessing, or the whole Amidah where Sefaria has one node)
+  | 'amidah'
+  | 'amidahDivineMight'
+  | 'amidahKedushah'
+  | 'amidahHolinessOfGod'
+  | 'amidahKnowledge'
+  | 'amidahRepentance'
+  | 'amidahForgiveness'
+  | 'amidahRedemption'
+  | 'amidahHealing'
+  | 'amidahProsperity'
+  | 'amidahIngathering'
+  | 'amidahJustice'
+  | 'amidahAgainstEnemies'
+  | 'amidahRighteous'
+  | 'amidahJerusalem'
+  | 'amidahKingdomOfDavid'
+  | 'amidahResponseToPrayer'
+  | 'amidahTempleService'
+  | 'amidahThanksgiving'
+  | 'amidahPeace'
+  | 'amidahConcluding'
+  // After the Amidah
+  | 'hallel'
+  | 'avinuMalkeinu'
+  | 'vidui'
+  | 'tachanun'
+  | 'tachanunMonThu'
+  | 'nefilatApayim'
+  | 'tachanunGodOfIsrael'
+  | 'shomerYisrael'
+  | 'halfKaddish'
+  | 'torahReading'
+  | 'ashrei'
+  | 'uvaLetzion'
+  | 'sefiratHaomer'
+  | 'aleinu'
+  // Other services
+  | 'kriatShemaAlHamita'
+  | 'birkatHamazon'
+  | 'meeinShalosh'
+  | 'brachot'
+  | 'tefilatHaderech';
+
+/**
+ * Declarative predicate over SiddurFlags and the weekday. Every key given must hold (AND);
+ * `any` holds when at least one of its conditions does. For nullable flags, `true` means
+ * "set to anything" and `false` means "not set".
+ */
+export type Condition = {
+  yaalehVeyavo?: boolean;
+  alHanissim?: boolean | 'chanukah' | 'purim';
+  hallel?: boolean | 'full' | 'partial';
+  hallelBracha?: boolean;
+  tachanun?: boolean;
+  rainPhrase?: SiddurFlags['rainPhrase'];
+  rainRequest?: SiddurFlags['rainRequest'];
+  aseretYemeiTeshuva?: boolean;
+  aneinu?: boolean;
+  /** omerDay != null */
+  omer?: boolean;
+  /** 0 = Sunday … 6 = Saturday */
+  weekdays?: number[];
+  any?: Condition[];
+};
+
+/**
+ * An inline insert inside a section. A segment that the rule matches is shown only when
+ * `when` holds.
+ * - By number (Ashkenaz): 1-based segment `segment`, or the range `segment`..`to`.
+ * - By text (Edot, whose numbering differs between services): matches a segment whose
+ *   leading `<small>`/`<big>` heading contains, or whose text starts with, one of
+ *   `matchHe` (tags and nikud are ignored). `notHe` vetoes the match when found anywhere
+ *   in the segment, e.g. a segment that offers both the summer and winter wording inline.
+ */
+export type SegmentRule =
+  | { segment: number; to?: number; when: Condition }
+  | { matchHe: string | string[]; notHe?: string | string[]; when: Condition };
+
+export type SiddurSection = {
+  id: SiddurSectionId;
+  titleEn: string;
+  titleHe: string;
+  /** Full Sefaria ref, e.g. "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Patriarchs". */
+  ref: string;
+  /** No freely licensed English exists (research §B): show Hebrew only. */
+  hebrewOnly?: boolean;
+  when?: Condition;
+  segmentRules?: SegmentRule[];
+  kavanahLessonIds?: string[];
+};
+
+export type SiddurVersions = { he: string; en: string };
+
+export type SiddurContent = {
+  nusach: Nusach;
+  versions: SiddurVersions;
+  services: Record<ServiceId, SiddurSection[]>;
+};
+
+export type ResolvedSection = {
+  section: SiddurSection;
+  include: boolean;
+  /** Keep segment `i` (1-based) whose Hebrew is `heText`? Present when the section has inserts. */
+  segmentFilter?: (i: number, heText: string) => boolean;
+};
+
+const CONTENT: Record<Nusach, SiddurContent> = {
+  ashkenaz: ASHKENAZ,
+  edot: EDOT,
+};
+
+export function siddurContent(nusach: Nusach): SiddurContent {
+  return CONTENT[nusach];
+}
+
+function nullableMatches(want: boolean | string | undefined, actual: string | null): boolean {
+  if (want === undefined) return true;
+  if (typeof want === 'boolean') return (actual !== null) === want;
+  return actual === want;
+}
+
+function boolMatches(want: boolean | undefined, actual: boolean): boolean {
+  return want === undefined || want === actual;
+}
+
+export function evalCondition(c: Condition | undefined, f: SiddurFlags, weekday: number): boolean {
+  if (!c) return true;
+  return (
+    boolMatches(c.yaalehVeyavo, f.yaalehVeyavo) &&
+    nullableMatches(c.alHanissim, f.alHanissim) &&
+    nullableMatches(c.hallel, f.hallel) &&
+    boolMatches(c.hallelBracha, f.hallelBracha) &&
+    boolMatches(c.tachanun, f.tachanun) &&
+    (c.rainPhrase === undefined || c.rainPhrase === f.rainPhrase) &&
+    (c.rainRequest === undefined || c.rainRequest === f.rainRequest) &&
+    boolMatches(c.aseretYemeiTeshuva, f.aseretYemeiTeshuva) &&
+    boolMatches(c.aneinu, f.aneinu) &&
+    (c.omer === undefined || (f.omerDay !== null) === c.omer) &&
+    (c.weekdays === undefined || c.weekdays.includes(weekday)) &&
+    (c.any === undefined || c.any.some((a) => evalCondition(a, f, weekday)))
+  );
+}
+
+/** Strip markup, nikud/te'amim and direction marks; collapse whitespace. */
+export function normaliseHe(s: string): string {
+  return s
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/־/g, ' ')
+    .replace(/[֑-ׇ‎‏]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** Text of a leading `<small>` or `<big>` element (nesting-aware), normalised; else null. */
+function leadingHeading(raw: string): string | null {
+  const s = raw.replace(/^[\s‎‏]+/, '');
+  const open = /^<(small|big)\b[^>]*>/.exec(s);
+  if (!open) return null;
+  const re = new RegExp(`<(/?)${open[1]}\\b[^>]*>`, 'g');
+  let depth = 0;
+  for (let t = re.exec(s); t; t = re.exec(s)) {
+    depth += t[1] ? -1 : 1;
+    if (depth === 0) return normaliseHe(s.slice(0, t.index + t[0].length));
+  }
+  return normaliseHe(s);
+}
+
+const asList = (x: string | string[] | undefined): string[] =>
+  x === undefined ? [] : (Array.isArray(x) ? x : [x]).map(normaliseHe);
+
+function ruleMatches(rule: SegmentRule, i: number, he: string): boolean {
+  if ('segment' in rule) return i >= rule.segment && i <= (rule.to ?? rule.segment);
+  const text = normaliseHe(he);
+  if (asList(rule.notHe).some((n) => text.includes(n))) return false;
+  const heading = leadingHeading(he);
+  return asList(rule.matchHe).some((m) => text.startsWith(m) || !!heading?.includes(m));
+}
+
+/** Sections of a service in order, with today's inclusion and insert filter applied. */
+export function resolveService(
+  nusach: Nusach,
+  service: ServiceId,
+  flags: SiddurFlags,
+  weekday: number,
+): ResolvedSection[] {
+  return CONTENT[nusach].services[service].map((section) => {
+    const include = evalCondition(section.when, flags, weekday);
+    const rules = section.segmentRules;
+    if (!rules?.length) return { section, include };
+    const segmentFilter = (i: number, heText: string) =>
+      !rules.some((r) => ruleMatches(r, i, heText) && !evalCondition(r.when, flags, weekday));
+    return { section, include, segmentFilter };
+  });
+}
+
+/**
+ * Unique refs to download and pin for a nusach. A segment ref ("X 5") is dropped when its
+ * node ("X") is already listed.
+ */
+export function allRefs(nusach: Nusach): string[] {
+  const refs = [
+    ...new Set(Object.values(CONTENT[nusach].services).flatMap((s) => s.map((x) => x.ref))),
+  ];
+  const set = new Set(refs);
+  return refs.filter((r) => {
+    const m = /^(.*) \d+(?:-\d+)?$/.exec(r);
+    return !(m && set.has(m[1]));
+  });
+}

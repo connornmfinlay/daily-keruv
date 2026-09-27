@@ -22,3 +22,17 @@ The ordered, calendar-aware structure of the weekday siddur for Nusach Ashkenaz 
 
 ## Out of scope
 - Network fetching, parsing markup (task 022), UI.
+
+- NOTE: verify Siddur Ashkenaz Amidah child node names not in research (guessed): Knowledge, Repentance, Forgiveness, Redemption, Healing, Ingathering of Exiles, Against Enemies, The Righteous, Rebuilding Jerusalem, Kingdom of David; also Kedushah's position (placed after Divine Might) and whether a Birkat Kohanim node exists.
+
+- NOTE: verify guessed Ashkenaz refs: 'Weekday, Shacharit, Post Amidah, Avinu Malkenu' (research wrote '…, Avinu Malkenu'), Tachanun children '…, Post Amidah, Tachanun, {For Monday and Thursday|Nefilat Apayim|God of Israel|Shomer Yisrael|Half Kaddish}', and the order of Preparatory Prayers (Tzitzit, Asher Yatzar, Torah Blessings, Elokai Neshama, Morning Blessings).
+
+- NOTE: verify Ashkenaz Divine Might 3 = Morid HaTal and 5 = Mashiv HaRuach (research lists 'Morid HaTal / Mashiv HaRuach 3 / 5'); and whether Holiness of God 3 / Justice 3 / Prosperity 5 are alternatives needing the regular wording hidden in ASY/winter (only the insert segment is filtered now).
+
+- NOTE: verify Edot heading/opening-word match strings (src/content/siddur/edot.ts AMIDAH_RULES) against real Shaliehsaboo text for the Shacharit, Mincha and Arvit Amidot: summer/winter blessings, Aneinu, Ya'aleh V'Yavo 34-39, Al HaNissim 46-49. Edot inline inserts (Zachreinu, Morid HaTal/Mashiv HaRuach in seg 5, HaMelech HaKadosh/HaMishpat, Uchtov, B'Sefer Chaim) are not segment-filterable; the 022 parser/reader must handle them.
+
+- NOTE: segmentFilter's i is 1-based (matches Sefaria segment numbers); callers iterating a 0-based array must pass index+1.
+
+- NOTE: gaps for later: Hallel refs are the Rosh Chodesh (partial) nodes; full Hallel and the Sephardi no-bracha rule for partial Hallel are not modelled. Birkat HaMazon inserts (Ya'aleh V'Yavo, Al HaNissim) are not segment-mapped. Ashkenaz Avinu Malkeinu at Mincha and fast-day Shacharit Avinu Malkeinu/Torah reading need a publicFast flag in siddurFlags. Hallel/Al Hamichyah/Barachot Rishonot/Tefillat HaDerech Hebrew is Daat, not Metsudah, so the fetcher needs per-section version overrides.
+
+- NOTE: section ids are unique per service, not per nusach ('amidah' appears in Shacharit, Mincha and Maariv). In Ashkenaz, 'amidah' is the Patriarchs node (start of the Amidah), so kavanah relatedPrayer links resolve in both nusachim. kavanahLessonIds is left unpopulated.

@@ -2,11 +2,10 @@
 
 import foundationsJson from '@/content/kavanah/foundations.json';
 
-/**
- * Siddur section a lesson relates to. Kept minimal here; the siddur tasks
- * may widen this union as sections are added.
- */
-export type SiddurSectionId = 'shema' | 'amidah' | 'brachot' | 'birkatHamazon';
+import type { SiddurSectionId } from './siddur';
+
+/** Siddur section a lesson relates to; defined with the siddur structure. */
+export type { SiddurSectionId };
 
 export type Block =
   | { type: 'text'; en: string; he: string }
