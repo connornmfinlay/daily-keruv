@@ -1,9 +1,9 @@
-# Orchestrator handoff (written 2026-09-27)
+# Orchestrator handoff (written 2026-09-27, updated 2026-09-28)
 
 For the next orchestrator (Claude). Read this after `docs/PRODUCT.md` (the product brief, source of truth) and `AGENTS.md` (workflow). Delete or update this file once you have acted on it.
 
 ## Where things stand
-- Branch: `claude/sleepy-maxwell-yxx1lo`. **Not merged to `main`**, which is still the initial agent-structure commit. The user tests from this branch with Expo Go (`npm install && npx expo start`).
+- Branch: **`claude/eager-volta-9vva92`** (use this one). It is `claude/sleepy-maxwell-yxx1lo` plus the Sefaria brief and the Sefaria research commit (`4f05064`). **Not merged to `main`**, which is still the initial agent-structure commit. The user tests from this branch with Expo Go (`npm install && npx expo start`).
 - Stack: Expo SDK 57, expo-router, TypeScript strict, zustand + AsyncStorage, i18next, @hebcal/core, react-native-svg, expo-file-system. `scripts/check.sh` passes (247 tests).
 - Mode: `.work/mode` = `claude-all` (dev = Claude `dev` agent, reviewer = headless Claude via `scripts/review.sh NNN`). Codex is not installed in the cloud container.
 
@@ -32,13 +32,35 @@ For the next orchestrator (Claude). Read this after `docs/PRODUCT.md` (the produ
 ## Blockers / what the user must know
 1. **Review script blocked.** In this session the auto-mode safety classifier started denying `scripts/review.sh` (it launches headless `claude -p`), and editing `review.sh` was denied as self-modification. Ask the user to allow it, e.g. a permission rule `Bash(scripts/review.sh:*)`, or to choose another review approach. Do not route around the denial.
 2. **Reviewer verdict glitch.** `review.sh` runs `claude -p` with `--permission-mode plan`. The reviewer sometimes talks about ExitPlanMode and prints `**VERDICT: APPROVE**` in bold, so the `^VERDICT:` grep fails and the script appends "REVISE (no verdict)". Re-running usually fixes it. Suggest to the user (don't do it silently) changing the prompt to require a plain-text last line.
-3. **Sefaria was unreachable** from this container (proxy 403). The user has since added the domain in the environment settings, so a new session should reach it. Check with `curl -sS -o /dev/null -w "%{http_code}" https://www.sefaria.org/api/v3/texts/Berakhot.31a`.
+3. **Sefaria:** a cloud container got proxy 403 errors from it, but the user's local machine reaches it fine. The Sefaria task (`.work/SEFARIA-TASK.md`) was **done locally on 2026-09-28**; see below. Before a cloud session relies on the live API, check with `curl -sS -o /dev/null -w "%{http_code}" https://www.sefaria.org/api/v3/texts/Berakhot.31a`.
+4. **Decisions needed from the user** before the siddur and book-reader tasks can be fully specified. These are the "Open questions" at the end of `.work/research/sefaria.md`:
+   - Edot HaMizrach has no complete free English.
+   - Metsudah (Ashkenaz) is CC-BY, so the app needs an attribution line.
+   - Sefaria has no usable transliteration.
+   - The Talmud (except Berakhot), Tanya, Orot and Mishnah Berurah have no free English. Tanya's Hebrew is also CC-BY-NC.
+   - The Edot Amidah uses Kabbalistic spellings of God's name.
 
-## Content accuracy to verify once Sefaria is reachable
-- `src/content/kashrutFacts.json`: bishul Yisrael, cited as SA/Rema YD 113:7; glatt, cited as YD 39 with no paragraph number (likely 39:10).
-- `src/content/shabbatFacts.json`: kiddush on bread, cited as OC 272:9.
-- Pending 019 (`foundations.json`): SA OC 63:4 wording; Rambam Hilchot Tefillah 4:15–16. The covering-the-eyes lesson cites Berakhot 13b but gives no SA siman; it should add OC 61:5.
-- Siddur English translation licence: find a freely licensed one on Sefaria for Nusach Ashkenaz and Edot HaMizrach. If none exists, ask the user (see brief).
+## Sefaria research: DONE (commit `4f05064`, 2026-09-28)
+The full report is in **`.work/research/sefaria.md`**. Raw samples are in `.work/research/sefaria-sample-{ashkenaz,edot}.json`.
+- **Bundled content verified.** All 91 `source` fields were checked, and 5 facts were fixed in `kashrutFacts.json` / `shabbatFacts.json` (see report §A). Nothing further to do.
+- **Pending 019 needs corrections before or while it's reviewed** (report §A5). They're not applied yet, because the patch lives in `.work/pending/019.patch`:
+  - `foundations-shema-halacha`: ref OC 60:5 → **60:4**. Also extend the OC 63:4 paraphrase with "must say it again; even those who hold mitzvot need no intention agree".
+  - `foundations-shema-eyes`: add a source block for **SA OC 61:5**, and change Hebrew ידו → **ידיו** (hands).
+  - `foundations-what-heart`: Sanhedrin 106b reads **"הקדוש ברוך הוא ליבא בעי"**, not "רחמנא ליבא בעי".
+  - Apply the patch, make these edits, then run `scripts/review.sh 019`.
+- **Next task to write:** "siddur text structure (Sefaria refs per nusach)". Report §C has refs you can paste for every section the brief needs, for both nusachim, plus where the calendar inserts sit.
+  - Ashkenaz uses fine nodes: each blessing is its own node, and the inserts are segments inside those nodes.
+  - Edot HaMizrach uses coarse nodes: the whole Amidah is one node of 108 segments. Find its inserts by their `<small>` headings, not by fixed indices.
+  - Traps: `Siddur Ashkenaz, Berachot, Asher Yatzar Etchem Badin` is the **cemetery** blessing. Node names are inconsistent (`Amida` vs `Amidah`).
+  - Always request versions explicitly; the defaults are sometimes unlicensed:
+    - Ashkenaz: `version=hebrew|The Metsudah siddur, 1981` and `version=english|Translation based on the Metsudah linear siddur, by Avrohom Davis, 1981`
+    - Edot: `version=hebrew| Shaliehsaboo Edition` (note the leading space) and `version=english|Sefaria Community Translation`
+- **Markup cleanup** (report "Markup notes", relevant to the 016 follow-up):
+  - Metsudah English footnotes contain nested `<i>`, so use a parser, not a regex.
+  - Edot English has literal `&amp;`.
+  - Both use `<small>` for instructions; some whole segments are halachic notes.
+  - Segments are paragraphs, not phrase lines.
+  - Hebrew and English segment counts don't always line up.
 
 ## Gotchas learned (keep doing these)
 - **Worktree agents start from stale `main` (d66862c).** Tell each worktree dev agent to FIRST run `git reset --hard claude/sleepy-maxwell-yxx1lo`, confirm `package.json` exists, and only THEN run `npm ci`. Otherwise `npm ci` walks up into the main checkout and wipes its `node_modules`.
@@ -53,7 +75,7 @@ For the next orchestrator (Claude). Read this after `docs/PRODUCT.md` (the produ
 - `getHebrewDate` uses the civil day and doesn't roll over at sunset.
 - `src/lib/shabbat.ts` `anchor()` is only valid for UTC−11..+11, so New Zealand and Tonga could be off by a day.
 - Saved settings load after launch, so the default theme and language can flash first. Consider keeping the splash screen up until `useSettings.persist.hasHydrated()`.
-- `src/__tests__/settings-screen.test.tsx` failed once in a full run (possible flake). Watch it.
+- `src/__tests__/settings-screen.test.tsx` flakes. It failed again once in a full run on 2026-09-28 and passed on re-run and in isolation, so it's probably a timeout under load. Consider raising its timeout.
 - 016:
   - the 25 MB cache cap isn't a user setting yet
   - there's no shared `isRestNow()` helper, so callers pass their own
