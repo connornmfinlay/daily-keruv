@@ -18,15 +18,15 @@
   },
   {
     "id": "thirty-nine-melachot",
-    "en": "The Mishnah lists 39 main categories of creative work (melachot) that we refrain from on Shabbat, such as writing, cooking, building and lighting a fire.",
-    "he": "המשנה מונה ארבעים אבות מלאכה חסר אחת שנמנעים מהן בשבת, כגון כתיבה, בישול, בנייה והבערת אש.",
+    "en": "The Mishnah lists 39 main categories of creative work (melachot) that we refrain from on Shabbat, such as writing, baking, building and lighting a fire.",
+    "he": "המשנה מונה ארבעים אבות מלאכה חסר אחת שנמנעים מהן בשבת, כגון כתיבה, אפייה, בנייה והבערת אש.",
     "source": "Mishnah Shabbat 7:2"
   },
   {
     "id": "melachot-from-mishkan",
     "en": "The categories of forbidden work are learned from the work done to build the Mishkan, the Tabernacle in the desert. The Torah places the two topics side by side.",
     "he": "אבות המלאכה נלמדים מהמלאכות שנעשו בבניית המשכן במדבר. התורה סומכת את שני הנושאים זה לזה.",
-    "source": "Shabbat 49b"
+    "source": "Shabbat 49b; Rashi on Shemot 31:13"
   },
   {
     "id": "two-challot",
@@ -73,7 +73,7 @@
     "id": "havdalah-order",
     "en": "Havdalah has four blessings: over wine, over fragrant spices, over the light of a candle with more than one wick, and the blessing of separation itself.",
     "he": "בהבדלה ארבע ברכות: על היין, על הבשמים, על אור הנר שיש לו יותר מפתיל אחד, וברכת ההבדלה עצמה.",
-    "source": "Pesachim 103a"
+    "source": "Pesachim 103a; Rema, Orach Chaim 298:2"
   },
   {
     "id": "extra-soul",

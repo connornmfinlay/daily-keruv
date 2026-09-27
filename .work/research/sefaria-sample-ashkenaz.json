@@ -1,0 +1,116 @@
+{
+ "versions": [
+  {
+   "status": "locked",
+   "priority": 5.0,
+   "license": "CC-BY",
+   "versionNotes": "",
+   "formatAsPoetry": "",
+   "digitizedBySefaria": "",
+   "method": "",
+   "heversionSource": "",
+   "versionUrl": "",
+   "versionTitleInHebrew": "",
+   "versionNotesInHebrew": "",
+   "shortVersionTitle": "",
+   "shortVersionTitleInHebrew": "",
+   "extendedNotes": "",
+   "extendedNotesHebrew": "",
+   "purchaseInformationImage": "",
+   "purchaseInformationURL": "",
+   "hasManuallyWrappedRefs": "",
+   "language": "he",
+   "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+   "versionTitle": "The Metsudah siddur, 1981",
+   "actualLanguage": "he",
+   "languageFamilyName": "hebrew",
+   "isSource": true,
+   "isPrimary": true,
+   "direction": "rtl",
+   "text": [
+    "<b>בָּרוּךְ</b> אַתָּה יְהֹוָה אֱלֹהֵֽינוּ וֵאלֹהֵי אֲבוֹתֵֽינוּ אֱלֹהֵי אַבְרָהָם אֱלֹהֵי יִצְחָק וֵאלֹהֵי יַעֲקֹב הָאֵל הַגָּדוֹל הַגִּבּוֹר וְהַנּוֹרָא אֵל עֶלְיוֹן גּוֹמֵל חֲסָדִים טוֹבִים וְקוֹנֵה הַכֹּל וְזוֹכֵר חַסְדֵי אָבוֹת וּמֵבִיא גוֹאֵל לִבְנֵי בְנֵיהֶם לְמַֽעַן שְׁמוֹ בְּאַהֲבָה:",
+    "<small>בעשי\"ת:</small> זָכְרֵֽנוּ לְחַיִּים מֶֽלֶךְ חָפֵץ בַּחַיִּים וְכָתְבֵֽנוּ בְּסֵֽפֶר הַחַיִּים לְמַעַנְךָ אֱלֹהִים חַיִּים:"
+   ]
+  },
+  {
+   "status": "locked",
+   "priority": 10.0,
+   "license": "CC-BY",
+   "versionNotes": "",
+   "formatAsPoetry": "",
+   "digitizedBySefaria": "",
+   "method": "",
+   "heversionSource": "",
+   "versionUrl": "",
+   "versionTitleInHebrew": "",
+   "versionNotesInHebrew": "",
+   "shortVersionTitle": "",
+   "shortVersionTitleInHebrew": "",
+   "extendedNotes": "",
+   "extendedNotesHebrew": "",
+   "purchaseInformationImage": "",
+   "purchaseInformationURL": "",
+   "hasManuallyWrappedRefs": "",
+   "language": "en",
+   "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+   "versionTitle": "Translation based on the Metsudah linear siddur, by Avrohom Davis, 1981",
+   "actualLanguage": "en",
+   "languageFamilyName": "english",
+   "isSource": false,
+   "isPrimary": false,
+   "direction": "ltr",
+   "text": [
+    "Blessed<sup class=\"footnote-marker\">3</sup><i class=\"footnote\">The first blessing of <i>Shemoneh Esrei</i> contains <i>eighteen</i> expressions of praise which parallel the <i>Eighteen</i> Benedictions.</i> are You, Adonoy, our God, and God of our fathers, God of Abraham, God of Isaac, and God of Jacob, the Almighty, the Great, the Powerful, the Awesome, most high Almighty, Who bestows beneficent kindness, Who possesses everything, Who remembers the piety of the Patriarchs, and Who brings a redeemer to their children’s children, for the sake of His Name, with love.",
+    "<i>(During the Ten Days of Penitence add:</i> Remember us for life King, Who desires life; and inscribe us in the Book of Life, for Your sake, Living God.)<sup class=\"footnote-marker\">4</sup><i class=\"footnote\">We ask God for life so that we can fulfill His purpose in creating us, i.e., to observe and fulfill His commandments.</i>"
+   ]
+  }
+ ],
+ "ref": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Patriarchs 3-4",
+ "heRef": "סידור אשכנז, ימי חול, תפילת שחרית, עמידה, אבות ג׳-ד׳",
+ "sections": [
+  "3"
+ ],
+ "toSections": [
+  "4"
+ ],
+ "sectionRef": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Patriarchs",
+ "heSectionRef": "סידור אשכנז, ימי חול, תפילת שחרית, עמידה, אבות",
+ "firstAvailableSectionRef": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Patriarchs 3-4",
+ "isSpanning": false,
+ "next": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Divine Might",
+ "prev": "Siddur Ashkenaz, Weekday, Shacharit, Blessings of the Shema, Blessing after Shema",
+ "title": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Patriarchs",
+ "book": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Patriarchs",
+ "heTitle": "סידור אשכנז, ימי חול, תפילת שחרית, עמידה, אבות",
+ "primary_category": "Liturgy",
+ "type": "Liturgy",
+ "indexTitle": "Siddur Ashkenaz",
+ "categories": [
+  "Liturgy",
+  "Siddur"
+ ],
+ "heIndexTitle": "סידור אשכנז",
+ "isComplex": true,
+ "isDependant": false,
+ "order": [
+  1
+ ],
+ "collectiveTitle": "",
+ "heCollectiveTitle": "",
+ "alts": [],
+ "textDepth": 1,
+ "sectionNames": [
+  "Paragraph"
+ ],
+ "addressTypes": [
+  "Integer"
+ ],
+ "titleVariants": [
+  "Patriarchs"
+ ],
+ "heTitleVariants": [
+  "אבות"
+ ],
+ "index_offsets_by_depth": {},
+ "warnings": []
+}
