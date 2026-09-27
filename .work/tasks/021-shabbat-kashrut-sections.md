@@ -1,5 +1,5 @@
 # Shabbat and Kashrut section screens
-Status: todo
+Status: done
 Blocked by: 004, 008
 
 ## Goal
