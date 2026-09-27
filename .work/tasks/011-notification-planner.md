@@ -1,5 +1,5 @@
 # Notification planner (pure) with Shabbat/Yom Tov silence
-Status: todo
+Status: done
 Blocked by: 005, 006
 
 ## Goal

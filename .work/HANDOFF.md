@@ -84,3 +84,4 @@ Each item was merged after inline review only. For each one, run `scripts/review
 - 017 XP/levels/badges (`fbf9637`).
 - 019 Kavanah foundations (`19f791a`): re-check the new OC 61:5 paraphrase wording against Sefaria.
 
+- 011 Notification planner (pure) with Shabbat/Yom Tov silence (`f1af31b`)
