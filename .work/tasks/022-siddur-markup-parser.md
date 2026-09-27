@@ -22,3 +22,5 @@ Turn raw Sefaria siddur segments (HTML-ish strings) into a clean, styled token m
 
 ## Out of scope
 - Fetching, siddur structure, UI. Updating `src/services/sefaria.ts` (a later task can switch it to this parser).
+
+- NOTE: Edot sample has no <big><b> heading; heading test uses a synthetic Edot-style segment. Segment kind 'instruction' is in the type per spec but never produced (whole-instruction segments are 'note'). <b> inside <small> stays bold so the chazan's Kedushah classifies as 'text'. First full check run had a flaky timeout in settings-screen.test.tsx; passes on rerun.
