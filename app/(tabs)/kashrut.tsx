@@ -1,5 +1,8 @@
 import { Text } from 'react-native';
 
+import { useTheme } from '../../src/theme/ThemeProvider';
+
 export default function KashrutScreen() {
-  return <Text>Kashrut</Text>;
+  const { colors } = useTheme().theme;
+  return <Text style={{ color: colors.text }}>Kashrut</Text>;
 }

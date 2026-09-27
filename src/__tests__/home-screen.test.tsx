@@ -7,4 +7,9 @@ describe('HomeScreen', () => {
     await render(<HomeScreen />);
     expect(screen.getByText('Home')).toBeTruthy();
   });
+
+  it('shows the Jerusalem backdrop', async () => {
+    await render(<HomeScreen />);
+    expect(screen.getByTestId('jerusalem-backdrop', { includeHiddenElements: true })).toBeTruthy();
+  });
 });

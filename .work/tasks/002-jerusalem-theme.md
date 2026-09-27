@@ -1,5 +1,5 @@
 # Jerusalem theme tokens with light/dark mode
-Status: todo
+Status: done
 
 ## Goal
 A theme system giving the holy Jerusalem look (docs/PRODUCT.md → "Theme & branding"): light = sunny day over Jerusalem hills (white, Jerusalem-stone cream, golden sun, Israel blue #0038B8 accent); dark = Jerusalem at night (deep blue sky, warm lit stone, gold accents).
@@ -20,3 +20,5 @@ A theme system giving the holy Jerusalem look (docs/PRODUCT.md → "Theme & bran
 
 ## Out of scope
 - Persisting the preference, settings UI, logo, fonts download.
+
+- NOTE: react-native-svg pinned to 15.15.4 via npm (expo install blocked by proxy; version from expo bundledNativeModules.json). Placeholder tab screens also given theme text colour so they stay readable in dark mode.
