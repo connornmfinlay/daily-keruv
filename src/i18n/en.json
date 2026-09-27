@@ -13,6 +13,53 @@
     "shabbat": { "title": "Shabbat" },
     "kashrut": { "title": "Kashrut" }
   },
+  "home": {
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "night": "Good night"
+    },
+    "zmanim": {
+      "title": "Today's zmanim",
+      "next": "Next: {{prayer}} at {{time}}",
+      "current": "{{prayer}} now, until {{time}}",
+      "unavailable": "Zmanim can't be calculated for this location today.",
+      "noLocation": "Set your location to see today's zmanim.",
+      "openSettings": "Open Settings",
+      "sunrise": "Sunrise (netz)",
+      "sofZmanShma": "Latest Shema",
+      "sunset": "Sunset (shkiah)",
+      "tzeit": "Nightfall (tzeit)",
+      "none": "—"
+    },
+    "prayer": {
+      "shacharit": "Shacharit",
+      "mincha": "Mincha",
+      "maariv": "Maariv"
+    },
+    "mitzvah": {
+      "title": "Mitzvah of the day",
+      "source": "Source: {{source}}"
+    },
+    "facts": {
+      "shabbat": "Shabbat fact",
+      "kashrut": "Kashrut fact",
+      "source": "Source: {{source}}"
+    },
+    "streak": {
+      "title": "Joint streak",
+      "current": "Current streak",
+      "best": "Best",
+      "shabbatot": "Shabbatot kept",
+      "markDone": "Mark today done ✓",
+      "done": "Done for today ✓"
+    },
+    "parsha": {
+      "title": "Parsha of the week",
+      "holiday": "A holiday reading replaces the weekly parsha this Shabbat."
+    }
+  },
   "settings": {
     "title": "Settings",
     "open": "Open settings",

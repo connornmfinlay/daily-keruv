@@ -13,6 +13,53 @@
     "shabbat": { "title": "שבת" },
     "kashrut": { "title": "כשרות" }
   },
+  "home": {
+    "greeting": {
+      "morning": "בוקר טוב",
+      "afternoon": "צהריים טובים",
+      "evening": "ערב טוב",
+      "night": "לילה טוב"
+    },
+    "zmanim": {
+      "title": "זמני היום",
+      "next": "הבא: {{prayer}} ב־{{time}}",
+      "current": "{{prayer}} עכשיו, עד {{time}}",
+      "unavailable": "לא ניתן לחשב את זמני היום למיקום זה.",
+      "noLocation": "הגדירו מיקום כדי לראות את זמני היום.",
+      "openSettings": "פתיחת הגדרות",
+      "sunrise": "הנץ החמה",
+      "sofZmanShma": "סוף זמן קריאת שמע",
+      "sunset": "שקיעת החמה",
+      "tzeit": "צאת הכוכבים",
+      "none": "—"
+    },
+    "prayer": {
+      "shacharit": "שחרית",
+      "mincha": "מנחה",
+      "maariv": "ערבית"
+    },
+    "mitzvah": {
+      "title": "מצוות היום",
+      "source": "מקור: {{source}}"
+    },
+    "facts": {
+      "shabbat": "עובדה על שבת",
+      "kashrut": "עובדה על כשרות",
+      "source": "מקור: {{source}}"
+    },
+    "streak": {
+      "title": "רצף משותף",
+      "current": "רצף נוכחי",
+      "best": "שיא",
+      "shabbatot": "שבתות שנשמרו",
+      "markDone": "סימון היום כבוצע ✓",
+      "done": "היום הושלם ✓"
+    },
+    "parsha": {
+      "title": "פרשת השבוע",
+      "holiday": "בשבת זו קוראים קריאת חג במקום פרשת השבוע."
+    }
+  },
   "settings": {
     "title": "הגדרות",
     "open": "פתיחת הגדרות",

@@ -18,3 +18,5 @@ The home screen sketch from docs/PRODUCT.md: greeting + Hebrew date, next prayer
 
 ## Out of scope
 - Shabbat-rule detection on app open, notifications, parsha explanations, partner sync.
+
+- NOTE: Streak store dispatch defaults to empty restDays; once Shabbat/Yom Tov detection lands (task 010?), pass real rest days so Shabbat is not counted as a missed day.
