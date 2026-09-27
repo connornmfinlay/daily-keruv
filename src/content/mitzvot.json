@@ -1,0 +1,429 @@
+[
+  {
+    "id": "shema",
+    "titleEn": "Saying the Shema",
+    "titleHe": "קריאת שמע",
+    "summaryEn": "Twice a day, morning and night, we say the Shema: \"Hear, O Israel, the Lord is our God, the Lord is One.\" It is a daily moment to remember that God is One and to accept His love and His mitzvot.",
+    "summaryHe": "פעמיים ביום, בבוקר ובערב, אנו קוראים \"שמע ישראל ה' אלהינו ה' אחד\". זהו רגע יומי לזכור שה' אחד ולקבל עלינו באהבה את מצוותיו.",
+    "source": "Devarim 6:7",
+    "category": "prayer"
+  },
+  {
+    "id": "tefillin",
+    "titleEn": "Putting on tefillin",
+    "titleHe": "הנחת תפילין",
+    "summaryEn": "On weekday mornings, Jewish men bind tefillin on the arm and head. The small black boxes hold parchments with the Shema, so the words are close to the heart and the mind.",
+    "summaryHe": "בבקרי ימות החול גברים מניחים תפילין על היד ועל הראש. בבתים הקטנים יש קלפים ובהם פרשיות שמע, כדי שהדברים יהיו קרובים ללב ולמחשבה.",
+    "source": "Devarim 6:8",
+    "category": "daily"
+  },
+  {
+    "id": "mezuzah",
+    "titleEn": "Mezuzah on the doorpost",
+    "titleHe": "מזוזה",
+    "summaryEn": "A mezuzah is a small scroll with the Shema, fixed on the right-hand doorpost of a Jewish home. Many people touch it and kiss their fingers as they pass, a small reminder that God is with us at home and on the way.",
+    "summaryHe": "מזוזה היא קלף ובו פרשיות שמע, הנקבע במשקוף הימני של הבית. רבים נוגעים בה ומנשקים את אצבעותיהם בעוברם, תזכורת קטנה שה' איתנו בבית ובדרך.",
+    "source": "Devarim 6:9",
+    "category": "daily"
+  },
+  {
+    "id": "tzitzit",
+    "titleEn": "Tzitzit",
+    "titleHe": "ציצית",
+    "summaryEn": "Tzitzit are fringes tied on the corners of a four-cornered garment, like the tallit. The Torah says that seeing them helps us remember all of God's mitzvot.",
+    "summaryHe": "ציצית הן חוטים הקשורים בכנפות בגד בעל ארבע כנפות, כמו הטלית. התורה אומרת שבראייתן נזכור את כל מצוות ה'.",
+    "source": "Bamidbar 15:38-39",
+    "category": "daily"
+  },
+  {
+    "id": "birkat-hamazon",
+    "titleEn": "Grace after meals",
+    "titleHe": "ברכת המזון",
+    "summaryEn": "After a meal with bread, we thank God with Birkat HaMazon. \"You will eat and be satisfied, and bless the Lord your God\": gratitude turns a meal into a holy moment.",
+    "summaryHe": "אחרי סעודה עם לחם אנו מודים לה' בברכת המזון. \"ואכלת ושבעת וברכת את ה' אלהיך\": ההודיה הופכת את הארוחה לרגע של קדושה.",
+    "source": "Devarim 8:10",
+    "category": "prayer"
+  },
+  {
+    "id": "brachot-on-food",
+    "titleEn": "Blessings before eating",
+    "titleHe": "ברכות הנהנין",
+    "summaryEn": "Before we eat or drink, we say a short blessing. The Sages taught that everything in the world belongs to God, and a blessing is how we say thank you before we enjoy it.",
+    "summaryHe": "לפני שאוכלים או שותים אומרים ברכה קצרה. חכמים לימדו שהעולם ומלואו של ה', והברכה היא הדרך לומר תודה לפני שנהנים.",
+    "source": "Berachot 35a",
+    "category": "prayer"
+  },
+  {
+    "id": "netilat-yadayim",
+    "titleEn": "Washing hands before bread",
+    "titleHe": "נטילת ידיים לסעודה",
+    "summaryEn": "Before eating bread, we pour water from a cup over each hand and say the blessing \"al netilat yadayim\". The Sages set this up so that our table would be treated with holiness.",
+    "summaryHe": "לפני אכילת לחם נוטלים מים מכלי על כל יד ומברכים \"על נטילת ידיים\". חכמים תיקנו זאת כדי שנתייחס לשולחן שלנו בקדושה.",
+    "source": "Chullin 106a",
+    "category": "daily"
+  },
+  {
+    "id": "tefillah",
+    "titleEn": "Daily prayer",
+    "titleHe": "תפילה",
+    "summaryEn": "The Torah asks us to serve God \"with all your heart\", and the Sages explain that this is prayer. Each day is a chance to speak to God, to praise, to ask and to thank.",
+    "summaryHe": "התורה מצווה \"ולעבדו בכל לבבכם\", וחכמים מסבירים שזו תפילה. כל יום הוא הזדמנות לדבר עם ה', לשבח, לבקש ולהודות.",
+    "source": "Devarim 11:13; Rambam, Hilchot Tefillah 1:1",
+    "category": "prayer"
+  },
+  {
+    "id": "talmud-torah",
+    "titleEn": "Learning Torah",
+    "titleHe": "תלמוד תורה",
+    "summaryEn": "\"Teach them to your children and speak of them\": learning Torah is a mitzvah for every day of our lives. Even a few minutes of learning each day counts.",
+    "summaryHe": "\"ושננתם לבניך ודברת בם\": לימוד תורה הוא מצווה בכל יום מימי חיינו. גם כמה דקות של לימוד בכל יום נחשבות.",
+    "source": "Devarim 6:7",
+    "category": "daily"
+  },
+  {
+    "id": "honouring-parents",
+    "titleEn": "Honouring parents",
+    "titleHe": "כיבוד אב ואם",
+    "summaryEn": "\"Honour your father and your mother.\" We honour our parents by helping them, speaking to them with respect, and caring for their needs.",
+    "summaryHe": "\"כבד את אביך ואת אמך\". מכבדים את ההורים בעזרה להם, בדיבור מכבד ובדאגה לצורכיהם.",
+    "source": "Shemot 20:12",
+    "category": "between-people"
+  },
+  {
+    "id": "revering-parents",
+    "titleEn": "Revering parents",
+    "titleHe": "מורא אב ואם",
+    "summaryEn": "The Torah also asks us to hold our parents in awe. For example, we do not sit in a parent's regular seat or contradict them in a hurtful way.",
+    "summaryHe": "התורה מצווה גם לירא מההורים. למשל, לא יושבים במקומו הקבוע של אב או אם ולא סותרים את דבריהם בצורה פוגעת.",
+    "source": "Vayikra 19:3",
+    "category": "between-people"
+  },
+  {
+    "id": "tzedakah",
+    "titleEn": "Giving tzedakah",
+    "titleHe": "צדקה",
+    "summaryEn": "\"Open your hand\" to a person in need. Tzedakah means justice: sharing what we have is simply doing what is right. Even a small coin given with a warm face matters.",
+    "summaryHe": "\"פתח תפתח את ידך\" לאדם הזקוק. צדקה היא מלשון צדק: לחלוק במה שיש לנו הוא פשוט הדבר הנכון. גם מטבע קטן שניתן בסבר פנים יפות חשוב.",
+    "source": "Devarim 15:7-8",
+    "category": "between-people"
+  },
+  {
+    "id": "love-your-fellow",
+    "titleEn": "Loving your fellow",
+    "titleHe": "ואהבת לרעך כמוך",
+    "summaryEn": "\"Love your fellow as yourself.\" Rabbi Akiva called this a great principle of the Torah. Want for others the good you want for yourself.",
+    "summaryHe": "\"ואהבת לרעך כמוך\". רבי עקיבא אמר: זה כלל גדול בתורה. לרצות בטובת האחר כמו שרוצים בטובת עצמך.",
+    "source": "Vayikra 19:18",
+    "category": "between-people"
+  },
+  {
+    "id": "lashon-hara",
+    "titleEn": "Guarding against lashon hara",
+    "titleHe": "שמירה מלשון הרע",
+    "summaryEn": "\"Do not go about as a talebearer.\" We avoid saying hurtful things about others, even when they are true. Kind words build people up; gossip tears them down.",
+    "summaryHe": "\"לא תלך רכיל בעמיך\". נמנעים מלדבר דברים פוגעים על אחרים, גם כשהם נכונים. מילים טובות בונות, ורכילות הורסת.",
+    "source": "Vayikra 19:16; Rambam, Hilchot De'ot 7:1-2",
+    "category": "between-people"
+  },
+  {
+    "id": "returning-lost-objects",
+    "titleEn": "Returning lost objects",
+    "titleHe": "השבת אבדה",
+    "summaryEn": "If you find something someone has lost, the Torah says \"you must return it\" and \"you may not look away\". Caring for another person's property is a way of caring for them.",
+    "summaryHe": "מי שמוצא חפץ שאבד לאחר, התורה אומרת \"השב תשיבם\" ו\"לא תוכל להתעלם\". דאגה לרכושו של אחר היא דאגה לו עצמו.",
+    "source": "Devarim 22:1-3",
+    "category": "between-people"
+  },
+  {
+    "id": "no-hatred",
+    "titleEn": "Not hating in your heart",
+    "titleHe": "לא תשנא את אחיך בלבבך",
+    "summaryEn": "\"Do not hate your brother in your heart.\" If someone hurt us, the Torah prefers that we talk it through gently rather than keep silent resentment.",
+    "summaryHe": "\"לא תשנא את אחיך בלבבך\". אם מישהו פגע בנו, התורה מעדיפה שנדבר על כך בעדינות ולא נשמור טינה בשתיקה.",
+    "source": "Vayikra 19:17",
+    "category": "between-people"
+  },
+  {
+    "id": "no-revenge",
+    "titleEn": "No revenge, no grudges",
+    "titleHe": "לא תקום ולא תטור",
+    "summaryEn": "\"Do not take revenge and do not bear a grudge.\" Letting go of old hurts frees the heart, and it comes in the same verse as \"love your fellow as yourself\".",
+    "summaryHe": "\"לא תקום ולא תטור\". שחרור מפגיעות ישנות משחרר את הלב, והוא מופיע באותו פסוק עם \"ואהבת לרעך כמוך\".",
+    "source": "Vayikra 19:18",
+    "category": "between-people"
+  },
+  {
+    "id": "honest-business",
+    "titleEn": "Honest weights and measures",
+    "titleHe": "מאזני צדק",
+    "summaryEn": "\"You shall have honest scales and honest weights.\" Being fair and truthful in business is part of serving God.",
+    "summaryHe": "\"מאזני צדק אבני צדק... יהיה לכם\". הגינות ואמת במסחר הן חלק מעבודת ה'.",
+    "source": "Vayikra 19:35-36",
+    "category": "between-people"
+  },
+  {
+    "id": "paying-workers-on-time",
+    "titleEn": "Paying workers on time",
+    "titleHe": "ביומו תתן שכרו",
+    "summaryEn": "\"Give him his wages on the same day.\" A worker may be counting on that money, so we pay what we owe promptly.",
+    "summaryHe": "\"ביומו תתן שכרו\". ייתכן שהעובד תלוי בכסף הזה, ולכן משלמים את המגיע לו בלי לדחות.",
+    "source": "Devarim 24:15",
+    "category": "between-people"
+  },
+  {
+    "id": "onaat-devarim",
+    "titleEn": "Not hurting with words",
+    "titleHe": "אונאת דברים",
+    "summaryEn": "\"Do not wrong one another.\" The Sages teach this means not hurting others with words, such as reminding someone of past mistakes. Embarrassing a person in public is considered very serious.",
+    "summaryHe": "\"ולא תונו איש את עמיתו\". חכמים לימדו שהכוונה לפגיעה במילים, כגון להזכיר לאדם את מעשיו הקודמים. הלבנת פני חבר ברבים חמורה מאוד.",
+    "source": "Vayikra 25:17; Bava Metzia 58b",
+    "category": "between-people"
+  },
+  {
+    "id": "bikur-cholim",
+    "titleEn": "Visiting the sick",
+    "titleHe": "ביקור חולים",
+    "summaryEn": "Visiting someone who is ill, helping with their needs and praying for them is a great kindness. A short, warm visit or call can lift a person's spirit.",
+    "summaryHe": "ביקור אדם חולה, עזרה בצורכיו ותפילה לרפואתו הם חסד גדול. ביקור או שיחה קצרה וחמה יכולים לחזק את רוחו.",
+    "source": "Rambam, Hilchot Avel 14:1",
+    "category": "between-people"
+  },
+  {
+    "id": "hachnasat-orchim",
+    "titleEn": "Welcoming guests",
+    "titleHe": "הכנסת אורחים",
+    "summaryEn": "Like Avraham, who ran to greet travellers at his tent, we open our homes and tables to guests and make them feel welcome.",
+    "summaryHe": "כמו אברהם אבינו, שרץ לקראת האורחים באוהלו, אנו פותחים את ביתנו ואת שולחננו לאורחים ומקבלים אותם בשמחה.",
+    "source": "Bereishit 18:1-8; Shabbat 127a",
+    "category": "between-people"
+  },
+  {
+    "id": "loving-the-convert",
+    "titleEn": "Loving the stranger",
+    "titleHe": "אהבת הגר",
+    "summaryEn": "\"You shall love the stranger, for you were strangers in the land of Egypt.\" We take special care to welcome and love those who have joined the Jewish people.",
+    "summaryHe": "\"ואהבתם את הגר כי גרים הייתם בארץ מצרים\". אנו מקפידים במיוחד לקבל באהבה את מי שהצטרפו לעם ישראל.",
+    "source": "Devarim 10:19",
+    "category": "between-people"
+  },
+  {
+    "id": "shabbat-candles",
+    "titleEn": "Lighting Shabbat candles",
+    "titleHe": "הדלקת נרות שבת",
+    "summaryEn": "Before sunset on Friday, we light at least two candles to bring light and peace into the home. It is a beautiful moment to pause and welcome Shabbat.",
+    "summaryHe": "לפני השקיעה ביום שישי מדליקים לפחות שני נרות, להביא אור ושלום אל הבית. זהו רגע יפה לעצור ולקבל את השבת.",
+    "source": "Shabbat 25b; Shulchan Aruch, Orach Chaim 263",
+    "category": "shabbat",
+    "traditionNote": {
+      "ashkenazi": {
+        "en": "The Ashkenazi custom is to light first, cover the eyes, and then say the blessing.",
+        "he": "מנהג אשכנז להדליק תחילה, לכסות את העיניים ואחר כך לברך."
+      },
+      "sephardi": {
+        "en": "Many Sephardim say the blessing first and then light. Family customs vary, so ask your rabbi.",
+        "he": "ספרדים רבים מברכים תחילה ואחר כך מדליקים. יש מנהגי משפחה שונים, ולכן כדאי לשאול רב."
+      }
+    }
+  },
+  {
+    "id": "kiddush",
+    "titleEn": "Kiddush",
+    "titleHe": "קידוש",
+    "summaryEn": "\"Remember the Shabbat day to keep it holy.\" On Friday night and Shabbat day we say kiddush, usually over a cup of wine or grape juice, to declare the day holy.",
+    "summaryHe": "\"זכור את יום השבת לקדשו\". בליל שבת וביום השבת אומרים קידוש, בדרך כלל על כוס יין או מיץ ענבים, כדי לקדש את היום.",
+    "source": "Shemot 20:8; Pesachim 106a",
+    "category": "shabbat"
+  },
+  {
+    "id": "shabbat-rest",
+    "titleEn": "Resting on Shabbat",
+    "titleHe": "שביתה בשבת",
+    "summaryEn": "\"The seventh day is Shabbat to the Lord your God; do no work.\" By stepping back from creative work for a day, we remember that God created the world, and we give ourselves time for family, prayer and rest.",
+    "summaryHe": "\"ויום השביעי שבת לה' אלהיך לא תעשה כל מלאכה\". כשאנו נמנעים ממלאכה יום אחד, אנו זוכרים שה' ברא את העולם, ומפנים זמן למשפחה, לתפילה ולמנוחה.",
+    "source": "Shemot 20:10",
+    "category": "shabbat"
+  },
+  {
+    "id": "havdalah",
+    "titleEn": "Havdalah",
+    "titleHe": "הבדלה",
+    "summaryEn": "When Shabbat ends, we say havdalah over wine, sweet-smelling spices and a flame, marking the separation between the holy day and the new week.",
+    "summaryHe": "במוצאי שבת אומרים הבדלה על היין, הבשמים והנר, ומבדילים בין היום הקדוש לבין השבוע החדש.",
+    "source": "Rambam, Hilchot Shabbat 29:1",
+    "category": "shabbat"
+  },
+  {
+    "id": "three-meals",
+    "titleEn": "Three Shabbat meals",
+    "titleHe": "שלוש סעודות",
+    "summaryEn": "We eat three meals on Shabbat: Friday night, Shabbat lunch and a third meal in the afternoon. The Sages learn this from the manna, where \"today\" is said three times.",
+    "summaryHe": "אוכלים שלוש סעודות בשבת: בליל שבת, בצהרי השבת וסעודה שלישית אחר הצהריים. חכמים למדו זאת מפרשת המן, שבה נאמר \"היום\" שלוש פעמים.",
+    "source": "Shemot 16:25; Shabbat 117b",
+    "category": "shabbat"
+  },
+  {
+    "id": "oneg-shabbat",
+    "titleEn": "Delighting in Shabbat",
+    "titleHe": "עונג שבת",
+    "summaryEn": "\"Call Shabbat a delight.\" Good food, nice clothes, songs at the table and time together all make Shabbat a joy.",
+    "summaryHe": "\"וקראת לשבת עונג\". אוכל טוב, בגדים נאים, שירים ליד השולחן וזמן משותף הופכים את השבת לשמחה.",
+    "source": "Yeshayahu 58:13",
+    "category": "shabbat"
+  },
+  {
+    "id": "meat-and-milk",
+    "titleEn": "Separating meat and milk",
+    "titleHe": "הפרדת בשר וחלב",
+    "summaryEn": "\"Do not cook a kid in its mother's milk\" appears three times in the Torah. From it we learn not to cook, eat or benefit from meat and milk together, and to wait between eating meat and dairy.",
+    "summaryHe": "\"לא תבשל גדי בחלב אמו\" מופיע שלוש פעמים בתורה. מכאן למדים שאין לבשל, לאכול או ליהנות מבשר וחלב יחד, ושממתינים בין אכילת בשר לחלב.",
+    "source": "Shemot 23:19; Chullin 115b",
+    "category": "kashrut",
+    "traditionNote": {
+      "ashkenazi": {
+        "en": "Many Ashkenazim wait six hours after meat before dairy; some families keep a custom of three hours or one hour. Follow your family custom or ask your rabbi.",
+        "he": "אשכנזים רבים ממתינים שש שעות בין בשר לחלב; יש משפחות שמנהגן שלוש שעות או שעה אחת. נהגו כמנהג משפחתכם או שאלו רב."
+      },
+      "sephardi": {
+        "en": "The Sephardi practice, following the Shulchan Aruch, is to wait six hours after meat before dairy.",
+        "he": "מנהג הספרדים, על פי השולחן ערוך, להמתין שש שעות בין בשר לחלב."
+      }
+    }
+  },
+  {
+    "id": "shechita",
+    "titleEn": "Shechita",
+    "titleHe": "שחיטה",
+    "summaryEn": "Kosher meat and poultry come from animals slaughtered by shechita: a trained shochet uses a very sharp, smooth knife in one swift cut, in a way that reflects care for the animal.",
+    "summaryHe": "בשר ועוף כשרים באים מבהמות ועופות שנשחטו כהלכה: שוחט מיומן משתמש בסכין חדה וחלקה בחיתוך אחד מהיר, בדרך המבטאת התחשבות בבעל החיים.",
+    "source": "Devarim 12:21",
+    "category": "kashrut"
+  },
+  {
+    "id": "kosher-animals",
+    "titleEn": "Signs of kosher animals",
+    "titleHe": "סימני בהמה טהורה",
+    "summaryEn": "A kosher land animal has split hooves and chews its cud, like cows, sheep and goats. Both signs are needed.",
+    "summaryHe": "בהמה טהורה מפריסה פרסה ומעלה גרה, כמו פרה, כבש ועז. צריך את שני הסימנים יחד.",
+    "source": "Vayikra 11:3",
+    "category": "kashrut"
+  },
+  {
+    "id": "kosher-fish",
+    "titleEn": "Signs of kosher fish",
+    "titleHe": "סימני דגים טהורים",
+    "summaryEn": "A kosher fish has fins and scales, like salmon or tuna. Shellfish and other sea creatures without them are not kosher.",
+    "summaryHe": "דג טהור הוא דג שיש לו סנפיר וקשקשת, כמו סלמון או טונה. פירות ים ויצורים אחרים בלי סימנים אלה אינם כשרים.",
+    "source": "Vayikra 11:9",
+    "category": "kashrut"
+  },
+  {
+    "id": "no-blood",
+    "titleEn": "Not eating blood",
+    "titleHe": "איסור אכילת דם",
+    "summaryEn": "The Torah forbids eating blood. That is why kosher meat is soaked and salted, or broiled, to draw out the blood before cooking.",
+    "summaryHe": "התורה אוסרת לאכול דם. לכן בשר כשר עובר השריה ומליחה, או צלייה, כדי להוציא את הדם לפני הבישול.",
+    "source": "Vayikra 7:26",
+    "category": "kashrut"
+  },
+  {
+    "id": "shofar",
+    "titleEn": "Hearing the shofar",
+    "titleHe": "שמיעת קול שופר",
+    "summaryEn": "On Rosh Hashanah we hear the shofar, a ram's horn. Its call is a wake-up to return to God and to our best selves.",
+    "summaryHe": "בראש השנה שומעים קול שופר, קרן של איל. קולו מעורר אותנו לשוב אל ה' ואל הטוב שבנו.",
+    "source": "Bamidbar 29:1",
+    "category": "holidays"
+  },
+  {
+    "id": "yom-kippur-fast",
+    "titleEn": "Fasting on Yom Kippur",
+    "titleHe": "עינוי ביום הכיפורים",
+    "summaryEn": "On Yom Kippur adults fast from food and drink for about 25 hours, focusing on prayer, forgiveness and new beginnings. Anyone unwell should ask a rabbi and doctor, since health comes first.",
+    "summaryHe": "ביום הכיפורים מבוגרים צמים מאכילה ושתייה כעשרים וחמש שעות, ומתמקדים בתפילה, סליחה והתחלה חדשה. מי שאינו בקו הבריאות ישאל רב ורופא, כי הבריאות קודמת.",
+    "source": "Vayikra 23:27",
+    "category": "holidays"
+  },
+  {
+    "id": "sukkah",
+    "titleEn": "Dwelling in the sukkah",
+    "titleHe": "ישיבה בסוכה",
+    "summaryEn": "\"You shall dwell in booths for seven days.\" On Sukkot we eat, and many also sleep, in a sukkah, remembering how God sheltered our ancestors in the desert.",
+    "summaryHe": "\"בסכת תשבו שבעת ימים\". בסוכות אוכלים, ורבים גם ישנים, בסוכה, וזוכרים כיצד ה' סוכך על אבותינו במדבר.",
+    "source": "Vayikra 23:42-43",
+    "category": "holidays"
+  },
+  {
+    "id": "four-species",
+    "titleEn": "The four species",
+    "titleHe": "ארבעת המינים",
+    "summaryEn": "On Sukkot we take the lulav (palm), etrog (citron), hadasim (myrtle) and aravot (willow), say a blessing and wave them, rejoicing before God.",
+    "summaryHe": "בסוכות נוטלים לולב, אתרוג, הדסים וערבות, מברכים ומנענעים אותם, ושמחים לפני ה'.",
+    "source": "Vayikra 23:40",
+    "category": "holidays"
+  },
+  {
+    "id": "no-chametz",
+    "titleEn": "No chametz on Pesach",
+    "titleHe": "איסור חמץ בפסח",
+    "summaryEn": "On Pesach we do not eat or own chametz, leavened food made from wheat, barley, spelt, rye or oats. Before the festival we clean the home and remove it.",
+    "summaryHe": "בפסח לא אוכלים ולא מחזיקים חמץ, מאכל שהחמיץ מחיטה, שעורה, כוסמין, שיפון או שיבולת שועל. לפני החג מנקים את הבית ומבערים אותו.",
+    "source": "Shemot 12:15; Shemot 13:7",
+    "category": "holidays",
+    "traditionNote": {
+      "ashkenazi": {
+        "en": "Ashkenazim also keep the custom not to eat kitniyot (such as rice, beans and corn) on Pesach.",
+        "he": "אשכנזים נוהגים גם שלא לאכול קטניות (כגון אורז, שעועית ותירס) בפסח."
+      },
+      "sephardi": {
+        "en": "Many Sephardim eat kitniyot on Pesach, though some communities avoid certain kinds. Follow your family custom or ask your rabbi.",
+        "he": "ספרדים רבים אוכלים קטניות בפסח, אך יש קהילות הנמנעות מסוגים מסוימים. נהגו כמנהג משפחתכם או שאלו רב."
+      }
+    }
+  },
+  {
+    "id": "matzah",
+    "titleEn": "Eating matzah",
+    "titleHe": "אכילת מצה",
+    "summaryEn": "On the first night of Pesach we eat matzah, the bread of our ancestors who left Egypt in a hurry, before their dough had time to rise.",
+    "summaryHe": "בליל הסדר אוכלים מצה, הלחם של אבותינו שיצאו ממצרים בחיפזון, לפני שהבצק הספיק להחמיץ.",
+    "source": "Shemot 12:18",
+    "category": "holidays"
+  },
+  {
+    "id": "telling-the-exodus",
+    "titleEn": "Telling the story of the Exodus",
+    "titleHe": "סיפור יציאת מצרים",
+    "summaryEn": "\"You shall tell your child on that day.\" At the Seder we retell the story of leaving Egypt, with questions, songs and symbols, so every generation feels it was freed too.",
+    "summaryHe": "\"והגדת לבנך ביום ההוא\". בליל הסדר מספרים את סיפור יציאת מצרים, בשאלות, בשירים ובסמלים, כדי שכל דור ירגיש כאילו הוא יצא ממצרים.",
+    "source": "Shemot 13:8",
+    "category": "holidays"
+  },
+  {
+    "id": "chanukah-lights",
+    "titleEn": "Chanukah lights",
+    "titleHe": "נרות חנוכה",
+    "summaryEn": "For eight nights we light the menorah, adding one light each night, to publicise the miracle of the Temple oil and the victory of light over darkness.",
+    "summaryHe": "במשך שמונה לילות מדליקים את החנוכייה ומוסיפים נר בכל לילה, כדי לפרסם את נס פך השמן ואת ניצחון האור על החושך.",
+    "source": "Shabbat 21b",
+    "category": "holidays",
+    "traditionNote": {
+      "ashkenazi": {
+        "en": "The Ashkenazi custom is for each member of the household to light their own menorah.",
+        "he": "מנהג אשכנז שכל אחד מבני הבית מדליק חנוכייה משלו."
+      },
+      "sephardi": {
+        "en": "The Sephardi custom is for one menorah to be lit for the whole household.",
+        "he": "מנהג הספרדים שמדליקים חנוכייה אחת לכל בני הבית."
+      }
+    }
+  },
+  {
+    "id": "megillah",
+    "titleEn": "Reading the Megillah",
+    "titleHe": "מקרא מגילה",
+    "summaryEn": "On Purim we hear the Book of Esther read aloud, at night and again in the day, celebrating how the Jewish people were saved.",
+    "summaryHe": "בפורים שומעים את קריאת מגילת אסתר, בלילה ושוב ביום, ושמחים על הצלת עם ישראל.",
+    "source": "Esther 9:28; Megillah 4a",
+    "category": "holidays"
+  }
+]

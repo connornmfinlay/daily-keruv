@@ -1,0 +1,135 @@
+[
+  {
+    "id": "begins-at-sunset",
+    "en": "Shabbat begins at sunset on Friday and ends on Saturday night once three medium-sized stars can be seen. Your local calendar gives the exact times.",
+    "he": "השבת נכנסת בשקיעה ביום שישי ויוצאת במוצאי שבת עם צאת שלושה כוכבים בינוניים. בלוח השנה המקומי מופיעים הזמנים המדויקים.",
+    "source": "Shabbat 35b"
+  },
+  {
+    "id": "candle-lighting-time",
+    "en": "Candles are lit before sunset. Many communities light 18 minutes before sunset, and in Jerusalem the custom is about 40 minutes before. Check your local community's time.",
+    "he": "מדליקים נרות לפני השקיעה. בקהילות רבות מדליקים 18 דקות לפני השקיעה, ובירושלים נוהגים כ־40 דקות לפני. בדקו את הזמן הנהוג בקהילתכם."
+  },
+  {
+    "id": "two-candles",
+    "en": "The two Shabbat candles are often linked to the two ways the Torah gives this mitzvah: \"Remember\" (Zachor) the Shabbat day and \"Keep\" (Shamor) the Shabbat day.",
+    "he": "שני נרות השבת נקשרים לעתים קרובות לשתי הלשונות שבהן התורה מצווה על השבת: \"זכור את יום השבת\" ו\"שמור את יום השבת\".",
+    "source": "Shemot 20:8; Devarim 5:12"
+  },
+  {
+    "id": "thirty-nine-melachot",
+    "en": "The Mishnah lists 39 main categories of creative work (melachot) that we refrain from on Shabbat, such as writing, cooking, building and lighting a fire.",
+    "he": "המשנה מונה ארבעים אבות מלאכה חסר אחת שנמנעים מהן בשבת, כגון כתיבה, בישול, בנייה והבערת אש.",
+    "source": "Mishnah Shabbat 7:2"
+  },
+  {
+    "id": "melachot-from-mishkan",
+    "en": "The categories of forbidden work are learned from the work done to build the Mishkan, the Tabernacle in the desert. The Torah places the two topics side by side.",
+    "he": "אבות המלאכה נלמדים מהמלאכות שנעשו בבניית המשכן במדבר. התורה סומכת את שני הנושאים זה לזה.",
+    "source": "Shabbat 49b"
+  },
+  {
+    "id": "two-challot",
+    "en": "We make the blessing over two whole challot (lechem mishneh), recalling the double portion of manna that fell on Friday in the desert.",
+    "he": "מברכים על שתי חלות שלמות (לחם משנה), זכר למנה הכפולה של המן שירדה ביום שישי במדבר.",
+    "source": "Shemot 16:22; Berachot 39b"
+  },
+  {
+    "id": "lecha-dodi",
+    "en": "The Friday night song Lecha Dodi, \"Come, my beloved, to greet the bride\", was written by Rabbi Shlomo Alkabetz in Tzfat in the 16th century.",
+    "he": "הפיוט \"לכה דודי לקראת כלה\" שנאמר בליל שבת חובר בידי רבי שלמה אלקבץ בצפת במאה השש־עשרה."
+  },
+  {
+    "id": "shalom-aleichem",
+    "en": "Many families sing Shalom Aleichem on Friday night. It is based on the teaching that two angels accompany a person home from synagogue on Friday night.",
+    "he": "משפחות רבות שרות \"שלום עליכם\" בליל שבת. השיר מבוסס על המסורת ששני מלאכי השרת מלווים את האדם מבית הכנסת לביתו בליל שבת.",
+    "source": "Shabbat 119b"
+  },
+  {
+    "id": "eishet-chayil",
+    "en": "Many sing Eishet Chayil, \"A woman of valour\", on Friday night before kiddush. The words are the closing verses of the Book of Proverbs.",
+    "he": "רבים שרים \"אשת חיל\" בליל שבת לפני הקידוש. המילים הן פסוקי הסיום של ספר משלי.",
+    "source": "Mishlei 31:10-31"
+  },
+  {
+    "id": "blessing-children",
+    "en": "Many parents bless their children on Friday night: sons \"May God make you like Ephraim and Menashe\", daughters \"like Sarah, Rivka, Rachel and Leah\", followed by the priestly blessing.",
+    "he": "הורים רבים מברכים את ילדיהם בליל שבת: בנים \"ישימך אלהים כאפרים וכמנשה\", בנות \"כשרה, רבקה, רחל ולאה\", ולאחר מכן ברכת כהנים.",
+    "source": "Bereishit 48:20; Bamidbar 6:24-26"
+  },
+  {
+    "id": "kiddush-on-bread",
+    "en": "Kiddush is normally said over wine or grape juice. If none is available, kiddush on Friday night may be said over the challah.",
+    "he": "את הקידוש אומרים בדרך כלל על יין או מיץ ענבים. אם אין, אפשר לקדש בליל שבת על החלה.",
+    "source": "Shulchan Aruch, Orach Chaim 272:9"
+  },
+  {
+    "id": "pikuach-nefesh",
+    "en": "Saving a life overrides Shabbat. If someone's life may be in danger, we do whatever is needed at once, including calling for help or driving to the hospital.",
+    "he": "פיקוח נפש דוחה שבת. כאשר ייתכן שחיי אדם בסכנה, עושים מיד את כל מה שנדרש, כולל להזעיק עזרה או לנסוע לבית החולים.",
+    "source": "Yoma 85b"
+  },
+  {
+    "id": "havdalah-order",
+    "en": "Havdalah has four blessings: over wine, over fragrant spices, over the light of a candle with more than one wick, and the blessing of separation itself.",
+    "he": "בהבדלה ארבע ברכות: על היין, על הבשמים, על אור הנר שיש לו יותר מפתיל אחד, וברכת ההבדלה עצמה.",
+    "source": "Pesachim 103a"
+  },
+  {
+    "id": "extra-soul",
+    "en": "The Sages teach that on Shabbat a person receives a neshamah yeteirah, an \"extra soul\", which departs when Shabbat ends. The spices at havdalah help comfort us as it leaves.",
+    "he": "חכמים לימדו שבשבת ניתנת לאדם נשמה יתירה, והיא עוזבת במוצאי שבת. הבשמים שבהבדלה משיבים את הנפש בעת הפרידה ממנה.",
+    "source": "Beitzah 16a"
+  },
+  {
+    "id": "shabbat-as-sign",
+    "en": "The Torah calls Shabbat an eternal sign between God and the people of Israel, a covenant kept by every generation.",
+    "he": "התורה קוראת לשבת \"אות\" לעולם בין ה' לבני ישראל, ברית שכל דור ודור שומר.",
+    "source": "Shemot 31:16-17"
+  },
+  {
+    "id": "keeping-food-warm",
+    "en": "We do not cook on Shabbat, but food cooked before Shabbat can be kept warm, for example on a blech or hot plate set up in advance. The slow-cooked Shabbat stew is called cholent in Ashkenazi homes and hamin or dafina in many Sephardi homes. The details are complex, so ask your rabbi.",
+    "he": "אין מבשלים בשבת, אך אפשר לשמור חם מאכל שבושל לפני השבת, למשל על פלטה או מכסה אש שהוכנו מראש. התבשיל החם של שבת נקרא טשולנט בבתי אשכנז וחמין או דפינה בבתים ספרדיים רבים. הפרטים מורכבים, ולכן כדאי לשאול רב."
+  },
+  {
+    "id": "eruv",
+    "en": "Carrying outside a private domain is not allowed on Shabbat. An eruv, a boundary around a neighbourhood, can make carrying permitted inside it. Check with your local rabbi whether there is an eruv and whether it is up this week.",
+    "he": "בשבת אסור לטלטל מרשות היחיד לרשות הרבים. עירוב, גבול המקיף שכונה, יכול להתיר טלטול בתוכו. בדקו עם הרב המקומי אם יש עירוב ואם הוא תקין השבוע."
+  },
+  {
+    "id": "muktzeh",
+    "en": "Some objects are muktzeh, meaning they are set aside and not moved on Shabbat, such as money, tools used for forbidden work, and phones. The Sages made this rule to help keep the day restful.",
+    "he": "יש חפצים שהם מוקצה, כלומר אין מזיזים אותם בשבת, כגון כסף, כלים המשמשים למלאכה אסורה וטלפונים. חכמים גזרו זאת כדי לשמור על אופיו של יום המנוחה."
+  },
+  {
+    "id": "seven-aliyot",
+    "en": "On Shabbat morning, the weekly Torah portion is read in the synagogue and divided among at least seven people called up (aliyot).",
+    "he": "בשבת בבוקר קוראים בבית הכנסת את פרשת השבוע, ומחלקים אותה לפחות לשבעה עולים.",
+    "source": "Mishnah Megillah 4:2"
+  },
+  {
+    "id": "yom-tov-cooking",
+    "en": "Yom Tov (a festival day) is similar to Shabbat, but cooking for that day's meals is permitted, with some conditions, such as using an existing flame.",
+    "he": "יום טוב דומה לשבת, אך מותר לבשל בו לצורך הסעודות של אותו היום, בתנאים מסוימים, כגון שימוש באש קיימת.",
+    "source": "Shemot 12:16"
+  },
+  {
+    "id": "candle-blessing-ashkenazi",
+    "en": "Ashkenazi custom: light the Shabbat candles first, cover your eyes, say the blessing, then uncover your eyes to enjoy the light.",
+    "he": "מנהג אשכנז: מדליקים תחילה את נרות השבת, מכסים את העיניים, מברכים ואז מסירים את הידיים ונהנים מהאור.",
+    "source": "Rema, Orach Chaim 263:5",
+    "tradition": "ashkenazi"
+  },
+  {
+    "id": "candle-blessing-sephardi",
+    "en": "Many Sephardim say the blessing over the Shabbat candles before lighting them. Some families have a different custom, so follow your family's practice or ask your rabbi.",
+    "he": "ספרדים רבים מברכים על נרות השבת לפני ההדלקה. יש משפחות שנוהגות אחרת, ולכן נהגו כמנהג משפחתכם או שאלו רב.",
+    "tradition": "sephardi"
+  },
+  {
+    "id": "greeting",
+    "en": "The usual greeting is \"Shabbat shalom\". In many Ashkenazi communities you will also hear the Yiddish \"Gut Shabbos\", and in many Sephardi communities \"Shabbat shalom u'mevorach\".",
+    "he": "הברכה המקובלת היא \"שבת שלום\". בקהילות אשכנזיות רבות אומרים גם ביידיש \"גוט שבעס\", ובקהילות ספרדיות רבות \"שבת שלום ומבורך\"."
+  }
+]

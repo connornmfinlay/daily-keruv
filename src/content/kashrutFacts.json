@@ -1,0 +1,152 @@
+[
+  {
+    "id": "animal-signs",
+    "en": "A kosher land animal must both have split hooves and chew its cud. Cows, sheep and goats have both signs; pigs have split hooves but do not chew their cud.",
+    "he": "בהמה כשרה צריכה גם להפריס פרסה וגם להעלות גרה. לפרה, לכבש ולעז יש את שני הסימנים; לחזיר יש פרסה שסועה אך הוא אינו מעלה גרה.",
+    "source": "Vayikra 11:3-7"
+  },
+  {
+    "id": "fish-signs",
+    "en": "A kosher fish must have fins and scales. Shellfish such as shrimp, crab and lobster are not kosher.",
+    "he": "דג כשר צריך סנפיר וקשקשת. פירות ים כגון שרימפס, סרטנים ולובסטר אינם כשרים.",
+    "source": "Vayikra 11:9-12"
+  },
+  {
+    "id": "bird-tradition",
+    "en": "The Torah lists the birds that are not kosher rather than giving signs. In practice we eat only birds that have a reliable tradition of being kosher, such as chicken, turkey, duck and goose.",
+    "he": "התורה מונה את העופות האסורים ואינה נותנת סימנים. למעשה אוכלים רק עופות שיש להם מסורת נאמנה שהם כשרים, כגון תרנגולת, הודו, ברווז ואווז.",
+    "source": "Vayikra 11:13-19; Chullin 63b"
+  },
+  {
+    "id": "insects",
+    "en": "Almost all insects are not kosher, so fruits, vegetables, grains and leafy greens are checked or washed carefully before eating.",
+    "he": "כמעט כל החרקים אסורים באכילה, ולכן בודקים או שוטפים היטב פירות, ירקות, דגנים וירקות עלים לפני האכילה.",
+    "source": "Vayikra 11:41-42"
+  },
+  {
+    "id": "meat-milk-three-times",
+    "en": "The Torah says \"Do not cook a kid in its mother's milk\" three times. The Sages learn three prohibitions: cooking meat with milk, eating them together, and benefiting from the mixture.",
+    "he": "התורה אומרת שלוש פעמים \"לא תבשל גדי בחלב אמו\". חכמים למדו מכאן שלושה איסורים: בישול בשר בחלב, אכילתם יחד והנאה מהתערובת.",
+    "source": "Shemot 23:19; Shemot 34:26; Devarim 14:21; Chullin 115b"
+  },
+  {
+    "id": "poultry-and-milk",
+    "en": "Chicken and other poultry are treated as meat. Eating poultry with dairy is forbidden by the Sages.",
+    "he": "עוף נחשב לבשר. אכילת עוף עם חלב אסורה מדברי חכמים.",
+    "source": "Mishnah Chullin 8:1"
+  },
+  {
+    "id": "separate-dishes",
+    "en": "A kosher kitchen keeps separate pots, dishes, cutlery and often sinks or sponges for meat and for dairy, so that they never mix.",
+    "he": "במטבח כשר מקפידים על סירים, כלים, סכו\"ם ולעתים גם כיורים וספוגים נפרדים לבשר ולחלב, כדי שלא יתערבבו."
+  },
+  {
+    "id": "pareve",
+    "en": "Foods that are neither meat nor dairy are called pareve, such as fruits, vegetables, grains, eggs and kosher fish. They can be eaten with either.",
+    "he": "מאכלים שאינם בשר ואינם חלב נקראים פרווה, כגון פירות, ירקות, דגנים, ביצים ודגים כשרים. אפשר לאכול אותם עם בשר או עם חלב."
+  },
+  {
+    "id": "waiting-ashkenazi",
+    "en": "Many Ashkenazim wait six hours after eating meat before eating dairy. Other established customs are three hours (common among German Jews) or one hour (the Dutch custom). Follow your family custom, or ask your rabbi.",
+    "he": "אשכנזים רבים ממתינים שש שעות אחרי אכילת בשר לפני אכילת חלב. יש מנהגים מקובלים נוספים: שלוש שעות (נפוץ בקרב יוצאי גרמניה) או שעה אחת (מנהג הולנד). נהגו כמנהג משפחתכם או שאלו רב.",
+    "source": "Rema, Yoreh De'ah 89:1",
+    "tradition": "ashkenazi"
+  },
+  {
+    "id": "waiting-sephardi",
+    "en": "Sephardim, following the Shulchan Aruch, wait six hours after eating meat before eating dairy.",
+    "he": "הספרדים, על פי השולחן ערוך, ממתינים שש שעות אחרי אכילת בשר לפני אכילת חלב.",
+    "source": "Shulchan Aruch, Yoreh De'ah 89:1",
+    "tradition": "sephardi"
+  },
+  {
+    "id": "dairy-then-meat",
+    "en": "After dairy, the usual practice before meat is to eat something pareve and rinse the mouth, with a short break. Many wait longer after hard cheese. Customs vary, so ask your rabbi.",
+    "he": "אחרי מאכל חלבי נוהגים לפני אכילת בשר לאכול משהו פרווה ולשטוף את הפה, בהפסקה קצרה. רבים ממתינים יותר אחרי גבינה קשה. המנהגים שונים, ולכן כדאי לשאול רב.",
+    "source": "Shulchan Aruch, Yoreh De'ah 89:2"
+  },
+  {
+    "id": "fish-and-meat",
+    "en": "The Sages taught not to eat fish and meat together, for health reasons. Many change plates and cutlery, or eat and drink something in between, when serving both at one meal.",
+    "he": "חכמים הורו שלא לאכול דג ובשר יחד, מטעמי בריאות. רבים מחליפים צלחות וסכו\"ם, או אוכלים ושותים משהו ביניהם, כשמגישים את שניהם באותה סעודה.",
+    "source": "Pesachim 76b; Shulchan Aruch, Yoreh De'ah 116:2"
+  },
+  {
+    "id": "shechita",
+    "en": "Kosher meat must come from an animal slaughtered by shechita, performed by a trained shochet with a perfectly smooth, very sharp knife.",
+    "he": "בשר כשר חייב לבוא מבהמה שנשחטה כהלכה בידי שוחט מיומן, בסכין חדה מאוד וחלקה לגמרי.",
+    "source": "Devarim 12:21"
+  },
+  {
+    "id": "salting",
+    "en": "Because the Torah forbids eating blood, meat is soaked and salted (kashering) to draw out the blood. Most kosher meat today is sold already salted. Liver is broiled over a flame instead.",
+    "he": "מכיוון שהתורה אוסרת לאכול דם, משרים ומולחים את הבשר (הכשרה) כדי להוציא ממנו את הדם. רוב הבשר הכשר כיום נמכר כשהוא כבר מלוח. את הכבד צולים על האש.",
+    "source": "Vayikra 7:26; Shulchan Aruch, Yoreh De'ah 69"
+  },
+  {
+    "id": "glatt",
+    "en": "\"Glatt\" means \"smooth\" and refers to the lungs of the animal being free of certain adhesions. Sephardim, following the Shulchan Aruch, eat only glatt (Beit Yosef) beef; many Ashkenazim also choose glatt. Ask your rabbi which standard to follow.",
+    "he": "\"חלק\" (גלאט) פירושו שהריאות של הבהמה נקיות מסירכות מסוימות. הספרדים, על פי השולחן ערוך, אוכלים רק בשר בקר חלק (בית יוסף); גם אשכנזים רבים מקפידים על חלק. שאלו רב איזו רמה לנהוג.",
+    "source": "Shulchan Aruch, Yoreh De'ah 39"
+  },
+  {
+    "id": "blood-spots",
+    "en": "Many people crack eggs into a glass one at a time to check for blood spots, and discard an egg that has one.",
+    "he": "רבים שוברים ביצים אחת אחת לתוך כוס כדי לבדוק אם יש בהן כתם דם, ומשליכים ביצה שנמצא בה כתם."
+  },
+  {
+    "id": "hechsher",
+    "en": "Packaged foods usually carry a hechsher, a symbol from a kosher certification agency. Standards differ between agencies, so ask your rabbi which ones to rely on.",
+    "he": "על מוצרים ארוזים מופיע בדרך כלל הכשר, סמל של גוף השגחה. הרמות שונות בין גופי ההשגחה, ולכן כדאי לשאול רב על אילו מהם לסמוך."
+  },
+  {
+    "id": "wine",
+    "en": "Kosher wine and grape juice need special supervision. Wine that is mevushal (heated) keeps its kosher status even when handled by anyone.",
+    "he": "יין ומיץ ענבים כשרים זקוקים להשגחה מיוחדת. יין מבושל שומר על כשרותו גם כאשר כל אדם נוגע בו."
+  },
+  {
+    "id": "bishul-yisrael-ashkenazi",
+    "en": "Bishul Yisrael: certain foods must be cooked with a Jew's involvement. The common Ashkenazi practice, following the Rema, is that it is enough for a Jew to light the fire.",
+    "he": "בישול ישראל: מאכלים מסוימים צריכים להתבשל בהשתתפות יהודי. המנהג המקובל באשכנז, על פי הרמ\"א, שדי בכך שיהודי הדליק את האש.",
+    "source": "Rema, Yoreh De'ah 113:7",
+    "tradition": "ashkenazi"
+  },
+  {
+    "id": "bishul-yisrael-sephardi",
+    "en": "Bishul Yisrael: certain foods must be cooked with a Jew's involvement. The Sephardi practice, following the Shulchan Aruch, is that a Jew should put the food on the fire, not only light it.",
+    "he": "בישול ישראל: מאכלים מסוימים צריכים להתבשל בהשתתפות יהודי. מנהג הספרדים, על פי השולחן ערוך, שיהודי יניח את המאכל על האש, ולא רק ידליק אותה.",
+    "source": "Shulchan Aruch, Yoreh De'ah 113:7",
+    "tradition": "sephardi"
+  },
+  {
+    "id": "kitniyot-ashkenazi",
+    "en": "Ashkenazim keep the custom not to eat kitniyot on Pesach: foods such as rice, corn, beans, lentils and peas.",
+    "he": "אשכנזים נוהגים שלא לאכול קטניות בפסח: מאכלים כגון אורז, תירס, שעועית, עדשים ואפונה.",
+    "source": "Rema, Orach Chaim 453:1",
+    "tradition": "ashkenazi"
+  },
+  {
+    "id": "kitniyot-sephardi",
+    "en": "Many Sephardim eat kitniyot on Pesach, though some communities avoid certain kinds, such as rice. Follow your family custom or ask your rabbi.",
+    "he": "ספרדים רבים אוכלים קטניות בפסח, אך יש קהילות הנמנעות מסוגים מסוימים, כגון אורז. נהגו כמנהג משפחתכם או שאלו רב.",
+    "tradition": "sephardi"
+  },
+  {
+    "id": "hafrashat-challah",
+    "en": "When baking a large batch of dough, a small piece is separated and set aside, recalling the portion once given to the Kohanim. Whether a blessing is said depends on the amount of flour.",
+    "he": "כשאופים כמות גדולה של בצק, מפרישים ממנו חתיכה קטנה, זכר לחלה שניתנה לכהנים. אם מברכים או לא תלוי בכמות הקמח.",
+    "source": "Bamidbar 15:20"
+  },
+  {
+    "id": "tevilat-kelim",
+    "en": "New metal and glass utensils bought from a non-Jewish maker are immersed in a mikveh before first use.",
+    "he": "כלי מתכת וזכוכית חדשים שנקנו מיצרן שאינו יהודי מטבילים במקווה לפני השימוש הראשון.",
+    "source": "Bamidbar 31:23; Avodah Zarah 75b"
+  },
+  {
+    "id": "orlah",
+    "en": "Fruit from a tree in its first three years (orlah) may not be eaten.",
+    "he": "פירות של עץ בשלוש השנים הראשונות לנטיעתו (ערלה) אסורים באכילה.",
+    "source": "Vayikra 19:23"
+  }
+]
