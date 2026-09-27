@@ -51,13 +51,38 @@ Beginner-friendly, but respectful and accurate.
 - Streak / XP / level progress
 - Parsha of the week card
 
-## Open questions (ask the user before deciding)
-- Platform & stack: mobile (React Native/Expo?), web/PWA, or both?
-- Shared couple features: shared streaks, partner nudges, syncing between two devices?
-- Offline-first content bundle vs. fetching from APIs?
-- Notification schedule & quiet hours (and no notifications on Shabbat/Yom Tov?).
-- Which books to include first for bite-sized reading?
+## Decisions (confirmed by user, 2026-09-27)
+- **Platform:** a mobile app (iOS + Android, since the two partners may use different phones).
+  Recommended stack: Expo / React Native + TypeScript. Change this only if the user asks.
+- **Joint streak:** the couple share one streak. This needs light sync between two devices:
+  a pairing/invite flow and a small backend (e.g. Supabase/Firebase). Sync only what the
+  joint streak and partner features need; everything else stays on-device.
+- **Connectivity & storage:** works offline but stays small. Hybrid approach:
+  - Bundle a small core: mitzvot list, daily facts, kavanah lessons, UI strings (he/en).
+  - Calculate zmanim, the Hebrew calendar, parsha, Shabbat and Yom Tov times **locally**
+    (no network needed).
+  - Fetch book texts on demand (e.g. Sefaria API) and cache them with a size cap
+    (evict the oldest first). Prefetch the next few chunks so daily reading works offline.
+  - No large bundled text corpora.
+- **Notifications:** a fully customisable schedule (which reminders, times, days,
+  quiet hours). Prayer reminders can be tied to zmanim (e.g. "30 min before sunset
+  for Mincha"). **No notifications on Shabbat or Yom Tov**; work out the window locally
+  from candle lighting to havdalah for the user's location.
+- **Books for bite-sized reading (first set):**
+  - Talmud (Bavli; Daf Yomi-style option)
+  - Midrash (e.g. Midrash Rabbah, Tanchuma)
+  - Tanya
+  - Orot (Rav Kook)
+  - Shulchan Aruch: follows the tradition setting (Sephardi → Mechaber;
+    Ashkenazi → include the Rema's glosses, optionally Mishnah Berurah)
+  - Check that each book is available in Hebrew and English from the chosen source before
+    building it. If a book has no free English translation, raise it with the user.
+
+## Open questions
+- Name/branding and app icon.
+- Backend choice for joint-streak sync, and what happens when one partner misses a day
+  (e.g. a grace day or streak freeze).
 
 ## Status
-- Stack: not chosen yet. `scripts/check.sh` auto-detects Node once `package.json` exists.
+- No code yet. Stack: Expo/React Native (see Decisions). `scripts/check.sh` auto-detects Node once `package.json` exists.
 - Work is planned by the orchestrator into `.work/tasks/*.md` (see `AGENTS.md`).
