@@ -16,3 +16,5 @@ Hybrid-offline text access (docs/PRODUCT.md → Connectivity & storage): fetch t
 
 ## Out of scope
 - Any UI; which refs make up the siddur/books (later tasks).
+
+- NOTE: maxBytes is an option + setMaxBytes(); wiring to a user setting in src/state/settings.ts left for a later task. No isRestNow() exists yet (task 006/010); createTextStore requires the caller to pass one. stripHtml keeps Sefaria footnotes (<i class="footnote">) and HTML entities (&nbsp;) as-is; consider dropping footnotes/decoding entities. settings-screen.test.tsx flaked once under full parallel run (passed on rerun).
