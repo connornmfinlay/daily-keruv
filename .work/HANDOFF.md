@@ -85,3 +85,4 @@ Each item was merged after inline review only. For each one, run `scripts/review
 - 019 Kavanah foundations (`19f791a`): re-check the new OC 61:5 paraphrase wording against Sefaria.
 - 011 Notification planner (pure) with Shabbat/Yom Tov silence (`f1af31b`)
 - 010 Apply the Shabbat/Yom Tov rule on app open + day rollover (`55ebafd`): try on a device across a real Shabbat (RestScreen, counter +1 after havdalah)
+- 014 Jerusalem compass screen (`f9f7e99`): try on a device: true heading, haptic, calibration hint

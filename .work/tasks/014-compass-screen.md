@@ -1,5 +1,5 @@
 # Jerusalem compass screen
-Status: todo
+Status: done
 Blocked by: 004, 013
 
 ## Goal
