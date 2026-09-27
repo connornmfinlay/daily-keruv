@@ -91,3 +91,4 @@ Each item was merged after inline review only. For each one, run `scripts/review
 - 023 Siddur structure data for both nusachim + service resolver (pure) (`c7e5b1b`): NEEDS SEFARIA: verify every guessed ref and Edot heading match string listed as NOTE in .work/tasks/023-siddur-structure.md (fetch each ref, confirm node names/segment numbers)
 - 021 Shabbat and Kashrut section screens (`d0e914b`): NEEDS SEFARIA: verify the guide sources listed as NOTE in .work/tasks/021-shabbat-kashrut-sections.md (incl. the unsourced Sephardi bracha-before-lighting item)
 - 024 Fix flaky settings-screen test (`bc727bd`)
+- 018 Cartoon Third Temple logo + app icon (`6077921`): USER: confirm the logo look and the Hebrew app name קירוב יומי

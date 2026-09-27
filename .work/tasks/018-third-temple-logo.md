@@ -1,5 +1,5 @@
 # Cartoon Third Temple logo + app icon
-Status: todo
+Status: done
 
 ## Goal
 The brand mark from docs/PRODUCT.md → Theme & branding: a friendly, cartoonised Third Temple, warm and welcoming, on the Jerusalem sunny-hills palette.
