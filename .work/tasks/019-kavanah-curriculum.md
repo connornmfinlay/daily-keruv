@@ -1,5 +1,5 @@
 # Kavanah curriculum: model + first learning path content
-Status: todo
+Status: done
 
 ## Goal
 The flagship Kavanah section (docs/PRODUCT.md feature 14): a structured, bilingual curriculum. This task delivers the data model and the first full learning path.
@@ -15,3 +15,7 @@ The flagship Kavanah section (docs/PRODUCT.md feature 14): a structured, bilingu
 
 ## Out of scope
 - UI (task 020), further paths (later tasks).
+
+- NOTE: SiddurSectionId did not exist; defined minimal union ('shema'|'amidah'|'brachot'|'birkatHamazon') in src/lib/kavanah.ts for the siddur tasks to widen/move.
+
+- NOTE: Sefaria was unreachable (proxy 403), so sources were written from memory. Exact quotes are used only for well-known texts; anything else is marked 'Paraphrase:' / 'בעיבוד חופשי:'. A human should spot-check OC 63:4 and Rambam Tefillah 4:15-16. The covering-eyes lesson cites Berakhot 13b and does not give an SA number (probably OC 61:5).
