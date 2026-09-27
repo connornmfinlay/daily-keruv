@@ -1,6 +1,7 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
+import '../src/i18n';
 import { ThemeProvider, useTheme } from '../src/theme/ThemeProvider';
 
 function ThemedStack() {

@@ -1,9 +1,11 @@
 import { Tabs } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 
 import { useTheme } from '../../src/theme/ThemeProvider';
 
 export default function TabLayout() {
   const { colors } = useTheme().theme;
+  const { t } = useTranslation();
   return (
     <Tabs
       screenOptions={{
@@ -16,11 +18,11 @@ export default function TabLayout() {
         sceneStyle: { backgroundColor: colors.background },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Home' }} />
-      <Tabs.Screen name="learn" options={{ title: 'Learn' }} />
-      <Tabs.Screen name="kavanah" options={{ title: 'Kavanah' }} />
-      <Tabs.Screen name="shabbat" options={{ title: 'Shabbat' }} />
-      <Tabs.Screen name="kashrut" options={{ title: 'Kashrut' }} />
+      <Tabs.Screen name="index" options={{ title: t('tabs.home') }} />
+      <Tabs.Screen name="learn" options={{ title: t('tabs.learn') }} />
+      <Tabs.Screen name="kavanah" options={{ title: t('tabs.kavanah') }} />
+      <Tabs.Screen name="shabbat" options={{ title: t('tabs.shabbat') }} />
+      <Tabs.Screen name="kashrut" options={{ title: t('tabs.kashrut') }} />
     </Tabs>
   );
 }

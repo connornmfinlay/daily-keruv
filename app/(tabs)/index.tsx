@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { ScrollView, Text } from 'react-native';
 
 import { JerusalemBackdrop } from '../../src/components/JerusalemBackdrop';
@@ -5,6 +6,7 @@ import { useTheme } from '../../src/theme/ThemeProvider';
 
 export default function HomeScreen() {
   const { theme } = useTheme();
+  const { t } = useTranslation();
   return (
     <ScrollView style={{ flex: 1, backgroundColor: theme.colors.background }}>
       <JerusalemBackdrop />
@@ -16,7 +18,7 @@ export default function HomeScreen() {
           padding: theme.spacing.md,
         }}
       >
-        Home
+        {t('screens.home.title')}
       </Text>
     </ScrollView>
   );

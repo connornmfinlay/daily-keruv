@@ -1,0 +1,16 @@
+{
+  "tabs": {
+    "home": "Home",
+    "learn": "Learn",
+    "kavanah": "Kavanah",
+    "shabbat": "Shabbat",
+    "kashrut": "Kashrut"
+  },
+  "screens": {
+    "home": { "title": "Home" },
+    "learn": { "title": "Learn" },
+    "kavanah": { "title": "Kavanah" },
+    "shabbat": { "title": "Shabbat" },
+    "kashrut": { "title": "Kashrut" }
+  }
+}

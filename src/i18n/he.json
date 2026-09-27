@@ -1,0 +1,16 @@
+{
+  "tabs": {
+    "home": "בית",
+    "learn": "לימוד",
+    "kavanah": "כוונה",
+    "shabbat": "שבת",
+    "kashrut": "כשרות"
+  },
+  "screens": {
+    "home": { "title": "בית" },
+    "learn": { "title": "לימוד" },
+    "kavanah": { "title": "כוונה" },
+    "shabbat": { "title": "שבת" },
+    "kashrut": { "title": "כשרות" }
+  }
+}

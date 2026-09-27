@@ -1,5 +1,5 @@
 # Hebrew/English i18n with RTL
-Status: todo
+Status: done
 
 ## Goal
 Full bilingual UI support (docs/PRODUCT.md feature 10). English and Hebrew string files, a language hook, RTL for Hebrew.
