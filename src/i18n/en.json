@@ -146,5 +146,38 @@
       "s": "S",
       "w": "W"
     }
+  },
+  "kavanah": {
+    "pathProgress": "{{completed}} of {{total}} lessons",
+    "unit": "Unit {{n}}",
+    "minutes": "{{count}} min",
+    "status": { "completed": "Completed", "current": "Up next", "locked": "Locked" },
+    "continue": "Continue: {{title}}",
+    "pathDone": "You have walked the whole path. Well done!",
+    "goal": "Jerusalem",
+    "lesson": {
+      "title": "Lesson",
+      "notFound": "This lesson could not be found.",
+      "step": "Step {{n}} of {{total}}",
+      "next": "Continue",
+      "finish": "Complete lesson",
+      "source": "Source",
+      "reflect": "Reflect",
+      "notePlaceholder": "Write a private note (stays on this device)",
+      "practice": "Try it today",
+      "quiz": "Quick check",
+      "correct": "That's right!",
+      "incorrect": "Not quite. The answer is highlighted.",
+      "back": "Back to the path"
+    },
+    "complete": {
+      "title": "Lesson complete!",
+      "xp": "+{{xp}} XP",
+      "review": "Reviewed again. You already earned the XP for this lesson.",
+      "level": "Level: {{name}}",
+      "levelUp": "New level: {{name}}!",
+      "unitDone": "Unit complete!",
+      "badge": "New badge: {{name}}"
+    }
   }
 }

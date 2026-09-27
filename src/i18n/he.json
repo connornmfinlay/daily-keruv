@@ -146,5 +146,38 @@
       "s": "ד",
       "w": "מע"
     }
+  },
+  "kavanah": {
+    "pathProgress": "{{completed}} מתוך {{total}} שיעורים",
+    "unit": "יחידה {{n}}",
+    "minutes": "{{count}} דק׳",
+    "status": { "completed": "הושלם", "current": "הבא בתור", "locked": "נעול" },
+    "continue": "להמשיך: {{title}}",
+    "pathDone": "הלכתם את כל הדרך. כל הכבוד!",
+    "goal": "ירושלים",
+    "lesson": {
+      "title": "שיעור",
+      "notFound": "השיעור לא נמצא.",
+      "step": "שלב {{n}} מתוך {{total}}",
+      "next": "המשך",
+      "finish": "סיום השיעור",
+      "source": "מקור",
+      "reflect": "התבוננות",
+      "notePlaceholder": "כתבו הערה פרטית (נשמרת רק במכשיר הזה)",
+      "practice": "לנסות היום",
+      "quiz": "בדיקה קצרה",
+      "correct": "נכון מאוד!",
+      "incorrect": "לא בדיוק. התשובה הנכונה מסומנת.",
+      "back": "חזרה לדרך"
+    },
+    "complete": {
+      "title": "השיעור הושלם!",
+      "xp": "+{{xp}} XP",
+      "review": "חזרתם על השיעור. ה-XP על השיעור הזה כבר התקבל.",
+      "level": "רמה: {{name}}",
+      "levelUp": "רמה חדשה: {{name}}!",
+      "unitDone": "היחידה הושלמה!",
+      "badge": "תג חדש: {{name}}"
+    }
   }
 }

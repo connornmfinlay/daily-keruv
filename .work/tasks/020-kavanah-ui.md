@@ -18,3 +18,5 @@ A big, inviting Kavanah tab: path map, lesson player, progress and XP.
 
 ## Out of scope
 - Partner sync of progress.
+
+- NOTE: Lesson XP comes from XP_RULES.kavanahLesson via applyAction; the per-lesson 'xp' field in content is currently unused (both 20). Reflection notes are keyed lessonId#blockIndex, so reordering blocks would orphan notes.
