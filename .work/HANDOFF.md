@@ -21,7 +21,7 @@ For the next orchestrator (Claude). Read this after `docs/PRODUCT.md` (the produ
   - siddur reader UI, with text styles, fonts and the Koren-style layout
   - pinning the siddur download
   - compass button in the Amidah
-  - bite-sized book reader (Talmud, Midrash, Tanya, Orot, Shulchan Aruch)
+  - bite-sized book reader (Talmud, Midrash, Orot, Shulchan Aruch, Mishnah Berurah; **no Tanya**)
   - parsha recap and explanation
   - Supabase pairing and joint-streak sync (either partner's Shabbat open breaks it)
   - partner features
@@ -36,10 +36,9 @@ For the next orchestrator (Claude). Read this after `docs/PRODUCT.md` (the produ
 4. **User decisions (2026-09-28), now recorded in `docs/PRODUCT.md`:**
    - **Missing English is fine.** Show Hebrew only wherever there's no free English, for both the siddur and the books. Don't raise it again.
    - **Kabbalistic vocalisations of the Name** become a text-style menu option. Off (the default) normalises to the standard spelling; on shows the source forms as they are.
-   - **Still open, so ask the user when relevant:**
-     - Sefaria has no usable transliteration (Koren's is CC-BY-NC). Write our own for Shema, the Kaddish responses and the Amidah opening, or drop it?
-     - Tanya's **Hebrew** on Sefaria is also CC-BY-NC, so it needs another source.
-     - The Mishnah Berurah's free Hebrew is partial.
+   - **No transliteration** anywhere in the app.
+   - **Tanya is dropped** from the book list.
+   - **Mishnah Berurah source:** Sefaria "On Your Way" (PD) covers simanim 187–697; Hebrew Wikisource (CC-BY-SA 4.0, all 697 simanim) covers 1–186. Details are in `docs/PRODUCT.md`. Wikisource needs its own fetch, via the MediaWiki API `action=parse` on page `משנה ברורה על אורח חיים <siman in Hebrew letters>`; se'if katan markers look like `(א)`.
    - **Required anyway:** Metsudah (Ashkenaz) is CC-BY, so add an attribution/credits line in the app (e.g. in Settings → About).
 
 ## Sefaria research: DONE (commit `4f05064`, 2026-09-28)

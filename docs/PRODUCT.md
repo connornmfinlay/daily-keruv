@@ -73,10 +73,16 @@ Beginner-friendly, but respectful and accurate.
 - **Books for bite-sized reading (first set):**
   - Talmud (Bavli; Daf Yomi-style option)
   - Midrash (e.g. Midrash Rabbah, Tanchuma)
-  - Tanya
   - Orot (Rav Kook)
   - Shulchan Aruch: follows the tradition setting (Sephardi → Mechaber;
     Ashkenazi → include the Rema's glosses, optionally Mishnah Berurah)
+  - **Tanya is dropped (decided 2026-09-28).** Its only digitised text on Sefaria, in both
+    Hebrew and English, is CC-BY-NC.
+  - **Mishnah Berurah source (decided 2026-09-28):** Hebrew only.
+    - Simanim 187–697: Sefaria "On Your Way" version (Public Domain).
+    - Simanim 1–186: Hebrew Wikisource, page "משנה ברורה על אורח חיים <siman>" (CC-BY-SA 4.0,
+      so credit it). Wikisource has all 697 simanim, so it can also serve every siman if
+      one consistent source is simpler.
   - Check that each book is available in Hebrew and English from the chosen source before
     building it.
   - **Missing English is fine (decided 2026-09-28):** if a book or passage has no freely
@@ -118,9 +124,8 @@ Beginner-friendly, but respectful and accurate.
     downloads the other nusach. Nothing is bundled in the install.
   - Each prayer section links to its related Kavanah lessons, and shows short kavanah
     notes inline, which can be collapsed.
-  - Readable reading mode: adjustable font size, Hebrew with nikud, and optional
-    transliteration for key lines (Shema, Kaddish responses, Amidah opening), if a
-    licensed source exists.
+  - Readable reading mode: adjustable font size and Hebrew with nikud.
+    **No transliteration (decided 2026-09-28).**
   - **Text styles (added 2026-09-27):** the user can choose between several Hebrew
     typefaces. All must render nikud correctly and be openly licensed (OFL/GPL+font
     exception). Candidates:

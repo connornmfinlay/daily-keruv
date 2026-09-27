@@ -52,10 +52,9 @@ Berakhot 31a; Mishnah Berakhot 5:1; SA OC 98:1; SA OC 101:1; Berakhot 35a; Psalm
 | Talmud Bavli | `Berakhot` etc. | William Davidson (**CC-BY-NC**); Wikisource Talmud Bavli (CC-BY-SA, unvocalised, complete) | William Davidson (**CC-BY-NC**); A. Cohen 1921 (PD, **Berakhot only**, complete); Community (CC0, fragments) | en free: Berakhot only | Other tractates have **no free English** (the Community translation is a few segments per daf). |
 | Midrash Rabbah | `Bereshit Rabbah` | TE default (unknown); Daat (PD) + Wikisource (CC-BY-SA), complete only when combined | The Sefaria Midrash Rabbah, 2022 (CC-BY) | en complete (also Shemot Rabbah) | Free Hebrew needs Daat + Wikisource merged; the default TE Hebrew has no licence. |
 | Midrash Tanchuma | `Midrash Tanchuma` | Torat Emet (PD) | Berman, Tanhuma-Yelammedenu (CC-BY) for Bereshit–Shemot; Townsend, **Buber recension** (CC-BY) for Vayikra–Devarim | en ~complete across the two | The two English translations are of different recensions. |
-| Tanya | `Tanya` | Kehot (**CC-BY-NC**) | Kehot (**CC-BY-NC**); Community (CC0, 2/8 sampled) | – | **Not usable in Hebrew or in English** as digitised on Sefaria. |
 | Orot | `Orot` | Wikisource (CC-BY-SA) | Community (CC0, 1/5 sampled) | Hebrew yes | **No free English** in practice. |
 | SA Orach Chaim | `Shulchan Arukh, Orach Chayim` | Maginei Eretz, Lemberg 1893 (PD), complete | Community (CC0), 8/9 sampled; default English is Dinovitser (unknown licence) | mostly | The Rema's glosses are **in the same text**, inline after "הגה" (en: "REMA:"/"Hagahah:"), not a separate book. Request the CC0 version explicitly. |
-| Mishnah Berurah | `Mishnah Berurah` | On Your Way (PD), 5/8 sampled (not the early simanim); Wikitext / eu5 (unknown) | Community (CC0), 1/8 sampled | no | **No free English** in practice; the free Hebrew is partial. |
+| Mishnah Berurah | `Mishnah Berurah` | On Your Way (PD): **simanim 187–697 complete, 1–186 missing** (all 697 checked); Wikitext / eu5 (unknown, patchy) | Community (CC0), 1/8 sampled | Hebrew: yes, with Wikisource | **No free English** in practice. For simanim 1–186 use **he.wikisource.org** `משנה ברורה על אורח חיים <siman>` (CC-BY-SA 4.0), which has all 697 simanim. |
 
 ## C. Siddur structure
 
@@ -127,10 +126,11 @@ Samples: `.work/research/sefaria-sample-ashkenaz.json` (`Patriarchs 3-4`), `.wor
 - **Edot en (Community)**: `&amp;` is escaped in the JSON string (1,400+ times), so it needs HTML-unescaping. It uses "L·rd", "G·d" (middle dot), and instructions in parentheses such as "(summer)" and "(10 days of repentance – the Holy King)". Segment counts differ from the Hebrew (Amida: 106 en vs 108 he), so **en[i] doesn't always line up with he[i]**.
 - No `&nbsp;` or `&thinsp;` in any siddur segment we fetched.
 
-## Open questions for the user
+## Decisions (user, 2026-09-28)
 
-1. **Edot HaMizrach English**: no complete free English exists. Options: (a) use the CC0 community English and show Hebrew only where it's missing; (b) fill the gaps ourselves (psalm-based sections could use a PD Tanakh translation); (c) borrow Metsudah (CC-BY) wording where the text is shared with Ashkenaz.
-2. **Ashkenaz** Metsudah is CC-BY, so we need an attribution line in the app. Is that OK? Hallel and Al Hamichyah / Borei Nefashot have no English, so the same options as (1) apply.
-3. **Transliteration**: none usable on Sefaria (Koren's is CC-BY-NC). Should we write our own for Shema, the Kaddish responses and the Amidah opening?
-4. **Books without free English**: Talmud (except Berakhot, Cohen 1921), Tanya (Hebrew is NC too), Orot, Mishnah Berurah. Drop them, show Hebrew only, or find another source?
-5. For the Edot Amidah, should we show the Kabbalistic vocalisations of the Name as they are, or normalise them to `יְהֹוָה`?
+- Missing English is fine: show Hebrew only where no free English exists.
+- The Kabbalistic vocalisations of the Name become a text-style menu option. Off by default, which normalises to the standard spelling.
+- No transliteration.
+- Tanya is dropped.
+- Mishnah Berurah: On Your Way (PD) for 187–697, plus Hebrew Wikisource (CC-BY-SA) for 1–186.
+- Still required: CC-BY attribution for Metsudah (Ashkenaz siddur).
