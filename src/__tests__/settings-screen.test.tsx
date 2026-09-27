@@ -1,0 +1,59 @@
+import { fireEvent, render, screen } from '@testing-library/react-native';
+
+import SettingsScreen from '../../app/settings';
+import { setLanguage } from '../i18n';
+import { useSettings } from '../state/settings';
+
+const initial = useSettings.getState();
+
+describe('SettingsScreen', () => {
+  // Reset before (not after) each test so no mounted screen sees the update.
+  beforeEach(async () => {
+    useSettings.setState(initial, true);
+    await setLanguage('en');
+  });
+
+  it('updates theme and tradition in the store', async () => {
+    await render(<SettingsScreen />);
+    await fireEvent.press(screen.getByTestId('theme-dark'));
+    await fireEvent.press(screen.getByTestId('tradition-sephardi'));
+    expect(useSettings.getState().themePref).toBe('dark');
+    expect(useSettings.getState().tradition).toBe('sephardi');
+  });
+
+  it('switches language via the store', async () => {
+    await render(<SettingsScreen />);
+    await fireEvent.press(screen.getByTestId('language-he'));
+    expect(useSettings.getState().language).toBe('he');
+    expect(screen.getByText('מיקום')).toBeTruthy();
+  });
+
+  it('shows a validation error for bad input', async () => {
+    await render(<SettingsScreen />);
+    await fireEvent.changeText(screen.getByTestId('location-name'), 'Jerusalem');
+    await fireEvent.changeText(screen.getByTestId('location-latitude'), '200');
+    await fireEvent.press(screen.getByTestId('location-save'));
+    expect(screen.getByTestId('location-status')).toHaveTextContent(
+      'Latitude must be a number between -90 and 90.',
+    );
+    expect(useSettings.getState().location).toBeNull();
+  });
+
+  it('saves a valid manual location', async () => {
+    await render(<SettingsScreen />);
+    await fireEvent.changeText(screen.getByTestId('location-name'), 'Jerusalem');
+    await fireEvent.changeText(screen.getByTestId('location-latitude'), '31.778');
+    await fireEvent.changeText(screen.getByTestId('location-longitude'), '35.235');
+    await fireEvent.changeText(screen.getByTestId('location-timezone'), 'Asia/Jerusalem');
+    await fireEvent(screen.getByTestId('location-israel'), 'valueChange', true);
+    await fireEvent.press(screen.getByTestId('location-save'));
+    expect(useSettings.getState().location).toEqual({
+      name: 'Jerusalem',
+      latitude: 31.778,
+      longitude: 35.235,
+      timeZone: 'Asia/Jerusalem',
+      israel: true,
+    });
+    expect(screen.getByTestId('location-current')).toHaveTextContent('Current: Jerusalem');
+  });
+});

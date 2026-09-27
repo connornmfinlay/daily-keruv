@@ -1,5 +1,5 @@
 # Persisted settings store + Settings screen
-Status: todo
+Status: done
 
 ## Goal
 One persisted settings store for user preferences, and a Settings screen to change them.
@@ -20,3 +20,8 @@ One persisted settings store for user preferences, and a Settings screen to chan
 
 ## Out of scope
 - GPS location lookup, city search, notifications settings.
+
+- NOTE: check.sh fails only because tsc/eslint/jest scan .claude/worktrees/* (other agents' checkouts). Suggest excluding .claude/ in tsconfig exclude, eslint ignores, jest testPathIgnorePatterns+modulePathIgnorePatterns. Also: an npm ci run in a worktree without package.json walks up and wipes the main repo's node_modules.
+
+- NOTE: Settings hydrate async from AsyncStorage; first frame uses defaults (possible theme/lang flash). Consider gating splash on useSettings.persist.hasHydrated().
+- NOTE (orchestrator): added .claude/ excludes to tsconfig, eslint and jest config so agent worktrees are not scanned.

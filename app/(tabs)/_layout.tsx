@@ -1,6 +1,7 @@
-import { Tabs } from 'expo-router';
+import { Link, Tabs } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
+import { SettingsButton } from '../../src/components/SettingsButton';
 import { useTheme } from '../../src/theme/ThemeProvider';
 
 export default function TabLayout() {
@@ -18,7 +19,17 @@ export default function TabLayout() {
         sceneStyle: { backgroundColor: colors.background },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: t('tabs.home') }} />
+      <Tabs.Screen
+        name="index"
+        options={{
+          title: t('tabs.home'),
+          headerRight: () => (
+            <Link href="/settings" asChild>
+              <SettingsButton />
+            </Link>
+          ),
+        }}
+      />
       <Tabs.Screen name="learn" options={{ title: t('tabs.learn') }} />
       <Tabs.Screen name="kavanah" options={{ title: t('tabs.kavanah') }} />
       <Tabs.Screen name="shabbat" options={{ title: t('tabs.shabbat') }} />

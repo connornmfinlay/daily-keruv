@@ -12,5 +12,45 @@
     "kavanah": { "title": "Kavanah" },
     "shabbat": { "title": "Shabbat" },
     "kashrut": { "title": "Kashrut" }
+  },
+  "settings": {
+    "title": "Settings",
+    "open": "Open settings",
+    "language": {
+      "label": "Language",
+      "en": "English",
+      "he": "Hebrew",
+      "restartHint": "Layout direction updates after restarting the app."
+    },
+    "theme": {
+      "label": "Theme",
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "tradition": {
+      "label": "Tradition",
+      "ashkenazi": "Ashkenazi",
+      "sephardi": "Sephardi"
+    },
+    "location": {
+      "label": "Location",
+      "current": "Current: {{name}}",
+      "none": "No location set",
+      "name": "Name",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "timeZone": "Time zone (IANA, e.g. Asia/Jerusalem)",
+      "israel": "In Israel",
+      "save": "Save location",
+      "clear": "Clear location",
+      "saved": "Location saved",
+      "errors": {
+        "name": "Enter a name.",
+        "latitude": "Latitude must be a number between -90 and 90.",
+        "longitude": "Longitude must be a number between -180 and 180.",
+        "timeZone": "Enter a valid IANA time zone, e.g. Asia/Jerusalem."
+      }
+    }
   }
 }

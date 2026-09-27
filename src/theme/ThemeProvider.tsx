@@ -1,6 +1,7 @@
-import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { useColorScheme } from 'react-native';
 
+import { useSettings } from '../state/settings';
 import { resolveScheme, type ColorSchemePreference, type ResolvedScheme } from './resolve';
 import { darkTheme, lightTheme, type Theme } from './tokens';
 
@@ -21,12 +22,13 @@ const ThemeContext = createContext<ThemeContextValue>({
 
 type Props = {
   children: ReactNode;
-  initialPreference?: ColorSchemePreference;
 };
 
-export function ThemeProvider({ children, initialPreference = 'system' }: Props) {
+// The preference lives in the persisted settings store, so it survives restarts.
+export function ThemeProvider({ children }: Props) {
   const systemScheme = useColorScheme();
-  const [preference, setPreference] = useState<ColorSchemePreference>(initialPreference);
+  const preference = useSettings((s) => s.themePref);
+  const setPreference = useSettings((s) => s.setThemePref);
   const scheme = resolveScheme(preference, systemScheme);
 
   const value = useMemo<ThemeContextValue>(
@@ -36,7 +38,7 @@ export function ThemeProvider({ children, initialPreference = 'system' }: Props)
       preference,
       setPreference,
     }),
-    [scheme, preference],
+    [scheme, preference, setPreference],
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;

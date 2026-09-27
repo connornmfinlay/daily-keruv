@@ -1,11 +1,13 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { useTranslation } from 'react-i18next';
 
 import '../src/i18n';
 import { ThemeProvider, useTheme } from '../src/theme/ThemeProvider';
 
 function ThemedStack() {
   const { theme, scheme } = useTheme();
+  const { t } = useTranslation();
   return (
     <>
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
@@ -17,6 +19,7 @@ function ThemedStack() {
         }}
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="settings" options={{ title: t('settings.title') }} />
       </Stack>
     </>
   );

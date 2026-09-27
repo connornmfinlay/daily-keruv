@@ -1,12 +1,13 @@
-import { getLocales } from 'expo-localization';
 import { createInstance } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { I18nManager } from 'react-native';
 
+import { useSettings } from '../state/settings';
 import en from './en.json';
 import he from './he.json';
+import { languageFromLocale, type Language } from './locale';
 
-export type Language = 'en' | 'he';
+export { languageFromLocale, type Language };
 
 export const resources = {
   en: { translation: en },
@@ -19,18 +20,6 @@ export function isRTL(lang: string): boolean {
   return lang === 'he';
 }
 
-export function languageFromLocale(languageCode: string | null | undefined): Language {
-  return languageCode?.toLowerCase().startsWith('he') ? 'he' : 'en';
-}
-
-function deviceLanguage(): Language {
-  try {
-    return languageFromLocale(getLocales()[0]?.languageCode);
-  } catch {
-    return 'en';
-  }
-}
-
 // Native layout direction only flips after an app reload; I18nManager changes are
 // persisted and take effect on next launch (or via Updates.reloadAsync()).
 function applyDirection(lang: Language) {
@@ -38,20 +27,28 @@ function applyDirection(lang: Language) {
   I18nManager.forceRTL(isRTL(lang));
 }
 
+/** Persist the language in settings and switch i18next to it. */
 export async function setLanguage(lang: Language): Promise<void> {
-  await i18n.changeLanguage(lang);
+  useSettings.getState().setLanguage(lang);
+  if (i18n.language !== lang) await i18n.changeLanguage(lang);
 }
 
 i18n.on('languageChanged', (lng) => applyDirection(languageFromLocale(lng)));
 
-const initialLanguage = deviceLanguage();
-
+// The persisted settings store owns the language (defaulting to the device locale).
 i18n.use(initReactI18next).init({
   resources,
-  lng: initialLanguage,
+  lng: useSettings.getState().language,
   fallbackLng: 'en',
   initAsync: false,
   interpolation: { escapeValue: false },
+});
+
+// Follow the store, including when it rehydrates from AsyncStorage after launch.
+useSettings.subscribe((state, prev) => {
+  if (state.language !== prev.language && state.language !== i18n.language) {
+    void i18n.changeLanguage(state.language);
+  }
 });
 
 export default i18n;

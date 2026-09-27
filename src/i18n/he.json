@@ -12,5 +12,45 @@
     "kavanah": { "title": "כוונה" },
     "shabbat": { "title": "שבת" },
     "kashrut": { "title": "כשרות" }
+  },
+  "settings": {
+    "title": "הגדרות",
+    "open": "פתיחת הגדרות",
+    "language": {
+      "label": "שפה",
+      "en": "אנגלית",
+      "he": "עברית",
+      "restartHint": "כיוון התצוגה יתעדכן לאחר הפעלה מחדש של האפליקציה."
+    },
+    "theme": {
+      "label": "ערכת נושא",
+      "system": "לפי המערכת",
+      "light": "בהירה",
+      "dark": "כהה"
+    },
+    "tradition": {
+      "label": "מנהג",
+      "ashkenazi": "אשכנז",
+      "sephardi": "ספרד"
+    },
+    "location": {
+      "label": "מיקום",
+      "current": "נוכחי: {{name}}",
+      "none": "לא הוגדר מיקום",
+      "name": "שם",
+      "latitude": "קו רוחב",
+      "longitude": "קו אורך",
+      "timeZone": "אזור זמן (IANA, למשל Asia/Jerusalem)",
+      "israel": "בארץ ישראל",
+      "save": "שמירת מיקום",
+      "clear": "ניקוי מיקום",
+      "saved": "המיקום נשמר",
+      "errors": {
+        "name": "יש להזין שם.",
+        "latitude": "קו הרוחב חייב להיות מספר בין ‎-90 ל-90.",
+        "longitude": "קו האורך חייב להיות מספר בין ‎-180 ל-180.",
+        "timeZone": "יש להזין אזור זמן IANA תקין, למשל Asia/Jerusalem."
+      }
+    }
   }
 }
