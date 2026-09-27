@@ -16,3 +16,5 @@ The brand mark from docs/PRODUCT.md → Theme & branding: a friendly, cartoonise
 
 ## Out of scope
 - Other illustrations.
+
+- NOTE: Hebrew app name set to 'קירוב יומי' (app.name); confirm with user. Splash has light background only; a dark splash (backgroundColor #0B1633 via expo-splash-screen 'dark' option) could follow. Android monochrome icon is a line drawing (overlapping outlines visible through unfilled shapes).

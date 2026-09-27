@@ -1,6 +1,7 @@
 import { Link, Tabs } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
+import { BrandTitle } from '../../src/components/BrandTitle';
 import { SettingsButton } from '../../src/components/SettingsButton';
 import { useTheme } from '../../src/theme/ThemeProvider';
 
@@ -23,6 +24,7 @@ export default function TabLayout() {
         name="index"
         options={{
           title: t('tabs.home'),
+          headerTitle: () => <BrandTitle />,
           headerRight: () => (
             <Link href="/settings" asChild>
               <SettingsButton />

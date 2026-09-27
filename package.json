@@ -44,6 +44,7 @@
     "expo-localization": "~57.0.2",
     "expo-location": "~57.0.20",
     "expo-router": "~57.0.23",
+    "expo-splash-screen": "~57.0.9",
     "expo-status-bar": "~57.0.1",
     "i18next": "^26.4.2",
     "react": "19.2.3",
@@ -57,6 +58,7 @@
   },
   "devDependencies": {
     "@react-native/jest-preset": "0.86.3",
+    "@resvg/resvg-js": "^2.6.2",
     "@testing-library/react-native": "^14.0.1",
     "@types/jest": "^30.0.0",
     "@types/react": "~19.2.2",

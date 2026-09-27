@@ -1,4 +1,7 @@
 {
+  "app": {
+    "name": "Daily Keruv"
+  },
   "tabs": {
     "home": "Home",
     "learn": "Learn",
