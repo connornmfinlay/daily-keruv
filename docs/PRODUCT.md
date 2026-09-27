@@ -28,7 +28,8 @@ Beginner-friendly, but respectful and accurate.
 11. **Tradition setting** — choose **Ashkenazi** or **Sephardi** customs; content, nusach,
     and rulings adapt where the traditions differ (e.g. kitniyot on Pesach, waiting
     times between meat and dairy, nusach of prayers).
-12. **Kavanah lessons — a BIG section.** Structured lessons on intention/focus in prayer
+12. **Full daily siddur** — see "Siddur" under Decisions.
+13. **Kavanah lessons — a BIG section.** Structured lessons on intention/focus in prayer
     and mitzvot: learning paths with units, short lessons, reflections, and practice
     exercises. Treat this as a flagship area, not an afterthought.
 
@@ -98,6 +99,27 @@ Beginner-friendly, but respectful and accurate.
   - Record Shabbat opens locally and sync them after havdalah. No network use on Shabbat.
   - The app should say this clearly during onboarding, and before Shabbat in the
     pre-Shabbat reminder, so nobody loses a streak by surprise.
+- **Siddur (added 2026-09-27):** a full daily (weekday) siddur, in Hebrew with English
+  alongside, following the tradition setting (Ashkenazi → Nusach Ashkenaz;
+  Sephardi → Edot HaMizrach). Nusach Sefard (Chassidic) could be added as an option later.
+  - Includes Shacharit, Mincha, Maariv, Kriat Shema al HaMita, Birkat HaMazon, Me'ein Shalosh,
+    Asher Yatzar and common brachot (food, Tefilat HaDerech, etc.).
+  - It is **calendar-aware** (worked out locally with hebcal): shows or hides Ya'aleh
+    V'Yavo, Al HaNissim, Hallel, Tachanun, Mashiv HaRuach/Morid HaTal and V'Ten Tal
+    U'Matar, the fast-day and Aseret Yemei Teshuvah inserts, and the Israel vs. diaspora
+    differences. It also jumps to the current prayer from the zmanim.
+  - Shabbat and Yom Tov services are not needed in the app, since it must not be opened
+    then. It can remind users to use a printed siddur.
+  - **Works fully offline:** the text for the chosen nusach is downloaded once and kept
+    permanently (it does not count towards the book-cache limit). Switching tradition
+    downloads the other nusach. Nothing is bundled in the install.
+  - Each prayer section links to its related Kavanah lessons, and shows short kavanah
+    notes inline, which can be collapsed.
+  - Readable reading mode: adjustable font size, Hebrew with nikud, and optional
+    transliteration for key lines (Shema, Kaddish responses, Amidah opening), if a
+    licensed source exists.
+  - Check that the siddur text and English translation are available and freely licensed
+    (e.g. Sefaria) before building. If there is no free English, raise it with the user.
 - **Sync backend:** Supabase (only for pairing and the joint streak and partner features).
 - **Shared Shabbat rule:** if **either** partner opens the app on Shabbat or Yom Tov,
   the joint streak breaks.
@@ -117,6 +139,6 @@ Beginner-friendly, but respectful and accurate.
 
 ## Status
 - Milestone 1 (foundation) planned in `.work/tasks/` 001–009. Later milestones: notifications,
-  kavanah section, book reader (Sefaria + cache), parsha recap, Supabase pairing and sync,
+  daily siddur, kavanah section, book reader (Sefaria + cache), parsha recap, Supabase pairing and sync,
   XP and badges, logo and art.
 - Work is planned by the orchestrator into `.work/tasks/*.md` (see `AGENTS.md`).
