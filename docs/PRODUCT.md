@@ -139,6 +139,22 @@ Beginner-friendly, but respectful and accurate.
 
     Bundle one default Hebrew font. Other fonts download on demand and are pinned once
     chosen, to keep the install small.
+  - **"Koren-style" layout (added 2026-09-27):** a reading mode inspired by the Koren
+    Siddur's clean design.
+    - Prayers are broken into short lines, one phrase or idea per line (poetic line
+      breaks), with generous white space and centred poetic passages.
+    - Bilingual view on a tablet: Hebrew and English face each other in aligned blocks.
+      On a phone they alternate block by block.
+    - Distinct styles for instructions (small, muted), headings, and the congregation's
+      responses.
+    - Pronunciation aids where the source text marks them: sheva na and kamatz katan are
+      shown distinctly.
+    - **Licensing limit:** the Koren typeface and the Koren/Sacks translation and text are
+      copyrighted, so do NOT copy or imitate them closely. Use an open font with a similar
+      feel (e.g. Taamey Frank CLM or Frank Ruhl Libre) and a freely licensed text.
+    - Phrase line breaks come from the source's own segmentation where it exists.
+      Otherwise use a small hand-authored line-break layer for the core prayers (Shema,
+      Amidah, Birkat HaMazon), falling back to breaking at punctuation.
   - Check that the siddur text and English translation are available and freely licensed
     (e.g. Sefaria) before building. If there is no free English, raise it with the user.
 - **Compass (added 2026-09-27):** a compass that points towards Jerusalem, for facing the
