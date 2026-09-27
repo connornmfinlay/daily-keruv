@@ -21,3 +21,5 @@ Download the whole weekday siddur for the user's nusach once and keep it permane
 
 ## Out of scope
 - Reader UI, fonts.
+
+- NOTE (orchestrator): per 023's notes, some Ashkenaz sections (Hallel, Al Hamichyah, Barachot Rishonot, Tefillat HaDerech) have Hebrew only in the Daat version, not Metsudah. Support an optional per-section `versions` override in `SiddurSection` (src/lib/siddur.ts) and use it when fetching; set it for those sections (he version title per `.work/research/sefaria.md` §B/§C; if unsure, add `- NOTE: verify`).
