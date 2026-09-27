@@ -1,5 +1,5 @@
 # Fix flaky settings-screen test
-Status: todo
+Status: done
 
 ## Goal
 `src/__tests__/settings-screen.test.tsx` intermittently times out at 5 s in full `scripts/check.sh` runs (first test, cold cache, under parallel load); it passes alone. Make it reliable without hiding real failures.
