@@ -18,3 +18,5 @@ Pure maths for the Jerusalem compass (docs/PRODUCT.md → Compass).
 
 ## Out of scope
 - Sensors, UI (task 014).
+
+- NOTE: Tel Aviv centre (32.0853, 34.7818) -> Temple Mount is ~128.5 deg (between ESE and SE), not 100-120; test asserts 128.5 +/-1.
