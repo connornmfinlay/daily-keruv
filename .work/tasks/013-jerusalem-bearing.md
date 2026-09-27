@@ -5,7 +5,7 @@ Status: todo
 Pure maths for the Jerusalem compass (docs/PRODUCT.md → Compass).
 
 ## Acceptance criteria
-- `src/lib/qibla.ts` (name it `src/lib/jerusalem.ts`; no React):
+- `src/lib/jerusalem.ts` (no React):
   - `TEMPLE_MOUNT = { latitude: 31.7781, longitude: 35.2354 }`.
   - `greatCircleBearing(from, to) → degrees 0..360` (initial bearing), `rhumbBearing(from, to) → degrees 0..360`, `distanceKm(from, to)` (haversine).
   - `bearingToJerusalem(from, mode: 'greatCircle'|'rhumb')`.
