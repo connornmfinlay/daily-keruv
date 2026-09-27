@@ -1,0 +1,142 @@
+import type { ReactNode } from 'react';
+import { Pressable, Text, TextInput, View } from 'react-native';
+
+import { useTheme } from '../theme/ThemeProvider';
+
+// Small form controls shared by the settings screens.
+
+export type Option<T extends string> = { value: T; label: string };
+
+export function Segmented<T extends string>({
+  testID,
+  options,
+  value,
+  onChange,
+}: {
+  testID: string;
+  options: Option<T>[];
+  value: T;
+  onChange: (value: T) => void;
+}) {
+  const { theme } = useTheme();
+  return (
+    <View
+      accessibilityRole="radiogroup"
+      style={{ flexDirection: 'row', flexWrap: 'wrap', gap: theme.spacing.sm }}
+    >
+      {options.map((o) => {
+        const selected = o.value === value;
+        return (
+          <Pressable
+            key={o.value}
+            testID={`${testID}-${o.value}`}
+            accessibilityRole="radio"
+            accessibilityState={{ selected }}
+            onPress={() => onChange(o.value)}
+            style={{
+              paddingVertical: theme.spacing.sm,
+              paddingHorizontal: theme.spacing.md,
+              borderRadius: theme.radius.pill,
+              borderWidth: 1,
+              borderColor: selected ? theme.colors.primary : theme.colors.border,
+              backgroundColor: selected ? theme.colors.primary : theme.colors.surface,
+            }}
+          >
+            <Text
+              style={{
+                color: selected ? theme.colors.primaryText : theme.colors.text,
+                fontSize: theme.font.md,
+              }}
+            >
+              {o.label}
+            </Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+export function Section({ title, children }: { title: string; children: ReactNode }) {
+  const { theme } = useTheme();
+  return (
+    <View style={{ gap: theme.spacing.sm, marginBottom: theme.spacing.lg }}>
+      <Text style={{ color: theme.colors.text, fontSize: theme.font.lg, fontWeight: '600' }}>
+        {title}
+      </Text>
+      {children}
+    </View>
+  );
+}
+
+export function Field({
+  label,
+  testID,
+  value,
+  onChangeText,
+  keyboardType,
+}: {
+  label: string;
+  testID: string;
+  value: string;
+  onChangeText: (text: string) => void;
+  keyboardType?: 'default' | 'numbers-and-punctuation';
+}) {
+  const { theme } = useTheme();
+  return (
+    <View style={{ gap: theme.spacing.xs }}>
+      <Text style={{ color: theme.colors.textMuted, fontSize: theme.font.sm }}>{label}</Text>
+      <TextInput
+        testID={testID}
+        accessibilityLabel={label}
+        value={value}
+        onChangeText={onChangeText}
+        keyboardType={keyboardType}
+        autoCapitalize="none"
+        autoCorrect={false}
+        style={{
+          color: theme.colors.text,
+          backgroundColor: theme.colors.surface,
+          borderColor: theme.colors.border,
+          borderWidth: 1,
+          borderRadius: theme.radius.sm,
+          paddingHorizontal: theme.spacing.sm,
+          paddingVertical: theme.spacing.xs,
+          fontSize: theme.font.md,
+        }}
+      />
+    </View>
+  );
+}
+
+export function Button({
+  label,
+  testID,
+  onPress,
+  primary,
+}: {
+  label: string;
+  testID: string;
+  /** Optional so the button can be wrapped in `<Link asChild>`. */
+  onPress?: () => void;
+  primary?: boolean;
+}) {
+  const { theme } = useTheme();
+  return (
+    <Pressable
+      testID={testID}
+      accessibilityRole="button"
+      onPress={onPress}
+      style={{
+        alignItems: 'center',
+        paddingVertical: theme.spacing.sm,
+        borderRadius: theme.radius.md,
+        borderWidth: 1,
+        borderColor: primary ? theme.colors.primary : theme.colors.border,
+        backgroundColor: primary ? theme.colors.primary : theme.colors.surface,
+      }}
+    >
+      <Text style={{ color: primary ? theme.colors.primaryText : theme.colors.text }}>{label}</Text>
+    </Pressable>
+  );
+}

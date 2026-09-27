@@ -1,7 +1,9 @@
-import { useState, type ReactNode } from 'react';
+import { Link } from 'expo-router';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, Switch, Text, TextInput, View } from 'react-native';
+import { ScrollView, Switch, Text, View } from 'react-native';
 
+import { Button, Field, Section, Segmented, type Option } from '../src/components/FormControls';
 import { setLanguage, type Language } from '../src/i18n';
 import type { BearingMode } from '../src/lib/jerusalem';
 import {
@@ -12,141 +14,6 @@ import {
 } from '../src/state/settings';
 import { useTheme } from '../src/theme/ThemeProvider';
 import type { ColorSchemePreference } from '../src/theme/resolve';
-
-type Option<T extends string> = { value: T; label: string };
-
-function Segmented<T extends string>({
-  testID,
-  options,
-  value,
-  onChange,
-}: {
-  testID: string;
-  options: Option<T>[];
-  value: T;
-  onChange: (value: T) => void;
-}) {
-  const { theme } = useTheme();
-  return (
-    <View
-      accessibilityRole="radiogroup"
-      style={{ flexDirection: 'row', flexWrap: 'wrap', gap: theme.spacing.sm }}
-    >
-      {options.map((o) => {
-        const selected = o.value === value;
-        return (
-          <Pressable
-            key={o.value}
-            testID={`${testID}-${o.value}`}
-            accessibilityRole="radio"
-            accessibilityState={{ selected }}
-            onPress={() => onChange(o.value)}
-            style={{
-              paddingVertical: theme.spacing.sm,
-              paddingHorizontal: theme.spacing.md,
-              borderRadius: theme.radius.pill,
-              borderWidth: 1,
-              borderColor: selected ? theme.colors.primary : theme.colors.border,
-              backgroundColor: selected ? theme.colors.primary : theme.colors.surface,
-            }}
-          >
-            <Text
-              style={{
-                color: selected ? theme.colors.primaryText : theme.colors.text,
-                fontSize: theme.font.md,
-              }}
-            >
-              {o.label}
-            </Text>
-          </Pressable>
-        );
-      })}
-    </View>
-  );
-}
-
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  const { theme } = useTheme();
-  return (
-    <View style={{ gap: theme.spacing.sm, marginBottom: theme.spacing.lg }}>
-      <Text style={{ color: theme.colors.text, fontSize: theme.font.lg, fontWeight: '600' }}>
-        {title}
-      </Text>
-      {children}
-    </View>
-  );
-}
-
-function Field({
-  label,
-  testID,
-  value,
-  onChangeText,
-  keyboardType,
-}: {
-  label: string;
-  testID: string;
-  value: string;
-  onChangeText: (text: string) => void;
-  keyboardType?: 'default' | 'numbers-and-punctuation';
-}) {
-  const { theme } = useTheme();
-  return (
-    <View style={{ gap: theme.spacing.xs }}>
-      <Text style={{ color: theme.colors.textMuted, fontSize: theme.font.sm }}>{label}</Text>
-      <TextInput
-        testID={testID}
-        accessibilityLabel={label}
-        value={value}
-        onChangeText={onChangeText}
-        keyboardType={keyboardType}
-        autoCapitalize="none"
-        autoCorrect={false}
-        style={{
-          color: theme.colors.text,
-          backgroundColor: theme.colors.surface,
-          borderColor: theme.colors.border,
-          borderWidth: 1,
-          borderRadius: theme.radius.sm,
-          paddingHorizontal: theme.spacing.sm,
-          paddingVertical: theme.spacing.xs,
-          fontSize: theme.font.md,
-        }}
-      />
-    </View>
-  );
-}
-
-function Button({
-  label,
-  testID,
-  onPress,
-  primary,
-}: {
-  label: string;
-  testID: string;
-  onPress: () => void;
-  primary?: boolean;
-}) {
-  const { theme } = useTheme();
-  return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="button"
-      onPress={onPress}
-      style={{
-        alignItems: 'center',
-        paddingVertical: theme.spacing.sm,
-        borderRadius: theme.radius.md,
-        borderWidth: 1,
-        borderColor: primary ? theme.colors.primary : theme.colors.border,
-        backgroundColor: primary ? theme.colors.primary : theme.colors.surface,
-      }}
-    >
-      <Text style={{ color: primary ? theme.colors.primaryText : theme.colors.text }}>{label}</Text>
-    </Pressable>
-  );
-}
 
 function LocationForm() {
   const { theme } = useTheme();
@@ -290,6 +157,14 @@ export default function SettingsScreen() {
       </Section>
       <Section title={t('settings.tradition.label')}>
         <Segmented testID="tradition" options={traditions} value={tradition} onChange={setTradition} />
+      </Section>
+      <Section title={t('settings.reminders.label')}>
+        <Text style={{ color: theme.colors.textMuted, fontSize: theme.font.sm }}>
+          {t('settings.reminders.hint')}
+        </Text>
+        <Link href="/reminders" asChild>
+          <Button label={t('settings.reminders.open')} testID="settings-reminders" />
+        </Link>
       </Section>
       <LocationForm />
       <Section title={t('settings.compass.label')}>

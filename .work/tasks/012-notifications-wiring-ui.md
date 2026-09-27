@@ -19,3 +19,5 @@ Use expo-notifications to schedule the planned reminders, and let the user fully
 
 ## Out of scope
 - Partner nudges, push notifications from a server.
+
+- NOTE: Ideas: set a foreground Notifications.setNotificationHandler if reminders should show while the app is open; debounce reschedule while typing in the Reminders screen (currently each valid edit re-runs, serialised).
