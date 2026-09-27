@@ -1,0 +1,186 @@
+import { Loc } from '../calendar';
+import { getSiddurFlags, Service, Tradition } from '../siddurFlags';
+
+const JERUSALEM: Loc = {
+  latitude: 31.778,
+  longitude: 35.235,
+  timeZone: 'Asia/Jerusalem',
+  elevation: 754,
+  israel: true,
+};
+
+const NEW_YORK: Loc = {
+  latitude: 40.7128,
+  longitude: -74.006,
+  timeZone: 'America/New_York',
+  israel: false,
+};
+
+// Local times of day, expressed in UTC hours per location (winter/summer offsets both land
+// well inside the intended part of the day).
+const HOURS: Record<string, Record<'shacharit' | 'mincha' | 'maariv', number>> = {
+  'Asia/Jerusalem': { shacharit: 6, mincha: 12, maariv: 18 }, // ~08-09, 14-15, 20-21 local
+  'America/New_York': { shacharit: 13, mincha: 19, maariv: 26 }, // ~08-09, 14-15, 21-22 local
+};
+
+/** Flags for `service` on civil day `ymd` (Maariv = the evening of that civil day). */
+function flags(
+  ymd: string,
+  service: Service,
+  loc: Loc = JERUSALEM,
+  tradition: Tradition = 'ashkenazi',
+) {
+  const kind = service === 'birkatHamazon' ? 'mincha' : service;
+  const at = new Date(`${ymd}T00:00:00Z`).getTime() + HOURS[loc.timeZone][kind] * 3600 * 1000;
+  return getSiddurFlags(new Date(at), loc, tradition, service);
+}
+
+describe('getSiddurFlags', () => {
+  it('plain weekday (Tue 23 Cheshvan 5787)', () => {
+    expect(flags('2026-11-03', 'shacharit')).toEqual({
+      yaalehVeyavo: false,
+      alHanissim: null,
+      hallel: null,
+      hallelBracha: false,
+      tachanun: true,
+      rainPhrase: 'mashivHaruach',
+      rainRequest: 'tenTalUmatar',
+      aseretYemeiTeshuva: false,
+      aneinu: false,
+      omerDay: null,
+      isRestDay: false,
+    });
+    expect(flags('2026-11-03', 'mincha').tachanun).toBe(true);
+    expect(flags('2026-11-03', 'maariv').tachanun).toBe(false);
+    expect(flags('2026-11-03', 'shacharit', NEW_YORK).rainRequest).toBe('tenBeracha');
+  });
+
+  it('Rosh Chodesh Cheshvan 5787 (Mon 12 Oct 2026)', () => {
+    const a = flags('2026-10-12', 'shacharit');
+    expect(a).toMatchObject({
+      yaalehVeyavo: true,
+      hallel: 'partial',
+      hallelBracha: true,
+      tachanun: false,
+    });
+    // Sephardim say partial Hallel without a bracha.
+    expect(flags('2026-10-12', 'shacharit', JERUSALEM, 'sephardi')).toMatchObject({
+      hallel: 'partial',
+      hallelBracha: false,
+    });
+    expect(flags('2026-10-12', 'mincha').hallel).toBeNull();
+    expect(flags('2026-10-12', 'birkatHamazon').yaalehVeyavo).toBe(true);
+    // Maariv on the evening of 1 Cheshvan belongs to 2 Cheshvan.
+    expect(flags('2026-10-12', 'maariv').yaalehVeyavo).toBe(false);
+  });
+
+  it('Chanukah 5787 (25 Kislev = Sat 5 Dec 2026)', () => {
+    expect(flags('2026-12-07', 'shacharit')).toMatchObject({
+      alHanissim: 'chanukah',
+      hallel: 'full',
+      hallelBracha: true,
+      tachanun: false,
+    });
+    // Friday night Maariv opens Shabbat and the first day of Chanukah.
+    expect(flags('2026-12-04', 'maariv')).toMatchObject({
+      alHanissim: 'chanukah',
+      isRestDay: true,
+    });
+    expect(flags('2026-12-04', 'shacharit').alHanissim).toBeNull();
+    expect(flags('2026-12-04', 'shacharit').tachanun).toBe(true);
+    expect(flags('2026-12-04', 'mincha').tachanun).toBe(false);
+  });
+
+  it('Purim 5786 (Tue 3 Mar 2026) and Taanit Esther the day before', () => {
+    expect(flags('2026-03-03', 'shacharit')).toMatchObject({
+      alHanissim: 'purim',
+      tachanun: false,
+      hallel: null,
+    });
+    const fast = flags('2026-03-02', 'mincha');
+    expect(fast).toMatchObject({ aneinu: true, tachanun: false, alHanissim: null });
+    expect(flags('2026-03-02', 'shacharit').tachanun).toBe(true);
+    expect(flags('2026-03-02', 'maariv').alHanissim).toBe('purim');
+  });
+
+  it('Chol HaMoed Pesach 5786 (18 Nisan = Sun 5 Apr 2026)', () => {
+    expect(flags('2026-04-05', 'shacharit')).toMatchObject({
+      yaalehVeyavo: true,
+      hallel: 'partial',
+      tachanun: false,
+      isRestDay: false,
+      rainPhrase: 'moridHatal',
+      rainRequest: 'tenBeracha',
+    });
+    expect(flags('2026-04-05', 'shacharit', NEW_YORK).rainPhrase).toBeNull();
+    expect(flags('2026-04-05', 'shacharit', NEW_YORK, 'sephardi').rainPhrase).toBe('moridHatal');
+    // 16 Nisan (Fri 3 Apr): Chol HaMoed in Israel, second day Yom Tov in the diaspora.
+    expect(flags('2026-04-03', 'shacharit')).toMatchObject({ hallel: 'partial', isRestDay: false });
+    expect(flags('2026-04-03', 'shacharit', NEW_YORK)).toMatchObject({
+      hallel: 'full',
+      isRestDay: true,
+    });
+  });
+
+  it('switches Mashiv HaRuach to Tal at Musaf of the first day of Pesach (Thu 2 Apr 2026)', () => {
+    expect(flags('2026-04-01', 'maariv').rainPhrase).toBe('mashivHaruach');
+    expect(flags('2026-04-02', 'shacharit').rainPhrase).toBe('mashivHaruach');
+    expect(flags('2026-04-02', 'mincha').rainPhrase).toBe('moridHatal');
+    expect(flags('2026-04-01', 'maariv', JERUSALEM, 'sephardi').hallel).toBe('full');
+    expect(flags('2026-04-01', 'maariv').hallel).toBeNull();
+  });
+
+  it('Omer day 33, Lag BaOmer 5786 (18 Iyar = Tue 5 May 2026)', () => {
+    expect(flags('2026-05-05', 'shacharit')).toMatchObject({ omerDay: 33, tachanun: false });
+    expect(flags('2026-05-04', 'shacharit')).toMatchObject({ omerDay: 32, tachanun: true });
+    expect(flags('2026-05-04', 'mincha').tachanun).toBe(false);
+    expect(flags('2026-05-04', 'maariv').omerDay).toBe(33);
+  });
+
+  it("Asara B'Tevet 5787 (Sun 20 Dec 2026)", () => {
+    expect(flags('2026-12-20', 'mincha')).toMatchObject({ aneinu: true, tachanun: true });
+    expect(flags('2026-12-20', 'shacharit').aneinu).toBe(false);
+    expect(flags('2026-12-20', 'shacharit', JERUSALEM, 'sephardi').aneinu).toBe(true);
+    expect(flags('2026-12-20', 'maariv').aneinu).toBe(false);
+    expect(flags('2026-12-21', 'mincha').aneinu).toBe(false);
+  });
+
+  it('Aseret Yemei Teshuva 5787 (5 Tishrei = Wed 16 Sep 2026; Yom Kippur Mon 21 Sep)', () => {
+    expect(flags('2026-09-16', 'shacharit')).toMatchObject({
+      aseretYemeiTeshuva: true,
+      tachanun: true,
+    });
+    expect(flags('2026-09-21', 'mincha')).toMatchObject({
+      aseretYemeiTeshuva: true,
+      isRestDay: true,
+    });
+    expect(flags('2026-09-21', 'maariv').aseretYemeiTeshuva).toBe(false);
+    expect(flags('2026-09-24', 'shacharit').tachanun).toBe(false);
+  });
+
+  it("Israel: Tal u'Matar from Maariv of 7 Cheshvan 5786 (Wed 29 Oct 2025)", () => {
+    expect(flags('2025-10-28', 'mincha').rainRequest).toBe('tenBeracha');
+    expect(flags('2025-10-28', 'maariv').rainRequest).toBe('tenTalUmatar');
+    expect(flags('2025-10-29', 'shacharit').rainRequest).toBe('tenTalUmatar');
+    expect(flags('2025-10-29', 'shacharit', NEW_YORK).rainRequest).toBe('tenBeracha');
+  });
+
+  it("diaspora: Tal u'Matar from Maariv of 4 Dec, or 5 Dec before a civil leap year", () => {
+    expect(flags('2025-12-04', 'mincha', NEW_YORK).rainRequest).toBe('tenBeracha');
+    expect(flags('2025-12-04', 'maariv', NEW_YORK).rainRequest).toBe('tenTalUmatar');
+    expect(flags('2027-12-04', 'maariv', NEW_YORK).rainRequest).toBe('tenBeracha');
+    expect(flags('2027-12-05', 'maariv', NEW_YORK).rainRequest).toBe('tenTalUmatar');
+  });
+
+  it("stops Tal u'Matar after Mincha of Erev Pesach (Wed 1 Apr 2026)", () => {
+    expect(flags('2026-04-01', 'mincha').rainRequest).toBe('tenTalUmatar');
+    expect(flags('2026-04-01', 'mincha', NEW_YORK).rainRequest).toBe('tenTalUmatar');
+    expect(flags('2026-04-02', 'mincha').rainRequest).toBe('tenBeracha');
+  });
+
+  it('Maariv said after midnight still belongs to that night', () => {
+    // 01:00 Jerusalem on Tue 5 May 2026 is the night of 18 Iyar.
+    const late = getSiddurFlags(new Date('2026-05-04T22:00:00Z'), JERUSALEM, 'ashkenazi', 'maariv');
+    expect(late.omerDay).toBe(33);
+  });
+});

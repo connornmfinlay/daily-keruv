@@ -41,7 +41,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
  * The civil calendar day of `date` in `timeZone`, returned as a Date at local noon
  * (hebcal only reads the year/month/day of the Date it is given).
  */
-function dayIn(date: Date, timeZone: string): Date {
+export function dayIn(date: Date, timeZone: string): Date {
   const parts = new Intl.DateTimeFormat('en-US', {
     timeZone,
     year: 'numeric',

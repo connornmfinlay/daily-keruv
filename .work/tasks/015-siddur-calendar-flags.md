@@ -1,5 +1,5 @@
 # Siddur calendar flags (pure lib)
-Status: todo
+Status: done
 Blocked by: 005
 
 ## Goal
@@ -17,3 +17,5 @@ The calendar-aware part of the daily siddur (docs/PRODUCT.md → Siddur): for a 
 
 ## Out of scope
 - Siddur text, UI.
+
+- NOTE: Beyond listed fields: added hallelBracha (Sephardim no bracha on partial Hallel), rainPhrase may be null (Nusach Ashkenaz diaspora omits Morid HaTal), Yaaleh Veyavo also true on Yom Tov, Tachanun also omitted on Purim Katan, Sephardi Hallel at Seder-night Maariv. Not modelled: Shushan Purim in walled cities, Yom HaAtzmaut/Yerushalayim. Exported dayIn from calendar.ts for reuse.
