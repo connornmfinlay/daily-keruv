@@ -1,5 +1,5 @@
 # Siddur text markup parser + display transforms (pure lib)
-Status: todo
+Status: done
 Blocked by: 016
 
 ## Goal
