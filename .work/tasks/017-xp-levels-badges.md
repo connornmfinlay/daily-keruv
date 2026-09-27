@@ -1,5 +1,5 @@
 # XP, levels and badges engine (pure lib)
-Status: todo
+Status: done
 
 ## Goal
 Make it game-like and satisfying (docs/PRODUCT.md feature 6): XP for daily actions, levels with names, badges — rewarding, never shaming.
@@ -18,3 +18,5 @@ Make it game-like and satisfying (docs/PRODUCT.md feature 6): XP for daily actio
 
 ## Out of scope
 - UI, persistence, sync.
+
+- NOTE: Added 0-XP actions kavanahUnitCompleted and siddurUsed to drive badges; compass explorer = 10 compass uses (COMPASS_EXPLORER_USES). done-key map grows unbounded; persistence task may want to prune old days.
