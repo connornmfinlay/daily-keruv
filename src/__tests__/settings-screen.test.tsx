@@ -1,8 +1,13 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import { Pressable, ScrollView, Switch, Text, TextInput, View } from 'react-native';
 
 import SettingsScreen from '../../app/settings';
 import { setLanguage } from '../i18n';
 import { useSettings } from '../state/settings';
+
+// RN exports components as lazy getters, so the first render pays their cold-cache
+// require/transform cost (4-8 s). Touch them at file load, outside the per-test timeout.
+void [Pressable, ScrollView, Switch, Text, TextInput, View];
 
 const initial = useSettings.getState();
 
