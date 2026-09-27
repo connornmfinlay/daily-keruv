@@ -1,5 +1,5 @@
 # Apply the Shabbat/Yom Tov rule on app open + day rollover
-Status: todo
+Status: done
 Blocked by: 004, 006, 007, 009
 
 ## Goal
