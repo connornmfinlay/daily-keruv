@@ -29,7 +29,8 @@ Beginner-friendly, but respectful and accurate.
     and rulings adapt where the traditions differ (e.g. kitniyot on Pesach, waiting
     times between meat and dairy, nusach of prayers).
 12. **Full daily siddur** — see "Siddur" under Decisions.
-13. **Kavanah lessons — a BIG section.** Structured lessons on intention/focus in prayer
+13. **Jerusalem compass** — see "Compass" under Decisions.
+14. **Kavanah lessons — a BIG section.** Structured lessons on intention/focus in prayer
     and mitzvot: learning paths with units, short lessons, reflections, and practice
     exercises. Treat this as a flagship area, not an afterthought.
 
@@ -120,6 +121,19 @@ Beginner-friendly, but respectful and accurate.
     licensed source exists.
   - Check that the siddur text and English translation are available and freely licensed
     (e.g. Sefaria) before building. If there is no free English, raise it with the user.
+- **Compass (added 2026-09-27):** a compass that points towards Jerusalem, for facing the
+  right way when davening.
+  - The target is the Temple Mount (Kodesh HaKodashim, about 31.7781 N, 35.2354 E).
+    Calculate the bearing from the user's location as a pure, tested function.
+  - Use the device's true heading, not magnetic north (expo-location heading or sensors).
+    Show a calibration hint when accuracy is low.
+  - Default to the great-circle (shortest-path) direction. In some places it differs a lot
+    from the rhumb-line or "mizrach" direction; many communities in the Americas face
+    east, for example. Offer the alternative as a setting, explain it briefly and suggest
+    asking a rabbi.
+  - Satisfying feedback: gentle haptic and a golden glow when you are facing Jerusalem
+    (within about ±5°). Works fully offline.
+  - Can be reached from the Home screen and from the Amidah in the siddur.
 - **Sync backend:** Supabase (only for pairing and the joint streak and partner features).
 - **Shared Shabbat rule:** if **either** partner opens the app on Shabbat or Yom Tov,
   the joint streak breaks.
@@ -139,6 +153,6 @@ Beginner-friendly, but respectful and accurate.
 
 ## Status
 - Milestone 1 (foundation) planned in `.work/tasks/` 001–009. Later milestones: notifications,
-  daily siddur, kavanah section, book reader (Sefaria + cache), parsha recap, Supabase pairing and sync,
+  daily siddur, Jerusalem compass, kavanah section, book reader (Sefaria + cache), parsha recap, Supabase pairing and sync,
   XP and badges, logo and art.
 - Work is planned by the orchestrator into `.work/tasks/*.md` (see `AGENTS.md`).
