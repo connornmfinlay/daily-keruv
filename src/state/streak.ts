@@ -11,15 +11,24 @@ import {
 } from '../lib/streak';
 
 export type StreakStore = StreakState & {
-  /** Apply an event via the pure engine. Rest days default to none until Shabbat detection is wired. */
+  /** Last time the app was seen in the foreground (ISO string), for Shabbat / day rollover. */
+  lastSeen: string | null;
+  /**
+   * Apply an event via the pure engine. A given `ctx` is remembered and reused by later
+   * calls without one (e.g. marking today done), so rest days are not counted as missed.
+   */
   dispatch: (event: StreakEvent, ctx?: StreakContext) => void;
+  setLastSeen: (lastSeen: string) => void;
 };
+
+type Persisted = StreakState & { lastSeen: string | null };
 
 export const STREAK_STORAGE_KEY = 'daily-keruv/streak';
 
-const NO_REST_DAYS: StreakContext = { restDays: new Set() };
+let lastContext: StreakContext = { restDays: new Set() };
 
-function values(s: StreakState): StreakState {
+/** The plain engine values of the store (no actions, no lastSeen). */
+export function streakValues(s: StreakState): StreakState {
   return {
     current: s.current,
     best: s.best,
@@ -35,12 +44,17 @@ export const useStreak = create<StreakStore>()(
   persist(
     (set, get) => ({
       ...initialStreak,
-      dispatch: (event, ctx = NO_REST_DAYS) => set(reduce(values(get()), event, ctx)),
+      lastSeen: null,
+      dispatch: (event, ctx) => {
+        if (ctx) lastContext = ctx;
+        set(reduce(streakValues(get()), event, lastContext));
+      },
+      setLastSeen: (lastSeen) => set({ lastSeen }),
     }),
     {
       name: STREAK_STORAGE_KEY,
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: (s): StreakState => values(s),
+      partialize: (s): Persisted => ({ ...streakValues(s), lastSeen: s.lastSeen }),
     },
   ),
 );

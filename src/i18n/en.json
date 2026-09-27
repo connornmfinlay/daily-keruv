@@ -99,5 +99,11 @@
         "timeZone": "Enter a valid IANA time zone, e.g. Asia/Jerusalem."
       }
     }
+  },
+  "rest": {
+    "title": "Shabbat Shalom",
+    "titleYomTov": "Chag Sameach",
+    "body": "The app was opened during Shabbat or Yom Tov, so the joint streak has been reset. That's okay: you can start a new one after havdalah.",
+    "close": "Please close the app and enjoy the rest of the day. We'll be here after havdalah."
   }
 }
