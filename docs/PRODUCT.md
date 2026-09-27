@@ -98,12 +98,24 @@ Beginner-friendly, but respectful and accurate.
   - Record Shabbat opens locally and sync them after havdalah. No network use on Shabbat.
   - The app should say this clearly during onboarding, and before Shabbat in the
     pre-Shabbat reminder, so nobody loses a streak by surprise.
+- **Sync backend:** Supabase (only for pairing and the joint streak and partner features).
+- **Shared Shabbat rule:** if **either** partner opens the app on Shabbat or Yom Tov,
+  the joint streak breaks.
 
 ## Open questions
-- Backend choice for joint-streak sync (suggested: Supabase).
-- If only one partner opens the app on Shabbat/Yom Tov, does the **joint** streak break?
-  (Current assumption: yes, it is shared.)
+- None right now. Add new ones here as they come up.
+
+## Technical conventions
+- Expo (managed) + expo-router + TypeScript (strict). ESLint (eslint-config-expo), Jest (jest-expo).
+- Pure domain logic (zmanim, calendar, streak, content selection) lives in `src/lib/` as
+  plain TypeScript with unit tests, with no React imports. UI goes in `app/` (routes) and
+  `src/components/`.
+- Calendar, zmanim and parsha: `@hebcal/core`, calculated on-device.
+- i18n: i18next + react-i18next, en/he string files, RTL for Hebrew.
+- Bundled content: small bilingual JSON in `src/content/`.
 
 ## Status
-- No code yet. Stack: Expo/React Native (see Decisions). `scripts/check.sh` auto-detects Node once `package.json` exists.
+- Milestone 1 (foundation) planned in `.work/tasks/` 001–009. Later milestones: notifications,
+  kavanah section, book reader (Sefaria + cache), parsha recap, Supabase pairing and sync,
+  XP and badges, logo and art.
 - Work is planned by the orchestrator into `.work/tasks/*.md` (see `AGENTS.md`).
