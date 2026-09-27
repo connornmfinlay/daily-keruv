@@ -1,0 +1,510 @@
+diff --git a/.work/tasks/017-xp-levels-badges.md b/.work/tasks/017-xp-levels-badges.md
+index 65a5ca7..e81aec7 100644
+--- a/.work/tasks/017-xp-levels-badges.md
++++ b/.work/tasks/017-xp-levels-badges.md
+@@ -18,3 +18,5 @@ Make it game-like and satisfying (docs/PRODUCT.md feature 6): XP for daily actio
+ 
+ ## Out of scope
+ - UI, persistence, sync.
++
++- NOTE: Added 0-XP actions kavanahUnitCompleted and siddurUsed to drive badges; compass explorer = 10 compass uses (COMPASS_EXPLORER_USES). done-key map grows unbounded; persistence task may want to prune old days.
+diff --git a/src/lib/__tests__/progress.test.ts b/src/lib/__tests__/progress.test.ts
+new file mode 100644
+index 0000000..5689fa6
+--- /dev/null
++++ b/src/lib/__tests__/progress.test.ts
+@@ -0,0 +1,226 @@
++import {
++  applyAction,
++  BADGES,
++  COMPASS_EXPLORER_USES,
++  initialProgress,
++  LEVELS,
++  levelFor,
++  ProgressAction,
++  ProgressState,
++  progressToNext,
++  XP_RULES,
++} from '../progress';
++
++const D1 = '2026-09-27';
++const D2 = '2026-09-28';
++
++function run(steps: [ProgressAction, string][], from: ProgressState = initialProgress) {
++  let state = from;
++  const results = [];
++  for (const [a, d] of steps) {
++    const r = applyAction(state, a, d);
++    results.push(r);
++    state = r.state;
++  }
++  return { state, results };
++}
++
++describe('XP_RULES', () => {
++  it('matches the spec', () => {
++    expect(XP_RULES.mitzvahRead).toBe(5);
++    expect(XP_RULES.factRead).toBe(2);
++    expect(XP_RULES.prayerMarked).toBe(10);
++    expect(XP_RULES.learningChunk).toBe(10);
++    expect(XP_RULES.kavanahLesson).toBe(20);
++    expect(XP_RULES.compassUsedBeforePrayer).toBe(3);
++    expect(XP_RULES.shabbatKept).toBe(50);
++    expect(XP_RULES.streakMilestone).toEqual({ 7: 50, 30: 200, 100: 500, 365: 1500 });
++  });
++});
++
++describe('applyAction XP accumulation', () => {
++  it('sums XP across actions', () => {
++    const { state, results } = run([
++      [{ type: 'mitzvahRead' }, D1],
++      [{ type: 'factRead', factId: 'shabbat-1' }, D1],
++      [{ type: 'factRead', factId: 'kashrut-1' }, D1],
++      [{ type: 'prayerMarked', service: 'shacharit' }, D1],
++      [{ type: 'prayerMarked', service: 'mincha' }, D1],
++      [{ type: 'learningChunk', chunkId: 'avot-1-1' }, D1],
++      [{ type: 'kavanahLesson', lessonId: 'shema-1' }, D1],
++      [{ type: 'compassUsedBeforePrayer' }, D1],
++      [{ type: 'shabbatKept' }, D1],
++    ]);
++    expect(results.map((r) => r.gained)).toEqual([5, 2, 2, 10, 10, 10, 20, 3, 50]);
++    expect(state.xp).toBe(112);
++  });
++
++  it('awards streak milestone bonuses only at 7/30/100/365', () => {
++    const { results } = run([
++      [{ type: 'streakMilestone', days: 7 }, D1],
++      [{ type: 'streakMilestone', days: 8 }, D1],
++      [{ type: 'streakMilestone', days: 30 }, D1],
++      [{ type: 'streakMilestone', days: 100 }, D1],
++      [{ type: 'streakMilestone', days: 365 }, D1],
++    ]);
++    expect(results.map((r) => r.gained)).toEqual([50, 0, 200, 500, 1500]);
++  });
++
++  it('does not mutate the input state', () => {
++    const before = JSON.stringify(initialProgress);
++    applyAction(initialProgress, { type: 'mitzvahRead' }, D1);
++    expect(JSON.stringify(initialProgress)).toBe(before);
++  });
++});
++
++describe('applyAction idempotency', () => {
++  it('rewards the same (action, day, subject) once', () => {
++    const { state, results } = run([
++      [{ type: 'prayerMarked', service: 'shacharit' }, D1],
++      [{ type: 'prayerMarked', service: 'shacharit' }, D1],
++      [{ type: 'mitzvahRead' }, D1],
++      [{ type: 'mitzvahRead' }, D1],
++      [{ type: 'factRead', factId: 'f1' }, D1],
++      [{ type: 'factRead', factId: 'f1' }, D1],
++    ]);
++    expect(results.map((r) => r.gained)).toEqual([10, 0, 5, 0, 2, 0]);
++    expect(state.xp).toBe(17);
++    expect(state.counts.prayersMarked).toBe(1);
++  });
++
++  it('returns the same state object on a repeat', () => {
++    const a = applyAction(initialProgress, { type: 'compassUsedBeforePrayer' }, D1);
++    const b = applyAction(a.state, { type: 'compassUsedBeforePrayer' }, D1);
++    expect(b.state).toBe(a.state);
++    expect(b.newBadges).toEqual([]);
++    expect(b.levelUp).toBeUndefined();
++  });
++
++  it('rewards the same action again on a different day', () => {
++    const { state } = run([
++      [{ type: 'prayerMarked', service: 'maariv' }, D1],
++      [{ type: 'prayerMarked', service: 'maariv' }, D2],
++    ]);
++    expect(state.xp).toBe(20);
++  });
++});
++
++describe('levels', () => {
++  it('has bilingual names, ascending thresholds, starting at Traveller and ending at Jerusalemite', () => {
++    expect(LEVELS[0]).toMatchObject({ minXp: 0, name: { en: 'Traveller', he: 'עובר אורח' } });
++    expect(LEVELS[1].name).toEqual({ en: 'Pilgrim', he: 'עולה רגל' });
++    expect(LEVELS[LEVELS.length - 1].name).toEqual({ en: 'Jerusalemite', he: 'ירושלמי' });
++    for (let i = 1; i < LEVELS.length; i++) {
++      expect(LEVELS[i].minXp).toBeGreaterThan(LEVELS[i - 1].minXp);
++      expect(LEVELS[i].index).toBe(i);
++    }
++  });
++
++  it('levelFor respects boundaries', () => {
++    const t = LEVELS[1].minXp;
++    expect(levelFor(0).index).toBe(0);
++    expect(levelFor(t - 1).index).toBe(0);
++    expect(levelFor(t).index).toBe(1);
++    expect(levelFor(1_000_000).index).toBe(LEVELS.length - 1);
++  });
++
++  it('progressToNext is 0 at a threshold, between 0 and 1 inside, 1 at the top', () => {
++    const [a, b] = [LEVELS[1].minXp, LEVELS[2].minXp];
++    expect(progressToNext(a)).toBe(0);
++    expect(progressToNext((a + b) / 2)).toBeCloseTo(0.5);
++    expect(progressToNext(b - 1)).toBeLessThan(1);
++    expect(progressToNext(LEVELS[LEVELS.length - 1].minXp + 99)).toBe(1);
++  });
++
++  it('reports levelUp when crossing a threshold', () => {
++    const near: ProgressState = { ...initialProgress, xp: LEVELS[1].minXp - 5 };
++    const r = applyAction(near, { type: 'prayerMarked', service: 'shacharit' }, D1);
++    expect(r.levelUp).toEqual(LEVELS[1]);
++    const r2 = applyAction(r.state, { type: 'prayerMarked', service: 'mincha' }, D1);
++    expect(r2.levelUp).toBeUndefined();
++  });
++});
++
++describe('badges', () => {
++  it('all have unique ids and bilingual name + description', () => {
++    const ids = BADGES.map((b) => b.id);
++    expect(new Set(ids).size).toBe(ids.length);
++    for (const b of BADGES) {
++      expect(b.name.en && b.name.he && b.description.en && b.description.he).toBeTruthy();
++    }
++    expect(ids).toEqual(
++      expect.arrayContaining([
++        'first-mitzvah',
++        'streak-7',
++        'streak-30',
++        'first-shabbat',
++        'shabbat-4',
++        'first-kavanah-unit',
++        'prayers-100',
++        'first-siddur',
++        'compass-explorer',
++      ]),
++    );
++  });
++
++  it('flags streak and Shabbat badges as joint', () => {
++    const joint = BADGES.filter((b) => b.joint).map((b) => b.id).sort();
++    expect(joint).toEqual(['first-shabbat', 'shabbat-4', 'streak-30', 'streak-7']);
++  });
++
++  it('unlocks first mitzvah once', () => {
++    const { state, results } = run([
++      [{ type: 'mitzvahRead' }, D1],
++      [{ type: 'mitzvahRead' }, D2],
++    ]);
++    expect(results[0].newBadges.map((b) => b.id)).toEqual(['first-mitzvah']);
++    expect(results[1].newBadges).toEqual([]);
++    expect(state.badges).toEqual(['first-mitzvah']);
++  });
++
++  it('unlocks streak badges from milestones', () => {
++    const { results } = run([
++      [{ type: 'streakMilestone', days: 7 }, D1],
++      [{ type: 'streakMilestone', days: 30 }, D2],
++    ]);
++    expect(results[0].newBadges.map((b) => b.id)).toEqual(['streak-7']);
++    expect(results[1].newBadges.map((b) => b.id)).toEqual(['streak-30']);
++  });
++
++  it('unlocks Shabbat badges at 1 and 4', () => {
++    const days = ['2026-10-03', '2026-10-10', '2026-10-17', '2026-10-24', '2026-10-31'];
++    const { results } = run(days.map((d) => [{ type: 'shabbatKept' }, d] as [ProgressAction, string]));
++    expect(results.map((r) => r.newBadges.map((b) => b.id))).toEqual([
++      ['first-shabbat'],
++      [],
++      [],
++      ['shabbat-4'],
++      [],
++    ]);
++  });
++
++  it('unlocks kavanah unit, siddur and compass explorer badges', () => {
++    expect(
++      applyAction(initialProgress, { type: 'kavanahUnitCompleted', unitId: 'u1' }, D1).newBadges.map((b) => b.id),
++    ).toEqual(['first-kavanah-unit']);
++    expect(applyAction(initialProgress, { type: 'siddurUsed' }, D1).newBadges.map((b) => b.id)).toEqual([
++      'first-siddur',
++    ]);
++    const steps: [ProgressAction, string][] = [];
++    for (let i = 0; i < COMPASS_EXPLORER_USES; i++) {
++      steps.push([{ type: 'compassUsedBeforePrayer' }, `2026-10-${String(i + 1).padStart(2, '0')}`]);
++    }
++    const { results } = run(steps);
++    expect(results.slice(0, -1).every((r) => r.newBadges.length === 0)).toBe(true);
++    expect(results[results.length - 1].newBadges.map((b) => b.id)).toEqual(['compass-explorer']);
++  });
++
++  it('unlocks 100 prayers on the 100th', () => {
++    const near: ProgressState = {
++      ...initialProgress,
++      counts: { ...initialProgress.counts, prayersMarked: 99 },
++    };
++    const r = applyAction(near, { type: 'prayerMarked', service: 'maariv' }, D1);
++    expect(r.newBadges.map((b) => b.id)).toEqual(['prayers-100']);
++  });
++});
+diff --git a/src/lib/progress.ts b/src/lib/progress.ts
+new file mode 100644
+index 0000000..560d0f3
+--- /dev/null
++++ b/src/lib/progress.ts
+@@ -0,0 +1,262 @@
++/**
++ * XP, levels and badges engine (pure). Rewarding, never shaming: XP only ever goes up.
++ * Days are local civil dates as 'YYYY-MM-DD', supplied by the caller.
++ */
++
++export type Service = 'shacharit' | 'mincha' | 'maariv';
++
++export type ProgressAction =
++  | { type: 'mitzvahRead'; mitzvahId?: string }
++  | { type: 'factRead'; factId: string }
++  | { type: 'prayerMarked'; service: Service }
++  | { type: 'learningChunk'; chunkId: string }
++  | { type: 'kavanahLesson'; lessonId: string }
++  | { type: 'kavanahUnitCompleted'; unitId: string }
++  | { type: 'compassUsedBeforePrayer' }
++  | { type: 'siddurUsed' }
++  | { type: 'streakMilestone'; days: number }
++  | { type: 'shabbatKept' };
++
++export type ActionType = ProgressAction['type'];
++
++export const STREAK_MILESTONE_BONUS: Readonly<Record<number, number>> = {
++  7: 50,
++  30: 200,
++  100: 500,
++  365: 1500,
++};
++
++export const XP_RULES = {
++  mitzvahRead: 5,
++  factRead: 2,
++  prayerMarked: 10,
++  learningChunk: 10,
++  kavanahLesson: 20,
++  kavanahUnitCompleted: 0,
++  compassUsedBeforePrayer: 3,
++  siddurUsed: 0,
++  streakMilestone: STREAK_MILESTONE_BONUS,
++  shabbatKept: 50,
++} as const;
++
++export type Bilingual = { en: string; he: string };
++
++export type Level = { index: number; minXp: number; name: Bilingual };
++
++/** Journey to Jerusalem. Thresholds ascending; the first must be 0. */
++export const LEVELS: readonly Level[] = [
++  { index: 0, minXp: 0, name: { en: 'Traveller', he: 'עובר אורח' } },
++  { index: 1, minXp: 150, name: { en: 'Pilgrim', he: 'עולה רגל' } },
++  { index: 2, minXp: 400, name: { en: 'Hill Climber', he: 'מטפס ההרים' } },
++  { index: 3, minXp: 800, name: { en: 'At the Gates', he: 'עומד בשערים' } },
++  { index: 4, minXp: 1500, name: { en: 'Dweller in Zion', he: 'יושב ציון' } },
++  { index: 5, minXp: 2500, name: { en: 'Guardian of the Walls', he: 'שומר החומות' } },
++  { index: 6, minXp: 4000, name: { en: 'Jerusalemite', he: 'ירושלמי' } },
++];
++
++export function levelFor(xp: number): Level {
++  let level = LEVELS[0];
++  for (const l of LEVELS) if (xp >= l.minXp) level = l;
++  return level;
++}
++
++/** Fraction of the way from the current level to the next, 0..1. 1 at the top level. */
++export function progressToNext(xp: number): number {
++  const cur = levelFor(xp);
++  const next = LEVELS[cur.index + 1];
++  if (!next) return 1;
++  const p = (xp - cur.minXp) / (next.minXp - cur.minXp);
++  return Math.min(1, Math.max(0, p));
++}
++
++export type ProgressCounts = {
++  mitzvotRead: number;
++  prayersMarked: number;
++  shabbatotKept: number;
++  kavanahUnitsCompleted: number;
++  siddurUses: number;
++  compassUses: number;
++  bestStreak: number;
++};
++
++export type ProgressState = {
++  xp: number;
++  counts: ProgressCounts;
++  /** Badge ids already earned, in unlock order. */
++  badges: string[];
++  /** Keys `day|type|subject` already rewarded, for idempotency. */
++  done: Record<string, true>;
++};
++
++export const initialProgress: ProgressState = {
++  xp: 0,
++  counts: {
++    mitzvotRead: 0,
++    prayersMarked: 0,
++    shabbatotKept: 0,
++    kavanahUnitsCompleted: 0,
++    siddurUses: 0,
++    compassUses: 0,
++    bestStreak: 0,
++  },
++  badges: [],
++  done: {},
++};
++
++export type Badge = {
++  id: string;
++  name: Bilingual;
++  description: Bilingual;
++  /** Earned together by the couple (shared streak / Shabbat). */
++  joint: boolean;
++  earned: (c: ProgressCounts) => boolean;
++};
++
++export const COMPASS_EXPLORER_USES = 10;
++
++export const BADGES: readonly Badge[] = [
++  {
++    id: 'first-mitzvah',
++    name: { en: 'First Mitzvah', he: 'מצווה ראשונה' },
++    description: { en: 'Read your first daily mitzvah.', he: 'קראת את המצווה היומית הראשונה שלך.' },
++    joint: false,
++    earned: (c) => c.mitzvotRead >= 1,
++  },
++  {
++    id: 'streak-7',
++    name: { en: 'One Week Together', he: 'שבוע ביחד' },
++    description: { en: 'Reached a 7-day joint streak.', he: 'הגעתם לרצף משותף של 7 ימים.' },
++    joint: true,
++    earned: (c) => c.bestStreak >= 7,
++  },
++  {
++    id: 'streak-30',
++    name: { en: 'A Month of Days', he: 'חודש ימים' },
++    description: { en: 'Reached a 30-day joint streak.', he: 'הגעתם לרצף משותף של 30 ימים.' },
++    joint: true,
++    earned: (c) => c.bestStreak >= 30,
++  },
++  {
++    id: 'first-shabbat',
++    name: { en: 'First Shabbat', he: 'שבת ראשונה' },
++    description: { en: 'Kept your first Shabbat together.', he: 'שמרתם את השבת הראשונה ביחד.' },
++    joint: true,
++    earned: (c) => c.shabbatotKept >= 1,
++  },
++  {
++    id: 'shabbat-4',
++    name: { en: 'Four Shabbatot', he: 'ארבע שבתות' },
++    description: { en: 'Kept four Shabbatot together.', he: 'שמרתם ארבע שבתות ביחד.' },
++    joint: true,
++    earned: (c) => c.shabbatotKept >= 4,
++  },
++  {
++    id: 'first-kavanah-unit',
++    name: { en: 'Heart in Prayer', he: 'לב בתפילה' },
++    description: { en: 'Completed your first kavanah unit.', he: 'השלמת את יחידת הכוונה הראשונה שלך.' },
++    joint: false,
++    earned: (c) => c.kavanahUnitsCompleted >= 1,
++  },
++  {
++    id: 'prayers-100',
++    name: { en: 'A Hundred Prayers', he: 'מאה תפילות' },
++    description: { en: 'Marked 100 prayers.', he: 'סימנת 100 תפילות.' },
++    joint: false,
++    earned: (c) => c.prayersMarked >= 100,
++  },
++  {
++    id: 'first-siddur',
++    name: { en: 'Opened the Siddur', he: 'פתחת את הסידור' },
++    description: { en: 'Prayed from the siddur for the first time.', he: 'התפללת מהסידור בפעם הראשונה.' },
++    joint: false,
++    earned: (c) => c.siddurUses >= 1,
++  },
++  {
++    id: 'compass-explorer',
++    name: { en: 'Compass Explorer', he: 'חוקר המצפן' },
++    description: {
++      en: `Faced Jerusalem with the compass before prayer ${COMPASS_EXPLORER_USES} times.`,
++      he: `פנית לירושלים בעזרת המצפן לפני התפילה ${COMPASS_EXPLORER_USES} פעמים.`,
++    },
++    joint: false,
++    earned: (c) => c.compassUses >= COMPASS_EXPLORER_USES,
++  },
++];
++
++export type ApplyResult = {
++  state: ProgressState;
++  gained: number;
++  newBadges: Badge[];
++  levelUp?: Level;
++};
++
++function subjectOf(a: ProgressAction): string {
++  switch (a.type) {
++    case 'mitzvahRead':
++      return a.mitzvahId ?? '';
++    case 'factRead':
++      return a.factId;
++    case 'prayerMarked':
++      return a.service;
++    case 'learningChunk':
++      return a.chunkId;
++    case 'kavanahLesson':
++      return a.lessonId;
++    case 'kavanahUnitCompleted':
++      return a.unitId;
++    case 'streakMilestone':
++      return String(a.days);
++    default:
++      return '';
++  }
++}
++
++function xpFor(a: ProgressAction): number {
++  if (a.type === 'streakMilestone') return STREAK_MILESTONE_BONUS[a.days] ?? 0;
++  return XP_RULES[a.type];
++}
++
++function bumpCounts(c: ProgressCounts, a: ProgressAction): ProgressCounts {
++  switch (a.type) {
++    case 'mitzvahRead':
++      return { ...c, mitzvotRead: c.mitzvotRead + 1 };
++    case 'prayerMarked':
++      return { ...c, prayersMarked: c.prayersMarked + 1 };
++    case 'shabbatKept':
++      return { ...c, shabbatotKept: c.shabbatotKept + 1 };
++    case 'kavanahUnitCompleted':
++      return { ...c, kavanahUnitsCompleted: c.kavanahUnitsCompleted + 1 };
++    case 'siddurUsed':
++      return { ...c, siddurUses: c.siddurUses + 1 };
++    case 'compassUsedBeforePrayer':
++      return { ...c, compassUses: c.compassUses + 1 };
++    case 'streakMilestone':
++      return { ...c, bestStreak: Math.max(c.bestStreak, a.days) };
++    default:
++      return c;
++  }
++}
++
++/** Apply one action. Idempotent per (action type, day, subject): repeats gain nothing. */
++export function applyAction(state: ProgressState, action: ProgressAction, dayKey: string): ApplyResult {
++  const key = `${dayKey}|${action.type}|${subjectOf(action)}`;
++  if (state.done[key]) return { state, gained: 0, newBadges: [] };
++
++  const gained = xpFor(action);
++  const counts = bumpCounts(state.counts, action);
++  const xp = state.xp + gained;
++  const newBadges = BADGES.filter((b) => !state.badges.includes(b.id) && b.earned(counts));
++
++  const before = levelFor(state.xp);
++  const after = levelFor(xp);
++
++  const next: ProgressState = {
++    xp,
++    counts,
++    badges: [...state.badges, ...newBadges.map((b) => b.id)],
++    done: { ...state.done, [key]: true },
++  };
++  const result: ApplyResult = { state: next, gained, newBadges };
++  if (after.index > before.index) result.levelUp = after;
++  return result;
++}

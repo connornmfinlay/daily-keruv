@@ -1,6 +1,7 @@
 # Project workflow
 
 **Product brief: read `docs/PRODUCT.md` first.** It is the source of truth for what the Daily Keruv app must do.
+If `.work/HANDOFF.md` exists, the orchestrator reads it next: it holds the current state, blockers and pending work.
 
 - Run `scripts/check.sh` after code changes (typecheck, lint, tests).
 

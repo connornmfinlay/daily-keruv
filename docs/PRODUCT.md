@@ -192,3 +192,4 @@ Beginner-friendly, but respectful and accurate.
   daily siddur, Jerusalem compass, kavanah section, book reader (Sefaria + cache), parsha recap, Supabase pairing and sync,
   XP and badges, logo and art.
 - Work is planned by the orchestrator into `.work/tasks/*.md` (see `AGENTS.md`).
+- Current state and next steps: `.work/HANDOFF.md`.
