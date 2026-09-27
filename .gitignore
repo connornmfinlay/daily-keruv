@@ -1,2 +1,8 @@
 .work/reviews/
 .work/dev/
+node_modules/
+.expo/
+dist/
+web-build/
+*.log
+expo-env.d.ts

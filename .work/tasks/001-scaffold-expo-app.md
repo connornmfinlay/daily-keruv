@@ -1,5 +1,5 @@
 # Scaffold Expo app with working checks
-Status: todo
+Status: done
 
 ## Goal
 Create the Expo (managed) + expo-router + TypeScript app in the repo root so that `scripts/check.sh` runs typecheck, lint and tests and prints `CHECK: PASS`. See `docs/PRODUCT.md` → Technical conventions.
@@ -20,3 +20,5 @@ Create the Expo (managed) + expo-router + TypeScript app in the repo root so tha
 
 ## Out of scope
 - Theming, i18n, any real content or logic. Do not add icons/art assets beyond Expo defaults.
+
+- NOTE: Expo API (api.expo.dev) is blocked by proxy; use EXPO_OFFLINE=1 npx expo install. Pinned eslint ^9 (eslint-config-expo plugins). Added react-dom 19.2.3 to resolve peer conflict. Home render test lives in src/__tests__/ since tests under app/ would be treated as routes.

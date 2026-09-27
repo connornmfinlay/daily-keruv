@@ -113,6 +113,7 @@ Beginner-friendly, but respectful and accurate.
 - Calendar, zmanim and parsha: `@hebcal/core`, calculated on-device.
 - i18n: i18next + react-i18next, en/he string files, RTL for Hebrew.
 - Bundled content: small bilingual JSON in `src/content/`.
+- Add Expo-managed deps with `npx expo install <pkg>` (prefix `EXPO_OFFLINE=1` if the Expo API is unreachable). Route-free tests go in `src/__tests__/` (files under `app/` become routes).
 
 ## Status
 - Milestone 1 (foundation) planned in `.work/tasks/` 001–009. Later milestones: notifications,
