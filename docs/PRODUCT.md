@@ -119,6 +119,26 @@ Beginner-friendly, but respectful and accurate.
   - Readable reading mode: adjustable font size, Hebrew with nikud, and optional
     transliteration for key lines (Shema, Kaddish responses, Amidah opening), if a
     licensed source exists.
+  - **Text styles (added 2026-09-27):** the user can choose between several Hebrew
+    typefaces. All must render nikud correctly and be openly licensed (OFL/GPL+font
+    exception). Candidates:
+    - a classic siddur serif (Taamey Frank CLM or Frank Ruhl Libre)
+    - David Libre
+    - Noto Serif Hebrew
+    - a clean sans (Noto Sans Hebrew)
+
+    Also provide:
+    - English font choice (serif or sans)
+    - font size and line spacing
+    - layout: Hebrew only, English only, side by side, or line by line (interlinear)
+    - nikud on or off
+
+    Liturgy structure is styled consistently: section headings, instructions (small and
+    muted: "stand", "bow here", "on Rosh Chodesh add…"), the congregation's responses
+    (highlighted), and inserts that apply today (gently marked).
+
+    Bundle one default Hebrew font. Other fonts download on demand and are pinned once
+    chosen, to keep the install small.
   - Check that the siddur text and English translation are available and freely licensed
     (e.g. Sefaria) before building. If there is no free English, raise it with the user.
 - **Compass (added 2026-09-27):** a compass that points towards Jerusalem, for facing the
