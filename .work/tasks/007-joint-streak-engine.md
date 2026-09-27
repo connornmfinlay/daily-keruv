@@ -9,7 +9,7 @@ The gamified core rules from docs/PRODUCT.md (joint streak, weekly grace day, Sh
   - State: `{ current: number; best: number; lastCountedDay: string | null /* YYYY-MM-DD local */; graceUsedWeek: string | null /* ISO week id of last grace use */; shabbatotKept: number; brokenOnRestWindowIds: string[]; countedRestWindowIds: string[] }`, `initialStreak`.
   - Events: `{ type: 'dayCompleted'; day: 'YYYY-MM-DD'; by: 'me'|'partner' }` (either partner completing the daily practice counts the day for both), `{ type: 'appOpenedDuringRest'; windowId; by }`, `{ type: 'restWindowEnded'; windowId }`, `{ type: 'dayRolled'; today: 'YYYY-MM-DD' }` (evaluate missed days).
   - Rules:
-    - Days that are entirely inside a rest window are "rest days": they neither need completing nor break the streak (you can't use the app then). The caller passes `restDays: Set<string>` to `reduce(state, event, ctx: { restDays: Set<string> })`.
+    - The civil days of Shabbat/Yom Tov (e.g. Saturday, the day after candle lighting) are "rest days": they neither need completing nor break the streak (you can't use the app then). The caller passes `restDays: Set<string>` to `reduce(state, event, ctx: { restDays: Set<string> })`.
     - Missing exactly one non-rest day: covered by the grace day if not already used in that ISO week (weeks start Sunday); streak survives but does not increment for the missed day. Missing a second day in the same week, or 2+ consecutive non-rest days → `current = 0`.
     - `appOpenedDuringRest` by either partner → `current = 0`, window id recorded in `brokenOnRestWindowIds`; grace does NOT apply.
     - `restWindowEnded` for a window not in `brokenOnRestWindowIds` and not already counted → `shabbatotKept += 1` (idempotent).
