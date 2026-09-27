@@ -33,12 +33,14 @@ For the next orchestrator (Claude). Read this after `docs/PRODUCT.md` (the produ
 1. **Review script blocked.** In this session the auto-mode safety classifier started denying `scripts/review.sh` (it launches headless `claude -p`), and editing `review.sh` was denied as self-modification. Ask the user to allow it, e.g. a permission rule `Bash(scripts/review.sh:*)`, or to choose another review approach. Do not route around the denial.
 2. **Reviewer verdict glitch.** `review.sh` runs `claude -p` with `--permission-mode plan`. The reviewer sometimes talks about ExitPlanMode and prints `**VERDICT: APPROVE**` in bold, so the `^VERDICT:` grep fails and the script appends "REVISE (no verdict)". Re-running usually fixes it. Suggest to the user (don't do it silently) changing the prompt to require a plain-text last line.
 3. **Sefaria:** a cloud container got proxy 403 errors from it, but the user's local machine reaches it fine. The Sefaria task (`.work/SEFARIA-TASK.md`) was **done locally on 2026-09-28**; see below. Before a cloud session relies on the live API, check with `curl -sS -o /dev/null -w "%{http_code}" https://www.sefaria.org/api/v3/texts/Berakhot.31a`.
-4. **Decisions needed from the user** before the siddur and book-reader tasks can be fully specified. These are the "Open questions" at the end of `.work/research/sefaria.md`:
-   - Edot HaMizrach has no complete free English.
-   - Metsudah (Ashkenaz) is CC-BY, so the app needs an attribution line.
-   - Sefaria has no usable transliteration.
-   - The Talmud (except Berakhot), Tanya, Orot and Mishnah Berurah have no free English. Tanya's Hebrew is also CC-BY-NC.
-   - The Edot Amidah uses Kabbalistic spellings of God's name.
+4. **User decisions (2026-09-28), now recorded in `docs/PRODUCT.md`:**
+   - **Missing English is fine.** Show Hebrew only wherever there's no free English, for both the siddur and the books. Don't raise it again.
+   - **Kabbalistic vocalisations of the Name** become a text-style menu option. Off (the default) normalises to the standard spelling; on shows the source forms as they are.
+   - **Still open, so ask the user when relevant:**
+     - Sefaria has no usable transliteration (Koren's is CC-BY-NC). Write our own for Shema, the Kaddish responses and the Amidah opening, or drop it?
+     - Tanya's **Hebrew** on Sefaria is also CC-BY-NC, so it needs another source.
+     - The Mishnah Berurah's free Hebrew is partial.
+   - **Required anyway:** Metsudah (Ashkenaz) is CC-BY, so add an attribution/credits line in the app (e.g. in Settings → About).
 
 ## Sefaria research: DONE (commit `4f05064`, 2026-09-28)
 The full report is in **`.work/research/sefaria.md`**. Raw samples are in `.work/research/sefaria-sample-{ashkenaz,edot}.json`.

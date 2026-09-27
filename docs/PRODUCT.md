@@ -78,7 +78,9 @@ Beginner-friendly, but respectful and accurate.
   - Shulchan Aruch: follows the tradition setting (Sephardi → Mechaber;
     Ashkenazi → include the Rema's glosses, optionally Mishnah Berurah)
   - Check that each book is available in Hebrew and English from the chosen source before
-    building it. If a book has no free English translation, raise it with the user.
+    building it.
+  - **Missing English is fine (decided 2026-09-28):** if a book or passage has no freely
+    licensed English, show the Hebrew only there. There's no need to raise it again.
 
 - **Theme & branding:** a holy Jerusalem look. Lots of white and warm Jerusalem-stone
   cream, the Judean mountains, and sunshine (golden light, soft sun rays). Use Israel blue
@@ -156,7 +158,16 @@ Beginner-friendly, but respectful and accurate.
       Otherwise use a small hand-authored line-break layer for the core prayers (Shema,
       Amidah, Birkat HaMazon), falling back to breaking at punctuation.
   - Check that the siddur text and English translation are available and freely licensed
-    (e.g. Sefaria) before building. If there is no free English, raise it with the user.
+    (e.g. Sefaria) before building.
+  - **Missing English is fine (decided 2026-09-28):** where no freely licensed English exists
+    (e.g. parts of Edot HaMizrach, or Hallel and Al HaMichyah in Ashkenaz), show the Hebrew
+    only for those sections. See `.work/research/sefaria.md` for the gaps.
+  - **Kabbalistic Name vocalisations (decided 2026-09-28):** the Edot HaMizrach source spells
+    God's Name with a different Kabbalistic vocalisation in each blessing (e.g. יֹהֵוָהֵ,
+    יַהַוַהַ). Add a text-style menu option, "Kabbalistic vocalisation of the Name".
+    - **Off (default):** normalise every form to the standard spelling.
+    - **On:** show the source's vocalisations exactly as they are.
+    - The option only has an effect where the source text has these forms.
 - **Compass (added 2026-09-27):** a compass that points towards Jerusalem, for facing the
   right way when davening.
   - The target is the Temple Mount (Kodesh HaKodashim, about 31.7781 N, 35.2354 E).
