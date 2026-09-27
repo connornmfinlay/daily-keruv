@@ -1,5 +1,5 @@
 # Siddur structure data for both nusachim + service resolver (pure)
-Status: todo
+Status: done
 Blocked by: 015
 
 ## Goal

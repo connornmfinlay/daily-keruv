@@ -88,3 +88,4 @@ Each item was merged after inline review only. For each one, run `scripts/review
 - 014 Jerusalem compass screen (`f9f7e99`): try on a device: true heading, haptic, calibration hint
 - 020 Kavanah section UI + lesson player (`9a9911d`): try the lesson flow on a device, incl. Hebrew RTL
 - 022 Siddur text markup parser + display transforms (pure lib) (`77bc0ca`): spot-check parse output on a few more live Sefaria segments of both nusachim
+- 023 Siddur structure data for both nusachim + service resolver (pure) (`c7e5b1b`): NEEDS SEFARIA: verify every guessed ref and Edot heading match string listed as NOTE in .work/tasks/023-siddur-structure.md (fetch each ref, confirm node names/segment numbers)
