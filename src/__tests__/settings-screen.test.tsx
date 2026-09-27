@@ -21,6 +21,14 @@ describe('SettingsScreen', () => {
     expect(useSettings.getState().tradition).toBe('sephardi');
   });
 
+  it('switches the compass mode, with an explanation and a note to ask a rabbi', async () => {
+    await render(<SettingsScreen />);
+    expect(useSettings.getState().compassMode).toBe('greatCircle');
+    expect(screen.getByText(/ask your rabbi/)).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('compass-mode-rhumb'));
+    expect(useSettings.getState().compassMode).toBe('rhumb');
+  });
+
   it('switches language via the store', async () => {
     await render(<SettingsScreen />);
     await fireEvent.press(screen.getByTestId('language-he'));

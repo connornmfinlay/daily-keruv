@@ -44,6 +44,8 @@ describe('HomeScreen', () => {
     expect(screen.getByTestId('streak-card')).toBeTruthy();
     expect(screen.getByText('Joint streak')).toBeTruthy();
     expect(screen.getByText('Parsha of the week')).toBeTruthy();
+    expect(screen.getByTestId('home-compass-button')).toBeTruthy();
+    expect(screen.getByText('Face Jerusalem')).toBeTruthy();
   });
 
   it('shows zmanim in the location time zone with the next prayer', async () => {

@@ -31,6 +31,7 @@ function ThemedStack() {
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="settings" options={{ title: t('settings.title') }} />
+        <Stack.Screen name="compass" options={{ title: t('compass.title') }} />
       </Stack>
     </>
   );

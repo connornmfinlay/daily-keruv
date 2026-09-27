@@ -27,6 +27,7 @@ describe('settings store defaults', () => {
     expect(s.location).toBeNull();
     expect(s.candleLightingMinutes).toBe(18);
     expect(s.havdalahMinutes).toBe(50);
+    expect(s.compassMode).toBe('greatCircle');
   });
 });
 
@@ -56,14 +57,21 @@ describe('settings store setters', () => {
     expect(useSettings.getState().havdalahMinutes).toBe(0);
   });
 
+  it('sets the compass mode', () => {
+    useSettings.getState().setCompassMode('rhumb');
+    expect(useSettings.getState().compassMode).toBe('rhumb');
+  });
+
   it('persists state to AsyncStorage', async () => {
     useSettings.getState().setTradition('sephardi');
+    useSettings.getState().setCompassMode('rhumb');
     useSettings.getState().setLocation(jerusalem);
     await new Promise((r) => setTimeout(r, 0));
     const raw = await AsyncStorage.getItem(SETTINGS_STORAGE_KEY);
     const saved = JSON.parse(raw ?? '{}').state;
     expect(saved.tradition).toBe('sephardi');
     expect(saved.location).toEqual(jerusalem);
+    expect(saved.compassMode).toBe('rhumb');
     expect(saved.setTradition).toBeUndefined();
   });
 

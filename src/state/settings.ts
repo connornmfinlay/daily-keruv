@@ -3,6 +3,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { deviceLanguage, type Language } from '../i18n/locale';
+import type { BearingMode } from '../lib/jerusalem';
 import type { ColorSchemePreference } from '../theme/resolve';
 
 export type Tradition = 'ashkenazi' | 'sephardi';
@@ -25,6 +26,8 @@ export type SettingsValues = {
   candleLightingMinutes: number;
   /** Fixed minutes after sunset for havdalah; 0 means use tzeit hakochavim (sun 8.5° below horizon). */
   havdalahMinutes: number;
+  /** Jerusalem compass direction: great-circle (shortest path, default) or rhumb line ("mizrach"). */
+  compassMode: BearingMode;
 };
 
 export type SettingsState = SettingsValues & {
@@ -34,6 +37,7 @@ export type SettingsState = SettingsValues & {
   setLocation: (location: Location | null) => void;
   setCandleLightingMinutes: (minutes: number) => void;
   setHavdalahMinutes: (minutes: number) => void;
+  setCompassMode: (compassMode: BearingMode) => void;
 };
 
 export const SETTINGS_STORAGE_KEY = 'daily-keruv/settings';
@@ -47,12 +51,14 @@ export const useSettings = create<SettingsState>()(
       location: null,
       candleLightingMinutes: 18,
       havdalahMinutes: 50,
+      compassMode: 'greatCircle',
       setLanguage: (language) => set({ language }),
       setThemePref: (themePref) => set({ themePref }),
       setTradition: (tradition) => set({ tradition }),
       setLocation: (location) => set({ location }),
       setCandleLightingMinutes: (candleLightingMinutes) => set({ candleLightingMinutes }),
       setHavdalahMinutes: (havdalahMinutes) => set({ havdalahMinutes }),
+      setCompassMode: (compassMode) => set({ compassMode }),
     }),
     {
       name: SETTINGS_STORAGE_KEY,
@@ -64,6 +70,7 @@ export const useSettings = create<SettingsState>()(
         location,
         candleLightingMinutes,
         havdalahMinutes,
+        compassMode,
       }): SettingsValues => ({
         language,
         themePref,
@@ -71,6 +78,7 @@ export const useSettings = create<SettingsState>()(
         location,
         candleLightingMinutes,
         havdalahMinutes,
+        compassMode,
       }),
     },
   ),

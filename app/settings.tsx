@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, Switch, Text, TextInput, View } from 'react-native';
 
 import { setLanguage, type Language } from '../src/i18n';
+import type { BearingMode } from '../src/lib/jerusalem';
 import {
   parseLocationInput,
   useSettings,
@@ -246,6 +247,8 @@ export default function SettingsScreen() {
   const setThemePref = useSettings((s) => s.setThemePref);
   const tradition = useSettings((s) => s.tradition);
   const setTradition = useSettings((s) => s.setTradition);
+  const compassMode = useSettings((s) => s.compassMode);
+  const setCompassMode = useSettings((s) => s.setCompassMode);
 
   const languages: Option<Language>[] = [
     { value: 'en', label: t('settings.language.en') },
@@ -259,6 +262,10 @@ export default function SettingsScreen() {
   const traditions: Option<Tradition>[] = [
     { value: 'ashkenazi', label: t('settings.tradition.ashkenazi') },
     { value: 'sephardi', label: t('settings.tradition.sephardi') },
+  ];
+  const compassModes: Option<BearingMode>[] = [
+    { value: 'greatCircle', label: t('settings.compass.greatCircle') },
+    { value: 'rhumb', label: t('settings.compass.rhumb') },
   ];
 
   return (
@@ -285,6 +292,15 @@ export default function SettingsScreen() {
         <Segmented testID="tradition" options={traditions} value={tradition} onChange={setTradition} />
       </Section>
       <LocationForm />
+      <Section title={t('settings.compass.label')}>
+        <Segmented testID="compass-mode" options={compassModes} value={compassMode} onChange={setCompassMode} />
+        <Text style={{ color: theme.colors.textMuted, fontSize: theme.font.sm }}>
+          {t('settings.compass.explain')}
+        </Text>
+        <Text style={{ color: theme.colors.textMuted, fontSize: theme.font.sm }}>
+          {t('settings.compass.rabbi')}
+        </Text>
+      </Section>
     </ScrollView>
   );
 }

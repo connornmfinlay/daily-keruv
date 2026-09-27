@@ -7,11 +7,21 @@
     "kashrut": "Kashrut"
   },
   "screens": {
-    "home": { "title": "Home" },
-    "learn": { "title": "Learn" },
-    "kavanah": { "title": "Kavanah" },
-    "shabbat": { "title": "Shabbat" },
-    "kashrut": { "title": "Kashrut" }
+    "home": {
+      "title": "Home"
+    },
+    "learn": {
+      "title": "Learn"
+    },
+    "kavanah": {
+      "title": "Kavanah"
+    },
+    "shabbat": {
+      "title": "Shabbat"
+    },
+    "kashrut": {
+      "title": "Kashrut"
+    }
   },
   "home": {
     "greeting": {
@@ -98,6 +108,13 @@
         "longitude": "Longitude must be a number between -180 and 180.",
         "timeZone": "Enter a valid IANA time zone, e.g. Asia/Jerusalem."
       }
+    },
+    "compass": {
+      "label": "Jerusalem compass",
+      "greatCircle": "Shortest path (great circle)",
+      "rhumb": "Constant direction (\"mizrach\")",
+      "explain": "By default the compass points along the shortest path to Jerusalem over the globe (the great circle). In some places this is quite different from the constant direction on a flat map (the rhumb line, or \"mizrach\"). For example, many communities in the Americas face east.",
+      "rabbi": "Customs differ. If you're not sure which to follow, ask your rabbi."
     }
   },
   "rest": {
@@ -105,5 +122,29 @@
     "titleYomTov": "Chag Sameach",
     "body": "The app was opened during Shabbat or Yom Tov, so the joint streak has been reset. That's okay: you can start a new one after havdalah.",
     "close": "Please close the app and enjoy the rest of the day. We'll be here after havdalah."
+  },
+  "compass": {
+    "title": "Jerusalem compass",
+    "open": "Face Jerusalem",
+    "bearing": "Jerusalem is at {{deg}}°",
+    "distance": "{{km}} km to Jerusalem",
+    "mode": "Mode: {{mode}}",
+    "facing": "You're facing Jerusalem",
+    "turnRight": "Turn right {{deg}}°",
+    "turnLeft": "Turn left {{deg}}°",
+    "waiting": "Waiting for the compass…",
+    "unavailable": "The compass isn't available on this device.",
+    "calibrate": "Compass accuracy is low. Move your phone in a figure-eight to calibrate it.",
+    "magnetic": "True north isn't available, so this uses magnetic north and may be a few degrees off.",
+    "noLocation": "Allow location access, or set your location in Settings, to use the compass.",
+    "usingDevice": "Using your current location",
+    "usingSaved": "Using your saved location: {{name}}",
+    "openSettings": "Open Settings",
+    "cardinal": {
+      "n": "N",
+      "e": "E",
+      "s": "S",
+      "w": "W"
+    }
   }
 }
