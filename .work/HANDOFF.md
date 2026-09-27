@@ -86,3 +86,4 @@ Each item was merged after inline review only. For each one, run `scripts/review
 - 011 Notification planner (pure) with Shabbat/Yom Tov silence (`f1af31b`)
 - 010 Apply the Shabbat/Yom Tov rule on app open + day rollover (`55ebafd`): try on a device across a real Shabbat (RestScreen, counter +1 after havdalah)
 - 014 Jerusalem compass screen (`f9f7e99`): try on a device: true heading, haptic, calibration hint
+- 020 Kavanah section UI + lesson player (`9a9911d`): try the lesson flow on a device, incl. Hebrew RTL

@@ -1,5 +1,5 @@
 # Kavanah section UI + lesson player
-Status: todo
+Status: done
 Blocked by: 004, 017, 019
 
 ## Goal
