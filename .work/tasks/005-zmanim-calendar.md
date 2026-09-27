@@ -1,5 +1,5 @@
 # Zmanim, Hebrew date and parsha (pure lib)
-Status: todo
+Status: done
 
 ## Goal
 On-device calculation of daily prayer times, Hebrew date and the weekly parsha using `@hebcal/core` (docs/PRODUCT.md features 4 and 5, offline decision).

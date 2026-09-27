@@ -1,5 +1,5 @@
 # Bundled bilingual content + daily picks
-Status: todo
+Status: done
 
 ## Goal
 Small bundled content for offline use (docs/PRODUCT.md features 1, 2, 9, 11): mitzvot list, Shabbat facts, Kashrut facts, with a deterministic "of the day" selection.

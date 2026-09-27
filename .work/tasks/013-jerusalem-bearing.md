@@ -1,5 +1,5 @@
 # Bearing to Jerusalem (pure lib)
-Status: todo
+Status: done
 
 ## Goal
 Pure maths for the Jerusalem compass (docs/PRODUCT.md → Compass).

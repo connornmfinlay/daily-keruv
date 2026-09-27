@@ -1,5 +1,5 @@
 # Joint streak engine: grace day, Shabbat rule, Shabbatot kept (pure lib)
-Status: todo
+Status: done
 
 ## Goal
 The gamified core rules from docs/PRODUCT.md (joint streak, weekly grace day, Shabbat/Yom Tov rule, "Shabbatot kept" counter) as a pure, fully tested reducer. Two partners, one streak.
