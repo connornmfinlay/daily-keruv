@@ -1,5 +1,5 @@
 # Shabbat & Yom Tov "no-open" window (pure lib)
-Status: todo
+Status: done
 
 ## Goal
 Know, for a location, exactly when Shabbat or Yom Tov is in effect (candle lighting → havdalah), so the app can apply the Shabbat rule and silence notifications (docs/PRODUCT.md → "Shabbat & Yom Tov counter and rule").

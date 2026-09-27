@@ -1,5 +1,5 @@
 # Offline text store (Sefaria client + capped cache + pinned sets)
-Status: todo
+Status: done
 Blocked by: 004
 
 ## Goal

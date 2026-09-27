@@ -1,5 +1,5 @@
 # Home screen: today at a glance
-Status: todo
+Status: done
 
 ## Goal
 The home screen sketch from docs/PRODUCT.md: greeting + Hebrew date, next prayer with time, mitzvah of the day, daily Shabbat fact and Kashrut fact cards, streak + Shabbatot kept, parsha of the week card — all offline.
