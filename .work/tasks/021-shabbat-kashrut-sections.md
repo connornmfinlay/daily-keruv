@@ -16,3 +16,9 @@ Dedicated Shabbat and Kashrut sections (docs/PRODUCT.md feature 9) with browsabl
 
 ## Out of scope
 - Quizzes, XP for reading topics.
+
+- NOTE: verify (Sefaria unreachable): shabbatGuide sources OC 263:2-3 (who lights), 271:13 (revi'it), 272:9 (kiddush on bread), 299:10 (hamavdil before melacha), 279 (candlestick muktzeh); Sephardi bless-then-light has no source (Yalkut Yosef?)
+
+- NOTE: verify: kashrutGuide sources Rema/SA YD 39 (glatt vs chalak; exact se'if), YD 87:3 + 116:2 (poultry/fish), YD 88:2 (heker), Aruch HaShulchan YD 84:36 (naked-eye insects), SA OC 462:1 vs Rema 462:4 (egg matzah), Bechorot 5b-7b
+
+- NOTE: idea: useNow() is duplicated in app/(tabs)/index.tsx and shabbat.tsx; could move to a shared hook

@@ -1,6 +1,8 @@
 import kashrutFacts from '../../content/kashrutFacts.json';
+import kashrutGuide from '../../content/kashrutGuide.json';
 import mitzvot from '../../content/mitzvot.json';
 import shabbatFacts from '../../content/shabbatFacts.json';
+import shabbatGuide from '../../content/shabbatGuide.json';
 
 const HEBREW = /[֐-׿]/;
 const CATEGORIES = ['daily', 'shabbat', 'kashrut', 'between-people', 'prayer', 'holidays'];
@@ -65,6 +67,59 @@ describe.each([
 
   it('includes both Ashkenazi and Sephardi items', () => {
     const tags = new Set(items.map((f) => f.tradition));
+    expect(tags).toContain('ashkenazi');
+    expect(tags).toContain('sephardi');
+  });
+});
+
+describe.each([
+  [
+    'shabbatGuide.json',
+    shabbatGuide as Json[],
+    ['preparing', 'candle-lighting', 'kiddush', 'melachot', 'muktzeh', 'havdalah', 'asking-a-rabbi'],
+  ],
+  [
+    'kashrutGuide.json',
+    kashrutGuide as Json[],
+    [
+      'kosher-animals',
+      'shechita-supervision',
+      'meat-and-dairy',
+      'kitchen',
+      'checking-produce',
+      'pesach-kitniyot',
+      'eating-out',
+    ],
+  ],
+])('%s', (_name, topics, requiredIds) => {
+  it('has the required topics with unique ids', () => {
+    expectUniqueIds(topics);
+    expect(topics.map((t) => t.id)).toEqual(expect.arrayContaining(requiredIds));
+  });
+
+  it.each(topics.map((t) => [t.id, t] as const))('%s is well formed', (_id, t) => {
+    expect(Object.keys(t).sort()).toEqual(['id', 'items', 'titleEn', 'titleHe']);
+    expectBilingual(t.titleEn, t.titleHe);
+    const items = t.items as Json[];
+    expect(items.length).toBeGreaterThanOrEqual(3);
+    for (const item of items) {
+      expectBilingual(item.en, item.he);
+      if (item.source !== undefined) expect(isText(item.source)).toBe(true);
+      if (item.tradition !== undefined) expect(TRADITIONS).toContain(item.tradition);
+    }
+  });
+
+  it('includes both Ashkenazi and Sephardi items', () => {
+    const tags = new Set(topics.flatMap((t) => (t.items as Json[]).map((i) => i.tradition)));
+    expect(tags).toContain('ashkenazi');
+    expect(tags).toContain('sephardi');
+  });
+});
+
+describe('kashrutGuide.json tradition-aware topics', () => {
+  it.each(['meat-and-dairy', 'pesach-kitniyot'])('%s has items for both traditions', (id) => {
+    const topic = (kashrutGuide as Json[]).find((t) => t.id === id) as Json;
+    const tags = (topic.items as Json[]).map((i) => i.tradition);
     expect(tags).toContain('ashkenazi');
     expect(tags).toContain('sephardi');
   });

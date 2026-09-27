@@ -31,3 +31,13 @@ export function formatTime(date: Date, timeZone: string, lang: 'en' | 'he'): str
     minute: '2-digit',
   }).format(date);
 }
+
+/** Short weekday and clock time, e.g. "Fri 6:12 PM", in the location's time zone. */
+export function formatDayTime(date: Date, timeZone: string, lang: 'en' | 'he'): string {
+  return new Intl.DateTimeFormat(lang === 'he' ? 'he-IL' : 'en-US', {
+    timeZone,
+    weekday: 'short',
+    hour: 'numeric',
+    minute: '2-digit',
+  }).format(date);
+}

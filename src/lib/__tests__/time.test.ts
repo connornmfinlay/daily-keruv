@@ -1,4 +1,4 @@
-import { civilDay, formatTime, hourIn, localNoon } from '../time';
+import { civilDay, formatDayTime, formatTime, hourIn, localNoon } from '../time';
 
 describe('time helpers', () => {
   // 22:30 UTC on 27 Sep is already 28 Sep in Jerusalem (UTC+3) but still 27 Sep in New York.
@@ -26,5 +26,12 @@ describe('time helpers', () => {
     expect(en('Asia/Jerusalem')).toBe('1:30 AM');
     expect(en('America/New_York')).toBe('6:30 PM');
     expect(formatTime(instant, 'Asia/Jerusalem', 'he')).toBe('1:30');
+  });
+
+  it('formatDayTime adds the weekday in the location time zone', () => {
+    const en = (tz: string) => formatDayTime(instant, tz, 'en').replace(/\s/g, ' ');
+    expect(en('Asia/Jerusalem')).toBe('Mon 1:30 AM');
+    expect(en('America/New_York')).toBe('Sun 6:30 PM');
+    expect(formatDayTime(instant, 'Asia/Jerusalem', 'he')).toMatch(/^יום ב׳.*1:30$/);
   });
 });

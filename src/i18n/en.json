@@ -23,6 +23,29 @@
       "title": "Kashrut"
     }
   },
+  "guide": {
+    "fact": {
+      "shabbat": "Shabbat fact of the day",
+      "kashrut": "Kashrut fact of the day"
+    },
+    "topics": "Topics",
+    "source": "Source: {{source}}",
+    "tradition": {
+      "ashkenazi": "Ashkenazi custom",
+      "sephardi": "Sephardi custom"
+    },
+    "notFound": "This topic could not be found.",
+    "disclaimer": "A beginner's overview, not a halachic ruling. Where practice varies, ask a rabbi.",
+    "thisWeek": {
+      "title": "This Shabbat",
+      "titleYomTov": "This Shabbat and Yom Tov",
+      "candles": "Candle lighting",
+      "havdalah": "Havdalah",
+      "noLocation": "Set your location to see this week's candle lighting and havdalah times.",
+      "openSettings": "Open Settings",
+      "kept": "Shabbatot and Yom Tov kept"
+    }
+  },
   "home": {
     "greeting": {
       "morning": "Good morning",

@@ -1,10 +1,39 @@
-import { useTranslation } from 'react-i18next';
-import { Text } from 'react-native';
+import { useEffect, useState } from 'react';
 
-import { useTheme } from '../../src/theme/ThemeProvider';
+import { GuideScreen } from '../../src/components/GuideScreen';
+import { ShabbatTimesCard } from '../../src/components/ShabbatTimesCard';
+import { getShabbatFact } from '../../src/lib/daily';
+import { civilDay } from '../../src/lib/time';
+import { useSettings } from '../../src/state/settings';
+
+/** The current time, refreshed every minute so the week's times roll over after havdalah. */
+function useNow(): Date {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 60_000);
+    return () => clearInterval(id);
+  }, []);
+  return now;
+}
 
 export default function ShabbatScreen() {
-  const { colors } = useTheme().theme;
-  const { t } = useTranslation();
-  return <Text style={{ color: colors.text }}>{t('screens.shabbat.title')}</Text>;
+  const lang = useSettings((s) => s.language);
+  const tradition = useSettings((s) => s.tradition);
+  const location = useSettings((s) => s.location);
+  const candleLightingMinutes = useSettings((s) => s.candleLightingMinutes);
+  const havdalahMinutes = useSettings((s) => s.havdalahMinutes);
+  const now = useNow();
+  const today = civilDay(now, location?.timeZone);
+
+  return (
+    <GuideScreen section="shabbat" fact={getShabbatFact(today, tradition)} tradition={tradition} lang={lang}>
+      <ShabbatTimesCard
+        now={now}
+        location={location}
+        lang={lang}
+        candleLightingMinutes={candleLightingMinutes}
+        havdalahMinutes={havdalahMinutes}
+      />
+    </GuideScreen>
+  );
 }

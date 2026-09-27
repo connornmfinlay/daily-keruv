@@ -1,0 +1,46 @@
+/** Shabbat and Kashrut guides: bundled topics with tradition-aware items. No React. */
+
+import kashrutGuideJson from '@/content/kashrutGuide.json';
+import shabbatGuideJson from '@/content/shabbatGuide.json';
+
+import type { Bilingual, Tradition } from './daily';
+
+export type GuideSection = 'shabbat' | 'kashrut';
+
+export type GuideItem = Bilingual & { source?: string; tradition?: Tradition };
+
+export type GuideTopic = {
+  id: string;
+  titleEn: string;
+  titleHe: string;
+  items: GuideItem[];
+};
+
+const guides: Record<GuideSection, GuideTopic[]> = {
+  shabbat: shabbatGuideJson as GuideTopic[],
+  kashrut: kashrutGuideJson as GuideTopic[],
+};
+
+export function isGuideSection(value: unknown): value is GuideSection {
+  return value === 'shabbat' || value === 'kashrut';
+}
+
+function forTradition(topic: GuideTopic, tradition: Tradition): GuideTopic {
+  const items = topic.items.filter((i) => i.tradition === undefined || i.tradition === tradition);
+  return { ...topic, items };
+}
+
+/** All topics in a section, with items for other traditions removed. */
+export function getGuide(section: GuideSection, tradition: Tradition): GuideTopic[] {
+  return guides[section].map((topic) => forTradition(topic, tradition));
+}
+
+/** One topic by id, with items for other traditions removed; null if unknown. */
+export function getGuideTopic(
+  section: GuideSection,
+  id: string,
+  tradition: Tradition,
+): GuideTopic | null {
+  const topic = guides[section].find((t) => t.id === id);
+  return topic ? forTradition(topic, tradition) : null;
+}

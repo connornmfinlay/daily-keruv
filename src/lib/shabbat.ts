@@ -152,3 +152,20 @@ export function nextRestWindow(
   if (!next) throw new Error("no rest window found within 14 days");
   return next;
 }
+
+/**
+ * This week's Shabbat: the window that includes a Shabbat and is in effect at `now`, or else
+ * the next one. Yom Tov-only windows are skipped; a Yom Tov merged with Shabbat is kept whole.
+ */
+export function upcomingShabbat(
+  now: Date,
+  loc: Loc,
+  opts: RestOpts,
+): RestWindow {
+  const horizon = new Date(now.getTime() + 14 * DAY_MS);
+  const w = getRestWindows(now, horizon, loc, opts).find(
+    (r) => r.kind !== "yomtov" && r.end > now,
+  );
+  if (!w) throw new Error("no Shabbat found within 14 days");
+  return w;
+}

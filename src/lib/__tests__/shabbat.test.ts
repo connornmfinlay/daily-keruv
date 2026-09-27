@@ -4,6 +4,7 @@ import {
   isInRestWindow,
   nextRestWindow,
   RestOpts,
+  upcomingShabbat,
 } from "../shabbat";
 
 const JERUSALEM: Loc = {
@@ -188,5 +189,28 @@ describe("Yom Tov adjoining Shabbat (Pesach 5787: Thu 22 - Sat 24 Apr 2027)", ()
       "2027-04-21-yomtov",
       "2027-04-23-shabbat",
     ]);
+  });
+});
+
+describe("upcomingShabbat", () => {
+  it("from a weekday is the coming Shabbat", () => {
+    const w = upcomingShabbat(new Date("2026-10-14T09:00:00Z"), JERUSALEM, OPTS);
+    expect(w.id).toBe("2026-10-16-shabbat");
+  });
+
+  it("is the window in effect during Shabbat", () => {
+    const w = upcomingShabbat(new Date("2026-10-17T09:00:00Z"), JERUSALEM, OPTS);
+    expect(w.id).toBe("2026-10-16-shabbat");
+  });
+
+  it("skips a Yom Tov-only window to reach Shabbat", () => {
+    const from = new Date("2027-04-20T12:00:00Z");
+    expect(nextRestWindow(from, NY_IN_ISRAEL_MODE, OPTS).id).toBe("2027-04-21-yomtov");
+    expect(upcomingShabbat(from, NY_IN_ISRAEL_MODE, OPTS).id).toBe("2027-04-23-shabbat");
+  });
+
+  it("keeps a Yom Tov merged with Shabbat whole", () => {
+    const w = upcomingShabbat(new Date("2026-09-27T05:00:00Z"), JERUSALEM, OPTS);
+    expect(w.id).toBe("2026-10-02-both");
   });
 });

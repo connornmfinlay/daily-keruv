@@ -1,0 +1,216 @@
+[
+  {
+    "id": "preparing",
+    "titleEn": "Preparing for Shabbat",
+    "titleHe": "הכנה לשבת",
+    "items": [
+      {
+        "en": "Getting ready is part of the mitzvah. The Talmud tells of great sages who personally cooked, cleaned or chopped wood on Friday in honour of Shabbat.",
+        "he": "ההכנה היא חלק מהמצווה. התלמוד מספר על חכמים גדולים שבישלו, ניקו או ביקעו עצים בעצמם ביום שישי לכבוד השבת.",
+        "source": "Shabbat 119a"
+      },
+      {
+        "en": "Food for Shabbat is cooked before Shabbat begins. Hot food can be kept warm on a covered flame (blech), a hot plate or a slow cooker set up in advance; there are detailed rules for this, so ask how your community does it.",
+        "he": "את האוכל לשבת מבשלים לפני כניסת השבת. אפשר לשמור אוכל חם על אש מכוסה (בלעך), על פלטה או בסיר בישול איטי שהוכנו מראש. יש לכך הלכות מפורטות, לכן כדאי לשאול איך נוהגים בקהילתכם.",
+        "source": "Shulchan Aruch, Orach Chaim 253"
+      },
+      {
+        "en": "Many people bathe and wear special clothes for Shabbat, so that Shabbat clothing is different from everyday clothing.",
+        "he": "רבים נוהגים לרחוץ וללבוש בגדים מיוחדים לשבת, כדי שבגדי השבת יהיו שונים מבגדי החול.",
+        "source": "Shabbat 113a"
+      },
+      {
+        "en": "Practical tip: before Shabbat, set timers for lights, leave on the lights you will need, tear toilet paper, and prepare anything you will want to use.",
+        "he": "טיפ מעשי: לפני השבת כוונו שעוני שבת לאורות, השאירו דולקים את האורות שתצטרכו, הכינו נייר טואלט חתוך וכל דבר אחר שתרצו להשתמש בו."
+      }
+    ]
+  },
+  {
+    "id": "candle-lighting",
+    "titleEn": "Candle lighting",
+    "titleHe": "הדלקת נרות",
+    "items": [
+      {
+        "en": "Shabbat candles are lit before sunset on Friday, never after. The Shabbat tab shows this week's time for your location, using the minutes before sunset set in Settings.",
+        "he": "נרות שבת מדליקים ביום שישי לפני השקיעה, ולעולם לא אחריה. בלשונית השבת מופיע הזמן של השבוע למיקום שלכם, לפי מספר הדקות לפני השקיעה שנקבע בהגדרות.",
+        "source": "Shulchan Aruch, Orach Chaim 263"
+      },
+      {
+        "en": "It is customary to light at least two candles, one for \"Remember\" (Zachor) and one for \"Keep\" (Shamor), the two ways the Torah states the mitzvah of Shabbat. Some families add a candle for each child.",
+        "he": "נוהגים להדליק לפחות שני נרות, כנגד \"זכור\" ו\"שמור\", שתי הלשונות שבהן נאמרה מצוות השבת בתורה. יש משפחות שמוסיפות נר לכל ילד.",
+        "source": "Exodus 20:8; Deuteronomy 5:12"
+      },
+      {
+        "en": "The blessing: \"Baruch Atah Adonai, Eloheinu Melech ha'olam, asher kideshanu b'mitzvotav v'tzivanu l'hadlik ner shel Shabbat.\" (Blessed are You, Lord our God, King of the universe, who made us holy with His commandments and commanded us to light the Shabbat light.)",
+        "he": "הברכה: \"בָּרוּךְ אַתָּה ה׳ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ לְהַדְלִיק נֵר שֶׁל שַׁבָּת.\""
+      },
+      {
+        "en": "Ashkenazi custom: light the candles first, then cover your eyes, say the blessing, and uncover your eyes to enjoy the light.",
+        "he": "מנהג אשכנז: מדליקים תחילה את הנרות, מכסים את העיניים, מברכים, ואז מסירים את הידיים ונהנים מהאור.",
+        "source": "Rema, Orach Chaim 263:5",
+        "tradition": "ashkenazi"
+      },
+      {
+        "en": "Many Sephardim say the blessing first and then light, as with most mitzvot. Customs vary between communities, so follow your family or rabbi.",
+        "he": "ספרדים רבים מברכים תחילה ואחר כך מדליקים, כמו ברוב המצוות. המנהגים שונים בין הקהילות, לכן נהגו כמנהג משפחתכם או כהוראת רבכם.",
+        "tradition": "sephardi"
+      },
+      {
+        "en": "The mitzvah belongs to the whole household. Traditionally the woman of the home lights; if there is no woman at home, a man lights.",
+        "he": "המצווה היא של כל בני הבית. על פי המסורת האישה מדליקה, ואם אין אישה בבית, הגבר מדליק.",
+        "source": "Shulchan Aruch, Orach Chaim 263:2-3"
+      }
+    ]
+  },
+  {
+    "id": "kiddush",
+    "titleEn": "Kiddush",
+    "titleHe": "קידוש",
+    "items": [
+      {
+        "en": "\"Remember the Shabbat day to make it holy.\" On Friday night, before the meal, Kiddush is said over a cup of wine or grape juice to declare the day holy.",
+        "he": "\"זָכוֹר אֶת יוֹם הַשַּׁבָּת לְקַדְּשׁוֹ.\" בליל שבת, לפני הסעודה, אומרים קידוש על כוס יין או מיץ ענבים ומכריזים על קדושת היום.",
+        "source": "Exodus 20:8; Pesachim 106a"
+      },
+      {
+        "en": "The cup should hold at least a revi'it. Opinions on its size range from about 86 ml to about 150 ml (roughly 3 to 5 fl oz), so ask which measure your community uses.",
+        "he": "הכוס צריכה להכיל לפחות רביעית. יש שיטות שונות בשיעור הרביעית, מכ־86 מ\"ל ועד כ־150 מ\"ל, לכן כדאי לשאול לפי איזה שיעור נוהגים בקהילתכם.",
+        "source": "Shulchan Aruch, Orach Chaim 271:13"
+      },
+      {
+        "en": "If there is no wine or grape juice, Friday-night Kiddush may be said over the challah.",
+        "he": "אם אין יין או מיץ ענבים, אפשר לקדש בליל שבת על החלות.",
+        "source": "Shulchan Aruch, Orach Chaim 272:9"
+      },
+      {
+        "en": "The meal begins with two whole loaves (lechem mishneh), recalling the double portion of manna that fell on Friday in the desert.",
+        "he": "הסעודה נפתחת בשתי חלות שלמות (לחם משנה), זכר למנה הכפולה של המן שירדה ביום שישי במדבר.",
+        "source": "Exodus 16:22; Shabbat 117b"
+      },
+      {
+        "en": "On Shabbat morning a shorter Kiddush is said before the daytime meal. Some stand and some sit for Kiddush; follow your family or community custom.",
+        "he": "בשבת בבוקר אומרים קידוש קצר יותר לפני סעודת היום. יש שעומדים ויש שיושבים בקידוש; נהגו כמנהג משפחתכם או קהילתכם.",
+        "source": "Pesachim 106a"
+      }
+    ]
+  },
+  {
+    "id": "melachot",
+    "titleEn": "The 39 melachot",
+    "titleHe": "ל\"ט מלאכות",
+    "items": [
+      {
+        "en": "The Torah forbids \"melacha\" (creative work) on Shabbat. The Mishnah lists 39 main categories, which the Talmud links to the work needed to build the Mishkan (Tabernacle) in the desert. This is an overview, not a full list of rulings.",
+        "he": "התורה אוסרת לעשות \"מלאכה\" בשבת. המשנה מונה 39 אבות מלאכה, והתלמוד קושר אותן למלאכות שהיו נחוצות לבניית המשכן במדבר. זוהי סקירה כללית ולא רשימה מלאה של הלכות.",
+        "source": "Mishnah Shabbat 7:2; Shabbat 49b"
+      },
+      {
+        "en": "Making bread (11 melachot), from sowing and ploughing to kneading and baking. Everyday examples: cooking food, and sorting unwanted items out of food (borer).",
+        "he": "סדר הפת (11 מלאכות), מזריעה וחרישה ועד לישה ואפייה. דוגמאות מחיי היום־יום: בישול, והפרדת פסולת מתוך אוכל (בורר).",
+        "source": "Mishnah Shabbat 7:2"
+      },
+      {
+        "en": "Making cloth (13 melachot), from shearing wool to sewing and tearing. Everyday examples: dyeing, tying or untying permanent knots, sewing and tearing.",
+        "he": "מלאכות הבגד (13 מלאכות), מגזיזת הצמר ועד תפירה וקריעה. דוגמאות מחיי היום־יום: צביעה, קשירה או התרה של קשר של קיימא, תפירה וקריעה.",
+        "source": "Mishnah Shabbat 7:2"
+      },
+      {
+        "en": "Preparing hides (7 melachot), from trapping and slaughtering to tanning and cutting leather to size.",
+        "he": "מלאכות העור (7 מלאכות), מצידה ושחיטה ועד עיבוד העור וחיתוכו למידה.",
+        "source": "Mishnah Shabbat 7:2"
+      },
+      {
+        "en": "Writing and erasing, building and demolishing, kindling and extinguishing a fire, the \"final hammer blow\" that finishes an object, and carrying between private and public domains. Many authorities apply these melachot to using electricity; ask your rabbi about specific devices.",
+        "he": "כתיבה ומחיקה, בנייה וסתירה, הבערה וכיבוי, \"מכה בפטיש\" (גמר מלאכה), והוצאה מרשות לרשות. פוסקים רבים מחילים מלאכות אלה על שימוש בחשמל; שאלו את רבכם על מכשירים מסוימים.",
+        "source": "Mishnah Shabbat 7:2"
+      },
+      {
+        "en": "Each main category (av) has derivatives (toldot) that are also forbidden, and the Sages added protective rules (shevut) to guard the spirit of the day.",
+        "he": "לכל אב מלאכה יש תולדות שגם הן אסורות, וחכמים הוסיפו גזרות (שבות) כדי לשמור על רוח היום.",
+        "source": "Bava Kamma 2a"
+      }
+    ]
+  },
+  {
+    "id": "muktzeh",
+    "titleEn": "Muktzeh basics",
+    "titleHe": "יסודות המוקצה",
+    "items": [
+      {
+        "en": "Muktzeh (\"set aside\") means objects that are not moved on Shabbat. It is a rabbinic rule that helps keep Shabbat a day of rest, different from the working week.",
+        "he": "מוקצה הוא חפץ שאין מטלטלים אותו בשבת. זו תקנת חכמים שעוזרת לשמור על השבת כיום מנוחה, שונה מימות החול.",
+        "source": "Shabbat 123b; Shulchan Aruch, Orach Chaim 308"
+      },
+      {
+        "en": "Items with no Shabbat use, such as money, stones or raw materials, are generally not moved at all.",
+        "he": "חפצים שאין להם שימוש בשבת, כמו כסף, אבנים או חומרי גלם, בדרך כלל אין מטלטלים כלל.",
+        "source": "Shulchan Aruch, Orach Chaim 308"
+      },
+      {
+        "en": "Tools mainly used for forbidden work, such as a hammer or a pen, may be moved to use them for a permitted purpose or to free up the space they occupy, but not just to protect them.",
+        "he": "כלים שמלאכתם לאיסור, כמו פטיש או עט, מותר לטלטל לצורך שימוש מותר או לצורך מקומם, אך לא רק כדי לשמור עליהם.",
+        "source": "Shulchan Aruch, Orach Chaim 308:3"
+      },
+      {
+        "en": "Candlesticks with the Shabbat candles lit in them are not moved during Shabbat, so place them before lighting.",
+        "he": "את הפמוטים שהודלקו בהם נרות השבת אין מזיזים במשך השבת, לכן העמידו אותם במקומם לפני ההדלקה.",
+        "source": "Shulchan Aruch, Orach Chaim 279"
+      },
+      {
+        "en": "Muktzeh has many details and practical solutions for common situations. It is fine to learn it step by step and ask as questions come up.",
+        "he": "בהלכות מוקצה יש פרטים רבים ופתרונות מעשיים למצבים נפוצים. אפשר ללמוד אותן צעד אחר צעד ולשאול כשעולות שאלות."
+      }
+    ]
+  },
+  {
+    "id": "havdalah",
+    "titleEn": "Havdalah",
+    "titleHe": "הבדלה",
+    "items": [
+      {
+        "en": "Shabbat ends at nightfall, when three small stars can be seen. Many wait longer, for example 72 minutes after sunset following Rabbeinu Tam. The app uses the havdalah setting you choose.",
+        "he": "השבת יוצאת בצאת הכוכבים, כשנראים שלושה כוכבים קטנים. רבים ממתינים זמן רב יותר, למשל 72 דקות אחרי השקיעה לשיטת רבנו תם. האפליקציה משתמשת בהגדרת ההבדלה שבחרתם.",
+        "source": "Shulchan Aruch, Orach Chaim 293:2"
+      },
+      {
+        "en": "Havdalah (\"separation\") marks the end of Shabbat with blessings over a cup of wine, fragrant spices and a flame with several wicks, then the blessing \"hamavdil bein kodesh l'chol\", who separates the holy from the everyday.",
+        "he": "ההבדלה מציינת את צאת השבת בברכות על כוס יין, על בשמים ועל נר בעל כמה פתילות, ולבסוף בברכת \"הַמַּבְדִּיל בֵּין קֹדֶשׁ לְחוֹל\".",
+        "source": "Shulchan Aruch, Orach Chaim 296-298"
+      },
+      {
+        "en": "It is customary to look at your fingernails by the light of the havdalah candle, to benefit from the light after its blessing.",
+        "he": "נוהגים להסתכל בציפורני הידיים לאור נר ההבדלה, כדי ליהנות מהאור שבירכו עליו.",
+        "source": "Shulchan Aruch, Orach Chaim 298:3"
+      },
+      {
+        "en": "If you need to do melacha after Shabbat but before hearing havdalah, first say \"Baruch hamavdil bein kodesh l'chol\" (or the Atah Chonantanu insert in the evening Amidah).",
+        "he": "אם צריך לעשות מלאכה במוצאי שבת לפני ששמעתם הבדלה, אמרו תחילה \"בָּרוּךְ הַמַּבְדִּיל בֵּין קֹדֶשׁ לְחוֹל\" (או \"אתה חוננתנו\" בתפילת ערבית).",
+        "source": "Shulchan Aruch, Orach Chaim 299:10"
+      }
+    ]
+  },
+  {
+    "id": "asking-a-rabbi",
+    "titleEn": "Asking a rabbi",
+    "titleHe": "לשאול רב",
+    "items": [
+      {
+        "en": "This guide is a beginner's overview, not a halachic ruling. Shabbat has many details and practice varies between communities, so it is normal and encouraged to ask a rabbi you trust.",
+        "he": "המדריך הזה הוא סקירה למתחילים ולא פסק הלכה. בהלכות שבת יש פרטים רבים והמנהגים שונים בין הקהילות, לכן זה טבעי ורצוי לשאול רב שאתם סומכים עליו."
+      },
+      {
+        "en": "Saving a life overrides Shabbat. In a medical emergency, call for help at once; do not delay to ask a question.",
+        "he": "פיקוח נפש דוחה שבת. במצב חירום רפואי הזעיקו עזרה מיד, ואל תתעכבו כדי לשאול שאלה.",
+        "source": "Yoma 85b; Shulchan Aruch, Orach Chaim 328:2"
+      },
+      {
+        "en": "Many people take on Shabbat gradually, starting with candles, Kiddush and a Shabbat meal, then adding more. Every step counts.",
+        "he": "רבים מקבלים על עצמם את השבת בהדרגה: מתחילים בהדלקת נרות, בקידוש ובסעודת שבת, ומוסיפים עוד עם הזמן. כל צעד חשוב."
+      },
+      {
+        "en": "Good questions to bring: which candle-lighting and havdalah times your community follows, how to keep food warm, and how to handle lights and devices at home.",
+        "he": "שאלות טובות לשאול: לפי אילו זמני הדלקת נרות והבדלה נוהגת הקהילה, איך לשמור אוכל חם, ואיך לנהוג עם אורות ומכשירים בבית."
+      }
+    ]
+  }
+]
