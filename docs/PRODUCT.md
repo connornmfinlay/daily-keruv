@@ -19,7 +19,7 @@ Beginner-friendly, but respectful and accurate.
 6. **Game-like and satisfying** — streaks, points/XP, levels, badges, progress rings,
    completion animations, gentle haptics/sounds. Rewarding, not addictive or shaming.
 7. **Look & feel** — colours of Israel (blue and white, flag blue ~#0038B8) with a
-   first-class **dark mode**.
+   first-class **dark mode**. See "Theme & branding" under Decisions.
 8. **Bite-sized text study** — read short chunks of the actual books (Torah, Tanach,
    Pirkei Avot, Mishnah, siddur, etc.) a little at a time, tracking progress.
 9. **Dedicated sections** — a **Shabbat** section (rules/halachot) and a **Kashrut**
@@ -78,10 +78,30 @@ Beginner-friendly, but respectful and accurate.
   - Check that each book is available in Hebrew and English from the chosen source before
     building it. If a book has no free English translation, raise it with the user.
 
+- **Theme & branding:** a holy Jerusalem look. Lots of white and warm Jerusalem-stone
+  cream, the Judean mountains, and sunshine (golden light, soft sun rays). Use Israel blue
+  as the accent colour.
+  - Light mode is a sunny day over the Jerusalem hills.
+  - Dark mode is Jerusalem at night: deep blue sky, stone lit up warm, stars.
+  - **Logo:** a cartoon, friendly **Third Temple**: rounded, warm and welcoming
+    (not photorealistic).
+- **Grace day:** the joint streak allows a grace day, so one missed day does not break it.
+- **Shabbat counter & Shabbat rule:**
+  - A "Shabbatot kept" counter goes up by one for each Shabbat the app was **not opened**.
+  - **Opening the app on Shabbat loses the streak.** The Shabbat window runs from candle
+    lighting to havdalah for the user's location, worked out locally.
+  - The grace day does **not** cover this.
+  - Record Shabbat opens locally and sync them after havdalah. No network use on Shabbat.
+  - The app should say this clearly during onboarding, and before Shabbat in the
+    pre-Shabbat reminder, so nobody loses a streak by surprise.
+
 ## Open questions
-- Name/branding and app icon.
-- Backend choice for joint-streak sync, and what happens when one partner misses a day
-  (e.g. a grace day or streak freeze).
+- App name.
+- Backend choice for joint-streak sync.
+- If only one partner opens the app on Shabbat, does the **joint** streak break?
+  (Current assumption: yes, it is shared.)
+- Does the Shabbat rule (and the counter) also apply to Yom Tov?
+- How does the grace day refill? (e.g. one per week)
 
 ## Status
 - No code yet. Stack: Expo/React Native (see Decisions). `scripts/check.sh` auto-detects Node once `package.json` exists.
