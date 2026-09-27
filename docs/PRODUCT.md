@@ -85,23 +85,24 @@ Beginner-friendly, but respectful and accurate.
   - Dark mode is Jerusalem at night: deep blue sky, stone lit up warm, stars.
   - **Logo:** a cartoon, friendly **Third Temple**: rounded, warm and welcoming
     (not photorealistic).
-- **Grace day:** the joint streak allows a grace day, so one missed day does not break it.
-- **Shabbat counter & Shabbat rule:**
-  - A "Shabbatot kept" counter goes up by one for each Shabbat the app was **not opened**.
-  - **Opening the app on Shabbat loses the streak.** The Shabbat window runs from candle
-    lighting to havdalah for the user's location, worked out locally.
+- **App name:** Daily Keruv.
+- **Grace day:** the joint streak allows one grace day **per week**, so one missed day a week
+  does not break it.
+- **Shabbat & Yom Tov counter and rule** (Yom Tov is treated the same as Shabbat):
+  - A "Shabbatot kept" counter goes up by one for each Shabbat or Yom Tov the app was
+    **not opened**. It is labelled to include Yom Tov.
+  - **Opening the app on Shabbat or Yom Tov loses the streak.** The window runs from candle
+    lighting to havdalah for the user's location (Israel vs. diaspora Yom Tov days),
+    worked out locally.
   - The grace day does **not** cover this.
   - Record Shabbat opens locally and sync them after havdalah. No network use on Shabbat.
   - The app should say this clearly during onboarding, and before Shabbat in the
     pre-Shabbat reminder, so nobody loses a streak by surprise.
 
 ## Open questions
-- App name.
-- Backend choice for joint-streak sync.
-- If only one partner opens the app on Shabbat, does the **joint** streak break?
+- Backend choice for joint-streak sync (suggested: Supabase).
+- If only one partner opens the app on Shabbat/Yom Tov, does the **joint** streak break?
   (Current assumption: yes, it is shared.)
-- Does the Shabbat rule (and the counter) also apply to Yom Tov?
-- How does the grace day refill? (e.g. one per week)
 
 ## Status
 - No code yet. Stack: Expo/React Native (see Decisions). `scripts/check.sh` auto-detects Node once `package.json` exists.
