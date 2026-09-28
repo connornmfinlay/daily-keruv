@@ -1,0 +1,1130 @@
+[
+  {
+    "id": "rosh-hashana",
+    "titleEn": "Rosh Hashana",
+    "titleHe": "ראש השנה",
+    "blurbEn": "The Jewish new year, on 1 and 2 Tishrei (two days everywhere). It is a day of new beginnings, when we hear the shofar, pray for a good year and celebrate with sweet foods. The mood is serious but hopeful and festive.",
+    "blurbHe": "ראש השנה של העם היהודי, ב־א׳ וב־ב׳ בתשרי (שני ימים בכל מקום). זה יום של התחלות חדשות: שומעים את קול השופר, מתפללים לשנה טובה וחוגגים במאכלים מתוקים. האווירה רצינית אבל מלאת תקווה ושמחה.",
+    "prep": [
+      {
+        "en": "Yom Tov candles, wine or grape juice for Kiddush, and challah (round challah is customary). Shop before the holiday: once it begins you cannot handle money or buy, and cooking is limited to food for that day.",
+        "he": "נרות יום טוב, יין או מיץ ענבים לקידוש וחלה (חלה עגולה היא מנהג נפוץ). קונים לפני החג: אחרי כניסתו אי אפשר להשתמש בכסף או לקנות, והבישול מוגבל לאוכל לאותו יום.",
+        "source": "Shulchan Aruch, Orach Chaim 529, 583",
+        "leadDays": 3
+      },
+      {
+        "en": "Apples and honey, and other sweet foods, for the customary wish for a sweet year.",
+        "he": "תפוחים ודבש ומאכלים מתוקים נוספים, לפי המנהג לבקש שנה מתוקה.",
+        "source": "Rema, Orach Chaim 583:1",
+        "leadDays": 3
+      },
+      {
+        "en": "Plan where you will hear the shofar. It is usually heard in synagogue; if you cannot get there, ask your rabbi about hearing it elsewhere.",
+        "he": "כדאי לתכנן איפה תשמעו את התקיעות בשופר, בדרך כלל בבית הכנסת. אם אי אפשר להגיע, שאלו רב איפה אפשר לשמוע.",
+        "source": "Shulchan Aruch, Orach Chaim 585-588",
+        "leadDays": 7
+      },
+      {
+        "en": "Some people wear new clothes or white, and many make peace with people they may have hurt, before the new year begins.",
+        "he": "יש הלובשים בגדים חדשים או לבנים, ורבים מבקשים סליחה ומתפייסים לפני תחילת השנה.",
+        "source": "Mishnah Yoma 8:9",
+        "leadDays": 7
+      }
+    ],
+    "observe": [
+      {
+        "en": "Hear the shofar (two days; when the first day falls on Shabbat it is not blown that day). The blasts are tekiah, shevarim and teruah in set patterns.",
+        "he": "שומעים את קול השופר (בשני ימי החג; כשיום ראשון חל בשבת אין תוקעים באותו יום). התקיעות הן תקיעה, שברים ותרועה בסדרים קבועים.",
+        "source": "Leviticus 23:24; Shulchan Aruch, Orach Chaim 588"
+      },
+      {
+        "en": "Light Yom Tov candles, make Kiddush and eat festive meals, with the blessing for the new year and the simanim (symbolic foods).",
+        "he": "מדליקים נרות יום טוב, מקדשים ואוכלים סעודות חג, עם הברכות והסימנים למזון סמלי.",
+        "source": "Shulchan Aruch, Orach Chaim 583"
+      },
+      {
+        "en": "Tashlich: on the first afternoon many go to flowing water and recite verses about casting away sins. If the first day is Shabbat it is done on the second day.",
+        "he": "תשליך: אחר הצהריים של היום הראשון רבים הולכים אל מים זורמים ואומרים פסוקים על השלכת החטאים. אם היום הראשון שבת, אומרים תשליך ביום השני.",
+        "source": "Rema, Orach Chaim 583:2"
+      },
+      {
+        "en": "The mood is joyful as well as solemn. Ezra told the people on this day not to weep, but to eat and drink and share with others.",
+        "he": "האווירה שמחה וגם רצינית. בראש השנה עזרא אמר לעם לא לבכות, אלא לאכול, לשתות ולשלוח מנות לאחרים.",
+        "source": "Nehemiah 8:9-10"
+      }
+    ],
+    "avoid": [
+      {
+        "en": "No work on either day, as on other Yom Tov days. Cooking food to eat that day is allowed from an existing flame; ask your rabbi about details.",
+        "he": "אין עושים מלאכה בשני הימים, כמו בשאר ימי החג. מותר להכין אוכל לאותו יום מאש קיימת; שאלו רב על הפרטים.",
+        "source": "Leviticus 23:24-25; Shulchan Aruch, Orach Chaim 495-496"
+      },
+      {
+        "en": "Ashkenazi custom: many avoid nuts, which are said to be linked to sin, and sour or sharp foods, so that the year be sweet.",
+        "he": "מנהג אשכנז: רבים נמנעים מאגוזים, שנאמר עליהם שהם מזכירים חטא, ומאוכל חמוץ או חריף, כדי שהשנה תהיה מתוקה.",
+        "source": "Rema, Orach Chaim 583:2",
+        "tradition": "ashkenazi"
+      }
+    ],
+    "customs": [
+      {
+        "en": "Greeting: \"Shanah tovah u'metukah\" (a good and sweet year), and on the first night \"Leshanah tovah tikatevu\" (may you be written for a good year).",
+        "he": "ברכה: ״שנה טובה ומתוקה״, ובליל ראשון ״לשנה טובה תיכתבו״.",
+        "source": "Rema, Orach Chaim 582:9"
+      },
+      {
+        "en": "Sephardi custom: a seder of simanim, eating foods such as dates, leeks, beets, pomegranate and gourd, each with a short prayer (yehi ratzon). Some Ashkenazi families eat some of them too.",
+        "he": "מנהג ספרד: סדר סימנים, אוכלים מאכלים כמו תמרים, כרתי, סלק, רימון וקרא, לכל אחד יהי רצון קצר. גם משפחות אשכנזיות אחדות אוכלות חלק מהם.",
+        "source": "Horayot 12a; Keritot 6a",
+        "tradition": "sephardi"
+      },
+      {
+        "en": "The Ten Days of Repentance begin, running to Yom Kippur.",
+        "he": "מתחילים עשרת ימי תשובה, עד יום כיפור.",
+        "source": "Shulchan Aruch, Orach Chaim 602"
+      }
+    ],
+    "siddur": [
+      {
+        "en": "Rosh Hashana prayers are in the machzor (holiday prayer book), not in this app's weekday siddur. Please use a printed machzor, since the app is closed on Yom Tov.",
+        "he": "תפילות ראש השנה נמצאות במחזור, לא בסידור השבוע של האפליקציה. השתמשו במחזור מודפס, כי האפליקציה סגורה ביום טוב."
+      }
+    ]
+  },
+  {
+    "id": "tzom-gedalia",
+    "titleEn": "Fast of Gedalia",
+    "titleHe": "צום גדליה",
+    "blurbEn": "A dawn-to-nightfall fast the day after Rosh Hashana (3 Tishrei, or 4 Tishrei if the 3rd is Shabbat). It remembers the murder of Gedalia ben Achikam, the governor of Judea after the destruction of the First Temple, which ended Jewish self-rule there. It is a quiet day of reflection at the start of the Ten Days of Repentance.",
+    "blurbHe": "צום מעלות השחר עד צאת הכוכבים, ביום שאחרי ראש השנה (ג׳ בתשרי, או ד׳ בתשרי אם ג׳ חל בשבת). הצום מזכיר את רצח גדליה בן אחיקם, מושל יהודה אחרי חורבן בית ראשון, שאחריו נגמר השלטון היהודי בארץ. זה יום שקט של התבוננות בתחילת עשרת ימי תשובה.",
+    "prep": [
+      {
+        "en": "Drink well the day before and eat a proper meal in the evening. The fast runs from dawn until nightfall; check the exact times for your location on the zmanim screen (alot HaShachar and tzeit).",
+        "he": "שתו היטב יום קודם ואכלו ארוחה מלאה בערב. הצום הוא מעלות השחר עד צאת הכוכבים; בדקו את הזמנים המדויקים למיקום שלכם במסך הזמנים (עלות השחר וצאת הכוכבים)."
+      }
+    ],
+    "observe": [
+      {
+        "en": "Fast from eating and drinking from dawn until nightfall.",
+        "he": "צמים מאכילה ושתייה מעלות השחר עד צאת הכוכבים.",
+        "source": "Shulchan Aruch, Orach Chaim 549:1"
+      },
+      {
+        "en": "Say Selichot and Avinu Malkeinu, and add \"Aneinu\" to the Amidah; the Torah reading is about repentance and mercy.",
+        "he": "אומרים סליחות ואבינו מלכנו, ומוסיפים ״עננו״ בעמידה; קריאת התורה עוסקת בתשובה וברחמים.",
+        "source": "Shulchan Aruch, Orach Chaim 565-566"
+      },
+      {
+        "en": "Use the day to reflect on our own actions: fast days are days for turning towards teshuva.",
+        "he": "מנצלים את היום להתבוננות במעשינו: ימי צום הם ימים של פנייה אל התשובה.",
+        "source": "Rambam, Hilchot Ta'aniyot 1:2-3"
+      }
+    ],
+    "avoid": [
+      {
+        "en": "Unlike Yom Kippur and Tisha B'Av, this is a lighter fast: bathing, leather shoes and work are all permitted.",
+        "he": "בניגוד ליום כיפור ולתשעה באב, זה צום קל יותר: מותר להתרחץ, ללבוש נעלי עור ולעבוד.",
+        "source": "Shulchan Aruch, Orach Chaim 550:1"
+      },
+      {
+        "en": "Children, pregnant or nursing women, and anyone who is ill or whose health could suffer are generally not required to fast. Ask a rabbi, and never fast against a doctor's advice.",
+        "he": "ילדים, נשים הרות או מניקות וחולים, או מי שהצום עלול לפגוע בבריאותו, אינם חייבים בדרך כלל לצום. שאלו רב, ואל תצומו בניגוד להוראת רופא.",
+        "source": "Rema, Orach Chaim 550:1"
+      }
+    ],
+    "customs": [],
+    "siddur": [
+      {
+        "en": "The weekday siddur adds \"Aneinu\" and the fast-day Torah reading is in the fast-day pages of the siddur; check your prayer book for Selichot.",
+        "he": "הסידור לימות החול מוסיף ״עננו״; סליחות וקריאת התורה של הצום נמצאות בסידור או במחזור שבידכם."
+      }
+    ]
+  },
+  {
+    "id": "yom-kippur",
+    "titleEn": "Yom Kippur",
+    "titleHe": "יום כיפור",
+    "blurbEn": "The Day of Atonement, 10 Tishrei: the holiest day of the year, a day of fasting, prayer and forgiveness. It is a \"Shabbat of Shabbatot\" and is kept like Shabbat, with five afflictions. It is meant to leave us cleaner and lighter, not heavier.",
+    "blurbHe": "יום הכיפורים, י׳ בתשרי: היום הקדוש בשנה, יום של צום, תפילה וסליחה. הוא ״שבת שבתון״ ונשמר כמו שבת, עם חמישה עינויים. הוא נועד להשאיר אותנו נקיים וקלים יותר, לא כבדים יותר.",
+    "prep": [
+      {
+        "en": "Ask forgiveness from people you may have hurt, ahead of time. Yom Kippur forgives wrongs against God, but for wrongs between people we must first make peace with the other person.",
+        "he": "מבקשים סליחה מאנשים שאולי פגענו בהם, לפני היום. יום כיפור מכפר על עוולות שבין אדם למקום, אבל עוולות שבין אדם לחברו צריך קודם להתפייס עם האדם.",
+        "source": "Mishnah Yoma 8:9",
+        "leadDays": 7
+      },
+      {
+        "en": "Eat a proper, filling pre-fast meal (seudah mafseket) in the afternoon of erev Yom Kippur. Eating and drinking on the 9th is counted as if we had fasted on the 9th as well as the 10th.",
+        "he": "אוכלים סעודה מפסקת טובה ומשביעה אחר הצהריים בערב יום כיפור. האכילה והשתייה בתשעה בתשרי נחשבות כאילו צמנו גם בתשיעי וגם בעשירי.",
+        "source": "Berachot 8b; Yoma 81b; Shulchan Aruch, Orach Chaim 604:1",
+        "leadDays": 1
+      },
+      {
+        "en": "Candles for Yom Kippur eve, lit before sunset as for Shabbat; many also light a 25-hour candle to burn through the fast.",
+        "he": "נרות ליל יום כיפור, מודלקים לפני השקיעה כמו בשבת; רבים מדליקים גם נר נשמה של 25 שעות שיישאר דלוק לאורך הצום.",
+        "source": "Shulchan Aruch, Orach Chaim 610:2",
+        "leadDays": 3
+      },
+      {
+        "en": "Non-leather shoes: canvas shoes, sneakers or rubber sandals. Check them in advance (some \"synthetic\" shoes still have leather parts).",
+        "he": "נעליים ללא עור: נעלי בד, נעלי ספורט או סנדלי גומי. בדקו אותן מראש (בחלק מהנעליים הסינתטיות יש חלקי עור).",
+        "source": "Yoma 73b-74a; Shulchan Aruch, Orach Chaim 614:1",
+        "leadDays": 7
+      },
+      {
+        "en": "Kaparot: some communities have the custom on the days before; many use money given to charity instead of a chicken.",
+        "he": "כפרות: בקהילות אחדות נהוג לעשות זאת בימים שלפני; רבים משתמשים בכסף שנותנים לצדקה במקום בתרנגול.",
+        "source": "Rema, Orach Chaim 605:1",
+        "leadDays": 3
+      }
+    ],
+    "observe": [
+      {
+        "en": "Fast for about 25 hours, from before sunset until nightfall the next day, with five services: Maariv (Kol Nidrei), Shacharit, Musaf, Mincha and Ne'ilah.",
+        "he": "צמים כ־25 שעות, מלפני השקיעה עד צאת הכוכבים של היום הבא, עם חמש תפילות: ערבית (כל נדרי), שחרית, מוסף, מנחה ונעילה.",
+        "source": "Leviticus 16:29-31; Shulchan Aruch, Orach Chaim 610-624"
+      },
+      {
+        "en": "Confession (vidui) and Selichot are said in the prayers; it is a day of teshuva, prayer and charity.",
+        "he": "בתפילות אומרים וידוי וסליחות; זה יום של תשובה, תפילה וצדקה.",
+        "source": "Shulchan Aruch, Orach Chaim 607, 619"
+      },
+      {
+        "en": "Wear white or simple clothes (many men wear a kittel) as a sign of purity and hope.",
+        "he": "לובשים בגדים לבנים או פשוטים (גברים רבים לובשים קיטל) כסימן לטהרה ולתקווה.",
+        "source": "Rema, Orach Chaim 610:4"
+      },
+      {
+        "en": "Yizkor, the memorial prayer for relatives, is said in Ashkenazi synagogues and in many Sephardi ones.",
+        "he": "מזכירים נשמות (יזכור) בבתי כנסת אשכנזיים וגם בבתי כנסת ספרדיים רבים.",
+        "source": "Rema, Orach Chaim 621:6"
+      }
+    ],
+    "avoid": [
+      {
+        "en": "The five afflictions (inuyim): no eating or drinking; no washing for pleasure; no anointing with creams or perfumes; no leather shoes; no marital relations.",
+        "he": "חמשת העינויים: לא אוכלים ולא שותים; לא רוחצים לתענוג; לא סכים משחות או בשמים; לא נועלים נעלי עור; לא נוהגים דרך ארץ בין בני זוג.",
+        "source": "Mishnah Yoma 8:1; Shulchan Aruch, Orach Chaim 611:1"
+      },
+      {
+        "en": "Washing: hands are washed only as far as the knuckles, after the bathroom or in the morning, and only to remove dirt if needed. Ask your rabbi about details.",
+        "he": "רחיצה: שוטפים ידיים רק עד קשרי האצבעות, בבוקר או אחרי שירותים, ורק להסרת לכלוך אם צריך. שאלו רב על הפרטים.",
+        "source": "Shulchan Aruch, Orach Chaim 613:2-3"
+      },
+      {
+        "en": "No work, as on Shabbat, and no cooking or carrying (other than what is allowed on Shabbat).",
+        "he": "אין עושים מלאכה, כמו בשבת, ואין מבשלים או מוציאים מרשות לרשות.",
+        "source": "Leviticus 23:28; Shulchan Aruch, Orach Chaim 611"
+      },
+      {
+        "en": "Who is exempt: children under bar or bat mitzvah age are not required to fast. Pregnant or nursing women, and anyone who is ill or whose health could be at risk, should ask a rabbi well in advance. Saving life overrides the fast, and sometimes a person must eat or drink, possibly in small amounts. Follow a doctor's advice.",
+        "he": "מי פטור: ילדים לפני גיל בר או בת מצווה אינם חייבים לצום. נשים הרות או מניקות ומי שחולה או שבריאותו עלולה להיפגע צריכים לשאול רב זמן רב מראש. פיקוח נפש דוחה את הצום, ולפעמים אדם חייב לאכול או לשתות, אולי בשיעורים קטנים. פעלו לפי הוראת רופא.",
+        "source": "Yoma 82a-83a, 85b; Shulchan Aruch, Orach Chaim 616-618"
+      }
+    ],
+    "customs": [
+      {
+        "en": "Ne'ilah ends with the shofar and \"Next year in Jerusalem\"; after nightfall it is customary to break the fast with a simple meal, and some begin building the sukkah.",
+        "he": "נעילה מסתיימת בתקיעת שופר וב״לשנה הבאה בירושלים״; אחרי צאת הכוכבים נהוג לשבור את הצום בארוחה פשוטה, ויש המתחילים לבנות את הסוכה.",
+        "source": "Rema, Orach Chaim 624:5"
+      },
+      {
+        "en": "Greeting: \"Gmar chatimah tovah\" (may you be sealed for good) before Yom Kippur, and \"Tzom kal\" (an easy fast) during it.",
+        "he": "ברכה: ״גמר חתימה טובה״ לפני יום כיפור, ו״צום קל״ בתוכו."
+      }
+    ],
+    "siddur": [
+      {
+        "en": "Yom Kippur prayers are in the machzor. Since the app is closed on Yom Kippur, use a printed machzor. The Ten Days of Repentance additions in the weekday Amidah lead up to the day.",
+        "he": "תפילות יום כיפור נמצאות במחזור. האפליקציה סגורה ביום כיפור, לכן השתמשו במחזור מודפס. התוספות של עשרת ימי תשובה בעמידה מובילות אל היום."
+      }
+    ]
+  },
+  {
+    "id": "sukkot",
+    "titleEn": "Sukkot (with Shemini Atzeret and Simchat Torah)",
+    "titleHe": "סוכות (עם שמיני עצרת ושמחת תורה)",
+    "blurbEn": "The Festival of Booths (15-21 Tishrei), followed by Shemini Atzeret and Simchat Torah. For a week we live in a sukkah, remembering the huts of the desert, and wave the four species. It is called \"the time of our joy\", and it is the most hands-on festival. Outside Israel it has two days of Yom Tov at the start, and Shemini Atzeret and Simchat Torah are two days; in Israel they are one.",
+    "blurbHe": "חג הסוכות (ט״ו־כ״א בתשרי), ואחריו שמיני עצרת ושמחת תורה. במשך שבוע גרים בסוכה, זוכרים את סוכות המדבר, ומנענעים ארבעה מינים. הוא נקרא ״זמן שמחתנו״ והוא החג הכי מעשי. בחוץ לארץ יש שני ימי יום טוב בתחילתו, ושמיני עצרת ושמחת תורה הם שני ימים; בישראל הם יום אחד.",
+    "prep": [
+      {
+        "en": "A sukkah: a temporary hut with sturdy walls and a roof (schach) of plants that grew from the ground and were cut, such as bamboo or branches, thick enough to give more shade than sun. Many buy a kit. Build it soon after Yom Kippur if you can; ask a rabbi before you build.",
+        "he": "סוכה: מבנה זמני עם קירות יציבים וגג (סכך) מצמחים שגדלו מהאדמה ונקטפו, כמו במבוק או ענפים, בצפיפות שנותנת יותר צל מחמה. רבים קונים ערכה. אם אפשר בונים אותה מיד אחרי יום כיפור; שאלו רב לפני הבנייה.",
+        "source": "Leviticus 23:42-43; Shulchan Aruch, Orach Chaim 626-631; Rema, Orach Chaim 624:5",
+        "leadDays": 14
+      },
+      {
+        "en": "A lulav set (arba minim): one lulav (palm branch), one etrog (citron), three hadassim (myrtle) and two aravot (willow). Order it several weeks ahead, since good sets sell out and prices rise near the holiday. Check that you have all four kinds.",
+        "he": "ערכת לולב (ארבעת המינים): לולב אחד, אתרוג אחד, שלושה הדסים ושתי ערבות. כדאי להזמין כמה שבועות מראש, כי ערכות טובות אוזלות והמחיר עולה סמוך לחג. ודאו שיש לכם את ארבעת המינים.",
+        "source": "Leviticus 23:40; Shulchan Aruch, Orach Chaim 645-651",
+        "leadDays": 28
+      },
+      {
+        "en": "Have the etrog checked by a rabbi or an experienced seller: it must be unblemished and have the right shape. Communities differ in what they prefer (for example, whether the pitam, the small tip, matters, or a choice of a grafted or an ungrafted etrog). Buy from someone your rabbi trusts.",
+        "he": "כדאי לבדוק את האתרוג אצל רב או אצל מוכר מנוסה: הוא צריך להיות ללא פגם ובצורה הנכונה. קהילות נבדלות במה שהן מעדיפות (למשל אם הפיטם, הקצה הקטן, חשוב, או אם אתרוג מורכב או לא מורכב). קנו ממי שהרב שלכם סומך עליו.",
+        "source": "Shulchan Aruch, Orach Chaim 648",
+        "leadDays": 21
+      },
+      {
+        "en": "On the first day you must own the lulav set. If you share one, the owner gives it to the next person as a gift on condition that it is given back.",
+        "he": "ביום הראשון הלולב צריך להיות שלכם. אם משתפים ערכה, בעל הערכה נותן אותה במתנה על מנת להחזיר.",
+        "source": "Sukkah 41b; Shulchan Aruch, Orach Chaim 649"
+      },
+      {
+        "en": "Decorations and guests: decorate the sukkah, and plan meals for guests. Custom is to invite one of the seven \"ushpizin\" (Abraham, Isaac, Jacob, Moses, Aaron, Joseph, David) each day.",
+        "he": "קישוטים ואורחים: מקשטים את הסוכה ומתכננים ארוחות לאורחים. נהוג להזמין כל יום אחד משבעת האושפיזין (אברהם, יצחק, יעקב, משה, אהרון, יוסף ודוד).",
+        "source": "Zohar, Emor 103b",
+        "leadDays": 3
+      }
+    ],
+    "observe": [
+      {
+        "en": "Eat meals in the sukkah (anything more than a small snack of bread or cake requires it) and say the blessing \"leshev basukkah\". Sleeping in the sukkah is also customary; ask your rabbi about details.",
+        "he": "אוכלים בסוכה (כל דבר מעבר לנשנוש קטן של לחם או עוגה מחייב סוכה) ומברכים ״לישב בסוכה״. גם השינה בסוכה נהוגה; שאלו רב על הפרטים.",
+        "source": "Sukkah 27a; Shulchan Aruch, Orach Chaim 639:2"
+      },
+      {
+        "en": "Shake the lulav and etrog every day except Shabbat, after the blessing \"al netilat lulav\". The four species are held together and shaken in the six directions; ask your rabbi or synagogue how to hold them.",
+        "he": "מנענעים את הלולב והאתרוג בכל יום מלבד שבת, אחרי הברכה ״על נטילת לולב״. ארבעת המינים מוחזקים יחד ומנענעים בששה כיוונים; שאלו רב או בית כנסת כיצד להחזיק אותם.",
+        "source": "Shulchan Aruch, Orach Chaim 651, 658"
+      },
+      {
+        "en": "Hallel is said each morning, with the lulav shaken at set points, and the hoshanot procession is done. On Hoshana Rabba (the seventh day) there are seven circuits and the willow branches are beaten.",
+        "he": "אומרים הלל בכל בוקר, עם ניענוע לולב במקומות קבועים, וחג ההושענות מתקיים. בהושענא רבה (היום השביעי) עושים שבע הקפות ומכים בערבות.",
+        "source": "Shulchan Aruch, Orach Chaim 660, 664"
+      },
+      {
+        "en": "Shemini Atzeret: we pray for rain (Tefillat Geshem) and Yizkor is said. Outside Israel we still eat in the sukkah on Shemini Atzeret, without the blessing. Simchat Torah: we finish and restart the Torah reading with dancing and joy.",
+        "he": "שמיני עצרת: מתפללים על גשם (תפילת גשם) ואומרים יזכור. בחוץ לארץ עדיין אוכלים בסוכה בשמיני עצרת, בלי ברכה. שמחת תורה: מסיימים ומתחילים מחדש את קריאת התורה בריקודים ובשמחה.",
+        "source": "Shulchan Aruch, Orach Chaim 668, 669"
+      }
+    ],
+    "avoid": [
+      {
+        "en": "No work on the first days of Sukkot (in the diaspora, the first two days) or on Shemini Atzeret and Simchat Torah, as on other Yom Tov days. Chol HaMoed (the middle days) allows some work; ask a rabbi.",
+        "he": "אין עושים מלאכה בימים הראשונים של סוכות (בחוץ לארץ, בשני הימים הראשונים) ובשמיני עצרת ושמחת תורה, כמו בשאר ימי החג. בחול המועד מותרות מלאכות מסוימות; שאלו רב.",
+        "source": "Leviticus 23:35-36; Shulchan Aruch, Orach Chaim 530-545"
+      },
+      {
+        "en": "No shaking of the lulav on Shabbat.",
+        "he": "אין מנענעים לולב בשבת.",
+        "source": "Shulchan Aruch, Orach Chaim 658:1"
+      },
+      {
+        "en": "If heavy rain makes staying in the sukkah unpleasant, you may go inside and eat there. Ask a rabbi about how to eat when it rains.",
+        "he": "אם גשם חזק מקשה על הישיבה בסוכה, מותר להיכנס לבית ולאכול שם. שאלו רב כיצד לנהוג כשיורד גשם.",
+        "source": "Shulchan Aruch, Orach Chaim 639:5"
+      }
+    ],
+    "customs": [
+      {
+        "en": "The order of the six directions when shaking the lulav differs between communities. Follow your synagogue or family custom.",
+        "he": "סדר ששת הכיוונים בניענוע הלולב שונה בין קהילות. נהגו לפי מנהג בית הכנסת או המשפחה.",
+        "source": "Shulchan Aruch, Orach Chaim 651:10"
+      },
+      {
+        "en": "Sukkah building starts right after Yom Kippur, a nice way to move straight from the solemn days to joy.",
+        "he": "בניית הסוכה מתחילה מיד אחרי יום כיפור, דרך יפה לעבור מימים רציניים לשמחה.",
+        "source": "Rema, Orach Chaim 624:5"
+      }
+    ],
+    "siddur": [
+      {
+        "en": "Sukkot and Simchat Torah services are in the machzor and printed siddurim; the app is closed on Yom Tov. Hallel and the additions on Chol HaMoed appear in the weekday siddur where the calendar calls for them.",
+        "he": "תפילות סוכות ושמחת תורה במחזור ובסידורים מודפסים; האפליקציה סגורה ביום טוב. הלל והתוספות של חול המועד מופיעים בסידור של ימי החול כשהלוח דורש זאת."
+      }
+    ]
+  },
+  {
+    "id": "chanukah",
+    "titleEn": "Chanukah",
+    "titleHe": "חנוכה",
+    "blurbEn": "The Festival of Lights, eight nights from 25 Kislev. It remembers the rededication of the Temple after the Maccabean victory and the miracle of the oil. It is a lighter holiday, with no restrictions on work, and the main mitzvah is lighting the menorah and telling the story.",
+    "blurbHe": "חג האורים, שמונה לילות מכ״ה בכסלו. הוא מזכיר את חנוכת בית המקדש אחרי ניצחון החשמונאים ואת נס פך השמן. זה חג קל יותר, בלי איסור מלאכה, והמצווה המרכזית היא הדלקת החנוכייה וסיפור הנס.",
+    "prep": [
+      {
+        "en": "A chanukiah (menorah) with eight lights in a straight row at the same height, plus a ninth place for the shamash (helper light). Candles or oil both work.",
+        "he": "חנוכייה עם שמונה נרות בשורה ישרה בגובה אחד, ומקום תשיעי לשמש. אפשר להשתמש בנרות או בשמן.",
+        "source": "Shabbat 21b; Shulchan Aruch, Orach Chaim 673",
+        "leadDays": 7
+      },
+      {
+        "en": "Candles: a standard box holds 44, enough for eight nights (36) plus a shamash each night. Have matches or a lighter ready.",
+        "he": "נרות: קופסה רגילה מכילה 44 נרות, מספיק לשמונה לילות (36) ועוד שמש בכל לילה. הכינו גפרורים או מצית.",
+        "source": "Shulchan Aruch, Orach Chaim 671:2",
+        "leadDays": 7
+      },
+      {
+        "en": "For Friday night, light the chanukiah before candle lighting for Shabbat, and use candles or oil that will burn until at least half an hour after nightfall.",
+        "he": "בערב שבת מדליקים את החנוכייה לפני הדלקת נרות שבת, ומשתמשים בנרות או בשמן שיבערו לפחות חצי שעה אחרי צאת הכוכבים.",
+        "source": "Shabbat 21b; Shulchan Aruch, Orach Chaim 679:1",
+        "leadDays": 1
+      },
+      {
+        "en": "Optional: dreidels, gelt, and oily foods such as sufganiyot and latkes.",
+        "he": "אפשרי: סביבונים, דמי חנוכה ומאכלים מטוגנים כמו סופגניות ולביבות.",
+        "leadDays": 3
+      }
+    ],
+    "observe": [
+      {
+        "en": "Light after nightfall each night (the first night has one light, the next two, up to eight), and add the newest light on the left. On the first night, add Shehecheyanu. The lights burn at least half an hour.",
+        "he": "מדליקים אחרי צאת הכוכבים בכל לילה (בלילה הראשון נר אחד, אחר כך שניים, עד שמונה), ומוסיפים את הנר החדש משמאל. בלילה הראשון מוסיפים שהחיינו. הנרות דולקים לפחות חצי שעה.",
+        "source": "Shulchan Aruch, Orach Chaim 672:1, 676:1, 676:5"
+      },
+      {
+        "en": "Place the chanukiah where passers-by can see it, in a window or by the door facing the street, to publicize the miracle.",
+        "he": "מניחים את החנוכייה במקום שבו עוברי אורח יראו אותה, בחלון או ליד הדלת לכיוון הרחוב, כדי לפרסם את הנס.",
+        "source": "Shabbat 21b; Shulchan Aruch, Orach Chaim 671:5"
+      },
+      {
+        "en": "Say Al HaNissim in the Amidah and in Birkat HaMazon, and Hallel every morning. The Torah is read each day.",
+        "he": "אומרים ״על הניסים״ בעמידה ובברכת המזון, והלל בכל בוקר. קוראים בתורה בכל יום.",
+        "source": "Shulchan Aruch, Orach Chaim 682, 683, 684"
+      },
+      {
+        "en": "After lighting, do not use the lights for practical purposes; they are only there to be seen. The shamash gives light for that.",
+        "he": "אחרי ההדלקה לא משתמשים באור הנרות לצרכים; הם נועדו רק כדי שיראו אותם. השמש נותן אור לשימוש.",
+        "source": "Shulchan Aruch, Orach Chaim 673:1"
+      }
+    ],
+    "avoid": [
+      {
+        "en": "Fasting and eulogies are not done on Chanukah.",
+        "he": "אין מתענים ואין מספידים בחנוכה.",
+        "source": "Shulchan Aruch, Orach Chaim 670:3"
+      },
+      {
+        "en": "Women have a custom of not doing housework while the Chanukah lights burn (at least the first half hour).",
+        "he": "נשים נוהגות שלא לעשות מלאכה בזמן שנרות החנוכה דולקים (לפחות בחצי השעה הראשונה).",
+        "source": "Rema, Orach Chaim 670:1"
+      }
+    ],
+    "customs": [
+      {
+        "en": "Ashkenazi custom: each family member lights their own chanukiah. Sephardi custom: the head of the household lights for everyone (other members can join with their own).",
+        "he": "מנהג אשכנז: כל בן משפחה מדליק חנוכייה משלו. מנהג ספרד: ראש המשפחה מדליק בשם כולם (אחרים רשאים להוסיף חנוכייה משלהם).",
+        "source": "Rema, Orach Chaim 671:2"
+      },
+      {
+        "en": "Foods cooked in oil (latkes, sufganiyot) recall the miracle of the oil; there is also a custom to eat dairy, remembering Judith's story.",
+        "he": "מאכלים מטוגנים בשמן (לביבות, סופגניות) מזכירים את נס השמן; יש גם מנהג לאכול מאכלי חלב לזכר סיפור יהודית.",
+        "source": "Rema, Orach Chaim 670:2"
+      },
+      {
+        "en": "Children play with the dreidel; the letters nun, gimel, hey and shin stand for \"a great miracle happened there\" (in Israel, the last letter is pey, \"here\").",
+        "he": "ילדים משחקים בסביבון; האותיות נ׳ ג׳ ה׳ ש׳ הן ראשי התיבות של ״נס גדול היה שם״ (בישראל האות האחרונה פ׳, ״פה״)."
+      }
+    ],
+    "siddur": [
+      {
+        "en": "The weekday siddur adds Al HaNissim and Hallel on Chanukah, and the app shows them when the calendar calls for it.",
+        "he": "הסידור לימות החול מוסיף ״על הניסים״ והלל בחנוכה, והאפליקציה מציגה אותם כשהלוח דורש זאת."
+      }
+    ]
+  },
+  {
+    "id": "asara-btevet",
+    "titleEn": "Tenth of Tevet",
+    "titleHe": "עשרה בטבת",
+    "blurbEn": "A minor fast, from dawn to nightfall, on 10 Tevet. It marks the start of Babylon's siege of Jerusalem, which led to the destruction of the First Temple. It is a day of reflection and prayer; it is the one fast that can fall on a Friday.",
+    "blurbHe": "צום קל, מעלות השחר עד צאת הכוכבים, בעשרה בטבת. הוא מציין את תחילת המצור של בבל על ירושלים, שהוביל לחורבן בית ראשון. זה יום של התבוננות ותפילה, והוא הצום היחיד שיכול לחול ביום שישי.",
+    "prep": [
+      {
+        "en": "Eat and drink well the evening before, and check when the fast starts (alot HaShachar) and ends (tzeit) on the zmanim screen.",
+        "he": "אכלו ושתו היטב בערב שלפני, ובדקו את זמני תחילת הצום (עלות השחר) וסופו (צאת הכוכבים) במסך הזמנים.",
+        "source": "Shulchan Aruch, Orach Chaim 564:1"
+      }
+    ],
+    "observe": [
+      {
+        "en": "Fast from eating and drinking from dawn until nightfall.",
+        "he": "צמים מאכילה ושתייה מעלות השחר עד צאת הכוכבים.",
+        "source": "Shulchan Aruch, Orach Chaim 550, 580:2"
+      },
+      {
+        "en": "Say Selichot and Avinu Malkeinu, and add Aneinu to the Amidah; the Torah reading is about mercy and repentance.",
+        "he": "אומרים סליחות ואבינו מלכנו ומוסיפים ״עננו״ בעמידה; קריאת התורה עוסקת ברחמים ובתשובה.",
+        "source": "Shulchan Aruch, Orach Chaim 565-566"
+      },
+      {
+        "en": "In Israel, this day is also observed as a day to say Kaddish for the victims of the Holocaust whose date of death is unknown.",
+        "he": "בישראל היום משמש גם יום לאמירת קדיש על קורבנות השואה שתאריך פטירתם לא נודע.",
+        "source": "Chief Rabbinate of Israel (Yom HaKaddish HaKlali)"
+      }
+    ],
+    "avoid": [
+      {
+        "en": "Only eating and drinking are forbidden. Bathing, leather shoes and work are all permitted.",
+        "he": "אסורות רק אכילה ושתייה. מותר להתרחץ, ללבוש נעלי עור ולעבוד.",
+        "source": "Shulchan Aruch, Orach Chaim 550:1"
+      },
+      {
+        "en": "Children, pregnant or nursing women, and anyone who is ill or whose health could suffer are generally not required to fast. Ask a rabbi, and never fast against a doctor's advice.",
+        "he": "ילדים, נשים הרות או מניקות וחולים, או מי שהצום עלול לפגוע בבריאותו, אינם חייבים בדרך כלל לצום. שאלו רב, ואל תצומו בניגוד להוראת רופא.",
+        "source": "Rema, Orach Chaim 550:1"
+      }
+    ],
+    "customs": [
+      {
+        "en": "This is the only fast that can fall on a Friday. If it does, ask your rabbi how to time the end of the fast and the Shabbat preparations.",
+        "he": "זה הצום היחיד שיכול לחול ביום שישי. אם זה קורה, שאלו רב איך לתזמן את סוף הצום ואת ההכנות לשבת."
+      }
+    ],
+    "siddur": [
+      {
+        "en": "The weekday siddur adds Aneinu on this fast; Selichot and the special Torah reading are in your synagogue's fast-day prayer book.",
+        "he": "הסידור לימות החול מוסיף ״עננו״ בצום זה; סליחות וקריאת התורה המיוחדת נמצאות בסידור הצום של בית הכנסת."
+      }
+    ]
+  },
+  {
+    "id": "tu-bishvat",
+    "titleEn": "Tu BiShvat (New Year of the Trees)",
+    "titleHe": "ט״ו בשבט (ראש השנה לאילנות)",
+    "blurbEn": "The 15th of Shevat is the new year for trees: the date from which fruit is counted for certain tithing laws. It has become a joyful day of celebrating the fruit of the land of Israel, and of planting trees.",
+    "blurbHe": "ט״ו בשבט הוא ראש השנה לאילנות: התאריך שממנו מונים את פירות האילן לעניין מעשרות. עם הזמן הפך ליום שמח של חגיגת פירות ארץ ישראל ושל נטיעת עצים.",
+    "prep": [
+      {
+        "en": "Fruit for the day, especially from the seven species of the land of Israel: wheat, barley, grapes, figs, pomegranates, olives and dates. Add a fruit you have not eaten in a while, or a new fruit.",
+        "he": "פירות ליום, ובמיוחד משבעת המינים של ארץ ישראל: חיטה, שעורה, גפן, תאנה, רימון, זית ותמר. אפשר להוסיף פרי שלא אכלתם זמן רב, או פרי חדש.",
+        "source": "Deuteronomy 8:8",
+        "leadDays": 2
+      }
+    ],
+    "observe": [
+      {
+        "en": "Eat fruit and say the right blessing before each one: \"borei pri ha'etz\" for tree fruit. For a fruit you have not had this year, add Shehecheyanu.",
+        "he": "אוכלים פירות ומברכים לפני כל אחד: ״בורא פרי העץ״ לפרי אילן. על פרי שלא טעמתם השנה מוסיפים שהחיינו.",
+        "source": "Shulchan Aruch, Orach Chaim 202, 225"
+      },
+      {
+        "en": "Plant a tree or support tree planting (modern custom in Israel and beyond).",
+        "he": "נוטעים עץ או תורמים לנטיעות (מנהג מודרני בישראל ומחוצה לה)."
+      },
+      {
+        "en": "Tachanun is not said today.",
+        "he": "לא אומרים תחנון.",
+        "source": "Rema, Orach Chaim 131:6"
+      }
+    ],
+    "avoid": [
+      {
+        "en": "There are no special restrictions: work is allowed. Tachanun is not said, and fasting is not customary.",
+        "he": "אין הגבלות מיוחדות: מותר לעבוד. לא אומרים תחנון ואין נוהגים להתענות.",
+        "source": "Rema, Orach Chaim 131:6"
+      }
+    ],
+    "customs": [
+      {
+        "en": "A Tu BiShvat seder: some hold a table with four cups of wine and many kinds of fruit, in a custom that grew among the kabbalists of Safed.",
+        "he": "סדר ט״ו בשבט: יש המקיימים שולחן עם ארבע כוסות יין וסוגי פירות רבים, במנהג שצמח אצל מקובלי צפת.",
+        "source": "Pri Etz Hadar"
+      }
+    ],
+    "siddur": [
+      {
+        "en": "No special prayers; the weekday siddur applies, and Tachanun is left out (the app hides it today).",
+        "he": "אין תפילות מיוחדות; הסידור לימות החול חל, ותחנון מושמט (האפליקציה מסתירה אותו היום)."
+      }
+    ]
+  },
+  {
+    "id": "taanit-esther",
+    "titleEn": "Fast of Esther",
+    "titleHe": "תענית אסתר",
+    "blurbEn": "A minor fast on 13 Adar (moved to the Thursday before if it falls on Shabbat), the day before Purim. It remembers the fasting of the Jews before they fought their enemies in the Purim story, and Esther's fast before meeting the king. It is a day of prayer before the joy of Purim.",
+    "blurbHe": "צום קל בי״ג באדר (מוקדם ליום חמישי שלפניו אם חל בשבת), היום שלפני פורים. הוא מזכיר את הצום של היהודים לפני שיצאו להילחם באויביהם בסיפור פורים, ואת צומה של אסתר לפני הפגישה עם המלך. זה יום של תפילה לפני שמחת פורים.",
+    "prep": [
+      {
+        "en": "Fast from dawn until nightfall, so eat and drink well the evening before and check the zmanim for the start and end.",
+        "he": "צמים מעלות השחר עד צאת הכוכבים, לכן אכלו ושתו היטב בערב שלפני ובדקו את הזמנים של תחילת הצום וסופו.",
+        "source": "Shulchan Aruch, Orach Chaim 686:2"
+      },
+      {
+        "en": "Half-shekel custom (Ashkenazi): give three half-coins (or the equivalent) to charity, remembering the half-shekel given for the Temple.",
+        "he": "מחצית השקל (מנהג אשכנז): נותנים שלושה מטבעות של מחצית (או ערכם) לצדקה, לזכר מחצית השקל שניתנה למקדש.",
+        "source": "Rema, Orach Chaim 694:1",
+        "tradition": "ashkenazi",
+        "leadDays": 1
+      }
+    ],
+    "observe": [
+      {
+        "en": "Fast from eating and drinking from dawn until nightfall, and add Aneinu to the Amidah.",
+        "he": "צמים מאכילה ושתייה מעלות השחר עד צאת הכוכבים, ומוסיפים ״עננו״ בעמידה.",
+        "source": "Shulchan Aruch, Orach Chaim 686, 565"
+      },
+      {
+        "en": "Say Selichot and read the fast-day Torah reading; after nightfall we hear the Megillah for Purim.",
+        "he": "אומרים סליחות וקוראים בתורה את קריאת הצום; אחרי צאת הכוכבים שומעים את המגילה של פורים.",
+        "source": "Shulchan Aruch, Orach Chaim 566, 686-687"
+      }
+    ],
+    "avoid": [
+      {
+        "en": "Only eating and drinking are forbidden. Bathing, leather shoes and work are all permitted.",
+        "he": "אסורות רק אכילה ושתייה. מותר להתרחץ, ללבוש נעלי עור ולעבוד.",
+        "source": "Shulchan Aruch, Orach Chaim 550:1"
+      },
+      {
+        "en": "Children, pregnant or nursing women, and anyone who is ill or whose health could suffer are generally not required to fast, especially on this lighter fast. Ask a rabbi, and never fast against a doctor's advice.",
+        "he": "ילדים, נשים הרות או מניקות וחולים, או מי שהצום עלול לפגוע בבריאותו, אינם חייבים בדרך כלל לצום, במיוחד בצום קל זה. שאלו רב, ואל תצומו בניגוד להוראת רופא.",
+        "source": "Rema, Orach Chaim 550:1"
+      }
+    ],
+    "customs": [
+      {
+        "en": "The fast ends at nightfall, when Purim begins with the reading of the Megillah. Ask your synagogue about the timing, and about when to eat.",
+        "he": "הצום מסתיים בצאת הכוכבים, כשפורים מתחיל בקריאת המגילה. שאלו בבית הכנסת על התזמון ועל מועד האכילה.",
+        "source": "Shulchan Aruch, Orach Chaim 687:1"
+      }
+    ],
+    "siddur": [
+      {
+        "en": "The weekday siddur adds Aneinu on this fast and the Megillah reading after nightfall is in the Purim section of your siddur.",
+        "he": "הסידור לימות החול מוסיף ״עננו״ בצום זה, וקריאת המגילה אחרי צאת הכוכבים נמצאת בסידור המיוחד לפורים."
+      }
+    ]
+  },
+  {
+    "id": "purim",
+    "titleEn": "Purim",
+    "titleHe": "פורים",
+    "blurbEn": "The joyful holiday on 14 Adar (15 Adar in Jerusalem and other walled cities, called Shushan Purim) that celebrates how the Jews of Persia were saved from Haman's plot, in the story of Esther. It is the most playful day of the year, with four mitzvot: hearing the Megillah, sending gifts of food, giving gifts to the poor, and a festive meal.",
+    "blurbHe": "החג השמח בי״ד באדר (בט״ו באדר בירושלים ובערים מוקפות חומה אחרות, שושן פורים) שחוגג איך יהודי פרס ניצלו ממזימתו של המן, בסיפור מגילת אסתר. זה היום הכי שובב בשנה, עם ארבע מצוות: שמיעת המגילה, משלוח מנות, מתנות לאביונים וסעודה חגיגית.",
+    "prep": [
+      {
+        "en": "A kosher Megillah scroll, or at least a printed Megillah to follow along with. Bring a grogger (noisemaker) if you like: it is customary to make noise at Haman's name.",
+        "he": "מגילה כשרה, או לפחות מגילה מודפסת שאפשר לעקוב בה. אפשר להביא רעשן: נהוג להרעיש בשמו של המן.",
+        "source": "Rema, Orach Chaim 690:17",
+        "leadDays": 3
+      },
+      {
+        "en": "Mishloach manot: at least two different ready-to-eat foods or drinks, for at least one person. Prepare them ahead so you can deliver them on Purim day.",
+        "he": "משלוח מנות: לפחות שתי מנות שונות של אוכל או שתייה מוכנים לאכילה, לפחות לאדם אחד. הכינו מראש כדי למסור ביום פורים.",
+        "source": "Esther 9:19-22; Shulchan Aruch, Orach Chaim 695:4",
+        "leadDays": 5
+      },
+      {
+        "en": "Matanot la'evyonim: money or food for at least two people in need, given on Purim day. Have the money ready, or give through a trusted charity that distributes on Purim.",
+        "he": "מתנות לאביונים: כסף או אוכל לפחות לשני נזקקים, ביום פורים. הכינו את הכסף מראש, או תנו דרך גוף צדקה אמין שמחלק ביום פורים.",
+        "source": "Esther 9:22; Shulchan Aruch, Orach Chaim 694:1-2",
+        "leadDays": 5
+      },
+      {
+        "en": "Costumes and the festive meal (seudat Purim): plan a costume if you wish, and the menu.",
+        "he": "תחפושות וסעודת פורים: תכננו תחפושת אם רוצים, ואת התפריט.",
+        "source": "Rema, Orach Chaim 696:8",
+        "leadDays": 7
+      }
+    ],
+    "observe": [
+      {
+        "en": "Hear the whole Megillah twice, once at night and once in the morning. Try to hear every word; when Haman is named we make noise.",
+        "he": "שומעים את כל המגילה פעמיים, פעם בלילה ופעם בבוקר. השתדלו לשמוע כל מילה; כשהמן נזכר מרעישים.",
+        "source": "Megillah 4a; Shulchan Aruch, Orach Chaim 687:1, 690"
+      },
+      {
+        "en": "Give mishloach manot to a friend or two, and matanot la'evyonim to at least two poor people.",
+        "he": "שולחים משלוח מנות לחבר או שניים, ונותנים מתנות לאביונים לפחות לשני נזקקים.",
+        "source": "Shulchan Aruch, Orach Chaim 694-695"
+      },
+      {
+        "en": "Have a festive meal on Purim day, in the afternoon, with singing and Torah. Say Al HaNissim in the Amidah and in Birkat HaMazon.",
+        "he": "עורכים סעודה חגיגית ביום פורים, אחר הצהריים, עם שירה ותורה. אומרים ״על הניסים״ בעמידה ובברכת המזון.",
+        "source": "Shulchan Aruch, Orach Chaim 695:1"
+      },
+      {
+        "en": "The morning Torah reading is about Amalek (\"Vayavo Amalek\").",
+        "he": "קריאת התורה בבוקר עוסקת בעמלק (״ויבוא עמלק״).",
+        "source": "Shulchan Aruch, Orach Chaim 693:4"
+      }
+    ],
+    "avoid": [
+      {
+        "en": "No fasting and no eulogies on Purim; if you are fasting for health reasons, ask a rabbi.",
+        "he": "אין מתענים ואין מספידים בפורים; אם אתם צמים מסיבות בריאותיות, שאלו רב.",
+        "source": "Shulchan Aruch, Orach Chaim 696:3"
+      },
+      {
+        "en": "Work is allowed, but it is customary to avoid it. The custom is to rest and celebrate.",
+        "he": "מותר לעבוד, אבל נהוג להימנע. המנהג הוא לנוח ולשמוח.",
+        "source": "Shulchan Aruch, Orach Chaim 696:1"
+      },
+      {
+        "en": "Do not let the fun get out of hand. The Talmud says to drink more than usual, but authorities stress joy, not drunkenness or danger; never drink if it harms you or if you must drive. Ask a rabbi.",
+        "he": "אל תתנו לשמחה לצאת מכלל שליטה. התלמוד אומר לשתות יותר מהרגיל, אך הפוסקים מדגישים שמחה ולא שכרות או סכנה; אל תשתו אם זה מזיק לכם או אם אתם צריכים לנהוג. שאלו רב.",
+        "source": "Megillah 7b; Shulchan Aruch, Orach Chaim 695:2"
+      }
+    ],
+    "customs": [
+      {
+        "en": "Wearing costumes is a longstanding custom, and is not forbidden. Ask a rabbi about details (for example, avoiding clothing that belongs to the other gender).",
+        "he": "לבישת תחפושות היא מנהג ותיק ואינה אסורה. שאלו רב על הפרטים (למשל, ההימנעות מלבוש של המין האחר).",
+        "source": "Rema, Orach Chaim 696:8"
+      },
+      {
+        "en": "In Jerusalem and other cities that were walled in the time of Joshua, Purim is celebrated on 15 Adar (Shushan Purim); everywhere else on 14 Adar.",
+        "he": "בירושלים ובערים שהיו מוקפות חומה בימי יהושע חוגגים פורים בט״ו באדר (שושן פורים); בכל מקום אחר בי״ד באדר.",
+        "source": "Mishnah Megillah 1:1; Shulchan Aruch, Orach Chaim 688:1"
+      },
+      {
+        "en": "Hamantaschen (triangular filled pastries) are a popular Ashkenazi treat; Sephardi communities have their own pastries.",
+        "he": "אוזני המן (מאפים משולשים ממולאים) הם מאפה אשכנזי אהוב; בקהילות ספרדיות יש מאפים אחרים."
+      }
+    ],
+    "siddur": [
+      {
+        "en": "The weekday siddur adds Al HaNissim on Purim, and the Megillah reading itself is from a Megillah scroll or printed Megillah.",
+        "he": "הסידור לימות החול מוסיף ״על הניסים״ בפורים; קריאת המגילה עצמה נעשית ממגילה כשרה או ממגילה מודפסת."
+      }
+    ]
+  },
+  {
+    "id": "pesach",
+    "titleEn": "Pesach (Passover)",
+    "titleHe": "פסח",
+    "blurbEn": "The festival of freedom, 15-21 Nisan (22 Nisan outside Israel), remembering the exodus from Egypt. We eat matzah, tell the story at the Seder, and remove all chametz (leavened grain) from our homes. It takes the most preparation of any holiday, so start early and take it one step at a time.",
+    "blurbHe": "חג החירות, ט״ו־כ״א בניסן (כ״ב בניסן בחוץ לארץ), לזכר יציאת מצרים. אוכלים מצה, מספרים את הסיפור בליל הסדר ומסלקים את כל החמץ מהבית. זה החג שדורש הכי הרבה הכנות, לכן כדאי להתחיל מוקדם ולעשות צעד אחד בכל פעם.",
+    "prep": [
+      {
+        "en": "Clean your home of chametz: any food or crumbs of wheat, barley, spelt, oats or rye that have risen, which includes bread, pasta, cereal, cake, and many other foods. Start a few weeks ahead room by room, and focus on where chametz might be (kitchen, bags, cars, pockets).",
+        "he": "מנקים את הבית מחמץ: כל אוכל או פירורים של חיטה, שעורה, כוסמין, שיבולת שועל או שיפון שהתפחו, ובכללם לחם, פסטה, דגני בוקר, עוגות ועוד מאכלים רבים. מתחילים כמה שבועות מראש, חדר אחרי חדר, ומתמקדים במקומות שבהם עלול להיות חמץ (מטבח, תיקים, מכוניות, כיסים).",
+        "source": "Exodus 12:15-19; Mishnah Pesachim 2:5; Shulchan Aruch, Orach Chaim 431-433",
+        "leadDays": 30
+      },
+      {
+        "en": "Kashering the kitchen: ask a rabbi how to prepare or cover surfaces, ovens and utensils, or set aside a separate set of Pesach dishes.",
+        "he": "הכשרת המטבח: שאלו רב איך להכשיר או לכסות משטחים, תנורים וכלים, או להפריש כלים נפרדים לפסח.",
+        "source": "Shulchan Aruch, Orach Chaim 451-452",
+        "leadDays": 21
+      },
+      {
+        "en": "Sell chametz that you keep (mechirat chametz) through a rabbi, before the holiday, and put it in a closed cupboard or room.",
+        "he": "מוכרים את החמץ שמשאירים (מכירת חמץ) דרך רב, לפני החג, ושמים אותו בארון או בחדר סגורים.",
+        "source": "Shulchan Aruch, Orach Chaim 448",
+        "leadDays": 7
+      },
+      {
+        "en": "Search for chametz (bedikat chametz) by candlelight on the night that begins 14 Nisan, and burn it the next morning (biur chametz). If Erev Pesach is on Shabbat the schedule changes; ask a rabbi. Check for the local last time to eat chametz and to burn it.",
+        "he": "בדיקת חמץ לאור נר בליל י״ד בניסן ושריפת החמץ למחרת בבוקר (ביעור חמץ). כשערב פסח חל בשבת הלוח משתנה; שאלו רב. בדקו את הזמנים המקומיים של סוף זמן אכילת חמץ וסוף זמן שריפתו.",
+        "source": "Shulchan Aruch, Orach Chaim 431-445",
+        "leadDays": 1
+      },
+      {
+        "en": "Buy food that is kosher for Pesach: matzah, wine or grape juice for the four cups, and check labels on packaged food, since much food is not kosher for Pesach without a specific certification. Handmade shmurah matzah is customary for the Seder.",
+        "he": "קונים מזון כשר לפסח: מצות, יין או מיץ ענבים לארבע כוסות, ובודקים תוויות על מזון ארוז, כי הרבה מזון אינו כשר לפסח בלי הכשר ייעודי. מצה שמורה עשויה ביד מקובלת לליל הסדר.",
+        "source": "Shulchan Aruch, Orach Chaim 453:4, 460",
+        "leadDays": 14
+      },
+      {
+        "en": "Seder plate items: a roasted bone (zeroa), a roasted egg, maror (bitter herb, e.g. horseradish or romaine), charoset, karpas (a green vegetable or potato), and chazeret (more bitter herb). Also a Haggadah for everyone at the table, three matzot, and cups for the four cups of wine.",
+        "he": "מה שמניחים על קערת הסדר: זרוע (עצם צלויה), ביצה צלויה, מרור (למשל חזרת או חסה), חרוסת, כרפס (ירק או תפוח אדמה) וחזרת. וגם הגדה לכל אחד, שלוש מצות וכוסות לארבע הכוסות.",
+        "source": "Mishnah Pesachim 10:3; Shulchan Aruch, Orach Chaim 473",
+        "leadDays": 7
+      }
+    ],
+    "observe": [
+      {
+        "en": "The Seder night: tell the story of the exodus with the Haggadah, drink four cups of wine or grape juice, eat matzah and maror, and lean to the left while drinking and eating matzah. Outside Israel there are two Seder nights.",
+        "he": "ליל הסדר: מספרים את סיפור יציאת מצרים בהגדה, שותים ארבע כוסות יין או מיץ ענבים, אוכלים מצה ומרור, ומסובים על צד שמאל בשתייה ובאכילת מצה. בחוץ לארץ יש שני לילות סדר.",
+        "source": "Exodus 13:8; Mishnah Pesachim 10; Shulchan Aruch, Orach Chaim 472-473"
+      },
+      {
+        "en": "Eat matzah (and no chametz) throughout the holiday. On the first night of Pesach eating matzah is a mitzvah; the rest of the week it is a choice, but chametz is forbidden.",
+        "he": "אוכלים מצה (ללא חמץ) לאורך החג. בלילה הראשון אכילת מצה היא מצווה; ביתר החג אין חובה, אך חמץ אסור.",
+        "source": "Shulchan Aruch, Orach Chaim 475:7"
+      },
+      {
+        "en": "Say Hallel on the first days, and from the second night start counting the Omer, until Shavuot.",
+        "he": "אומרים הלל בימים הראשונים, ובליל שני מתחילים לספור את העומר עד שבועות.",
+        "source": "Leviticus 23:15-16; Shulchan Aruch, Orach Chaim 489"
+      },
+      {
+        "en": "Kitniyot (legumes, rice, corn and similar foods): Ashkenazi custom is to avoid them during Pesach; Sephardi custom generally permits them. See the Kashrut guide for details.",
+        "he": "קטניות (קטניות, אורז, תירס ודומיהם): מנהג אשכנז הוא להימנע מהם בפסח; מנהג ספרד מתיר אותן בדרך כלל. פרטים נוספים במדריך הכשרות.",
+        "source": "Rema, Orach Chaim 453:1"
+      }
+    ],
+    "avoid": [
+      {
+        "en": "Chametz: no eating chametz, and no owning it or benefiting from it, for the whole holiday (seven days in Israel, eight outside). Chametz also includes mixtures with grain such as beer, whisky, pasta and most baked goods.",
+        "he": "חמץ: אסור לאכול חמץ, וגם אסור להחזיק בו או ליהנות ממנו, לאורך כל החג (שבעה ימים בישראל, שמונה בחוץ לארץ). חמץ כולל גם תערובות עם דגנים כמו בירה, ויסקי, פסטה ורוב המאפים.",
+        "source": "Exodus 12:15, 13:7; Shulchan Aruch, Orach Chaim 442-447"
+      },
+      {
+        "en": "Ashkenazi custom: kitniyot such as rice, beans, lentils, corn and peanuts are avoided (some communities also avoid other foods).",
+        "he": "מנהג אשכנז: נמנעים מקטניות כמו אורז, שעועית, עדשים, תירס ובוטנים (בחלק מהקהילות נמנעים גם ממאכלים נוספים).",
+        "source": "Rema, Orach Chaim 453:1",
+        "tradition": "ashkenazi"
+      },
+      {
+        "en": "Sephardi custom: kitniyot are generally permitted, but must be checked carefully for chametz mixed in. Some Sephardi families follow other customs; keep your family's way.",
+        "he": "מנהג ספרד: קטניות מותרות בדרך כלל, אך צריך לבדוק היטב שאין בהן חמץ. יש משפחות ספרדיות עם מנהגים אחרים; שמרו על מנהג משפחתכם.",
+        "source": "Shulchan Aruch, Orach Chaim 453",
+        "tradition": "sephardi"
+      },
+      {
+        "en": "No work on the first and last days (in the diaspora, the first two and the last two), as on other Yom Tov days. Chol HaMoed allows some work.",
+        "he": "אין עושים מלאכה בימים הראשונים והאחרונים (בחוץ לארץ, בשני הראשונים ובשני האחרונים), כמו בשאר ימי החג. בחול המועד מותרות מלאכות מסוימות.",
+        "source": "Leviticus 23:7-8; Shulchan Aruch, Orach Chaim 495, 530-545"
+      }
+    ],
+    "customs": [
+      {
+        "en": "The night before, the search is done with a candle, a feather and a wooden spoon, and it is customary to hide about ten pieces of bread for the search to find.",
+        "he": "בליל הבדיקה משתמשים בנר, בנוצה ובכף עץ, ונהוג להניח כעשרה פתיתי לחם כדי שהבדיקה תמצא אותם.",
+        "source": "Rema, Orach Chaim 432:2; Magen Avraham on Orach Chaim 432"
+      },
+      {
+        "en": "Ask a rabbi about details of the Seder, the sale of chametz and how to run your kitchen. There are many customs.",
+        "he": "שאלו רב על פרטי ליל הסדר, מכירת החמץ וניהול המטבח. יש הרבה מנהגים."
+      }
+    ],
+    "siddur": [
+      {
+        "en": "Pesach services are in the machzor. On Chol HaMoed the weekday siddur applies with additions; the app adds them when the calendar calls for them (Hallel, Ya'aleh V'Yavo, and the switch to Morid HaTal).",
+        "he": "תפילות פסח נמצאות במחזור. בחול המועד חל הסידור לימות החול עם תוספות, והאפליקציה מוסיפה אותן כשהלוח דורש (הלל, יעלה ויבוא, והמעבר ל״מוריד הטל״)."
+      }
+    ]
+  },
+  {
+    "id": "lag-baomer",
+    "titleEn": "Lag BaOmer",
+    "titleHe": "ל״ג בעומר",
+    "blurbEn": "The 33rd day of the Omer count, 18 Iyar. It is a day of joy in the middle of the Omer period, remembering the end of the plague among the students of Rabbi Akiva and the anniversary of the death of Rabbi Shimon bar Yochai. It is celebrated with bonfires, outings and music.",
+    "blurbHe": "היום השלושים ושלושה לספירת העומר, י״ח באייר. זה יום שמחה באמצע ימי העומר, לזכר סוף המגפה בתלמידי רבי עקיבא וליום פטירת רבי שמעון בר יוחאי. חוגגים בדליקות מדורות, בטיולים ובמוזיקה.",
+    "prep": [
+      {
+        "en": "Nothing needs to be bought in advance. If you plan a bonfire or outing, prepare that ahead of time, and follow local fire safety rules.",
+        "he": "אין צורך לקנות דבר מראש. אם מתכננים מדורה או טיול, מכינים זאת מראש ופועלים לפי כללי הבטיחות המקומיים."
+      }
+    ],
+    "observe": [
+      {
+        "en": "Count the Omer as usual in the evening.",
+        "he": "סופרים עומר כרגיל בערב.",
+        "source": "Shulchan Aruch, Orach Chaim 489"
+      },
+      {
+        "en": "Tachanun is not said today.",
+        "he": "לא אומרים תחנון.",
+        "source": "Rema, Orach Chaim 493:2"
+      },
+      {
+        "en": "A day of celebration: outings, singing, bonfires, and children play with bows and arrows. Many visit the tomb of Rabbi Shimon bar Yochai at Meron in Israel.",
+        "he": "יום של שמחה: טיולים, שירה, מדורות, וילדים משחקים בחץ וקשת. רבים עולים לקבר רבי שמעון בר יוחאי במירון."
+      }
+    ],
+    "avoid": [
+      {
+        "en": "The customs of mourning during the Omer, such as not having weddings, haircuts and music, are relaxed on this day in many communities. Communities differ in when these customs begin and end; ask a rabbi how yours does.",
+        "he": "מנהגי האבלות בימי העומר, כמו הימנעות מחתונות, תספורות ומוזיקה, מתרפים ביום זה בקהילות רבות. קהילות נבדלות במתי מתחילים ומסתיימים המנהגים; שאלו רב מה נוהגים אצלכם.",
+        "source": "Rema, Orach Chaim 493:2"
+      }
+    ],
+    "customs": [
+      {
+        "en": "Upsherin: many families give a boy his first haircut at age three on this day, in Meron or at home.",
+        "he": "חלאקה: משפחות רבות מסתפרות בגיל שלוש את בנן בפעם הראשונה ביום זה, במירון או בבית."
+      }
+    ],
+    "siddur": [
+      {
+        "en": "No special service; the weekday siddur applies, and Tachanun is left out (the app hides it today).",
+        "he": "אין תפילה מיוחדת; חל הסידור לימות החול, ותחנון מושמט (האפליקציה מסתירה אותו היום)."
+      }
+    ]
+  },
+  {
+    "id": "shavuot",
+    "titleEn": "Shavuot",
+    "titleHe": "שבועות",
+    "blurbEn": "The Festival of Weeks, 6 Sivan (and 7 Sivan outside Israel), fifty days after Pesach. It celebrates the giving of the Torah at Mount Sinai and the wheat harvest. It is a two-day Yom Tov outside Israel and one day in Israel.",
+    "blurbHe": "חג השבועות, ו׳ בסיוון (וגם ז׳ בסיוון בחוץ לארץ), חמישים יום אחרי פסח. הוא חוגג את מתן תורה בהר סיני ואת קציר החיטה. בחוץ לארץ הוא שני ימי יום טוב, ובישראל יום אחד.",
+    "prep": [
+      {
+        "en": "Yom Tov candles, wine or grape juice for Kiddush, and challah, as for other festivals.",
+        "he": "נרות יום טוב, יין או מיץ ענבים לקידוש וחלה, כמו בשאר החגים.",
+        "source": "Shulchan Aruch, Orach Chaim 529",
+        "leadDays": 3
+      },
+      {
+        "en": "Dairy foods for the meals: cheesecake, blintzes, pasta with cheese. Plan the menu ahead: on Yom Tov you cannot shop, and cooking is limited to food for that day.",
+        "he": "מאכלי חלב לסעודות: עוגת גבינה, בלינצ׳ס, פסטה עם גבינה. תכננו את התפריט מראש: ביום טוב אי אפשר לקנות, והבישול מוגבל לאוכל לאותו יום.",
+        "source": "Rema, Orach Chaim 494:3",
+        "leadDays": 3
+      },
+      {
+        "en": "Something to study through the night, if you wish to join the custom of staying up learning (tikkun leil Shavuot). Pick a text or a shiur in advance; even a short study counts.",
+        "he": "משהו ללמוד בלילה, אם רוצים להצטרף למנהג להישאר ערים וללמוד (תיקון ליל שבועות). בחרו טקסט או שיעור מראש; גם לימוד קצר נחשב.",
+        "source": "Magen Avraham on Orach Chaim 494:1",
+        "leadDays": 7
+      },
+      {
+        "en": "Flowers and greenery to decorate the home and synagogue, a custom remembering Mount Sinai blooming.",
+        "he": "פרחים וצמחייה לקישוט הבית ובית הכנסת, מנהג לזכר הר סיני שפרח.",
+        "source": "Rema, Orach Chaim 494:3",
+        "leadDays": 2
+      }
+    ],
+    "observe": [
+      {
+        "en": "Hear the Ten Commandments read from the Torah, and read the Book of Ruth (the story of Ruth accepting the Torah and the harvest).",
+        "he": "שומעים את עשרת הדיברות בקריאת התורה וקוראים את מגילת רות (סיפור קבלת התורה של רות והקציר).",
+        "source": "Shulchan Aruch, Orach Chaim 494:1, 490:9"
+      },
+      {
+        "en": "Study Torah during the night if you can (tikkun leil Shavuot). Many stay up until dawn, then pray Shacharit at sunrise. If you do not manage all night, studying for part of the night is still meaningful.",
+        "he": "לומדים תורה בלילה אם אפשר (תיקון ליל שבועות). רבים נשארים ערים עד עלות השחר ומתפללים שחרית בנץ. אם אי אפשר כל הלילה, גם לימוד חלקי בלילה בעל משמעות.",
+        "source": "Magen Avraham on Orach Chaim 494:1"
+      },
+      {
+        "en": "Eat a dairy meal; the custom is to also have a meat meal, using a fresh loaf of bread after finishing the dairy one.",
+        "he": "אוכלים סעודת חלב; המנהג הוא גם לאכול סעודת בשר, אחרי הסעודה החלבית ובכיכר לחם חדשה.",
+        "source": "Rema, Orach Chaim 494:3"
+      },
+      {
+        "en": "Yizkor is said on the last day of Shavuot.",
+        "he": "אומרים יזכור ביום האחרון של שבועות.",
+        "source": "Rema, Orach Chaim 621:6"
+      }
+    ],
+    "avoid": [
+      {
+        "en": "No work on Yom Tov (one day in Israel, two outside), as on other festival days. Cooking food for that day is allowed from an existing flame; ask a rabbi.",
+        "he": "אין עושים מלאכה ביום טוב (יום אחד בישראל, שניים בחוץ לארץ), כמו בשאר ימי החג. בישול לאותו יום מותר מאש קיימת; שאלו רב.",
+        "source": "Leviticus 23:21; Shulchan Aruch, Orach Chaim 495-496"
+      },
+      {
+        "en": "Do not mix meat and dairy at one meal. The dairy custom does not change the rules on meat and dairy: follow your tradition's waiting time between them. See the Kashrut guide.",
+        "he": "אין לערבב בשר וחלב בסעודה אחת. מנהג החלב אינו משנה את הדינים של בשר וחלב: נהגו לפי מנהג המסורת שלכם בהמתנה ביניהם. פרטים במדריך הכשרות.",
+        "source": "Shulchan Aruch, Yoreh De'ah 89"
+      }
+    ],
+    "customs": [
+      {
+        "en": "Reasons given for the dairy custom include that the Torah is compared to milk and honey, and that after receiving the Torah's laws of kosher slaughter the people could not eat meat right away. Ask your rabbi for more.",
+        "he": "הטעמים שנאמרו למנהג החלב כוללים שהתורה נמשלה לחלב ולדבש, ושאחרי קבלת דיני שחיטה כשרה אי אפשר היה לאכול בשר מיד. שאלו רב לפרטים נוספים.",
+        "source": "Mishnah Berurah on Orach Chaim 494; Song of Songs 4:11"
+      },
+      {
+        "en": "Shavuot follows the 49 days of the Omer count, which end the evening before.",
+        "he": "שבועות בא אחרי 49 ימי ספירת העומר, שמסתיימת בערב שלפניו.",
+        "source": "Leviticus 23:15-16"
+      }
+    ],
+    "siddur": [
+      {
+        "en": "Shavuot prayers are in the machzor; use a printed one, as the app is closed on Yom Tov.",
+        "he": "תפילות שבועות במחזור; השתמשו במחזור מודפס, כי האפליקציה סגורה ביום טוב."
+      }
+    ]
+  },
+  {
+    "id": "shiva-asar-btammuz",
+    "titleEn": "Seventeenth of Tammuz",
+    "titleHe": "שבעה עשר בתמוז",
+    "blurbEn": "A minor fast, from dawn to nightfall, on 17 Tammuz (moved to the 18th if it falls on Shabbat). It marks the day Jerusalem's walls were breached, and it begins the three weeks of mourning that lead to Tisha B'Av. It is a serious day but not a heavy one.",
+    "blurbHe": "צום קל, מעלות השחר עד צאת הכוכבים, בי״ז בתמוז (נדחה לי״ח אם חל בשבת). הוא מציין את היום שבו נפרצו חומות ירושלים, ופותח את שלושת השבועות של אבלות עד תשעה באב. יום רציני אך לא כבד.",
+    "prep": [
+      {
+        "en": "Eat and drink well the evening before and check the start and end of the fast on the zmanim screen (alot HaShachar and tzeit).",
+        "he": "אכלו ושתו היטב בערב שלפני ובדקו את תחילת הצום וסופו במסך הזמנים (עלות השחר וצאת הכוכבים)."
+      }
+    ],
+    "observe": [
+      {
+        "en": "Fast from eating and drinking from dawn until nightfall.",
+        "he": "צמים מאכילה ושתייה מעלות השחר עד צאת הכוכבים.",
+        "source": "Shulchan Aruch, Orach Chaim 550, 580:2"
+      },
+      {
+        "en": "Say Selichot and Avinu Malkeinu, add Aneinu to the Amidah, and read the fast-day Torah reading.",
+        "he": "אומרים סליחות ואבינו מלכנו, מוסיפים ״עננו״ בעמידה וקוראים את קריאת התורה של הצום.",
+        "source": "Shulchan Aruch, Orach Chaim 565-566"
+      },
+      {
+        "en": "The Three Weeks begin, ending on Tisha B'Av. Customs of mourning grow through this period (see the Tisha B'Av entry).",
+        "he": "מתחילים שלושת השבועות עד תשעה באב. מנהגי האבלות מתגברים בתקופה זו (ראו את הערך של תשעה באב).",
+        "source": "Shulchan Aruch, Orach Chaim 551"
+      }
+    ],
+    "avoid": [
+      {
+        "en": "Only eating and drinking are forbidden. Bathing, leather shoes and work are all permitted.",
+        "he": "אסורות רק אכילה ושתייה. מותר להתרחץ, ללבוש נעלי עור ולעבוד.",
+        "source": "Shulchan Aruch, Orach Chaim 550:1"
+      },
+      {
+        "en": "Children, pregnant or nursing women, and anyone who is ill or whose health could suffer are generally not required to fast. Ask a rabbi, and never fast against a doctor's advice.",
+        "he": "ילדים, נשים הרות או מניקות וחולים, או מי שהצום עלול לפגוע בבריאותו, אינם חייבים בדרך כלל לצום. שאלו רב, ואל תצומו בניגוד להוראת רופא.",
+        "source": "Rema, Orach Chaim 550:1"
+      },
+      {
+        "en": "From today until Tisha B'Av, weddings and live music are avoided in many communities; customs about haircuts, new clothes and Shehecheyanu differ between Ashkenazi and Sephardi communities. Ask a rabbi how your community does it.",
+        "he": "מהיום ועד תשעה באב נמנעים בקהילות רבות מחתונות ומנגינה חיה; מנהגים לגבי תספורות, בגדים חדשים ושהחיינו שונים בין קהילות אשכנזיות לספרדיות. שאלו רב מה נוהגים אצלכם.",
+        "source": "Rema, Orach Chaim 551:2"
+      }
+    ],
+    "customs": [],
+    "siddur": [
+      {
+        "en": "The weekday siddur adds Aneinu on this fast; Selichot and the fast-day Torah reading are in your synagogue's fast-day prayer book.",
+        "he": "הסידור לימות החול מוסיף ״עננו״ בצום זה; סליחות וקריאת התורה של הצום נמצאות בסידור הצום של בית הכנסת."
+      }
+    ]
+  },
+  {
+    "id": "tisha-bav",
+    "titleEn": "Tisha B'Av",
+    "titleHe": "תשעה באב",
+    "blurbEn": "The ninth of Av, the saddest day in the Jewish year, when both Temples were destroyed and many other tragedies happened. It is a 25-hour fast with mourning customs, in which we read Eicha (Lamentations) and Kinnot (elegies). It also carries hope for rebuilding, and it is followed by the Shabbat of comfort.",
+    "blurbHe": "התשיעי באב, היום העצוב ביותר בשנה היהודית, שבו נחרבו שני בתי המקדש ואירעו צרות רבות נוספות. צום של כ־25 שעות עם מנהגי אבל, שבו קוראים איכה וקינות. הוא נושא גם תקווה לבנייה מחדש, ואחריו בא שבת נחמו.",
+    "prep": [
+      {
+        "en": "Non-leather shoes (canvas or rubber), a low stool or floor cushion for sitting until midday, and the text of Eicha (Lamentations) and Kinnot. Prepare these in advance.",
+        "he": "נעליים ללא עור (בד או גומי), שרפרף נמוך או כרית ישיבה לישיבה על הרצפה עד חצות היום, ונוסח איכה וקינות. הכינו אותם מראש.",
+        "source": "Shulchan Aruch, Orach Chaim 554:1, 559",
+        "leadDays": 7
+      },
+      {
+        "en": "Plan the last meal before the fast (seudah mafseket) after Mincha. It is a simple meal, customarily bread, water and a hard-boiled egg, with no meat or wine.",
+        "he": "תכננו את הסעודה המפסקת אחרי מנחה. זו ארוחה פשוטה, לפי המנהג לחם, מים וביצה קשה, בלי בשר ויין.",
+        "source": "Shulchan Aruch, Orach Chaim 552:1",
+        "leadDays": 1
+      },
+      {
+        "en": "During the nine days from 1 Av until after Tisha B'Av, many avoid meat and wine (except on Shabbat), laundry and new clothes; customs differ between communities. Ask a rabbi.",
+        "he": "בתשעת הימים מראש חודש אב ועד אחרי תשעה באב, רבים נמנעים מבשר ויין (חוץ משבת), מכביסה ומבגדים חדשים; המנהגים שונים בין קהילות. שאלו רב.",
+        "source": "Shulchan Aruch, Orach Chaim 551",
+        "leadDays": 9
+      }
+    ],
+    "observe": [
+      {
+        "en": "Fast for about 25 hours, from before sunset until nightfall the next day.",
+        "he": "צמים כ־25 שעות, מלפני השקיעה עד צאת הכוכבים ביום שלמחרת.",
+        "source": "Shulchan Aruch, Orach Chaim 552, 553"
+      },
+      {
+        "en": "Eicha (Lamentations) is read at night after Maariv, and Kinnot are said in the morning. Many sit on the floor or low stools until midday, as mourners do.",
+        "he": "קוראים איכה בלילה אחרי ערבית, ואומרים קינות בבוקר. רבים יושבים על הרצפה או על שרפרפים נמוכים עד חצות היום, כאבלים.",
+        "source": "Shulchan Aruch, Orach Chaim 559"
+      },
+      {
+        "en": "Ashkenazi custom: do not wear tallit and tefillin in the morning, but wear them at Mincha. Sephardi customs differ; ask a rabbi.",
+        "he": "מנהג אשכנז: אין לובשים טלית ותפילין בבוקר, אלא במנחה. מנהגי ספרד שונים; שאלו רב.",
+        "source": "Rema, Orach Chaim 555:1",
+        "tradition": "ashkenazi"
+      },
+      {
+        "en": "After midday, the mood begins to shift towards comfort; we look forward to redemption. The fast ends at nightfall.",
+        "he": "אחרי חצות היום מתחיל להשתנות הלב לכיוון נחמה; מצפים לגאולה. הצום מסתיים בצאת הכוכבים.",
+        "source": "Shulchan Aruch, Orach Chaim 559"
+      }
+    ],
+    "avoid": [
+      {
+        "en": "The five afflictions: no eating or drinking; no washing (except to remove dirt or after the bathroom, up to the knuckles); no anointing with creams or perfumes; no leather shoes; no marital relations.",
+        "he": "חמשת העינויים: לא אוכלים ולא שותים; לא רוחצים (חוץ מהסרת לכלוך או אחרי שירותים, עד קשרי האצבעות); לא סכים משחות או בשמים; לא נועלים נעלי עור; לא נוהגים דרך ארץ בין בני זוג.",
+        "source": "Ta'anit 30a; Shulchan Aruch, Orach Chaim 554:1"
+      },
+      {
+        "en": "Torah study is limited to sad topics (such as Job, Lamentations and the laws of mourning), since Torah study brings joy.",
+        "he": "לימוד תורה מוגבל לנושאים עצובים (כמו איוב, איכה והלכות אבלות), כי לימוד תורה משמח.",
+        "source": "Ta'anit 30a; Shulchan Aruch, Orach Chaim 554:1"
+      },
+      {
+        "en": "Traditionally we do not greet each other with \"hello\", and do not sit on regular chairs until midday.",
+        "he": "לפי המסורת לא מברכים בשלום זה את זה, ולא יושבים על כיסאות רגילים עד חצות היום.",
+        "source": "Shulchan Aruch, Orach Chaim 554:20, 559:3"
+      },
+      {
+        "en": "Who is exempt: children are not required to fast. Unlike on the minor fasts, pregnant and nursing women generally do fast on Tisha B'Av unless a rabbi rules otherwise. Anyone who is ill or whose health could be at risk should ask a rabbi in advance and follow a doctor's advice.",
+        "he": "מי פטור: ילדים אינם חייבים לצום. בניגוד לצומות הקלים, נשים הרות ומניקות צמות בדרך כלל בתשעה באב, אלא אם רב פוסק אחרת. מי שחולה או שבריאותו עלולה להיפגע צריך לשאול רב מראש ולפעול לפי הוראת רופא.",
+        "source": "Shulchan Aruch, Orach Chaim 554:5-6"
+      }
+    ],
+    "customs": [
+      {
+        "en": "Tradition teaches that the Messiah will be born on Tisha B'Av, so even this saddest day carries hope.",
+        "he": "המסורת מלמדת שהמשיח ייוולד בתשעה באב, כך שגם היום העצוב ביותר נושא תקווה.",
+        "source": "Jerusalem Talmud, Berachot 2:4"
+      },
+      {
+        "en": "If Tisha B'Av falls on Shabbat, the fast is moved to Sunday; the app follows the calendar for this.",
+        "he": "אם תשעה באב חל בשבת, הצום נדחה ליום ראשון; האפליקציה עוקבת אחר הלוח בעניין זה.",
+        "source": "Shulchan Aruch, Orach Chaim 552"
+      }
+    ],
+    "siddur": [
+      {
+        "en": "The weekday siddur adds Aneinu on fast days; Eicha and Kinnot are in a Tisha B'Av prayer book (Kinnot). The Torah reading and Haftarah are also in that book.",
+        "he": "הסידור לימות החול מוסיף ״עננו״ בימי צום; איכה וקינות נמצאות בסידור מיוחד לתשעה באב (קינות). קריאת התורה וההפטרה נמצאות גם הן שם."
+      }
+    ]
+  },
+  {
+    "id": "rosh-chodesh",
+    "titleEn": "Rosh Chodesh (New Month)",
+    "titleHe": "ראש חודש",
+    "blurbEn": "The first day of each Hebrew month, and sometimes the last day of the month before it, when the new moon appears. It is a minor festival with added prayers, and traditionally a special day for women.",
+    "blurbHe": "היום הראשון של כל חודש עברי, ולפעמים גם היום האחרון של החודש שלפניו, כשהלבנה החדשה מופיעה. זה חג קל עם תפילות נוספות, ולפי המסורת הוא יום מיוחד לנשים.",
+    "prep": [
+      {
+        "en": "Nothing needs to be bought. Plan a slightly special meal if you wish.",
+        "he": "אין צורך לקנות דבר. אפשר לתכנן סעודה מעט מיוחדת.",
+        "source": "Shulchan Aruch, Orach Chaim 419:1"
+      }
+    ],
+    "observe": [
+      {
+        "en": "Say Hallel (in a shortened form, with parts left out) after the morning Amidah; Ashkenazim say a blessing over it, Sephardim do not.",
+        "he": "אומרים הלל (בנוסח מקוצר, עם דילוגים) אחרי עמידת שחרית; אשכנזים מברכים עליו, ספרדים לא.",
+        "source": "Shulchan Aruch, Orach Chaim 422:2"
+      },
+      {
+        "en": "Add Ya'aleh V'Yavo to the Amidah and to Birkat HaMazon. In synagogue there is a special Torah reading and Musaf.",
+        "he": "מוסיפים ״יעלה ויבוא״ בעמידה ובברכת המזון. בבית הכנסת יש קריאת תורה מיוחדת ותפילת מוסף.",
+        "source": "Shulchan Aruch, Orach Chaim 419:1, 423, 424:1"
+      },
+      {
+        "en": "Eat a slightly festive meal.",
+        "he": "אוכלים סעודה חגיגית מעט.",
+        "source": "Shulchan Aruch, Orach Chaim 419:1"
+      },
+      {
+        "en": "On the Shabbat before, the coming month is announced and blessed (Birkat HaChodesh).",
+        "he": "בשבת שלפני מכריזים ומברכים את החודש הבא (ברכת החודש).",
+        "source": "Rema, Orach Chaim 417:1"
+      }
+    ],
+    "avoid": [
+      {
+        "en": "Fasting is not done on Rosh Chodesh, and Tachanun is not said.",
+        "he": "אין מתענים בראש חודש, ולא אומרים תחנון.",
+        "source": "Shulchan Aruch, Orach Chaim 418:1, 131:6"
+      },
+      {
+        "en": "There is a women's custom of not doing certain kinds of work on Rosh Chodesh.",
+        "he": "יש מנהג לנשים לא לעשות מלאכות מסוימות בראש חודש.",
+        "source": "Rema, Orach Chaim 417:1"
+      }
+    ],
+    "customs": [
+      {
+        "en": "In a two-day Rosh Chodesh (30th day of the previous month and 1st day of the new one), both days are kept.",
+        "he": "בראש חודש של שני ימים (יום שלושים של החודש הקודם והיום הראשון של החודש החדש), שני הימים נשמרים.",
+        "source": "Shulchan Aruch, Orach Chaim 419"
+      }
+    ],
+    "siddur": [
+      {
+        "en": "The weekday siddur adds Ya'aleh V'Yavo and Hallel on Rosh Chodesh, and the app shows them when the calendar calls for it.",
+        "he": "הסידור לימות החול מוסיף ״יעלה ויבוא״ והלל בראש חודש, והאפליקציה מציגה אותם כשהלוח דורש זאת."
+      }
+    ]
+  }
+]

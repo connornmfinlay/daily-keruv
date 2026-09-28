@@ -28,6 +28,32 @@
       "title": "Kashrut"
     }
   },
+  "holidays": {
+    "tab": "Holidays",
+    "next": {
+      "title": "Next holiday",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "inDays": "In {{count}} days",
+      "underway": "Happening now",
+      "begins": "Begins {{date}}",
+      "empty": "No holidays found."
+    },
+    "list": "Holidays and fasts",
+    "intro": "Tap a holiday to see what to get, what we do and what we avoid. Dates are worked out for your location.",
+    "lead": {
+      "days": "Plan ahead: about {{count}} days",
+      "weeks": "Plan ahead: about {{count}} weeks"
+    },
+    "section": {
+      "prep": "Before the holiday: what to get",
+      "observe": "What we do",
+      "avoid": "What we avoid",
+      "customs": "Customs",
+      "siddur": "In the siddur"
+    },
+    "nextDate": "Next: {{date}} ({{when}})"
+  },
   "guide": {
     "fact": {
       "shabbat": "Shabbat fact of the day",

@@ -2,13 +2,14 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
 
+import { HolidaysGuide } from '../../src/components/HolidaysGuide';
 import { KashrutGuide } from '../../src/components/KashrutGuide';
 import { ShabbatGuide } from '../../src/components/ShabbatGuide';
 import { useTheme } from '../../src/theme/ThemeProvider';
 
-const SECTIONS = ['shabbat', 'kashrut'] as const;
+const SECTIONS = ['shabbat', 'kashrut', 'holidays'] as const;
 
-/** One tab for both halachic guides, with a switch between Shabbat and Kashrut. */
+/** One tab for the guides, with a switch between Shabbat, Kashrut and Holidays. */
 export default function GuideTab() {
   const { theme } = useTheme();
   const { t } = useTranslation();
@@ -52,13 +53,13 @@ export default function GuideTab() {
                   fontWeight: '600',
                 }}
               >
-                {t(`tabs.${id}`)}
+                {id === 'holidays' ? t('holidays.tab') : t(`tabs.${id}`)}
               </Text>
             </Pressable>
           );
         })}
       </View>
-      {section === 'shabbat' ? <ShabbatGuide /> : <KashrutGuide />}
+      {section === 'shabbat' ? <ShabbatGuide /> : section === 'kashrut' ? <KashrutGuide /> : <HolidaysGuide />}
     </View>
   );
 }

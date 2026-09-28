@@ -1,5 +1,5 @@
 # Holidays guide: what to buy, do and avoid
-Status: todo
+Status: done
 Blocked by: 005, 021
 
 ## Goal
@@ -24,3 +24,8 @@ A **Holidays** section in the Guide tab (a third switch option next to Shabbat a
 
 ## Out of scope
 - Home card and prep checklist (036); reminders (037); Omer counting (038); full holiday services in the siddur (the app is not used on Yom Tov).
+
+- NOTE: verify (Sefaria/print): seif-level sources in holidays.json were written from memory, not checked: Rema OC 583:1-2 (apples, nuts, Tashlich), 582:9, 610:2, 613:2-3, 616-618, 621:6, 624:5, 671:2, 690:17, 694:1, 696, 550:1 (minor-fast exemptions), 554:5-6 and 555:1 (Tisha B'Av). Also Magen Avraham 494:1, Zohar Emor 103b, Pri Etz Hadar, Yerushalmi Berachot 2:4, the Chief Rabbinate Kaddish day (10 Tevet), whether Yizkor is said by Sephardim on Yom Kippur.
+- NOTE: Etrog/lulav minhagim and Three Weeks/Nine Days customs are only "communities differ, ask a rabbi".
+- NOTE: Hebrew text is agent-drafted; needs a Hebrew-speaker proofread.
+- NOTE: orchestrator fixed two lines that wrongly said you "cannot cook from scratch" on Yom Tov (cooking for that day is allowed from an existing flame).
