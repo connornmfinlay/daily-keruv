@@ -195,10 +195,13 @@ Kavanah, Guide).
   shalom bayit, mezuzah, hospitality, Shabbat and holidays with children, blessing children, marriage in
   outline, raising children Jewishly, and the laws of family purity as a respectful overview only. Bundled
   bilingual content in `src/content/familyGuide.json`. It does not assume the couple's status or plans. A
-  home-setup checklist (mezuzot, Shabbat items, kitchen; on-device, no XP) follows. Any family-purity tracker
-  is **not** planned until the user decides (see task 048): it is very sensitive, must stay on-device, and
-  the app must never give a psak.
-- **Planned additions (proposed 2026-09-28, tasks 035–048 in `.work/tasks/`):** holidays (035–037), counting
+  home-setup checklist (mezuzot, Shabbat items, kitchen; on-device, no XP) follows.
+  **Family purity helper (decided 2026-09-28):** the user wants a private helper for taharat hamishpacha,
+  **off by default and turned on by a Settings switch once the couple is married**. While off, nothing of it
+  appears in the app; the overview in the Family guide stays. It only computes calendar dates from
+  what the user enters (customs configurable), never gives a psak, stays on-device (optional lock, never
+  synced or shared, neutral notification text), and has no XP. Spec first (task 048), then build (049).
+- **Planned additions (proposed 2026-09-28, tasks 035–049 in `.work/tasks/`):** holidays (035–037), counting
   the Omer (038), personal dates such as yahrzeits and Hebrew birthdays, on-device only (039), in-app partner
   nudges (040), an optional private mitzvah journal (041), a Friday weekly recap merged with the pre-Shabbat
   reminder (042), search (043), a Jewish calendar of fasts, holidays and important dates (045), and a home-screen widget, research first (044). Home stays simple: new cards
