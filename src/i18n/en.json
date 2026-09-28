@@ -60,6 +60,11 @@
     },
     "nextDate": "Next: {{date}} ({{when}})"
   },
+  "family": {
+    "tab": "Family",
+    "title": "A Jewish home, together",
+    "intro": "Building a Jewish home is a step-by-step journey. These topics are a beginner's overview for couples and families at any stage. They assume nothing about your plans or your level of practice. Where practice varies, ask a rabbi."
+  },
   "guide": {
     "fact": {
       "shabbat": "Shabbat fact of the day",

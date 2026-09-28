@@ -12,14 +12,15 @@ import { FactCard } from './FactCard';
 
 type Props = {
   section: GuideSection;
-  fact: Fact;
+  /** The fact of the day; sections without one leave it out. */
+  fact?: Fact;
   tradition: Tradition;
   lang: Lang;
   /** Extra cards shown between the fact and the topic list. */
   children?: ReactNode;
 };
 
-/** A guide tab: fact of the day, optional extra cards, then the list of topics. */
+/** A guide tab: optional fact of the day, optional extra cards, then the list of topics. */
 export function GuideScreen({ section, fact, tradition, lang, children }: Props) {
   const { theme } = useTheme();
   const { t } = useTranslation();
@@ -30,7 +31,9 @@ export function GuideScreen({ section, fact, tradition, lang, children }: Props)
       style={{ flex: 1, backgroundColor: theme.colors.background }}
       contentContainerStyle={{ paddingTop: theme.spacing.md }}
     >
-      <FactCard title={t(`guide.fact.${section}`)} fact={fact} lang={lang} testID={`${section}-fact-card`} />
+      {fact ? (
+        <FactCard title={t(`guide.fact.${section}`)} fact={fact} lang={lang} testID={`${section}-fact-card`} />
+      ) : null}
       {children}
       <Card title={t('guide.topics')} testID={`${section}-topics`}>
         {topics.map((topic) => (

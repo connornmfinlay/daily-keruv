@@ -3,6 +3,7 @@ import * as Haptics from 'expo-haptics';
 import { useLocalSearchParams } from 'expo-router';
 
 import GuideTab from '../../app/(tabs)/guide';
+import { FamilyGuide } from '../components/FamilyGuide';
 import { KashrutGuide } from '../components/KashrutGuide';
 import { ShabbatGuide } from '../components/ShabbatGuide';
 import TopicScreen from '../../app/topic/[section]/[id]';
@@ -233,5 +234,43 @@ describe('GuideTab', () => {
     await fireEvent.press(screen.getByTestId('guide-switch-kashrut'));
     expect(screen.getByTestId('kashrut-fact-card')).toBeTruthy();
     expect(screen.queryByTestId('shabbat-fact-card')).toBeNull();
+  });
+});
+
+describe('FamilyGuide', () => {
+  it('shows a welcome and the topic list, with no fact card', async () => {
+    await render(<FamilyGuide />);
+    expect(screen.getByTestId('family-intro')).toBeTruthy();
+    expect(screen.queryByTestId('family-fact-card')).toBeNull();
+    expect(screen.getByTestId('topic-mezuzah')).toHaveTextContent('The mezuzah');
+    expect(screen.getByTestId('topic-family-purity')).toBeTruthy();
+  });
+
+  it('is shown in Hebrew', async () => {
+    await setLanguage('he');
+    await render(<FamilyGuide />);
+    expect(screen.getByTestId('topic-mezuzah')).toHaveTextContent('המזוזה');
+  });
+
+  it('is the fourth segment of the Guide tab', async () => {
+    await render(<GuideTab />);
+    await fireEvent.press(screen.getByTestId('guide-switch-family'));
+    expect(screen.getByTestId('family-intro')).toBeTruthy();
+    expect(screen.queryByTestId('shabbat-fact-card')).toBeNull();
+  });
+
+  it('opens a family topic with its sources and the tradition tag', async () => {
+    params.mockReturnValue({ section: 'family', id: 'blessing-children' });
+    await render(<TopicScreen />);
+    expect(screen.getByText('Blessing children on Friday night')).toBeTruthy();
+    expect(screen.getByText('Source: Numbers 6:24-26')).toBeTruthy();
+    expect(screen.getAllByText('Ashkenazi custom').length).toBeGreaterThan(0);
+    expect(screen.queryByText('Sephardi custom')).toBeNull();
+  });
+
+  it('opens the family purity overview with the kind framing first', async () => {
+    params.mockReturnValue({ section: 'family', id: 'family-purity' });
+    await render(<TopicScreen />);
+    expect(screen.getByTestId('guide-item-0')).toHaveTextContent(/private and personal/);
   });
 });

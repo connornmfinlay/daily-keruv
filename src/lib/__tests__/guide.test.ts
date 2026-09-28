@@ -1,9 +1,10 @@
 import { getGuide, getGuideTopic, getKashrutQuestions, isGuideSection } from '../guide';
 
 describe('guide', () => {
-  it('recognises the two sections', () => {
+  it('recognises the sections', () => {
     expect(isGuideSection('shabbat')).toBe(true);
     expect(isGuideSection('kashrut')).toBe(true);
+    expect(isGuideSection('family')).toBe(true);
     expect(isGuideSection('siddur')).toBe(false);
     expect(isGuideSection(undefined)).toBe(false);
   });
@@ -56,5 +57,54 @@ describe('kashrut questions', () => {
     expect(seph).not.toContain('wait-ashkenazi');
     expect(ash).toContain('start-small');
     expect(seph).toContain('start-small');
+  });
+});
+
+describe('family guide', () => {
+  const ash = getGuide('family', 'ashkenazi');
+  const seph = getGuide('family', 'sephardi');
+
+  it('has unique topic ids and both languages on every topic and item', () => {
+    const ids = ash.map((t) => t.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const topic of ash.concat(seph)) {
+      expect(topic.titleEn && topic.titleHe).toBeTruthy();
+      expect(topic.items.length).toBeGreaterThan(0);
+      for (const item of topic.items) expect(item.en.trim() && item.he.trim()).toBeTruthy();
+    }
+  });
+
+  it('covers the planned topics', () => {
+    expect(ash.map((t) => t.id)).toEqual(
+      expect.arrayContaining([
+        'jewish-home',
+        'mezuzah',
+        'tzedakah-home',
+        'hospitality',
+        'shabbat-holidays-family',
+        'blessing-children',
+        'marriage',
+        'family-purity',
+        'raising-children',
+        'kosher-home-together',
+        'interfaith-conversion',
+      ]),
+    );
+  });
+
+  it('filters the Friday-night blessing by tradition', () => {
+    const a = getGuideTopic('family', 'blessing-children', 'ashkenazi');
+    const s = getGuideTopic('family', 'blessing-children', 'sephardi');
+    expect(a?.items.some((i) => i.tradition === 'ashkenazi')).toBe(true);
+    expect(a?.items.some((i) => i.tradition === 'sephardi')).toBe(false);
+    expect(s?.items.some((i) => i.tradition === 'sephardi')).toBe(true);
+    expect(s?.items.some((i) => i.tradition === 'ashkenazi')).toBe(false);
+  });
+
+  it('opens the family purity overview with a kind framing sentence and cites sources', () => {
+    const topic = getGuideTopic('family', 'family-purity', 'ashkenazi');
+    expect(topic?.items[0].en).toMatch(/private and personal/);
+    expect(topic?.items[0].he).toMatch(/פרטי ואישי/);
+    expect(topic?.items.some((i) => i.source)).toBe(true);
   });
 });

@@ -1,12 +1,13 @@
-/** Shabbat and Kashrut guides: bundled topics with tradition-aware items. No React. */
+/** Shabbat, Kashrut and Family guides: bundled topics with tradition-aware items. No React. */
 
+import familyGuideJson from '@/content/familyGuide.json';
 import kashrutGuideJson from '@/content/kashrutGuide.json';
 import kashrutQuestionsJson from '@/content/kashrutQuestions.json';
 import shabbatGuideJson from '@/content/shabbatGuide.json';
 
 import type { Bilingual, Tradition } from './daily';
 
-export type GuideSection = 'shabbat' | 'kashrut';
+export type GuideSection = 'shabbat' | 'kashrut' | 'family';
 
 export type GuideItem = Bilingual & { source?: string; tradition?: Tradition };
 
@@ -20,10 +21,11 @@ export type GuideTopic = {
 const guides: Record<GuideSection, GuideTopic[]> = {
   shabbat: shabbatGuideJson as GuideTopic[],
   kashrut: kashrutGuideJson as GuideTopic[],
+  family: familyGuideJson as GuideTopic[],
 };
 
 export function isGuideSection(value: unknown): value is GuideSection {
-  return value === 'shabbat' || value === 'kashrut';
+  return value === 'shabbat' || value === 'kashrut' || value === 'family';
 }
 
 function forTradition(topic: GuideTopic, tradition: Tradition): GuideTopic {
