@@ -89,3 +89,4 @@ Each item was merged after inline review only. For each one, run `scripts/review
 - 025 Siddur download + pinning service (`b7d6862`): NEEDS SEFARIA: replace the empty Daat he version title for the 4 Ashkenaz sections; do one real end-to-end download of each nusach
 - 034 Home XP/level + badges screen + daily actions XP (`83e77f9`)
 - 033 Parsha of the week: recap + explanation (`971a862`): verify the NOTE items in .work/tasks/033-parsha-recap.md (refs, attributed ideas); native Hebrew read-through of recaps
+- 027 Siddur: service list + reader (`82cc500`): try on a device with a real download of both nusachim; check layouts, RTL, inserts on a Rosh Chodesh

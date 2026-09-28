@@ -1,5 +1,5 @@
 # Siddur: service list + reader
-Status: todo
+Status: done
 Blocked by: 023, 025, 026
 
 ## Goal
