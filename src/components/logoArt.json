@@ -1,0 +1,308 @@
+{
+  "note": "Daily Keruv logo: cartoon Third Temple on white. viewBox 0 0 256 256. Shared by src/components/Logo.tsx and scripts/make-icons.mjs. `fill` names a palette key; `line` adds the outline (its value is the stroke width); `decor` shapes are left out of the one-colour Android icon; `fullOnly` shapes only appear on the white tile.",
+  "palette": {
+    "white": "#FFFFFF",
+    "glow": "#FFF1C7",
+    "sun": "#FCE3A1",
+    "stone": "#FBF5E8",
+    "stoneShade": "#EADCBD",
+    "stoneDark": "#D9C49A",
+    "gold": "#E3AC24",
+    "goldLight": "#F4D37E",
+    "door": "#B7822F",
+    "window": "#7A5A2E",
+    "floor": "#F1E7D1",
+    "blue": "#0038B8",
+    "outline": "#7A5A2E"
+  },
+  "shapes": [
+    {
+      "el": "circle",
+      "cx": 128,
+      "cy": 108,
+      "r": 104,
+      "fill": "glow",
+      "decor": true,
+      "fullOnly": true
+    },
+    {
+      "el": "circle",
+      "cx": 128,
+      "cy": 104,
+      "r": 70,
+      "fill": "sun",
+      "decor": true
+    },
+    {
+      "el": "rect",
+      "x": 8,
+      "y": 204,
+      "width": 240,
+      "height": 26,
+      "rx": 13,
+      "fill": "floor",
+      "line": 4
+    },
+    {
+      "el": "rect",
+      "x": 36,
+      "y": 213,
+      "width": 184,
+      "height": 4,
+      "rx": 2,
+      "fill": "goldLight",
+      "decor": true
+    },
+    {
+      "el": "rect",
+      "x": 8,
+      "y": 172,
+      "width": 40,
+      "height": 36,
+      "rx": 4,
+      "fill": "stone",
+      "line": 4
+    },
+    {
+      "el": "path",
+      "d": "M10 184 H46 M10 196 H46 M28 174 V184 M20 184 V196 M36 184 V196 M28 196 V206",
+      "fill": "none",
+      "stroke": "stoneDark",
+      "strokeWidth": 2.5
+    },
+    {
+      "el": "rect",
+      "x": 208,
+      "y": 172,
+      "width": 40,
+      "height": 36,
+      "rx": 4,
+      "fill": "stone",
+      "line": 4
+    },
+    {
+      "el": "path",
+      "d": "M210 184 H246 M210 196 H246 M228 174 V184 M220 184 V196 M236 184 V196 M228 196 V206",
+      "fill": "none",
+      "stroke": "stoneDark",
+      "strokeWidth": 2.5
+    },
+    {
+      "el": "rect",
+      "x": 36,
+      "y": 118,
+      "width": 184,
+      "height": 90,
+      "rx": 6,
+      "fill": "stone",
+      "line": 4
+    },
+    {
+      "el": "rect",
+      "x": 30,
+      "y": 108,
+      "width": 196,
+      "height": 14,
+      "rx": 6,
+      "fill": "gold",
+      "line": 4
+    },
+    {
+      "el": "rect",
+      "x": 45,
+      "y": 136,
+      "width": 11,
+      "height": 18,
+      "rx": 2,
+      "fill": "window",
+      "line": 3
+    },
+    {
+      "el": "rect",
+      "x": 200,
+      "y": 136,
+      "width": 11,
+      "height": 18,
+      "rx": 2,
+      "fill": "window",
+      "line": 3
+    },
+    {
+      "el": "rect",
+      "x": 68,
+      "y": 80,
+      "width": 120,
+      "height": 128,
+      "rx": 3,
+      "fill": "stoneShade",
+      "line": 4
+    },
+    {
+      "el": "rect",
+      "x": 112,
+      "y": 142,
+      "width": 32,
+      "height": 58,
+      "rx": 4,
+      "fill": "gold",
+      "line": 3
+    },
+    {
+      "el": "rect",
+      "x": 117,
+      "y": 148,
+      "width": 22,
+      "height": 52,
+      "rx": 3,
+      "fill": "door",
+      "line": 3
+    },
+    {
+      "el": "path",
+      "d": "M128 150 V198",
+      "fill": "none",
+      "stroke": "outline",
+      "strokeWidth": 2.5
+    },
+    {
+      "el": "rect",
+      "x": 76,
+      "y": 90,
+      "width": 11,
+      "height": 104,
+      "rx": 3,
+      "fill": "stone",
+      "line": 3
+    },
+    {
+      "el": "rect",
+      "x": 94,
+      "y": 90,
+      "width": 11,
+      "height": 104,
+      "rx": 3,
+      "fill": "stone",
+      "line": 3
+    },
+    {
+      "el": "rect",
+      "x": 151,
+      "y": 90,
+      "width": 11,
+      "height": 104,
+      "rx": 3,
+      "fill": "stone",
+      "line": 3
+    },
+    {
+      "el": "rect",
+      "x": 169,
+      "y": 90,
+      "width": 11,
+      "height": 104,
+      "rx": 3,
+      "fill": "stone",
+      "line": 3
+    },
+    {
+      "el": "rect",
+      "x": 73,
+      "y": 85,
+      "width": 17,
+      "height": 7,
+      "rx": 2,
+      "fill": "gold",
+      "line": 2.5
+    },
+    {
+      "el": "rect",
+      "x": 91,
+      "y": 85,
+      "width": 17,
+      "height": 7,
+      "rx": 2,
+      "fill": "gold",
+      "line": 2.5
+    },
+    {
+      "el": "rect",
+      "x": 148,
+      "y": 85,
+      "width": 17,
+      "height": 7,
+      "rx": 2,
+      "fill": "gold",
+      "line": 2.5
+    },
+    {
+      "el": "rect",
+      "x": 166,
+      "y": 85,
+      "width": 17,
+      "height": 7,
+      "rx": 2,
+      "fill": "gold",
+      "line": 2.5
+    },
+    {
+      "el": "rect",
+      "x": 58,
+      "y": 62,
+      "width": 140,
+      "height": 24,
+      "rx": 3,
+      "fill": "stone",
+      "line": 4
+    },
+    {
+      "el": "rect",
+      "x": 66,
+      "y": 71,
+      "width": 124,
+      "height": 5,
+      "rx": 2,
+      "fill": "goldLight",
+      "decor": true
+    },
+    {
+      "el": "rect",
+      "x": 50,
+      "y": 50,
+      "width": 156,
+      "height": 14,
+      "rx": 6,
+      "fill": "gold",
+      "line": 4
+    },
+    {
+      "el": "rect",
+      "x": 64,
+      "y": 192,
+      "width": 128,
+      "height": 8,
+      "rx": 3,
+      "fill": "stoneShade",
+      "line": 3
+    },
+    {
+      "el": "rect",
+      "x": 54,
+      "y": 198,
+      "width": 148,
+      "height": 8,
+      "rx": 3,
+      "fill": "stoneShade",
+      "line": 3
+    },
+    {
+      "el": "rect",
+      "x": 44,
+      "y": 204,
+      "width": 168,
+      "height": 8,
+      "rx": 3,
+      "fill": "stoneShade",
+      "line": 3
+    }
+  ]
+}

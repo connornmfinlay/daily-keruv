@@ -19,16 +19,11 @@ describe('Logo', () => {
     expect(screen.getByTestId('logo-mark', opts)).toBeTruthy();
   });
 
-  it('gives each full logo its own gradient ids', async () => {
-    await render(
-      <>
-        <Logo variant="full" />
-        <Logo variant="full" />
-      </>,
-    );
-    const ids = JSON.stringify(screen.toJSON()).match(/"name":"logo-sky-[^"]*"/g) ?? [];
-    expect(ids).toHaveLength(2);
-    expect(new Set(ids).size).toBe(2);
+  it('draws the white tile only on the full variant', async () => {
+    await render(<Logo variant="full" />);
+    expect(screen.getByTestId('logo-tile', opts)).toBeTruthy();
+    await render(<Logo variant="mark" />);
+    expect(screen.queryByTestId('logo-tile', opts)).toBeNull();
   });
 });
 
