@@ -1,5 +1,5 @@
 # Siddur download + pinning service
-Status: todo
+Status: done
 Blocked by: 016, 022, 023
 
 ## Goal

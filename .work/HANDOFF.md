@@ -95,3 +95,4 @@ Each item was merged after inline review only. For each one, run `scripts/review
 - 012 Schedule notifications on device + notification settings UI (`b7f8f5d`): needs a development build to test real notifications on a device
 - 026 Text-style settings, fonts on demand, and About/credits (`4ef89b9`): check Metsudah CC-BY version on Sefaria for the credit line
 - 030 Joint streak sync engine + Supabase schema (no UI) (`7aedf68`): USER: create a Supabase project, enable anonymous sign-in, run supabase/migrations/0001_joint_streak.sql, put URL + anon key in a local .env; review RLS policies
+- 025 Siddur download + pinning service (`b7d6862`): NEEDS SEFARIA: replace the empty Daat he version title for the 4 Ashkenaz sections; do one real end-to-end download of each nusach
