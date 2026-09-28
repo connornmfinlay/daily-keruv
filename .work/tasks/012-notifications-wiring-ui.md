@@ -1,5 +1,5 @@
 # Schedule notifications on device + notification settings UI
-Status: todo
+Status: done
 Blocked by: 004, 011
 
 ## Goal
