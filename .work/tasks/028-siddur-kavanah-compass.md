@@ -1,5 +1,5 @@
 # Siddur: inline kavanah notes + compass at the Amidah
-Status: todo
+Status: done
 Blocked by: 014, 019, 027
 
 ## Goal
