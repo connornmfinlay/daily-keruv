@@ -7,7 +7,8 @@
     "learn": "Learn",
     "kavanah": "Kavanah",
     "shabbat": "Shabbat",
-    "kashrut": "Kashrut"
+    "kashrut": "Kashrut",
+    "siddur": "Siddur"
   },
   "screens": {
     "home": {
@@ -416,5 +417,43 @@
     "readSoon": "Reading the text in the app is coming soon with the book reader.",
     "holiday": "A holiday reading replaces the weekly parsha this Shabbat.",
     "missing": "The recap for this parsha isn't available yet."
+  },
+  "siddur": {
+    "title": "Siddur",
+    "intro": "Weekday prayers for today, with today's inserts.",
+    "services": {
+      "shacharit": "Shacharit",
+      "mincha": "Mincha",
+      "maariv": "Maariv",
+      "kriatShemaAlHamita": "Kriat Shema al HaMita",
+      "birkatHamazon": "Birkat HaMazon",
+      "meeinShalosh": "Me'ein Shalosh",
+      "asherYatzar": "Asher Yatzar",
+      "brachotFood": "Brachot on food",
+      "tefilatHaderech": "Tefilat HaDerech"
+    },
+    "now": "Now",
+    "next": "Next",
+    "printedNote": "On Shabbat and Yom Tov we use a printed siddur, so the app stays closed until havdalah.",
+    "download": {
+      "button": "Download siddur",
+      "retry": "Try again",
+      "progress": "Downloading the siddur: {{done}} of {{total}}",
+      "complete": "Siddur downloaded. It works offline.",
+      "none": "The siddur is not downloaded yet.",
+      "partial": "Part of the siddur is downloaded.",
+      "rest": "Downloads wait until after Shabbat and Yom Tov.",
+      "error": "Some sections could not be downloaded."
+    },
+    "noLocation": "Set your location in Settings so today's inserts match where you are.",
+    "addedToday": "Added today",
+    "noEnglish": "No English translation available",
+    "showNote": "Show note",
+    "hideNote": "Hide note",
+    "footnote": "Footnote",
+    "sectionPending": "This section will appear once it is downloaded.",
+    "jumpToAmidah": "Jump to Amidah",
+    "sections": "Sections",
+    "unknownService": "This prayer was not found."
   }
 }

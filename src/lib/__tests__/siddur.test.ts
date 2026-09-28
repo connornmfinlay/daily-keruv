@@ -166,6 +166,12 @@ describe('Ashkenaz inserts by segment number', () => {
     expect(keep('amidahTempleService', plain, 4)).toBe(true);
   });
 
+  it('marks rule-matched segments as inserts, whether or not they are kept', () => {
+    const r = find('ashkenaz', 'shacharit', 'amidahTempleService');
+    expect(r.isInsert!(3, '')).toBe(true);
+    expect(r.isInsert!(2, '')).toBe(false);
+  });
+
   it('selects Morid HaTal vs Mashiv HaRuach, or neither', () => {
     expect(keep('amidahDivineMight', plain, 3)).toBe(true);
     expect(keep('amidahDivineMight', plain, 5)).toBe(false);

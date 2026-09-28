@@ -158,6 +158,8 @@ export type ResolvedSection = {
   include: boolean;
   /** Keep segment `i` (1-based) whose Hebrew is `heText`? Present when the section has inserts. */
   segmentFilter?: (i: number, heText: string) => boolean;
+  /** Is segment `i` (1-based) a conditional insert (matched by any rule)? Present with `segmentFilter`. */
+  isInsert?: (i: number, heText: string) => boolean;
 };
 
 const CONTENT: Record<Nusach, SiddurContent> = {
@@ -245,7 +247,8 @@ export function resolveService(
     if (!rules?.length) return { section, include };
     const segmentFilter = (i: number, heText: string) =>
       !rules.some((r) => ruleMatches(r, i, heText) && !evalCondition(r.when, flags, weekday));
-    return { section, include, segmentFilter };
+    const isInsert = (i: number, heText: string) => rules.some((r) => ruleMatches(r, i, heText));
+    return { section, include, segmentFilter, isInsert };
   });
 }
 

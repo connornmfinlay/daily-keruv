@@ -1,0 +1,202 @@
+import { useMemo, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Pressable, ScrollView, SectionList, Text, useWindowDimensions, View } from 'react-native';
+
+import { dayIn, type Loc } from '../../lib/calendar';
+import { TEMPLE_MOUNT } from '../../lib/jerusalem';
+import { resolveService, type ResolvedSection, type ServiceId } from '../../lib/siddur';
+import { getSiddurFlags } from '../../lib/siddurFlags';
+import { buildRows, flagsService, specialToday, type SiddurRow } from '../../lib/siddurReader';
+import { useSettings } from '../../state/settings';
+import { nusachFor, useSiddurDownload } from '../../state/siddur';
+import { useTheme } from '../../theme/ThemeProvider';
+import { useReadingStyle } from '../useReadingStyle';
+import { DownloadBanner } from './DownloadBanner';
+import { SiddurRowView } from './SiddurRowView';
+import { useSectionTexts } from './useSectionTexts';
+
+/** Until a location is chosen, work out today's inserts for Jerusalem. */
+const FALLBACK_LOC: Loc = { ...TEMPLE_MOUNT, timeZone: 'Asia/Jerusalem', israel: true };
+
+/** Wide enough for Hebrew and English side by side. */
+const WIDE_DP = 600;
+
+type Pending = { key: string; pending: true };
+type Item = SiddurRow | Pending;
+type ReaderSection = { key: string; resolved: ResolvedSection; special: boolean; data: Item[] };
+
+type Props = {
+  service: ServiceId;
+  now: Date;
+  /** Rows rendered before scrolling (tests render everything). */
+  initialNumToRender?: number;
+};
+
+/** A weekday service with today's inserts, in the user's text style and layout. */
+export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
+  const { theme } = useTheme();
+  const { t } = useTranslation();
+  const { colors, spacing, font, radius } = theme;
+  const lang = useSettings((s) => s.language);
+  const tradition = useSettings((s) => s.tradition);
+  const location = useSettings((s) => s.location);
+  const loc = location ?? FALLBACK_LOC;
+  const nusach = nusachFor(tradition);
+  const download = useSiddurDownload();
+  const { prefs, styles } = useReadingStyle();
+  const wide = useWindowDimensions().width >= WIDE_DP;
+  const listRef = useRef<SectionList<Item, ReaderSection>>(null);
+
+  const weekday = dayIn(now, loc.timeZone).getDay();
+  const flags = useMemo(
+    () => getSiddurFlags(now, loc, tradition, flagsService(service)),
+    [now, loc, tradition, service],
+  );
+  const resolved = useMemo(
+    () => resolveService(nusach, service, flags, weekday).filter((r) => r.include),
+    [nusach, service, flags, weekday],
+  );
+  const texts = useSectionTexts(
+    nusach,
+    useMemo(() => resolved.map((r) => r.section), [resolved]),
+    `${download.status}:${download.progress.done}`,
+  );
+
+  const { nikud, kabbalisticName, layout } = prefs;
+  const sections: ReaderSection[] = useMemo(
+    () =>
+      resolved.map((r) => {
+        const text = texts[r.section.ref];
+        return {
+          key: r.section.id,
+          resolved: r,
+          special: specialToday(r.section.when, flags, weekday),
+          data: text
+            ? buildRows(text, r, { nikud, kabbalisticName })
+            : [{ key: `${r.section.id}-pending`, pending: true as const }],
+        };
+      }),
+    [resolved, texts, flags, weekday, nikud, kabbalisticName],
+  );
+
+  // The section a jump is heading for, retried once if its rows are not laid out yet.
+  const jump = useRef<{ sectionIndex: number; retried: boolean } | null>(null);
+  const jumpTo = (sectionIndex: number) => {
+    jump.current = { sectionIndex, retried: false };
+    listRef.current?.scrollToLocation({ sectionIndex, itemIndex: 0, viewOffset: 0 });
+  };
+  const amidahIndex = sections.findIndex((s) => s.key === 'amidah');
+  const title = (r: ResolvedSection) => (lang === 'he' ? r.section.titleHe : r.section.titleEn);
+
+  const chip = {
+    paddingVertical: spacing.xs,
+    paddingHorizontal: spacing.md,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+  } as const;
+
+  return (
+    <View testID="siddur-reader" style={{ flex: 1, backgroundColor: colors.background }}>
+      <ScrollView
+        horizontal
+        accessibilityLabel={t('siddur.sections')}
+        showsHorizontalScrollIndicator={false}
+        style={{ flexGrow: 0, borderBottomWidth: 1, borderColor: colors.border }}
+        contentContainerStyle={{ padding: spacing.sm, gap: spacing.sm }}
+      >
+        {amidahIndex >= 0 ? (
+          <Pressable
+            testID="jump-to-amidah"
+            accessibilityRole="button"
+            onPress={() => jumpTo(amidahIndex)}
+            style={[chip, { borderColor: colors.accent, backgroundColor: colors.surfaceAlt }]}
+          >
+            <Text style={{ color: colors.primary, fontSize: font.sm, fontWeight: '600' }}>
+              {t('siddur.jumpToAmidah')}
+            </Text>
+          </Pressable>
+        ) : null}
+        {sections.map((s, i) => (
+          <Pressable
+            key={s.key}
+            testID={`jump-${s.key}`}
+            accessibilityRole="button"
+            onPress={() => jumpTo(i)}
+            style={chip}
+          >
+            <Text style={{ color: colors.text, fontSize: font.sm }}>{title(s.resolved)}</Text>
+          </Pressable>
+        ))}
+      </ScrollView>
+      <SectionList<Item, ReaderSection>
+        ref={listRef}
+        sections={sections}
+        keyExtractor={(item) => item.key}
+        stickySectionHeadersEnabled
+        initialNumToRender={initialNumToRender}
+        onScrollToIndexFailed={({ index, averageItemLength }) => {
+          listRef.current
+            ?.getScrollResponder()
+            ?.scrollTo({ y: index * averageItemLength, animated: false });
+          const target = jump.current;
+          if (!target || target.retried) return;
+          target.retried = true;
+          setTimeout(
+            () => listRef.current?.scrollToLocation({ sectionIndex: target.sectionIndex, itemIndex: 0 }),
+            250,
+          );
+        }}
+        ListHeaderComponent={
+          <View style={{ padding: spacing.md, gap: spacing.sm }}>
+            {download.status !== 'complete' || download.lastError ? <DownloadBanner {...download} /> : null}
+            {location ? null : (
+              <Text style={{ color: colors.textMuted, fontSize: font.sm }}>{t('siddur.noLocation')}</Text>
+            )}
+          </View>
+        }
+        renderSectionHeader={({ section }) => (
+          <View
+            testID={`section-${section.key}`}
+            style={{
+              paddingHorizontal: spacing.md,
+              paddingVertical: spacing.sm,
+              backgroundColor: colors.background,
+              borderBottomWidth: 1,
+              borderColor: colors.border,
+              borderStartWidth: section.special ? 3 : 0,
+              borderStartColor: colors.accent,
+            }}
+          >
+            <Text style={[styles.heading, { textAlign: 'center' }]}>
+              {title(section.resolved)}
+            </Text>
+            {section.special ? (
+              <Text style={{ color: colors.accent, fontSize: font.sm, textAlign: 'center' }}>
+                {t('siddur.addedToday')}
+              </Text>
+            ) : null}
+            {section.resolved.section.hebrewOnly && layout !== 'he' ? (
+              <Text
+                testID={`section-${section.key}-no-english`}
+                style={{ color: colors.textMuted, fontSize: font.sm, textAlign: 'center' }}
+              >
+                {t('siddur.noEnglish')}
+              </Text>
+            ) : null}
+          </View>
+        )}
+        renderItem={({ item }) =>
+          'pending' in item ? (
+            <Text style={{ color: colors.textMuted, fontSize: font.sm, padding: spacing.md }}>
+              {t('siddur.sectionPending')}
+            </Text>
+          ) : (
+            <SiddurRowView row={item} layout={layout} styles={styles} wide={wide} />
+          )
+        }
+      />
+    </View>
+  );
+}

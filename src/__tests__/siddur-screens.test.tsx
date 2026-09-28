@@ -1,0 +1,162 @@
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react-native';
+
+import { ServiceList } from '../components/siddur/ServiceList';
+import { SiddurReader } from '../components/siddur/SiddurReader';
+import { loadSection } from '../components/siddur/useSectionTexts';
+import { setLanguage } from '../i18n';
+import { getNextPrayer } from '../lib/calendar';
+import { allRequests, siddurContent } from '../lib/siddur';
+import { getSiddurFlags } from '../lib/siddurFlags';
+import fixture from '../lib/__tests__/fixtures/sefaria-sample-ashkenaz.json';
+import { useSettings } from '../state/settings';
+import { useSiddur } from '../state/siddur';
+import { useTextStyle } from '../state/textStyle';
+
+jest.mock('../services/fonts', () => ({ ensureFont: jest.fn(async () => 'ready') }));
+
+const version = (lang: string) => fixture.versions.find((v) => v.language === lang)!.text;
+const FIXTURE = { he: version('he'), en: version('en') };
+// Temple Service shaped like Sefaria's: segment 3 is Ya'aleh V'Yavo; segment 1 uses a
+// Kabbalistic vocalisation of the Name.
+const TEMPLE = {
+  he: ['<b>רְצֵה</b> יֹהֵוָהֵ אֱלֹהֵינוּ', 'וְתֶחֱזֶינָה עֵינֵינוּ', 'יַעֲלֶה וְיָבֹא', 'מוֹדִים אֲנַחְנוּ'],
+  en: ['Be pleased, our God', 'May our eyes behold', "Ya'aleh V'Yavo", 'We give thanks'],
+};
+
+const mockStore = {
+  has: jest.fn(async () => true),
+  get: jest.fn(async (ref: string) =>
+    ref.endsWith('Temple Service') ? { ref, ...TEMPLE } : { ref, ...FIXTURE },
+  ),
+  stat: jest.fn(async () => ({ stored: allRequests('ashkenaz').length, bytes: 1 })),
+  pin: jest.fn(async () => {}),
+  unpin: jest.fn(async () => {}),
+  isRestNow: () => false,
+};
+jest.mock('../state/textStore', () => ({ getTextStore: () => mockStore }));
+
+const JERUSALEM = {
+  name: 'Jerusalem',
+  latitude: 31.7781,
+  longitude: 35.2354,
+  timeZone: 'Asia/Jerusalem',
+  israel: true,
+};
+const ROSH_CHODESH = new Date('2026-10-12T06:00:00Z'); // 1 Cheshvan 5787, 09:00 in Jerusalem
+const ORDINARY = new Date('2026-10-20T06:00:00Z');
+const initialStyle = useTextStyle.getState();
+
+const reader = (now: Date) => <SiddurReader service="shacharit" now={now} initialNumToRender={1000} />;
+
+/** Sections render once their text is read from the store. */
+async function textsLoaded() {
+  await waitFor(() => expect(screen.queryByText(/will appear once it is downloaded/)).toBeNull());
+}
+
+async function renderReader(now = ORDINARY) {
+  await render(reader(now));
+  await textsLoaded();
+}
+
+describe('Siddur', () => {
+  beforeEach(async () => {
+    useTextStyle.setState(initialStyle, true);
+    useSettings.setState({ location: JERUSALEM, tradition: 'ashkenazi' });
+    useSiddur.setState({ nusach: 'ashkenaz', status: 'complete', lastError: null });
+    await setLanguage('en');
+  });
+
+  it('service list highlights the current prayer and notes the printed siddur', async () => {
+    const now = new Date('2026-10-20T10:00:00Z'); // 13:00 in Jerusalem
+    expect(getNextPrayer(now, JERUSALEM)?.prayer).toBe('mincha');
+    await render(<ServiceList now={now} />);
+    const mincha = await screen.findByTestId('service-mincha');
+    expect(within(mincha).getByTestId('service-highlight')).toHaveTextContent('Now');
+    expect(within(screen.getByTestId('service-shacharit')).queryByTestId('service-highlight')).toBeNull();
+    expect(screen.getByTestId('siddur-printed-note')).toHaveTextContent(/printed siddur/);
+  });
+
+  it('offers the download while the siddur is not downloaded', async () => {
+    useSiddur.setState({ status: 'none' });
+    mockStore.stat.mockResolvedValue({ stored: 0, bytes: 0 });
+    try {
+      await render(<ServiceList now={ORDINARY} />);
+      expect(await screen.findByTestId('siddur-download-button')).toHaveTextContent('Download siddur');
+    } finally {
+      mockStore.stat.mockResolvedValue({ stored: allRequests('ashkenaz').length, bytes: 1 });
+    }
+  });
+
+  it("shows Ya'aleh V'Yavo only on Rosh Chodesh, marked as added today", async () => {
+    expect(getSiddurFlags(ROSH_CHODESH, JERUSALEM, 'ashkenazi', 'shacharit').yaalehVeyavo).toBe(true);
+    await renderReader(ROSH_CHODESH);
+    expect(screen.getByTestId('amidahTempleService-3-insert')).toHaveTextContent(/Added today/);
+    expect(screen.getByTestId('amidahTempleService-3-he')).toHaveTextContent('יַעֲלֶה וְיָבֹא');
+    // Hallel (Hebrew only) is added today.
+    expect(screen.getByTestId('section-hallel')).toHaveTextContent(/Added today/);
+    expect(screen.getByTestId('section-hallel-no-english')).toBeTruthy();
+    expect(screen.queryByTestId('hallel-1-en')).toBeNull();
+
+    await screen.rerender(reader(ORDINARY));
+    await textsLoaded();
+    expect(screen.queryByTestId('amidahTempleService-3-he')).toBeNull();
+    expect(screen.getByTestId('amidahTempleService-4-he')).toBeTruthy();
+    expect(screen.queryByTestId('section-hallel')).toBeNull();
+  });
+
+  it('renders fixture segments with footnotes hidden behind a marker', async () => {
+    await renderReader();
+    const en = screen.getByTestId('amidah-1-en');
+    expect(en).toHaveTextContent(/are You, Adonoy/);
+    expect(en).not.toHaveTextContent(/eighteen/);
+    await fireEvent.press(screen.getByTestId('amidah-1-en-footnote'));
+    expect(screen.getByTestId('amidah-1-en')).toHaveTextContent(/eighteen/);
+    expect(screen.getByTestId('jump-to-amidah')).toBeTruthy();
+  });
+
+  it.each(['he', 'en', 'sideBySide', 'interlinear', 'koren'] as const)('renders the %s layout', async (layout) => {
+    useTextStyle.setState({ layout });
+    await renderReader();
+    const he = screen.queryByTestId('amidahTempleService-2-he');
+    const en = screen.queryByTestId('amidahTempleService-2-en');
+    expect(!!he).toBe(layout !== 'en');
+    expect(!!en).toBe(layout !== 'he');
+    expect(!!screen.queryByTestId('amidahTempleService-2-columns')).toBe(layout === 'sideBySide');
+    if (layout === 'koren') expect(he).toHaveTextContent('וְתֶחֱזֶינָה עֵינֵינוּ');
+  });
+
+  it('normalises the Name by default', async () => {
+    await renderReader();
+    expect(screen.getByTestId('amidahTempleService-1-he')).toHaveTextContent(/יְהֹוָה/);
+  });
+
+  it('keeps the Kabbalistic Name when the option is on', async () => {
+    useTextStyle.setState({ kabbalisticName: true });
+    await renderReader();
+    expect(screen.getByTestId('amidahTempleService-1-he')).toHaveTextContent(/יֹהֵוָהֵ/);
+  });
+
+  it('strips nikud when it is off', async () => {
+    useTextStyle.setState({ nikud: false });
+    await renderReader();
+    expect(screen.getByTestId('amidahTempleService-2-he')).toHaveTextContent('ותחזינה עינינו');
+  });
+});
+
+describe('loadSection', () => {
+  const asherYatzar = siddurContent('edot').services.asherYatzar.find((x) => x.id === 'asherYatzar')!;
+
+  it('slices a segment ref from its downloaded node, and never fetches what is not stored', async () => {
+    expect(asherYatzar.ref).toMatch(/ 5$/);
+    const node = asherYatzar.ref.replace(/ 5$/, '');
+    const store = {
+      has: jest.fn(async (r: string | { ref: string }) => (typeof r === 'string' ? r : r.ref) === node),
+      get: jest.fn(async () => ({ ref: node, he: ['a', 'b', 'c', 'd', 'e', 'f'], en: ['A', 'B', 'C', 'D', 'E', 'F'] })),
+    };
+    expect(await loadSection(store, 'edot', asherYatzar)).toEqual({ he: ['e'], en: ['E'] });
+    store.has.mockResolvedValue(false);
+    store.get.mockClear();
+    expect(await loadSection(store, 'edot', asherYatzar)).toBeNull();
+    expect(store.get).not.toHaveBeenCalled();
+  });
+});
