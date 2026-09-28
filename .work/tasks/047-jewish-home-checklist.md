@@ -1,5 +1,5 @@
 # Jewish home setup checklist
-Status: todo
+Status: done
 Blocked by: 046
 
 ## Goal
@@ -16,3 +16,5 @@ A calm tick-off list for setting up a Jewish home over time, in the style of the
 
 ## Out of scope
 - Shopping links or prices.
+
+- NOTE: verify: mezuzah check frequency left to a rabbi (no number given); havdalah spices 'cloves common' and multi-wick candle; tzedakah before candle lighting custom; sukkah shared/community, lulav/etrog bought new yearly; Hebrew wording of all 'why' lines needs a Hebrew-reader review

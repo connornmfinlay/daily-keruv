@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Button } from './FormControls';
 import { Card, CardText } from './Card';
 import { GuideScreen } from './GuideScreen';
+import { HomeChecklistCard } from './HomeChecklistCard';
 import { useSettings } from '../state/settings';
 
 /** The Family guide: a short welcome, then the list of topics. No fact of the day and nothing tracked. */
@@ -16,6 +17,7 @@ export function FamilyGuide() {
 
   return (
     <GuideScreen section="family" tradition={tradition} lang={lang}>
+      <HomeChecklistCard tradition={tradition} />
       <Card title={t('family.title')} testID="family-intro">
         <CardText>{t('family.intro')}</CardText>
       </Card>

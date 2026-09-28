@@ -1,0 +1,212 @@
+[
+  {
+    "id": "doorposts",
+    "titleEn": "Doorposts",
+    "titleHe": "מזוזות",
+    "links": [{ "section": "family", "id": "mezuzah", "en": "Read more: The mezuzah", "he": "לקריאה: המזוזה" }],
+    "items": [
+      {
+        "id": "mezuzot",
+        "en": "A mezuzah for each doorway of the rooms you live in",
+        "he": "מזוזה לכל פתח של החדרים שמתגוררים בהם",
+        "whyEn": "The Torah asks us to write God's words on the doorposts of our home.",
+        "whyHe": "התורה מצווה לכתוב את דברי ה' על מזוזות הבית."
+      },
+      {
+        "id": "mezuzot-checked",
+        "en": "Have the mezuzot checked by a scribe (sofer)",
+        "he": "לבדוק את המזוזות אצל סופר סת\"ם",
+        "whyEn": "A mezuzah is a handwritten scroll, and it is worth making sure it is kosher, especially one that was bought used or came with the apartment. A rabbi can tell you how often to check.",
+        "whyHe": "המזוזה היא קלף כתוב ביד, וכדאי לוודא שהיא כשרה, במיוחד אם נקנתה משומשת או הייתה בדירה. רב יוכל להגיד כל כמה זמן כדאי לבדוק."
+      }
+    ]
+  },
+  {
+    "id": "shabbat",
+    "titleEn": "Shabbat items",
+    "titleHe": "חפצי שבת",
+    "links": [{ "section": "shabbat", "id": "preparing", "en": "Read more: Preparing for Shabbat", "he": "לקריאה: היערכות לשבת" }],
+    "items": [
+      {
+        "id": "candlesticks",
+        "en": "Candlesticks",
+        "he": "פמוטים",
+        "whyEn": "For lighting the Shabbat candles on Friday before sunset.",
+        "whyHe": "להדלקת נרות שבת בערב שבת לפני השקיעה."
+      },
+      {
+        "id": "candles-matches",
+        "en": "Candles and matches",
+        "he": "נרות וגפרורים",
+        "whyEn": "Keep a supply ready so Friday afternoon is not a scramble.",
+        "whyHe": "כדאי שיהיה מלאי מוכן, כדי שאחר הצהריים של יום שישי לא יהיה בלחץ."
+      },
+      {
+        "id": "kiddush-cup",
+        "en": "A kiddush cup",
+        "he": "גביע לקידוש",
+        "whyEn": "For saying Kiddush over wine or grape juice.",
+        "whyHe": "לאמירת קידוש על יין או על מיץ ענבים."
+      },
+      {
+        "id": "challah-board-cover",
+        "en": "A challah board and cover",
+        "he": "קרש חלה ומכסה לחלה",
+        "whyEn": "The challah is covered during Kiddush, and the board gives it a place on the table.",
+        "whyHe": "החלה מכוסה בזמן הקידוש, והקרש נותן לה מקום על השולחן."
+      },
+      {
+        "id": "havdalah-candle",
+        "en": "A havdalah candle",
+        "he": "נר הבדלה",
+        "whyEn": "Havdalah is said over a candle with more than one wick. Braided havdalah candles are made for this.",
+        "whyHe": "ההבדלה נאמרת על נר שיש לו יותר מפתיל אחד. נרות הבדלה קלועים נעשים לשם כך."
+      },
+      {
+        "id": "havdalah-spices",
+        "en": "Spices for havdalah",
+        "he": "בשמים להבדלה",
+        "whyEn": "A sweet scent is part of Havdalah. Cloves are a common choice, and customs on which spices to use vary.",
+        "whyHe": "ריח טוב הוא חלק מההבדלה. ציפורן היא בחירה נפוצה, ונהוג בדברים שונים לגבי סוג הבשמים."
+      },
+      {
+        "id": "havdalah-cup",
+        "en": "A cup for havdalah",
+        "he": "כוס להבדלה",
+        "whyEn": "Havdalah, like Kiddush, is said over a cup of wine or grape juice. The kiddush cup can do double duty.",
+        "whyHe": "ההבדלה, כמו הקידוש, נאמרת על כוס יין או מיץ ענבים. אפשר להשתמש באותו גביע של הקידוש."
+      }
+    ]
+  },
+  {
+    "id": "kitchen",
+    "titleEn": "Kitchen",
+    "titleHe": "מטבח",
+    "links": [
+      { "section": "kashrut", "id": "meat-and-dairy", "en": "Read more: Meat and dairy", "he": "לקריאה: בשר וחלב" },
+      { "section": "kashrut", "id": "kitchen", "en": "Read more: The kosher kitchen", "he": "לקריאה: המטבח הכשר" }
+    ],
+    "items": [
+      {
+        "id": "meat-dairy-dishes",
+        "en": "Separate dishes and utensils for meat and dairy",
+        "he": "כלים וסכו\"ם נפרדים לבשר ולחלב",
+        "whyEn": "Meat and milk are kept apart, and that includes what we cook and eat them with.",
+        "whyHe": "בשר וחלב נשמרים בנפרד, וכך גם הכלים שמבשלים ואוכלים בהם."
+      },
+      {
+        "id": "sponges-towels",
+        "en": "Separate sponges and dish towels",
+        "he": "ספוגים ומגבות כלים נפרדים",
+        "whyEn": "It helps to keep a set for meat and a set for dairy. Ask a rabbi how to handle the sink and dish rack in your home.",
+        "whyHe": "כדאי שיהיה סט לבשרי וסט לחלבי. כדאי לשאול רב כיצד לנהוג בכיור ובמתקן הייבוש בבית שלכם."
+      },
+      {
+        "id": "pot-list",
+        "en": "Mark your pots and dishes as meat, dairy or pareve",
+        "he": "לסמן את הסירים והכלים: בשרי, חלבי או פרווה",
+        "whyEn": "A colour-coded mark or a simple list means nobody has to guess.",
+        "whyHe": "סימון בצבע או רשימה פשוטה חוסכים ניחושים."
+      },
+      {
+        "id": "pesach-set",
+        "en": "A Pesach set of dishes, for later",
+        "he": "כלים לפסח, בהמשך",
+        "whyEn": "Many families keep a separate set for Pesach. There is no rush. You can begin by learning how your community does it.",
+        "whyHe": "משפחות רבות מחזיקות סט נפרד לפסח. אין למהר. אפשר להתחיל בללמוד איך נוהגים בקהילה שלכם."
+      }
+    ]
+  },
+  {
+    "id": "holidays",
+    "titleEn": "Holidays",
+    "titleHe": "חגים",
+    "links": [
+      { "section": "holidays", "id": "chanukah", "en": "Read more: Chanukah", "he": "לקריאה: חנוכה" },
+      { "section": "holidays", "id": "sukkot", "en": "Read more: Sukkot", "he": "לקריאה: סוכות" },
+      { "section": "holidays", "id": "pesach", "en": "Read more: Pesach", "he": "לקריאה: פסח" }
+    ],
+    "items": [
+      {
+        "id": "menorah",
+        "en": "A Chanukah menorah",
+        "he": "חנוכייה",
+        "whyEn": "For lighting the Chanukah lights each night of the holiday.",
+        "whyHe": "להדלקת נרות חנוכה בכל לילה מלילות החג."
+      },
+      {
+        "id": "sukkah",
+        "en": "Sukkah materials, if you will build one",
+        "he": "חומרים לסוכה, אם תבנו סוכה",
+        "whyEn": "On Sukkot we eat in a sukkah. If you have no space, many communities build a shared one.",
+        "whyHe": "בסוכות אוכלים בסוכה. אם אין לכם מקום, קהילות רבות בונות סוכה משותפת."
+      },
+      {
+        "id": "lulav-etrog",
+        "en": "A lulav and etrog, as needed",
+        "he": "לולב ואתרוג, לפי הצורך",
+        "whyEn": "These are bought new each year before Sukkot. Ask a rabbi or your community about buying a kosher set.",
+        "whyHe": "קונים אותם מחדש בכל שנה לפני סוכות. כדאי לשאול רב או את הקהילה איך לקנות סט כשר."
+      },
+      {
+        "id": "seder-plate",
+        "en": "A seder plate",
+        "he": "קערת ליל הסדר",
+        "whyEn": "It holds the symbolic foods of the Pesach seder.",
+        "whyHe": "היא מחזיקה את המאכלים הסמליים של ליל הסדר בפסח."
+      }
+    ]
+  },
+  {
+    "id": "tzedakah",
+    "titleEn": "Tzedakah",
+    "titleHe": "צדקה",
+    "links": [{ "section": "family", "id": "tzedakah-home", "en": "Read more: Tzedakah at home", "he": "לקריאה: צדקה בבית" }],
+    "items": [
+      {
+        "id": "tzedakah-box",
+        "en": "A tzedakah box",
+        "he": "קופת צדקה",
+        "whyEn": "A box in a visible place makes giving a regular, easy habit. Many people give before lighting Shabbat candles.",
+        "whyHe": "קופה במקום בולט הופכת את הנתינה להרגל קבוע וקל. רבים נותנים צדקה לפני הדלקת נרות שבת."
+      }
+    ]
+  },
+  {
+    "id": "books",
+    "titleEn": "Books",
+    "titleHe": "ספרים",
+    "items": [
+      {
+        "id": "siddur-ashkenaz",
+        "en": "A siddur in Nusach Ashkenaz",
+        "he": "סידור בנוסח אשכנז",
+        "tradition": "ashkenazi",
+        "whyEn": "For davening, and for Shabbat and holidays, when the app is not used.",
+        "whyHe": "לתפילה, ולשבת ולחגים, כשלא משתמשים באפליקציה."
+      },
+      {
+        "id": "siddur-mizrach",
+        "en": "A siddur in Edot HaMizrach",
+        "he": "סידור בנוסח עדות המזרח",
+        "tradition": "sephardi",
+        "whyEn": "For davening, and for Shabbat and holidays, when the app is not used.",
+        "whyHe": "לתפילה, ולשבת ולחגים, כשלא משתמשים באפליקציה."
+      },
+      {
+        "id": "chumash",
+        "en": "A chumash (the Five Books of Moses with the weekly portions)",
+        "he": "חומש (חמשת חומשי תורה עם פרשות השבוע)",
+        "whyEn": "For following the weekly parsha, with a translation if you like.",
+        "whyHe": "לקריאת פרשת השבוע, ואפשר עם תרגום."
+      },
+      {
+        "id": "bencher",
+        "en": "A family bencher",
+        "he": "בנצ'ר משפחתי",
+        "whyEn": "A small booklet with Birkat HaMazon and the Shabbat table songs, handy to keep on the table.",
+        "whyHe": "חוברת קטנה עם ברכת המזון וזמירות שבת, נוחה להחזיק על השולחן."
+      }
+    ]
+  }
+]

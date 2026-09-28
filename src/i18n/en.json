@@ -65,6 +65,14 @@
     "title": "A Jewish home, together",
     "intro": "Building a Jewish home is a step-by-step journey. These topics are a beginner's overview for couples and families at any stage. They assume nothing about your plans or your level of practice. Where practice varies, ask a rabbi."
   },
+  "homeChecklist": {
+    "title": "Home checklist",
+    "cardBody": "A calm map of what many families gather over time for a Jewish home. Nothing here is required, and there is no hurry.",
+    "intro": "Everything on this list is optional, and you can take it at your own pace. Tick what you have. Ticks stay on this device.",
+    "progress": "{{done}} of {{total}} gathered",
+    "complete": "Everything on the list is gathered. Enjoy your home!",
+    "open": "Open the checklist"
+  },
   "guide": {
     "fact": {
       "shabbat": "Shabbat fact of the day",
