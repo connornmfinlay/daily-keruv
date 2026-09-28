@@ -1,5 +1,5 @@
 # Home XP/level + badges screen + daily actions XP
-Status: todo
+Status: done
 Blocked by: 017, 020
 
 ## Goal
