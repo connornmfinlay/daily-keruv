@@ -1,5 +1,5 @@
 # First-run onboarding
-Status: todo
+Status: done
 Blocked by: 004, 010
 
 ## Goal
