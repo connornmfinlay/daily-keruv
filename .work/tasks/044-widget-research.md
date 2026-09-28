@@ -1,5 +1,5 @@
 # Home-screen widget (research first)
-Status: blocked: needs user decision
+Status: parked (user chose not now, 2026-09-28)
 Blocked by: 007, 010
 
 ## Goal
