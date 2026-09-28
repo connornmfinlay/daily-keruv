@@ -1,5 +1,5 @@
 # Jewish calendar: fasts, holidays and important dates
-Status: todo
+Status: done
 Blocked by: 005, 035
 
 ## Goal
@@ -21,3 +21,5 @@ A calendar screen (month view plus an agenda list) showing the Hebrew and civil 
 
 ## Out of scope
 - Exporting to the device calendar or ICS (possible later, opt-in); sync of personal dates with the partner.
+
+- NOTE: Leap-year fixture uses 5787 (5786 is not leap). Personal dates: CalendarOpts.personal hook only, wire when 039 lands. No location: dates shown (diaspora), times hidden. Home header Hebrew date still civil-day based.

@@ -35,6 +35,27 @@ export function HolidaysGuide() {
       style={{ flex: 1, backgroundColor: theme.colors.background }}
       contentContainerStyle={{ paddingTop: theme.spacing.md }}
     >
+      <Link href="/calendar" asChild>
+        <Pressable
+          testID="holidays-calendar-link"
+          accessibilityRole="link"
+          style={{
+            alignSelf: 'flex-start',
+            marginHorizontal: theme.spacing.md,
+            marginBottom: theme.spacing.md,
+            paddingVertical: theme.spacing.sm,
+            paddingHorizontal: theme.spacing.md,
+            borderRadius: theme.radius.pill,
+            borderWidth: 1,
+            borderColor: theme.colors.accent,
+            backgroundColor: theme.colors.surface,
+          }}
+        >
+          <Text style={{ color: theme.colors.primary, fontSize: theme.font.md, fontWeight: '600' }}>
+            {t('jcal.guideLink')}
+          </Text>
+        </Pressable>
+      </Link>
       {next ? (
         <Card title={t('holidays.next.title')} testID="holidays-next-card">
           <Link
