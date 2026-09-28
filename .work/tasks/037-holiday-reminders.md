@@ -1,5 +1,5 @@
 # Holiday and fast-day reminders (incl. erev Yom Tov warning)
-Status: todo
+Status: done
 Blocked by: 035, 011, 012
 
 ## Goal

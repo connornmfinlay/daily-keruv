@@ -10,6 +10,8 @@ import { useSettings } from '../src/state/settings';
 import { useTheme } from '../src/theme/ThemeProvider';
 
 const WEEK = [0, 1, 2, 3, 4, 5, 6];
+/** Holiday reminders follow the calendar, not the weekday, so they have no day picker. */
+const HOLIDAY_KINDS: Reminder['kind'][] = ['holidayPrep', 'fastEve', 'fastDay', 'chanukah'];
 
 function isHhmm(text: string): boolean {
   const m = /^(\d{1,2}):(\d{2})$/.exec(text.trim());
@@ -195,7 +197,13 @@ function ReminderRow({ reminder }: { reminder: Reminder }) {
   const { theme } = useTheme();
   const { t } = useTranslation();
   const setEnabled = useNotificationPrefs((s) => s.setEnabled);
-  const name = reminder.kind === 'omer' ? t('omer.reminderName') : t(`reminders.kind.${reminder.kind}`);
+  const holiday = HOLIDAY_KINDS.includes(reminder.kind);
+  const name =
+    reminder.kind === 'omer'
+      ? t('omer.reminderName')
+      : holiday
+        ? t(`holidayReminders.name.${reminder.kind}`)
+        : t(`reminders.kind.${reminder.kind}`);
   return (
     <View
       style={{
@@ -221,9 +229,13 @@ function ReminderRow({ reminder }: { reminder: Reminder }) {
       </View>
       {reminder.enabled ? (
         <>
-          {reminder.kind === 'preShabbat' || reminder.kind === 'omer' ? (
+          {reminder.kind === 'preShabbat' || reminder.kind === 'omer' || holiday ? (
             <Text style={{ color: theme.colors.textMuted, fontSize: theme.font.sm }}>
-              {reminder.kind === 'omer' ? t('omer.reminderHint') : t('reminders.preShabbatHint')}
+              {reminder.kind === 'omer'
+                ? t('omer.reminderHint')
+                : holiday
+                  ? t(`holidayReminders.hint.${reminder.kind}`)
+                  : t('reminders.preShabbatHint')}
             </Text>
           ) : (
             <DayPicker reminder={reminder} />

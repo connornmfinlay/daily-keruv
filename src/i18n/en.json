@@ -682,5 +682,27 @@
       "disabled": "Partner sync isn’t set up in this build.",
       "error": "Couldn’t reach the server. Please check your connection and try again."
     }
+  },
+  "holidayReminders": {
+    "name": {
+      "holidayPrep": "Getting ready for holidays",
+      "fastEve": "The evening before a fast",
+      "fastDay": "Morning of a fast",
+      "chanukah": "Chanukah candle lighting"
+    },
+    "hint": {
+      "holidayPrep": "Sent a few days or weeks before a holiday, when it is a good time to get what you need. Uses the preparation lists in the Holidays guide.",
+      "fastEve": "Sent the day before a fast, with when it begins and ends where you are, and a reminder to eat well beforehand.",
+      "fastDay": "Sent on the morning of a fast, with the time it ends. Skipped when the day is Yom Tov.",
+      "chanukah": "Sent each of the eight evenings. On Friday it comes before candle lighting, so the Chanukah lights go first."
+    },
+    "prep": "{{holiday}} is in {{days}} days. A good time to look at the preparation list in the Holidays guide.",
+    "prepTomorrow": "{{holiday}} begins tomorrow evening. A quick look at the preparation list in the Holidays guide may help.",
+    "preYomTovRule": "Yom Tov is almost here! A reminder: opening the app on Shabbat or Yom Tov resets your joint streak, so it's best left closed until havdalah.",
+    "fastEveMinor": "Tomorrow is {{holiday}}. The fast begins at dawn ({{begins}}) and ends at {{ends}}. A good meal tonight can make it easier.",
+    "fastEveMajor": "{{holiday}} begins this evening at {{begins}} and ends tomorrow at {{ends}}. A good meal beforehand can make it easier. Wishing you an easy and meaningful fast.",
+    "fastDayMinor": "Today is {{holiday}}. The fast begins at {{begins}} and ends at {{ends}}. Wishing you an easy fast.",
+    "fastDayMajor": "Today is {{holiday}}. The fast ends at {{ends}}. Wishing you an easy and meaningful fast.",
+    "chanukah": "Time to light the Chanukah candles: night {{night}} tonight."
   }
 }

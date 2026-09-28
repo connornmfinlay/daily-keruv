@@ -45,7 +45,8 @@ export function useReminderScheduler(active: boolean): void {
         prefs,
         location,
         restOpts: { candleLightingMinutes, havdalahMinutes },
-        t: (key) => i18n.t(key, { lng: language }),
+        t: (key, params) => i18n.t(key, { ...params, lng: language }),
+        lang: language,
       }).catch((e: unknown) => console.warn('Could not schedule reminders', e));
     };
     run();

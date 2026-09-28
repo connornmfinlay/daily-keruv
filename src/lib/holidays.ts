@@ -60,6 +60,12 @@ export function getHoliday(id: string, tradition: Tradition): Holiday | null {
   return holiday ? forTradition(holiday, tradition) : null;
 }
 
+/** A holiday's display name in `lang`; the id itself if unknown. */
+export function holidayTitle(id: string, lang: Lang): string {
+  const holiday = holidays.find((h) => h.id === id);
+  return holiday ? (lang === 'he' ? holiday.titleHe : holiday.titleEn) : id;
+}
+
 /**
  * How hebcal event descriptions (with numbers such as the year or day stripped by the
  * patterns) map to our holiday ids. `null` means deliberately not a guide entry.

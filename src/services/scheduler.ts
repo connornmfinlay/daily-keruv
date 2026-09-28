@@ -3,8 +3,9 @@
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
-import type { Loc } from '../lib/calendar';
-import { planNotifications, type NotificationPrefs } from '../lib/notifications';
+import type { Lang, Loc } from '../lib/calendar';
+import { holidayTitle } from '../lib/holidays';
+import { planNotifications, type NotificationPrefs, type PlannedNotification } from '../lib/notifications';
 import type { RestOpts } from '../lib/shabbat';
 
 /** iOS keeps at most 64 pending local notifications; stay safely under it. */
@@ -17,7 +18,9 @@ export type RescheduleInput = {
   location: Loc | null;
   restOpts: RestOpts;
   /** Translates a string key into the user's language. */
-  t: (key: string) => string;
+  t: (key: string, params?: Record<string, string | number>) => string;
+  /** Language for holiday names in the notification text; defaults to English. */
+  lang?: Lang;
   now?: Date;
 };
 
@@ -36,7 +39,14 @@ async function ensurePermission(t: RescheduleInput['t']): Promise<boolean> {
   return asked.granted;
 }
 
-async function run({ prefs, location, restOpts, t, now = new Date() }: RescheduleInput) {
+/** Swaps the planner's `holidayId` for the holiday's name in the user's language. */
+function bodyParams(params: PlannedNotification['params'], lang: Lang) {
+  if (!params) return undefined;
+  const { holidayId, ...rest } = params;
+  return holidayId === undefined ? rest : { ...rest, holiday: holidayTitle(String(holidayId), lang) };
+}
+
+async function run({ prefs, location, restOpts, t, lang = 'en', now = new Date() }: RescheduleInput) {
   const wanted = prefs.reminders.some((r) => r.enabled);
   // Without a location the Shabbat / Yom Tov window is unknown, so nothing is scheduled.
   if (!wanted || !location) {
@@ -53,7 +63,7 @@ async function run({ prefs, location, restOpts, t, now = new Date() }: Reschedul
     await Notifications.scheduleNotificationAsync({
       content: {
         title: t('notifications.appName'),
-        body: t(item.titleKey ?? `notifications.${item.kind}`),
+        body: t(item.titleKey ?? `notifications.${item.kind}`, bodyParams(item.params, lang)),
       },
       trigger: {
         type: Notifications.SchedulableTriggerInputTypes.DATE,
