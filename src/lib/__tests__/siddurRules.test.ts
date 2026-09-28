@@ -1,0 +1,196 @@
+import { normaliseHe, resolveService, siddurContent, type Nusach, type ServiceId } from '../siddur';
+import type { SiddurFlags } from '../siddurFlags';
+import samples from './fixtures/siddur-rule-samples.json';
+
+// Real Sefaria segments (see the fixture's _note): the rules must hide exactly the inserts that
+// do not apply today and never core text.
+const SAMPLES = samples as unknown as Record<string, string[]>;
+
+const summer: SiddurFlags = {
+  yaalehVeyavo: false,
+  alHanissim: null,
+  hallel: null,
+  hallelBracha: false,
+  tachanun: true,
+  rainPhrase: 'moridHatal',
+  rainRequest: 'tenBeracha',
+  aseretYemeiTeshuva: false,
+  aneinu: false,
+  omerDay: null,
+  isRestDay: false,
+};
+const winter: SiddurFlags = {
+  ...summer,
+  rainPhrase: 'mashivHaruach',
+  rainRequest: 'tenTalUmatar',
+};
+
+/** Hidden segment numbers per section (by ref, without the nusach name and, for Ashkenaz, "Weekday, <service>"), for one day. */
+function hidden(nusach: Nusach, service: ServiceId, f: SiddurFlags): Record<string, number[]> {
+  const out: Record<string, number[]> = {};
+  for (const r of resolveService(nusach, service, f, 2)) {
+    const he = SAMPLES[r.section.ref];
+    if (!he || !r.segmentFilter) continue;
+    const gone = he.map((h, i) => (r.segmentFilter!(i + 1, h) ? 0 : i + 1)).filter(Boolean);
+    if (gone.length)
+      out[
+        r.section.ref
+          .split(', ')
+          .slice(nusach === 'ashkenaz' ? 3 : 1)
+          .join(', ')
+      ] = gone;
+  }
+  return out;
+}
+
+const CORE = [
+  'ברוך אתה יהוה אלהינו ואלהי אבותינו',
+  'אתה גבור',
+  'מכלכל חיים',
+  'ונאמן אתה',
+  'אתה קדוש ושמך',
+  'ברוך אתה יהוה האל הקדוש',
+  'השיבה שופטינו',
+  'ברוך אתה יהוה מלך אהב צדקה',
+  'רצה יהוה',
+  'ותחזינה עינינו',
+  'מודים אנחנו לך',
+  'ועלכלם',
+  'ועל כלם',
+  'וכל החיים',
+  'ברוך אתה יהוה המברך',
+];
+
+describe('Ashkenaz Amidah rules on real Sefaria segments', () => {
+  it('hides only inserts on an ordinary summer weekday, per service', () => {
+    expect(hidden('ashkenaz', 'shacharit', summer)).toEqual({
+      'Amidah, Patriarchs': [4, 5],
+      'Amidah, Divine Might': [4, 5, 6, 8, 9],
+      'Amidah, Holiness of God': [3, 4],
+      'Amidah, Prosperity': [4, 5],
+      'Amidah, Justice': [3, 4],
+      'Amidah, Temple Service': [2, 3, 4],
+      'Amidah, Thanksgiving': [5, 6, 7, 8, 10, 11],
+      'Amidah, Peace': [2, 3],
+    });
+    expect(hidden('ashkenaz', 'mincha', summer)).toEqual({
+      'Amida, Patriarchs': [5, 6],
+      'Amida, Divine Might': [4, 5, 6, 8, 9],
+      'Amida, Holiness of God': [3, 4],
+      'Amida, Prosperity': [4, 5],
+      'Amida, Justice': [3, 4],
+      'Amida, Response to Prayer': [2, 3],
+      'Amida, Temple Service': [2, 3, 4],
+      'Amida, Thanksgiving': [5, 6, 7, 8, 10, 11],
+      'Amida, Peace': [2, 3, 4],
+    });
+    expect(hidden('ashkenaz', 'maariv', summer)).toEqual({
+      'Amidah, Patriarchs': [4, 5],
+      'Amidah, Divine Might': [4, 5, 6, 8, 9],
+      'Amidah, Holiness of God': [4, 5],
+      'Amidah, Prosperity': [3],
+      'Amidah, Justice': [3, 4],
+      'Amidah, Temple Service': [2, 3],
+      'Amidah, Thanksgiving': [3, 4, 5, 6, 8, 9],
+      'Amidah, Peace': [2, 3],
+    });
+  });
+
+  it('swaps the summer and winter wording, and shows the fast-day Sim Shalom at Mincha', () => {
+    expect(hidden('ashkenaz', 'maariv', winter)['Amidah, Prosperity']).toEqual([2]);
+    expect(hidden('ashkenaz', 'mincha', winter)['Amida, Divine Might']).toEqual([2, 3, 8, 9]);
+    const fast = { ...summer, aneinu: true };
+    expect(hidden('ashkenaz', 'mincha', fast)['Amida, Peace']).toEqual([1, 3, 4]);
+    expect(hidden('ashkenaz', 'mincha', fast)['Amida, Response to Prayer']).toBeUndefined();
+  });
+
+  it.each([
+    ['ordinary summer', summer],
+    ['ordinary winter', winter],
+    [
+      'Rosh Chodesh, Chanukah and the Ten Days',
+      {
+        ...summer,
+        yaalehVeyavo: true,
+        alHanissim: 'chanukah' as const,
+        aseretYemeiTeshuva: true,
+        aneinu: true,
+      },
+    ],
+  ])('never hides core text (%s)', (_name, f) => {
+    for (const service of ['shacharit', 'mincha', 'maariv'] as const) {
+      for (const section of siddurContent('ashkenaz').services[service]) {
+        const he = SAMPLES[section.ref];
+        const r = resolveService('ashkenaz', service, f, 2).find((x) => x.section === section)!;
+        if (!he || !r.segmentFilter) continue;
+        he.forEach((h, i) => {
+          const text = normaliseHe(h);
+          if (CORE.some((c) => text.startsWith(c))) {
+            // The Ten Days swap the closing of two blessings (HaMelech HaKadosh / HaMishpat).
+            const swapped = f.aseretYemeiTeshuva && /האל הקדוש|מלך אהב צדקה/.test(text);
+            if (!swapped)
+              expect([section.ref, i + 1, r.segmentFilter!(i + 1, h)]).toEqual([section.ref, i + 1, true]);
+          }
+        });
+      }
+    }
+  });
+});
+
+describe('Edot Amidah rules on real Sefaria segments', () => {
+  it('hides the fast-day, winter, Rosh Chodesh, Al HaNissim and Avinu Malkeinu inserts on an ordinary summer day', () => {
+    const all = (service: ServiceId) => Object.values(hidden('edot', service, summer)).flat();
+    const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+    expect(all('shacharit')).toEqual([
+      15,
+      16,
+      21,
+      22,
+      30,
+      31,
+      34,
+      35,
+      36,
+      37,
+      38,
+      47,
+      48,
+      49,
+      73,
+      ...range(74, 106),
+    ]);
+    expect(all('mincha')).toEqual([14, 15, 20, 21, 27, 32, 33, 36, 37, 38, 39, 40, 47, 48, 49, 52]);
+    expect(all('maariv')).toEqual([18, 19, 27, 28, 31, 32, 33, 34, 35, 41, 42, 43]);
+  });
+
+  it('keeps Birkat Kohanim, Avinu Malkeinu and the Arvit Kedushah', () => {
+    const summerHidden = (s: ServiceId) => hidden('edot', s, summer);
+    // Shacharit/Mincha 60: "אלהינו ואלהי אבותינו, ברכנו בברכה המשלשת". Shacharit 101/104 and Mincha
+    // 100/103: "אבינו מלכנו חננו ועננו". Arvit 60: the Kedushah. Mincha 69-70: notes on a private fast.
+    const shacharit = Object.values(summerHidden('shacharit')).flat();
+    const mincha = Object.values(summerHidden('mincha')).flat();
+    const maariv = Object.values(summerHidden('maariv')).flat();
+    expect(shacharit).not.toContain(60);
+    for (const n of [60, 69, 70, 100, 103]) expect(mincha).not.toContain(n);
+    expect(maariv).not.toContain(60);
+  });
+
+  it("shows Ya'aleh V'Yavo only when it applies (stored as raw HTML, so headings are seen)", () => {
+    const rc = { ...summer, yaalehVeyavo: true };
+    const ordinary = hidden('edot', 'shacharit', summer)['Weekday Shacharit, Amida'] ?? [];
+    const onRc = hidden('edot', 'shacharit', rc)['Weekday Shacharit, Amida'] ?? [];
+    for (const n of [34, 35, 36, 37, 38]) {
+      expect(ordinary).toContain(n);
+      expect(onRc).not.toContain(n);
+    }
+  });
+
+  it('shows the summer or winter blessing, not both', () => {
+    const inSummer = hidden('edot', 'shacharit', summer)['Weekday Shacharit, Amida'];
+    const inWinter = hidden('edot', 'shacharit', winter)['Weekday Shacharit, Amida'];
+    expect(inSummer).toEqual(expect.arrayContaining([21, 22]));
+    expect(inSummer).not.toEqual(expect.arrayContaining([19, 20]));
+    expect(inWinter).toEqual(expect.arrayContaining([19, 20]));
+    expect(inWinter).not.toEqual(expect.arrayContaining([21, 22]));
+  });
+});

@@ -21,6 +21,8 @@ export type FetchLike = (
 export type FetchTextOptions = {
   versionHe?: string;
   versionEn?: string;
+  /** Keep Sefaria's HTML as it is (siddur text is parsed at display time) instead of stripHtml. */
+  raw?: boolean;
   /** Guard: when it returns true, fetchText refuses to touch the network. */
   isRestNow: () => boolean;
   /** Injectable for tests; defaults to global fetch. */
@@ -83,12 +85,13 @@ export async function fetchText(ref: string, opts: FetchTextOptions): Promise<Se
   const lang = (v: V3Version) => v.actualLanguage ?? v.language;
   const heV = versions.find((v) => lang(v) === 'he');
   const enV = versions.find((v) => lang(v) === 'en');
+  const clean = opts.raw ? (t: string) => t : stripHtml;
   const licenses = [heV?.license, enV?.license].filter((l): l is string => !!l);
   const license = [...new Set(licenses)].join(' / ') || undefined;
   return {
     ref: body.ref ?? ref,
-    he: flatten(heV?.text).map(stripHtml),
-    en: flatten(enV?.text).map(stripHtml),
+    he: flatten(heV?.text).map(clean),
+    en: flatten(enV?.text).map(clean),
     heVersion: heV?.versionTitle,
     enVersion: enV?.versionTitle,
     license,

@@ -1,4 +1,4 @@
-import { getGuide, getGuideTopic, isGuideSection } from '../guide';
+import { getGuide, getGuideTopic, getKashrutQuestions, isGuideSection } from '../guide';
 
 describe('guide', () => {
   it('recognises the two sections', () => {
@@ -32,5 +32,29 @@ describe('guide', () => {
 
   it('returns null for an unknown topic', () => {
     expect(getGuideTopic('shabbat', 'nope', 'sephardi')).toBeNull();
+  });
+});
+
+describe('kashrut questions', () => {
+  it('has both languages and unique ids, and links only to real topics', () => {
+    const all = [...getKashrutQuestions('ashkenazi'), ...getKashrutQuestions('sephardi')];
+    const ids = new Set(all.map((q) => q.id));
+    const topics = new Set(getGuide('kashrut', 'ashkenazi').map((t) => t.id));
+    for (const q of all) {
+      expect(q.qEn && q.qHe && q.aEn && q.aHe).toBeTruthy();
+      if (q.topic) expect(topics.has(q.topic)).toBe(true);
+    }
+    expect(ids.size).toBeGreaterThan(10);
+  });
+
+  it('keeps only the questions for the chosen tradition', () => {
+    const ash = getKashrutQuestions('ashkenazi').map((q) => q.id);
+    const seph = getKashrutQuestions('sephardi').map((q) => q.id);
+    expect(ash).toContain('wait-ashkenazi');
+    expect(ash).not.toContain('wait-sephardi');
+    expect(seph).toContain('wait-sephardi');
+    expect(seph).not.toContain('wait-ashkenazi');
+    expect(ash).toContain('start-small');
+    expect(seph).toContain('start-small');
   });
 });

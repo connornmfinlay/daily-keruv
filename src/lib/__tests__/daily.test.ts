@@ -1,4 +1,5 @@
 import {
+  getFactOfDay,
   filterByTradition,
   getKashrutFact,
   getMitzvahOfDay,
@@ -89,5 +90,20 @@ describe('content loaders', () => {
   it('shows tradition-specific facts to the matching tradition over time', () => {
     const tags = new Set(days.map((day) => getKashrutFact(day, 'sephardi').tradition));
     expect(tags).toContain('sephardi');
+  });
+});
+
+describe('getFactOfDay', () => {
+  it('alternates the Shabbat and Kashrut fact day by day, deterministically', () => {
+    const kinds = ['2026-09-26', '2026-09-27', '2026-09-28', '2026-09-29'].map(
+      (d) => getFactOfDay(d, 'ashkenazi').kind,
+    );
+    expect(kinds[0]).not.toBe(kinds[1]);
+    expect(kinds[0]).toBe(kinds[2]);
+    expect(kinds[1]).toBe(kinds[3]);
+    const { kind, fact } = getFactOfDay('2026-09-27', 'sephardi');
+    expect(fact).toEqual(
+      kind === 'shabbat' ? getShabbatFact('2026-09-27', 'sephardi') : getKashrutFact('2026-09-27', 'sephardi'),
+    );
   });
 });

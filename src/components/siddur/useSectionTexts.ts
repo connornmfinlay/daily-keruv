@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import { allRequests, sectionVersions, type Nusach, type SiddurSection } from '../../lib/siddur';
+import { allRequests, sectionRefs, sectionVersions, type Nusach, type SiddurSection } from '../../lib/siddur';
 import { flattenText, segmentRange } from '../../lib/siddurReader';
 import type { SefariaText } from '../../services/sefaria';
 import type { TextStore } from '../../services/textStore';
@@ -19,16 +19,26 @@ export async function loadSection(
 ): Promise<SectionText | null> {
   const versions = sectionVersions(nusach, section);
   const pick = (t: SefariaText) => ({ he: flattenText(t.he), en: flattenText(t.en) });
-  try {
-    if (await store.has({ ref: section.ref, versions })) {
-      return pick(await store.get(section.ref, versions));
-    }
-    const range = segmentRange(section.ref);
+  const loadRef = async (ref: string): Promise<SectionText | null> => {
+    if (await store.has({ ref, versions })) return pick(await store.get(ref, versions));
+    const range = segmentRange(ref);
     if (!range) return null;
     const node = allRequests(nusach).find((r) => r.ref === range.node);
     if (!node || !(await store.has(node))) return null;
     const t = pick(await store.get(node.ref, node.versions));
     return { he: t.he.slice(range.from - 1, range.to), en: t.en.slice(range.from - 1, range.to) };
+  };
+  try {
+    const parts: SectionText[] = [];
+    for (const ref of sectionRefs(section)) {
+      const part = await loadRef(ref);
+      if (!part) return null;
+      // Pad to equal length so Hebrew and English stay aligned across the joined parts.
+      const n = Math.max(part.he.length, part.en.length);
+      const pad = (a: string[]) => [...a, ...Array<string>(n - a.length).fill('')];
+      parts.push({ he: pad(part.he), en: pad(part.en) });
+    }
+    return { he: parts.flatMap((p) => p.he), en: parts.flatMap((p) => p.en) };
   } catch {
     return null;
   }

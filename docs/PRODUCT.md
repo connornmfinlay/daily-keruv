@@ -23,7 +23,8 @@ Beginner-friendly, but respectful and accurate.
 8. **Bite-sized text study** — read short chunks of the actual books (Torah, Tanach,
    Pirkei Avot, Mishnah, siddur, etc.) a little at a time, tracking progress.
 9. **Dedicated sections** — a **Shabbat** section (rules/halachot) and a **Kashrut**
-   section. **Daily interesting facts** from both pop up on the home screen.
+   section, in one **Guide** tab with a switch between them. **Daily interesting facts** from
+   both surface on the home screen, one a day, taking turns.
 10. **Bilingual** — full **Hebrew and English** UI and content, including RTL layout for Hebrew.
 11. **Tradition setting** — choose **Ashkenazi** or **Sephardi** customs; content, nusach,
     and rulings adapt where the traditions differ (e.g. kitniyot on Pesach, waiting
@@ -48,10 +49,13 @@ Beginner-friendly, but respectful and accurate.
 ## Home screen (sketch)
 - Greeting + Hebrew date, today's zmanim (next prayer highlighted)
 - Mitzvah of the day
-- Daily Shabbat fact + daily Kashrut fact cards
+- One daily fact card (Shabbat and Kashrut facts alternate day by day)
 - Today's bite-sized reading + kavanah lesson
-- Streak / XP / level progress
+- One progress card: streak, XP and level together
 - Parsha of the week card
+
+Keep it simple (decided 2026-09-28): fewer cards on Home and five tabs (Home, Siddur, Learn,
+Kavanah, Guide).
 
 ## Decisions (confirmed by user, 2026-09-27)
 - **Platform:** a mobile app (iOS + Android, since the two partners may use different phones).
@@ -108,6 +112,15 @@ Beginner-friendly, but respectful and accurate.
   - Record Shabbat opens locally and sync them after havdalah. No network use on Shabbat.
   - The app should say this clearly during onboarding, and before Shabbat in the
     pre-Shabbat reminder, so nobody loses a streak by surprise.
+- **Shabbat preparation checklist (added 2026-09-28):** a tick-off list in the Guide → Shabbat
+  tab of what to prepare before Shabbat: food and drink, home, lights and appliances (candles,
+  fridge light, timers), personal items, and putting the phone away. Bundled bilingual content in
+  `src/content/shabbatChecklist.json`. Ticks stay on-device and start fresh for each Shabbat.
+  It does not award XP, so it stays a calm aid rather than a game.
+- **Kashrut questions (added 2026-09-28):** a "Common questions" Q&A card at the top of the
+  Guide → Kashrut tab, right under the daily fact and above the topic list. Each question opens to a
+  short answer (tradition-aware where customs differ) and links to the related topic. Bundled
+  bilingual content in `src/content/kashrutQuestions.json`.
 - **Siddur (added 2026-09-27):** a full daily (weekday) siddur, in Hebrew with English
   alongside, following the tradition setting (Ashkenazi → Nusach Ashkenaz;
   Sephardi → Edot HaMizrach). Nusach Sefard (Chassidic) could be added as an option later.

@@ -1,7 +1,7 @@
 // Nusach Ashkenaz weekday siddur structure on Sefaria (`Siddur Ashkenaz`).
 // Refs and insert segments: .work/research/sefaria.md §C. Inserts are by 1-based segment
-// number within each Amidah blessing node (the same in Shacharit, Mincha and Maariv).
-import type { SiddurContent, SiddurSection, SiddurSectionId } from '@/lib/siddur';
+// number within each Amidah blessing node (numbered differently in each service).
+import type { Condition, SegmentRule, SiddurContent, SiddurSection, SiddurSectionId } from '@/lib/siddur';
 
 export const ASHKENAZ_VERSIONS = {
   he: 'The Metsudah siddur, 1981',
@@ -27,6 +27,9 @@ const DAAT_HE_CC0_EN = { he: '', en: 'Sefaria Community Translation' } as const;
 
 const ASY = { aseretYemeiTeshuva: true } as const;
 
+/** Full refs of the leaves `names` under the parent node `base` (Sefaria serves only leaves). */
+const leaves = (base: string, names: string[]): string[] => names.map((n) => `${P}${base}, ${n}`);
+
 function s(
   id: SiddurSectionId,
   titleEn: string,
@@ -37,58 +40,94 @@ function s(
   return { id, titleEn, titleHe, ref: P + ref, ...extra };
 }
 
+type Rules = Record<string, SegmentRule[]>;
+const seg = (segment: number, to: number | undefined, when: Condition): SegmentRule =>
+  to === undefined ? { segment, when } : { segment, to, when };
+
+// Sefaria numbers the segments of each Amidah blessing differently in Shacharit, Minchah and
+// Maariv (extra opening verses, notes and headings), so each service has its own table. Ranges
+// include the small heading before an insert and the halachic note after it. Checked against
+// the live text 2026-09-28; src/lib/__tests__/ashkenazRules.test.ts guards the numbering.
+const SHACHARIT_RULES: Rules = {
+  Patriarchs: [seg(4, 5, ASY)], // Zachreinu
+  'Divine Might': [
+    seg(2, 3, { rainPhrase: 'moridHatal' }),
+    seg(4, 6, { rainPhrase: 'mashivHaruach' }),
+    seg(8, 9, ASY), // Mi Chamocha
+  ],
+  'Holiness of God': [seg(3, 4, ASY)], // HaMelech HaKadosh
+  Prosperity: [seg(2, 3, { rainRequest: 'tenBeracha' }), seg(4, 5, { rainRequest: 'tenTalUmatar' })],
+  Justice: [seg(3, 4, ASY)], // HaMelech HaMishpat
+  'Temple Service': [seg(2, 4, { yaalehVeyavo: true })],
+  Thanksgiving: [
+    seg(5, 6, { alHanissim: true }),
+    seg(7, undefined, { alHanissim: 'chanukah' }),
+    seg(8, undefined, { alHanissim: 'purim' }),
+    seg(10, 11, ASY), // Uchtov
+  ],
+  Peace: [seg(2, 3, ASY)], // B'Sefer Chaim
+};
+
+const MINCHA_RULES: Rules = {
+  ...SHACHARIT_RULES,
+  // One extra opening verse ("Ki Shem Adonoy") shifts the Patriarchs by one.
+  Patriarchs: [seg(5, 6, ASY)],
+  'Response to Prayer': [seg(2, 3, { aneinu: true })],
+  // Fast days replace Shalom Rav (1) with Sim Shalom (2).
+  Peace: [seg(1, undefined, { aneinu: false }), seg(2, undefined, { aneinu: true }), seg(3, 4, ASY)],
+};
+
+const MAARIV_RULES: Rules = {
+  ...SHACHARIT_RULES,
+  Patriarchs: [seg(4, 5, ASY)],
+  'Divine Might': [
+    seg(2, 3, { rainPhrase: 'moridHatal' }),
+    seg(4, 6, { rainPhrase: 'mashivHaruach' }),
+    seg(8, 9, ASY),
+  ],
+  // Segment 1 is a chazan's note, 2 the opening line, 3 the regular ending.
+  'Holiness of God': [seg(4, 5, ASY)],
+  // Summer and winter wording are one segment each.
+  Prosperity: [
+    seg(2, undefined, { rainRequest: 'tenBeracha' }),
+    seg(3, undefined, { rainRequest: 'tenTalUmatar' }),
+  ],
+  Justice: [seg(3, 4, ASY)],
+  'Temple Service': [seg(2, 3, { yaalehVeyavo: true })],
+  Thanksgiving: [
+    seg(3, 4, { alHanissim: true }),
+    seg(5, undefined, { alHanissim: 'chanukah' }),
+    seg(6, undefined, { alHanissim: 'purim' }),
+    seg(8, 9, ASY),
+  ],
+  Peace: [seg(2, 3, ASY)],
+};
+
 /** The Amidah's blessing nodes. `base` is e.g. "Weekday, Minchah, Amida" (sic). */
-function amidah(base: string, opts: { kedushah?: string; aneinu?: boolean } = {}): SiddurSection[] {
-  const b = (id: SiddurSectionId, en: string, he: string, node: string, extra = {}) =>
-    s(id, en, he, `${base}, ${node}`, extra);
+function amidah(base: string, rules: Rules, opts: { kedushah?: string } = {}): SiddurSection[] {
+  const b = (id: SiddurSectionId, en: string, he: string, node: string) =>
+    s(id, en, he, `${base}, ${node}`, rules[node] ? { segmentRules: rules[node] } : {});
   return [
-    b('amidah', 'Amidah: Patriarchs', 'עמידה: אבות', 'Patriarchs', {
-      segmentRules: [{ segment: 4, when: ASY }], // Zachreinu
-    }),
-    b('amidahDivineMight', 'Divine Might', 'גבורות', 'Divine Might', {
-      segmentRules: [
-        { segment: 3, when: { rainPhrase: 'moridHatal' } },
-        { segment: 5, when: { rainPhrase: 'mashivHaruach' } },
-        { segment: 8, when: ASY }, // Mi Chamocha
-      ],
-    }),
+    b('amidah', 'Amidah: Patriarchs', 'עמידה: אבות', 'Patriarchs'),
+    b('amidahDivineMight', 'Divine Might', 'גבורות', 'Divine Might'),
     ...(opts.kedushah ? [b('amidahKedushah', 'Kedushah', 'קדושה', opts.kedushah)] : []),
-    b('amidahHolinessOfGod', 'Holiness of God', 'קדושת השם', 'Holiness of God', {
-      segmentRules: [{ segment: 3, when: ASY }], // HaMelech HaKadosh
-    }),
+    b('amidahHolinessOfGod', 'Holiness of God', 'קדושת השם', 'Holiness of God'),
     b('amidahKnowledge', 'Knowledge', 'דעת', 'Knowledge'),
     b('amidahRepentance', 'Repentance', 'תשובה', 'Repentance'),
     b('amidahForgiveness', 'Forgiveness', 'סליחה', 'Forgiveness'),
     b('amidahRedemption', 'Redemption', 'גאולה', 'Redemption'),
     b('amidahHealing', 'Healing', 'רפואה', 'Healing'),
-    b('amidahProsperity', 'Prosperity', 'ברכת השנים', 'Prosperity', {
-      segmentRules: [{ segment: 5, when: { rainRequest: 'tenTalUmatar' } }],
-    }),
-    b('amidahIngathering', 'Ingathering of Exiles', 'קיבוץ גלויות', 'Ingathering of Exiles'),
-    b('amidahJustice', 'Justice', 'משפט', 'Justice', {
-      segmentRules: [{ segment: 3, when: ASY }], // HaMelech HaMishpat
-    }),
+    b('amidahProsperity', 'Prosperity', 'ברכת השנים', 'Prosperity'),
+    b('amidahIngathering', 'Ingathering of Exiles', 'קיבוץ גלויות', 'Gathering the Exiles'),
+    b('amidahJustice', 'Justice', 'משפט', 'Justice'),
     b('amidahAgainstEnemies', 'Against Enemies', 'ברכת המינים', 'Against Enemies'),
     b('amidahRighteous', 'The Righteous', 'צדיקים', 'The Righteous'),
     b('amidahJerusalem', 'Rebuilding Jerusalem', 'בניין ירושלים', 'Rebuilding Jerusalem'),
     b('amidahKingdomOfDavid', 'Kingdom of David', 'מלכות בית דוד', 'Kingdom of David'),
-    b('amidahResponseToPrayer', 'Response to Prayer', 'שומע תפילה', 'Response to Prayer', {
-      ...(opts.aneinu ? { segmentRules: [{ segment: 3, when: { aneinu: true } }] } : {}),
-    }),
-    b('amidahTempleService', 'Temple Service', 'עבודה', 'Temple Service', {
-      segmentRules: [{ segment: 3, when: { yaalehVeyavo: true } }],
-    }),
-    b('amidahThanksgiving', 'Thanksgiving', 'הודאה', 'Thanksgiving', {
-      segmentRules: [
-        { segment: 6, when: { alHanissim: true } },
-        { segment: 7, when: { alHanissim: 'chanukah' } },
-        { segment: 8, when: { alHanissim: 'purim' } },
-        { segment: 10, when: ASY }, // Uchtov
-      ],
-    }),
-    b('amidahPeace', 'Peace', 'שלום', 'Peace', {
-      segmentRules: [{ segment: 2, when: ASY }], // B'Sefer Chaim
-    }),
+    b('amidahResponseToPrayer', 'Response to Prayer', 'שומע תפילה', 'Response to Prayer'),
+    b('amidahTempleService', 'Temple Service', 'עבודה', 'Temple Service'),
+    b('amidahThanksgiving', 'Thanksgiving', 'הודאה', 'Thanksgiving'),
+    b('amidahPeace', 'Peace', 'שלום', 'Peace'),
     b('amidahConcluding', 'Concluding Passage', 'אלהי נצור', 'Concluding Passage'),
   ];
 }
@@ -98,12 +137,7 @@ const MON_THU = [1, 4];
 
 const shacharit: SiddurSection[] = [
   s('tzitzit', 'Tzitzit', 'ציצית', 'Weekday, Shacharit, Preparatory Prayers, Tzitzit'),
-  s(
-    'asherYatzar',
-    'Asher Yatzar',
-    'אשר יצר',
-    'Weekday, Shacharit, Preparatory Prayers, Asher Yatzar',
-  ),
+  s('asherYatzar', 'Asher Yatzar', 'אשר יצר', 'Weekday, Shacharit, Preparatory Prayers, Asher Yatzar'),
   s(
     'torahBlessings',
     'Torah Blessings',
@@ -122,28 +156,59 @@ const shacharit: SiddurSection[] = [
     'ברכות השחר',
     'Weekday, Shacharit, Preparatory Prayers, Morning Blessings',
   ),
-  s('pesukeiDezimra', 'Pesukei Dezimra', 'פסוקי דזמרה', 'Weekday, Shacharit, Pesukei Dezimra'),
-  s(
-    'shema',
-    'Shema and its Blessings',
-    'קריאת שמע וברכותיה',
-    'Weekday, Shacharit, Blessings of the Shema',
-  ),
-  ...amidah('Weekday, Shacharit, Amidah', { kedushah: 'Kedushah' }),
+  s('pesukeiDezimra', 'Pesukei Dezimra', 'פסוקי דזמרה', 'Weekday, Shacharit, Pesukei Dezimra', {
+    refs: leaves('Weekday, Shacharit, Pesukei Dezimra', [
+      'Introductory Psalm',
+      "Mourner's Kaddish",
+      "Barukh She'amar",
+      'Hodu',
+      'Mizmor Letoda',
+      'Yehi Chevod',
+      'Ashrei',
+      'Psalm 146',
+      'Psalm 147',
+      'Psalm 148',
+      'Psalm 149',
+      'Psalm 150',
+      'Closing Verses',
+      'Vayevarech David',
+      'Ata Hu',
+      'Az Yashir',
+      'Yishtabach',
+      'Psalm 130',
+      'Half Kaddish',
+    ]),
+  }),
+  s('shema', 'Shema and its Blessings', 'קריאת שמע וברכותיה', 'Weekday, Shacharit, Blessings of the Shema', {
+    refs: leaves('Weekday, Shacharit, Blessings of the Shema', [
+      'Barchu',
+      'First Blessing before Shema',
+      'Second Blessing before Shema',
+      'Shema',
+      'Blessing after Shema',
+    ]),
+  }),
+  ...amidah('Weekday, Shacharit, Amidah', SHACHARIT_RULES, {
+    kedushah: 'Kedushah',
+  }),
   s('hallel', 'Hallel', 'הלל', 'Festivals, Rosh Chodesh, Hallel', {
+    refs: leaves('Festivals, Rosh Chodesh, Hallel', [
+      'Berakhah before the Hallel',
+      'Psalm 113',
+      'Psalm 114',
+      'Psalm 115',
+      'Psalm 116',
+      'Psalm 117',
+      'Psalm 118',
+      'Berakhah after the Hallel',
+    ]),
     hebrewOnly: true,
     versions: DAAT_HE,
     when: { hallel: true },
   }),
-  s(
-    'avinuMalkeinu',
-    'Avinu Malkeinu',
-    'אבינו מלכנו',
-    'Weekday, Shacharit, Post Amidah, Avinu Malkenu',
-    {
-      when: { ...ASY, ...TACHANUN },
-    },
-  ),
+  s('avinuMalkeinu', 'Avinu Malkeinu', 'אבינו מלכנו', 'Weekday, Shacharit, Post Amidah, Avinu Malkenu', {
+    when: { ...ASY, ...TACHANUN },
+  }),
   s(
     'vidui',
     'Vidui and the 13 Attributes',
@@ -189,44 +254,58 @@ const shacharit: SiddurSection[] = [
       when: TACHANUN,
     },
   ),
-  s(
-    'halfKaddish',
-    'Half Kaddish',
-    'חצי קדיש',
-    'Weekday, Shacharit, Post Amidah, Tachanun, Half Kaddish',
-  ),
+  s('halfKaddish', 'Half Kaddish', 'חצי קדיש', 'Weekday, Shacharit, Post Amidah, Tachanun, Half Kaddish'),
   s('torahReading', 'Torah Reading', 'קריאת התורה', 'Weekday, Shacharit, Torah Reading', {
+    // "Prayers for Welfare of the People" is in the index but has no text on Sefaria.
+    refs: leaves('Weekday, Shacharit, Torah Reading', [
+      'Removing the Torah from Ark, El Erech Appayim',
+      'Removing the Torah from Ark, Vayehi Binsoa',
+      'Removing the Torah from Ark, Berich Shmei',
+      'Removing the Torah from Ark, Lekha Hashem',
+      'Removing the Torah from Ark, Av Harachamim',
+      'Removing the Torah from Ark, Vetigaleh Veteraeh',
+      'Reading from Sefer, Birkat HaTorah',
+      'Reading from Sefer, Birkat Hagomel',
+      'Reading from Sefer, Half Kaddish',
+      'Reading from Sefer, Raising the Torah',
+      'Returning Sefer to Aron, Yehalelu',
+      'Returning Sefer to Aron, LeDavid Mizmor',
+      'Returning Sefer to Aron, Uvenucho Yomar',
+    ]),
     // Mon/Thu, Rosh Chodesh and Chol HaMoed, Chanukah and Purim.
     when: {
       any: [{ weekdays: MON_THU }, { yaalehVeyavo: true }, { alHanissim: true }],
     },
   }),
   s('ashrei', 'Ashrei', 'אשרי', 'Weekday, Shacharit, Concluding Prayers, Ashrei'),
-  s(
-    'uvaLetzion',
-    "U'va LeTzion",
-    'ובא לציון',
-    'Weekday, Shacharit, Concluding Prayers, Uva Letzion',
-  ),
+  s('uvaLetzion', "U'va LeTzion", 'ובא לציון', 'Weekday, Shacharit, Concluding Prayers, Uva Letzion'),
   s('aleinu', 'Aleinu', 'עלינו', 'Weekday, Shacharit, Concluding Prayers, Alenu'),
 ];
 
 const mincha: SiddurSection[] = [
   s('ashrei', 'Ashrei', 'אשרי', 'Weekday, Minchah, Ashrei'),
   // Sefaria spells this node "Amida" and its Kedushah "Keduasha".
-  ...amidah('Weekday, Minchah, Amida', { kedushah: 'Keduasha', aneinu: true }),
-  s('tachanun', 'Tachanun', 'תחנון', 'Weekday, Minchah, Post Amidah, Tachanun', { when: TACHANUN }),
+  ...amidah('Weekday, Minchah, Amida', MINCHA_RULES, { kedushah: 'Keduasha' }),
+  s('tachanun', 'Tachanun', 'תחנון', 'Weekday, Minchah, Post Amidah, Tachanun', {
+    refs: leaves('Weekday, Minchah, Post Amidah, Tachanun', ['Nefilat Appayim', 'Shomer Yisrael']),
+    when: TACHANUN,
+  }),
   s('aleinu', 'Aleinu', 'עלינו', 'Weekday, Minchah, Concluding Prayers, Alenu'),
 ];
 
 const maariv: SiddurSection[] = [
-  s(
-    'shema',
-    'Shema and its Blessings',
-    'קריאת שמע וברכותיה',
-    'Weekday, Maariv, Blessings of the Shema',
-  ),
-  ...amidah('Weekday, Maariv, Amidah'),
+  s('shema', 'Shema and its Blessings', 'קריאת שמע וברכותיה', 'Weekday, Maariv, Blessings of the Shema', {
+    refs: leaves('Weekday, Maariv, Blessings of the Shema', [
+      'First Blessing before Shema',
+      'Second Blessing before Shema',
+      'Shema',
+      'First Blessing after Shema',
+      'Second Blessing after Shema',
+      'Third Blessing after Shema',
+      'Half Kaddish',
+    ]),
+  }),
+  ...amidah('Weekday, Maariv, Amidah', MAARIV_RULES),
   s('sefiratHaomer', 'Counting the Omer', 'ספירת העומר', 'Weekday, Maariv, Sefirat HaOmer', {
     when: { omer: true },
   }),
@@ -263,12 +342,7 @@ export const ASHKENAZ: SiddurContent = {
     ],
     // The morning Asher Yatzar, NOT "Berachot, Asher Yatzar Etchem Badin" (cemetery blessing).
     asherYatzar: [
-      s(
-        'asherYatzar',
-        'Asher Yatzar',
-        'אשר יצר',
-        'Weekday, Shacharit, Preparatory Prayers, Asher Yatzar',
-      ),
+      s('asherYatzar', 'Asher Yatzar', 'אשר יצר', 'Weekday, Shacharit, Preparatory Prayers, Asher Yatzar'),
     ],
     // "Barachot" (sic) is Sefaria's spelling.
     brachotFood: [

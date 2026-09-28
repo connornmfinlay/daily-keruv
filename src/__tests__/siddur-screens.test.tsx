@@ -16,11 +16,17 @@ jest.mock('../services/fonts', () => ({ ensureFont: jest.fn(async () => 'ready')
 
 const version = (lang: string) => fixture.versions.find((v) => v.language === lang)!.text;
 const FIXTURE = { he: version('he'), en: version('en') };
-// Temple Service shaped like Sefaria's: segment 3 is Ya'aleh V'Yavo; segment 1 uses a
-// Kabbalistic vocalisation of the Name.
+// Temple Service shaped like Sefaria's: segments 2-4 are the Rosh Chodesh insert (heading,
+// Ya'aleh V'Yavo, halachic note); segment 1 uses a Kabbalistic vocalisation of the Name.
 const TEMPLE = {
-  he: ['<b>רְצֵה</b> יֹהֵוָהֵ אֱלֹהֵינוּ', 'וְתֶחֱזֶינָה עֵינֵינוּ', 'יַעֲלֶה וְיָבֹא', 'מוֹדִים אֲנַחְנוּ'],
-  en: ['Be pleased, our God', 'May our eyes behold', "Ya'aleh V'Yavo", 'We give thanks'],
+  he: [
+    '<b>רְצֵה</b> יֹהֵוָהֵ אֱלֹהֵינוּ',
+    'בראש חדש ובחול המועד אומרים זה:',
+    'יַעֲלֶה וְיָבֹא',
+    'שכח ולא אמר יעלה ויבא',
+    'וְתֶחֱזֶינָה עֵינֵינוּ',
+  ],
+  en: ['Be pleased, our God', 'On Rosh Chodesh say:', "Ya'aleh V'Yavo", 'If you forgot', 'May our eyes behold'],
 };
 
 const mockStore = {
@@ -100,7 +106,8 @@ describe('Siddur', () => {
     await screen.rerender(reader(ORDINARY));
     await textsLoaded();
     expect(screen.queryByTestId('amidahTempleService-3-he')).toBeNull();
-    expect(screen.getByTestId('amidahTempleService-4-he')).toBeTruthy();
+    expect(screen.queryByTestId('amidahTempleService-4-he')).toBeNull();
+    expect(screen.getByTestId('amidahTempleService-5-he')).toBeTruthy();
     expect(screen.queryByTestId('section-hallel')).toBeNull();
   });
 
@@ -117,11 +124,11 @@ describe('Siddur', () => {
   it.each(['he', 'en', 'sideBySide', 'interlinear', 'koren'] as const)('renders the %s layout', async (layout) => {
     useTextStyle.setState({ layout });
     await renderReader();
-    const he = screen.queryByTestId('amidahTempleService-2-he');
-    const en = screen.queryByTestId('amidahTempleService-2-en');
+    const he = screen.queryByTestId('amidahTempleService-5-he');
+    const en = screen.queryByTestId('amidahTempleService-5-en');
     expect(!!he).toBe(layout !== 'en');
     expect(!!en).toBe(layout !== 'he');
-    expect(!!screen.queryByTestId('amidahTempleService-2-columns')).toBe(layout === 'sideBySide');
+    expect(!!screen.queryByTestId('amidahTempleService-5-columns')).toBe(layout === 'sideBySide');
     if (layout === 'koren') expect(he).toHaveTextContent('וְתֶחֱזֶינָה עֵינֵינוּ');
   });
 
@@ -139,7 +146,7 @@ describe('Siddur', () => {
   it('strips nikud when it is off', async () => {
     useTextStyle.setState({ nikud: false });
     await renderReader();
-    expect(screen.getByTestId('amidahTempleService-2-he')).toHaveTextContent('ותחזינה עינינו');
+    expect(screen.getByTestId('amidahTempleService-5-he')).toHaveTextContent('ותחזינה עינינו');
   });
 });
 
@@ -158,5 +165,24 @@ describe('loadSection', () => {
     store.get.mockClear();
     expect(await loadSection(store, 'edot', asherYatzar)).toBeNull();
     expect(store.get).not.toHaveBeenCalled();
+  });
+
+  it('joins the leaves of a parent section in order, keeping Hebrew and English aligned', async () => {
+    const shema = siddurContent('ashkenaz').services.maariv.find((x) => x.id === 'shema')!;
+    expect(shema.refs).toHaveLength(7);
+    const texts: Record<string, { he: string[]; en: string[] }> = {
+      [shema.refs![0]]: { he: ['a1', 'a2'], en: ['A1'] },
+      [shema.refs![1]]: { he: ['b1'], en: ['B1'] },
+    };
+    const store = {
+      has: jest.fn(async (r: string | { ref: string }) => (typeof r === 'string' ? r : r.ref) in texts),
+      get: jest.fn(async (ref: string) => ({ ref, ...texts[ref] })),
+    };
+    // Not every leaf is stored yet: nothing is shown.
+    expect(await loadSection(store, 'ashkenaz', shema)).toBeNull();
+    for (const ref of shema.refs!.slice(2)) texts[ref] = { he: ['x'], en: ['X'] };
+    const joined = await loadSection(store, 'ashkenaz', shema);
+    expect(joined?.he.slice(0, 4)).toEqual(['a1', 'a2', 'b1', 'x']);
+    expect(joined?.en.slice(0, 4)).toEqual(['A1', '', 'B1', 'X']);
   });
 });

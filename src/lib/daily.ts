@@ -102,3 +102,15 @@ export function getShabbatFact(day: string, tradition: Tradition): Fact {
 export function getKashrutFact(day: string, tradition: Tradition): Fact {
   return pickOfTheDay(filterByTradition(kashrutFacts, tradition), day, 'kashrut');
 }
+
+export type FactKind = 'shabbat' | 'kashrut';
+
+/**
+ * One interesting fact for Home: the Shabbat fact and the Kashrut fact take turns, day by day,
+ * so both sections still surface without two cards on the screen.
+ */
+export function getFactOfDay(day: string, tradition: Tradition): { kind: FactKind; fact: Fact } {
+  return dayNumber(day) % 2 === 0
+    ? { kind: 'shabbat', fact: getShabbatFact(day, tradition) }
+    : { kind: 'kashrut', fact: getKashrutFact(day, tradition) };
+}

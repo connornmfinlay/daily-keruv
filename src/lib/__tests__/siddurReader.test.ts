@@ -45,19 +45,21 @@ describe('specialToday', () => {
 
 describe('buildRows', () => {
   const text = {
-    he: ['<b>רְצֵה</b> יְהֹוָה', 'וְתֶחֱזֶֽינָה', 'יַעֲלֶה וְיָבֹא', 'מוֹדִים'],
-    en: ['Be pleased', 'May our eyes', "Ya'aleh V'Yavo", 'We give thanks'],
+    // Shaped like Sefaria's Temple Service: 2-4 are the Rosh Chodesh heading, insert and note.
+    he: ['<b>רְצֵה</b> יְהֹוָה', 'בראש חדש אומרים זה:', 'יַעֲלֶה וְיָבֹא', 'שכח ולא אמר', 'וְתֶחֱזֶֽינָה'],
+    en: ['Be pleased', 'On Rosh Chodesh:', "Ya'aleh V'Yavo", 'If you forgot', 'May our eyes'],
   };
   const opts = { nikud: true, kabbalisticName: false };
 
   it("drops Ya'aleh V'Yavo on an ordinary day and marks it on Rosh Chodesh", () => {
-    expect(buildRows(text, temple(plain), opts).map((r) => r.index)).toEqual([1, 2, 4]);
+    expect(buildRows(text, temple(plain), opts).map((r) => r.index)).toEqual([1, 5]);
     const rc = buildRows(text, temple({ ...plain, yaalehVeyavo: true }), opts);
     expect(rc.map((r) => [r.index, r.insert])).toEqual([
       [1, false],
-      [2, false],
+      [2, true],
       [3, true],
-      [4, false],
+      [4, true],
+      [5, false],
     ]);
   });
 

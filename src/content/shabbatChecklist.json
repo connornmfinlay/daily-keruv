@@ -1,0 +1,117 @@
+[
+  {
+    "id": "food",
+    "titleEn": "Food and drink",
+    "titleHe": "אוכל ושתייה",
+    "items": [
+      {
+        "id": "shop",
+        "en": "Plan the menu and shop for food and drinks, ideally early so Friday isn't a rush",
+        "he": "לתכנן את התפריט ולקנות מזון ושתייה, עדיף מוקדם, כדי שיום שישי לא יהיה בלחץ"
+      },
+      {
+        "id": "challah",
+        "en": "Challah, or two whole loaves, for the Shabbat meals (bought or baked)",
+        "he": "חלה, או שני כיכרות שלמים, לסעודות השבת (קנויים או אפויים)"
+      },
+      {
+        "id": "wine",
+        "en": "Wine or grape juice for Kiddush",
+        "he": "יין או מיץ ענבים לקידוש"
+      },
+      {
+        "id": "cook",
+        "en": "Cook the Shabbat meals on Friday, before Shabbat begins",
+        "he": "לבשל את סעודות השבת ביום שישי, לפני כניסת השבת"
+      },
+      {
+        "id": "warming",
+        "en": "Set up how hot food will stay warm (blech, hot plate or slow cooker) ahead of time. There are detailed rules, so ask how your community does it",
+        "he": "להכין מראש את אופן שמירת האוכל החם (פח, פלטה או סיר בישול איטי). יש לכך הלכות מפורטות, לכן כדאי לשאול איך נוהגים בקהילתכם"
+      }
+    ]
+  },
+  {
+    "id": "home",
+    "titleEn": "Home",
+    "titleHe": "הבית",
+    "items": [
+      {
+        "id": "tidy",
+        "en": "Tidy the house and set the table",
+        "he": "לסדר את הבית ולערוך את השולחן"
+      },
+      {
+        "id": "tissues",
+        "en": "Tear toilet paper and tissues in advance, and put out anything else you'll want to have to hand",
+        "he": "לקרוע מראש נייר טואלט ומטליות נייר, ולהניח בהישג יד כל דבר אחר שתצטרכו"
+      }
+    ]
+  },
+  {
+    "id": "lights",
+    "titleEn": "Lights and appliances",
+    "titleHe": "אורות ומכשירים",
+    "items": [
+      {
+        "id": "candles",
+        "en": "Shabbat candles (at least two), holders, and matches or a lighter, ready where you'll light them",
+        "he": "נרות שבת (לפחות שניים), פמוטים וגפרורים או מצית, מוכנים במקום ההדלקה"
+      },
+      {
+        "id": "lamps",
+        "en": "Decide which lights stay on and which stay off for Shabbat, and set them (or set timers) before candle lighting",
+        "he": "להחליט אילו אורות יישארו דולקים ואילו כבויים בשבת, ולהגדיר אותם (או שעוני שבת) לפני הדלקת הנרות"
+      },
+      {
+        "id": "fridge",
+        "en": "Turn off the fridge light (many people unscrew the bulb or use Shabbat mode)",
+        "he": "לכבות את אור המקרר (רבים מסירים את הנורה או משתמשים במצב שבת)"
+      },
+      {
+        "id": "appliances",
+        "en": "Set timers or Shabbat mode on the oven, hot plate, air conditioning and any other appliances you use",
+        "he": "להגדיר שעוני שבת או מצב שבת בתנור, בפלטה, במזגן ובמכשירים נוספים שבהם משתמשים"
+      }
+    ]
+  },
+  {
+    "id": "personal",
+    "titleEn": "You",
+    "titleHe": "אתם",
+    "items": [
+      {
+        "id": "clothes",
+        "en": "Shower and lay out your Shabbat clothes",
+        "he": "להתרחץ ולהכין את בגדי השבת"
+      },
+      {
+        "id": "tzedakah",
+        "en": "Give tzedakah before Shabbat (a common custom is to do it just before lighting candles)",
+        "he": "לתת צדקה לפני שבת (מנהג נפוץ הוא לתת סמוך להדלקת הנרות)"
+      },
+      {
+        "id": "siddur",
+        "en": "Have a printed siddur, bentchers and a Chumash ready, since this app rests on Shabbat",
+        "he": "להכין סידור מודפס, ברכונים וחומש, כי האפליקציה נחה בשבת"
+      },
+      {
+        "id": "greet",
+        "en": "Wish family and friends a Shabbat Shalom before it begins",
+        "he": "לאחל שבת שלום למשפחה ולחברים לפני שהשבת נכנסת"
+      }
+    ]
+  },
+  {
+    "id": "devices",
+    "titleEn": "Phone and devices",
+    "titleHe": "טלפון ומכשירים",
+    "items": [
+      {
+        "id": "phone",
+        "en": "Charge your phone, finish any messages, and put it away before candle lighting. Opening this app during Shabbat resets your streak",
+        "he": "לטעון את הטלפון, לסיים הודעות ולהניח אותו בצד לפני הדלקת הנרות. פתיחת האפליקציה בשבת מאפסת את הרצף"
+      }
+    ]
+  }
+]

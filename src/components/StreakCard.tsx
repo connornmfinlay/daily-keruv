@@ -7,6 +7,7 @@ import { useProgress } from '../state/progress';
 import { useStreak } from '../state/streak';
 import { useTheme } from '../theme/ThemeProvider';
 import { Card, CardText } from './Card';
+import { LevelSummary } from './LevelSummary';
 
 type Props = { today: string };
 
@@ -37,12 +38,24 @@ export function StreakCard({ today }: Props) {
     if (paired) usePartner.getState().applyInfo({ myLastDay: today });
     recordAction({ type: 'dayCompleted' }, today);
     pop.setValue(0);
-    Animated.spring(pop, { toValue: 1, friction: 4, tension: 120, useNativeDriver: true }).start();
+    Animated.spring(pop, {
+      toValue: 1,
+      friction: 4,
+      tension: 120,
+      useNativeDriver: true,
+    }).start();
   };
 
   const stat = (label: string, value: number, testID: string) => (
     <View style={{ alignItems: 'center', flex: 1 }}>
-      <Text testID={testID} style={{ color: theme.colors.text, fontSize: theme.font.xl, fontWeight: '700' }}>
+      <Text
+        testID={testID}
+        style={{
+          color: theme.colors.text,
+          fontSize: theme.font.xl,
+          fontWeight: '700',
+        }}
+      >
         {value}
       </Text>
       <CardText muted>{label}</CardText>
@@ -67,7 +80,12 @@ export function StreakCard({ today }: Props) {
           backgroundColor: on ? theme.colors.success : theme.colors.surface,
         }}
       >
-        <Text style={{ color: on ? theme.colors.surface : theme.colors.textMuted, fontWeight: '700' }}>
+        <Text
+          style={{
+            color: on ? theme.colors.surface : theme.colors.textMuted,
+            fontWeight: '700',
+          }}
+        >
           {t(`home.streak.together.${who}`)}
         </Text>
       </View>
@@ -86,13 +104,20 @@ export function StreakCard({ today }: Props) {
       {paired ? (
         <View
           testID="streak-together"
-          style={{ flexDirection: 'row', alignItems: 'center', gap: theme.spacing.sm }}
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: theme.spacing.sm,
+          }}
         >
           {avatar('me')}
           {avatar('partner')}
           <View style={{ flex: 1 }}>
             <CardText muted>{t('home.streak.together.label')}</CardText>
-            <Text testID="streak-together-status" style={{ color: theme.colors.text, fontSize: theme.font.md }}>
+            <Text
+              testID="streak-together-status"
+              style={{ color: theme.colors.text, fontSize: theme.font.md }}
+            >
               {t(`home.streak.together.${togetherStatus}`)}
             </Text>
           </View>
@@ -112,7 +137,13 @@ export function StreakCard({ today }: Props) {
             transform: [{ scale }],
           }}
         >
-          <Text style={{ color: theme.colors.success, fontSize: theme.font.lg, fontWeight: '700' }}>
+          <Text
+            style={{
+              color: theme.colors.success,
+              fontSize: theme.font.lg,
+              fontWeight: '700',
+            }}
+          >
             {t('home.streak.done')}
           </Text>
         </Animated.View>
@@ -129,11 +160,26 @@ export function StreakCard({ today }: Props) {
             paddingVertical: theme.spacing.sm,
           }}
         >
-          <Text style={{ color: theme.colors.primaryText, fontSize: theme.font.md, fontWeight: '600' }}>
+          <Text
+            style={{
+              color: theme.colors.primaryText,
+              fontSize: theme.font.md,
+              fontWeight: '600',
+            }}
+          >
             {t('home.streak.markDone')}
           </Text>
         </Pressable>
       )}
+      <View
+        style={{
+          borderTopColor: theme.colors.border,
+          borderTopWidth: 1,
+          paddingTop: theme.spacing.md,
+        }}
+      >
+        <LevelSummary />
+      </View>
     </Card>
   );
 }

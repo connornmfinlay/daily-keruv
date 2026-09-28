@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
 
-import { GuideScreen } from '../../src/components/GuideScreen';
-import { ShabbatTimesCard } from '../../src/components/ShabbatTimesCard';
-import { getShabbatFact } from '../../src/lib/daily';
-import { civilDay } from '../../src/lib/time';
-import { useSettings } from '../../src/state/settings';
+import { GuideScreen } from './GuideScreen';
+import { ShabbatChecklistCard } from './ShabbatChecklistCard';
+import { ShabbatTimesCard } from './ShabbatTimesCard';
+import { getShabbatFact } from '../lib/daily';
+import { upcomingShabbat } from '../lib/shabbat';
+import { checklistWeekKey } from '../lib/shabbatChecklist';
+import { civilDay } from '../lib/time';
+import { useSettings } from '../state/settings';
 
 /** The current time, refreshed every minute so the week's times roll over after havdalah. */
 function useNow(): Date {
@@ -16,7 +19,8 @@ function useNow(): Date {
   return now;
 }
 
-export default function ShabbatScreen() {
+/** The Shabbat guide: fact, this week's times, the preparation checklist and the list of topics. */
+export function ShabbatGuide() {
   const lang = useSettings((s) => s.language);
   const tradition = useSettings((s) => s.tradition);
   const location = useSettings((s) => s.location);
@@ -24,6 +28,7 @@ export default function ShabbatScreen() {
   const havdalahMinutes = useSettings((s) => s.havdalahMinutes);
   const now = useNow();
   const today = civilDay(now, location?.timeZone);
+  const window = location ? upcomingShabbat(now, location, { candleLightingMinutes, havdalahMinutes }) : null;
 
   return (
     <GuideScreen section="shabbat" fact={getShabbatFact(today, tradition)} tradition={tradition} lang={lang}>
@@ -33,6 +38,11 @@ export default function ShabbatScreen() {
         lang={lang}
         candleLightingMinutes={candleLightingMinutes}
         havdalahMinutes={havdalahMinutes}
+      />
+      <ShabbatChecklistCard
+        weekKey={checklistWeekKey(now, window?.id ?? null, location?.timeZone)}
+        lang={lang}
+        yomTov={window?.kind === 'both'}
       />
     </GuideScreen>
   );

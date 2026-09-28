@@ -133,6 +133,12 @@ export type SiddurSection = {
   titleHe: string;
   /** Full Sefaria ref, e.g. "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Patriarchs". */
   ref: string;
+  /**
+   * For a parent node ("Siddur Ashkenaz, Weekday, Shacharit, Pesukei Dezimra"), which Sefaria's
+   * text API refuses to serve: the leaf refs to fetch instead, shown in order as one section.
+   * `ref` is then only the section's identity.
+   */
+  refs?: string[];
   /** No freely licensed English exists (research §B): show Hebrew only. */
   hebrewOnly?: boolean;
   /**
@@ -209,24 +215,32 @@ export function normaliseHe(s: string): string {
     .trim();
 }
 
-/** Text of a leading `<small>` or `<big>` element (nesting-aware), normalised; else null. */
+/**
+ * Text of a leading `<small>` or `<big>` element (nesting-aware), normalised; else null. Sefaria
+ * often leaves the `<small>` open around a whole instruction-plus-prayer segment, so only its
+ * first line (up to a `<br>`) counts as the heading.
+ */
 function leadingHeading(raw: string): string | null {
   const s = raw.replace(/^[\s‎‏]+/, '');
   const open = /^<(small|big)\b[^>]*>/.exec(s);
   if (!open) return null;
   const re = new RegExp(`<(/?)${open[1]}\\b[^>]*>`, 'g');
   let depth = 0;
+  let heading = s;
   for (let t = re.exec(s); t; t = re.exec(s)) {
     depth += t[1] ? -1 : 1;
-    if (depth === 0) return normaliseHe(s.slice(0, t.index + t[0].length));
+    if (depth === 0) {
+      heading = s.slice(0, t.index + t[0].length);
+      break;
+    }
   }
-  return normaliseHe(s);
+  return normaliseHe(heading.split(/<br\s*\/?>/i)[0]);
 }
 
 const asList = (x: string | string[] | undefined): string[] =>
   x === undefined ? [] : (Array.isArray(x) ? x : [x]).map(normaliseHe);
 
-function ruleMatches(rule: SegmentRule, i: number, he: string): boolean {
+export function ruleMatches(rule: SegmentRule, i: number, he: string): boolean {
   if ('segment' in rule) return i >= rule.segment && i <= (rule.to ?? rule.segment);
   const text = normaliseHe(he);
   if (asList(rule.notHe).some((n) => text.includes(n))) return false;
@@ -252,14 +266,15 @@ export function resolveService(
   });
 }
 
+/** The refs that hold a section's text: its leaf `refs`, or just its `ref`. */
+export const sectionRefs = (section: SiddurSection): string[] => section.refs ?? [section.ref];
+
 /**
  * Unique refs to download and pin for a nusach. A segment ref ("X 5") is dropped when its
  * node ("X") is already listed.
  */
 export function allRefs(nusach: Nusach): string[] {
-  const refs = [
-    ...new Set(Object.values(CONTENT[nusach].services).flatMap((s) => s.map((x) => x.ref))),
-  ];
+  const refs = [...new Set(Object.values(CONTENT[nusach].services).flatMap((s) => s.flatMap(sectionRefs)))];
   const set = new Set(refs);
   return refs.filter((r) => {
     const m = /^(.*) \d+(?:-\d+)?$/.exec(r);
@@ -268,20 +283,22 @@ export function allRefs(nusach: Nusach): string[] {
 }
 
 /** Version titles to fetch a section in: the nusach's versions with the section's overrides. */
-export function sectionVersions(nusach: Nusach, section: SiddurSection): SiddurVersions {
-  return { ...CONTENT[nusach].versions, ...section.versions };
+export function sectionVersions(nusach: Nusach, section: SiddurSection): SiddurRequestVersions {
+  return { ...CONTENT[nusach].versions, ...section.versions, raw: true };
 }
 
-export type SiddurRequest = { ref: string; versions: SiddurVersions };
+/** Siddur text is stored as Sefaria's raw HTML: its headings and instructions drive the inserts. */
+export type SiddurRequestVersions = SiddurVersions & { raw: true };
+export type SiddurRequest = { ref: string; versions: SiddurRequestVersions };
 
 /** `allRefs(nusach)`, each with the versions to fetch it in. */
 export function allRequests(nusach: Nusach): SiddurRequest[] {
   const sections = Object.values(CONTENT[nusach].services).flat();
   return allRefs(nusach).map((ref) => {
-    const section = sections.find((x) => x.ref === ref);
+    const section = sections.find((x) => sectionRefs(x).includes(ref));
     return {
       ref,
-      versions: section ? sectionVersions(nusach, section) : { ...CONTENT[nusach].versions },
+      versions: section ? sectionVersions(nusach, section) : { ...CONTENT[nusach].versions, raw: true },
     };
   });
 }

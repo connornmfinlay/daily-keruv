@@ -162,29 +162,29 @@ describe('Ashkenaz inserts by segment number', () => {
   it("filters Ya'aleh V'Yavo (Temple Service 3) in and out", () => {
     expect(keep('amidahTempleService', plain, 3)).toBe(false);
     expect(keep('amidahTempleService', flags({ yaalehVeyavo: true }), 3)).toBe(true);
-    expect(keep('amidahTempleService', plain, 2)).toBe(true);
-    expect(keep('amidahTempleService', plain, 4)).toBe(true);
+    expect(keep('amidahTempleService', plain, 1)).toBe(true);
+    expect(keep('amidahTempleService', plain, 5)).toBe(true);
   });
 
   it('marks rule-matched segments as inserts, whether or not they are kept', () => {
     const r = find('ashkenaz', 'shacharit', 'amidahTempleService');
     expect(r.isInsert!(3, '')).toBe(true);
-    expect(r.isInsert!(2, '')).toBe(false);
+    expect(r.isInsert!(1, '')).toBe(false);
   });
 
   it('selects Morid HaTal vs Mashiv HaRuach, or neither', () => {
-    expect(keep('amidahDivineMight', plain, 3)).toBe(true);
-    expect(keep('amidahDivineMight', plain, 5)).toBe(false);
-    const winter = flags({ rainPhrase: 'mashivHaruach' });
-    expect(keep('amidahDivineMight', winter, 3)).toBe(false);
-    expect(keep('amidahDivineMight', winter, 5)).toBe(true);
-    const none = flags({ rainPhrase: null });
-    expect([3, 5].map((i) => keep('amidahDivineMight', none, i))).toEqual([false, false]);
+    // 2-3 are the summer heading and "morid hatal", 4-6 the winter heading, phrase and note.
+    const shown = (f: SiddurFlags) => [2, 3, 4, 5, 6].map((i) => keep('amidahDivineMight', f, i));
+    expect(shown(plain)).toEqual([true, true, false, false, false]);
+    expect(shown(flags({ rainPhrase: 'mashivHaruach' }))).toEqual([false, false, true, true, true]);
+    expect(shown(flags({ rainPhrase: null }))).toEqual(Array(5).fill(false));
+    expect(keep('amidahDivineMight', plain, 1)).toBe(true);
   });
 
   it('selects Al HaNissim for Chanukah vs Purim', () => {
     const ch = flags({ alHanissim: 'chanukah' });
     expect([6, 7, 8].map((i) => keep('amidahThanksgiving', ch, i))).toEqual([true, true, false]);
+    expect(keep('amidahThanksgiving', ch, 5)).toBe(true);
     const pu = flags({ alHanissim: 'purim' });
     expect([6, 7, 8].map((i) => keep('amidahThanksgiving', pu, i))).toEqual([true, false, true]);
     expect([6, 7, 8].map((i) => keep('amidahThanksgiving', plain, i))).toEqual([
@@ -275,16 +275,16 @@ describe('allRequests', () => {
     const reqs = allRequests(n);
     expect(reqs.map((r) => r.ref)).toEqual(allRefs(n));
     const amidah = reqs.find((r) => r.ref.includes('Amid'))!;
-    expect(amidah.versions).toEqual(siddurContent(n).versions);
+    expect(amidah.versions).toEqual({ ...siddurContent(n).versions, raw: true });
   });
 
   it('applies the Ashkenaz Daat overrides (Hebrew only outside Metsudah)', () => {
     const reqs = allRequests('ashkenaz');
     const v = (suffix: string) => reqs.find((r) => r.ref.endsWith(suffix))!.versions;
     const metsudahEn = siddurContent('ashkenaz').versions.en;
-    expect(v('Rosh Chodesh, Hallel')).toEqual({ he: '', en: metsudahEn });
-    expect(v('Al Hamichyah')).toEqual({ he: '', en: metsudahEn });
-    const cc0 = { he: '', en: 'Sefaria Community Translation' };
+    expect(v('Rosh Chodesh, Hallel, Psalm 113')).toEqual({ he: '', en: metsudahEn, raw: true });
+    expect(v('Al Hamichyah')).toEqual({ he: '', en: metsudahEn, raw: true });
+    const cc0 = { he: '', en: 'Sefaria Community Translation', raw: true };
     expect(v('Barachot Rishonot')).toEqual(cc0);
     expect(v('Tefillat HaDerech')).toEqual(cc0);
   });

@@ -5,13 +5,12 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 
 import { FactCard } from '../../src/components/FactCard';
 import { JerusalemBackdrop } from '../../src/components/JerusalemBackdrop';
-import { LevelCard } from '../../src/components/LevelCard';
 import { MitzvahCard } from '../../src/components/MitzvahCard';
 import { ParshaCard } from '../../src/components/ParshaCard';
 import { StreakCard } from '../../src/components/StreakCard';
 import { ZmanimCard } from '../../src/components/ZmanimCard';
 import { getHebrewDate } from '../../src/lib/calendar';
-import { getKashrutFact, getMitzvahOfDay, getShabbatFact } from '../../src/lib/daily';
+import { getFactOfDay, getMitzvahOfDay } from '../../src/lib/daily';
 import { civilDay, hourIn, localNoon } from '../../src/lib/time';
 import { useSettings } from '../../src/state/settings';
 import { useTheme } from '../../src/theme/ThemeProvider';
@@ -46,6 +45,7 @@ export default function HomeScreen() {
   const timeZone = location?.timeZone;
   const today = civilDay(now, timeZone);
   const todayDate = localNoon(today);
+  const daily = getFactOfDay(today, tradition);
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: theme.colors.background }}>
@@ -82,23 +82,20 @@ export default function HomeScreen() {
         </Link>
       </View>
       <ZmanimCard now={now} location={location} lang={lang} />
-      <MitzvahCard mitzvah={getMitzvahOfDay(today, tradition)} tradition={tradition} lang={lang} today={today} />
-      <FactCard
-        title={t('home.facts.shabbat')}
-        fact={getShabbatFact(today, tradition)}
+      <MitzvahCard
+        mitzvah={getMitzvahOfDay(today, tradition)}
+        tradition={tradition}
         lang={lang}
         today={today}
-        testID="shabbat-fact-card"
       />
       <FactCard
-        title={t('home.facts.kashrut')}
-        fact={getKashrutFact(today, tradition)}
+        title={t(`home.facts.${daily.kind}`)}
+        fact={daily.fact}
         lang={lang}
         today={today}
-        testID="kashrut-fact-card"
+        testID={`${daily.kind}-fact-card`}
       />
       <StreakCard today={today} />
-      <LevelCard />
       <ParshaCard date={todayDate} israel={location?.israel ?? false} lang={lang} />
     </ScrollView>
   );

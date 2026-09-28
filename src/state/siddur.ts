@@ -23,6 +23,8 @@ export type SiddurDownloadState = {
   progress: { done: number; total: number };
   /** 'rest' when blocked by a rest window, else the error message; null after a clean run. */
   lastError: string | null;
+  /** How many sections failed in the last run (0 after a clean run). */
+  failedCount: number;
 };
 
 export const SIDDUR_STORAGE_KEY = 'daily-keruv/siddur';
@@ -32,6 +34,7 @@ const INITIAL: SiddurDownloadState = {
   status: 'none',
   progress: { done: 0, total: 0 },
   lastError: null,
+  failedCount: 0,
 };
 
 export const useSiddur = create<SiddurDownloadState>()(
@@ -60,7 +63,7 @@ async function run(nusach: Nusach, store: SiddurStore): Promise<void> {
       (r) => r.status,
       (): SiddurStatus => 'partial',
     );
-  set({ nusach, status: 'downloading', lastError: null });
+  set({ nusach, status: 'downloading', lastError: null, failedCount: 0 });
   try {
     // The other nusach stays pinned until this one is complete.
     const { failed } = await switchNusach(otherNusach(nusach), nusach, store, {
@@ -69,6 +72,7 @@ async function run(nusach: Nusach, store: SiddurStore): Promise<void> {
     set({
       status: await statusNow(),
       lastError: failed.length ? `${failed.length} sections failed to download` : null,
+      failedCount: failed.length,
     });
   } catch (e) {
     set({

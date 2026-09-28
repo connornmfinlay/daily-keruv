@@ -75,7 +75,7 @@ describe('downloadSiddur', () => {
     // Section overrides reach the network: Hallel asks for Sefaria's default Hebrew.
     const hallelUrl = t.fetch.mock.calls
       .map((c) => c[0] as string)
-      .find((u) => refOf(u).endsWith('Rosh Chodesh, Hallel'))!;
+      .find((u) => refOf(u).endsWith('Rosh Chodesh, Hallel, Psalm 113'))!;
     expect(hallelUrl).toContain('version=hebrew&');
     expect(await siddurStatus('ashkenaz', t.store)).toEqual({
       status: 'complete',

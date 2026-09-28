@@ -1,0 +1,149 @@
+[
+  {
+    "id": "start-small",
+    "qEn": "We're just starting to keep kosher. Where do we begin?",
+    "qHe": "אנחנו רק מתחילים לשמור כשרות. מאיפה מתחילים?",
+    "aEn": "Small steps count. Many people begin by avoiding pork and shellfish and not mixing meat with dairy, then add separate dishes, then kosher meat and supervised packaged food. Each step is a real mitzvah, so go at a pace you can keep up. A rabbi can help you plan it.",
+    "aHe": "גם צעדים קטנים חשובים. רבים מתחילים בהימנעות מחזיר ומפירות ים ומערבוב בשר וחלב, ואחר כך מוסיפים כלים נפרדים, ואז בשר כשר ומוצרים ארוזים בהשגחה. כל צעד הוא מצווה אמיתית, לכן כדאי להתקדם בקצב שאפשר לשמור עליו. רב יוכל לעזור לכם לתכנן."
+  },
+  {
+    "id": "restaurant",
+    "qEn": "Can I eat vegetarian or fish food at a non-kosher restaurant?",
+    "qHe": "האם אפשר לאכול אוכל צמחוני או דגים במסעדה לא כשרה?",
+    "aEn": "Generally not. Even meatless food can involve insects, wine and cooking rules, and it is prepared in pots, ovens and on surfaces that also handle non-kosher food, and heat and steam carry taste between them. If you're unsure about a particular situation, ask a rabbi.",
+    "aHe": "בדרך כלל לא. גם אוכל ללא בשר כרוך בבדיקת חרקים, ביין ובכללי בישול, והוא מוכן בסירים, בתנורים ובמשטחים שמשמשים גם למאכלים לא כשרים, והחום והקיטור מעבירים טעם ביניהם. אם יש ספק במצב מסוים, כדאי לשאול רב.",
+    "topic": "eating-out"
+  },
+  {
+    "id": "packaged",
+    "qEn": "How do I know if a packaged food is kosher?",
+    "qHe": "איך יודעים אם מוצר ארוז הוא כשר?",
+    "aEn": "Look for a kosher symbol (hechsher) from an agency your community trusts. An ingredient list alone isn't enough, because flavourings and additives can come from animals. Fresh fruit, vegetables and plain rice are generally fine without one.",
+    "aHe": "מחפשים סימן הכשר מגוף כשרות שהקהילה שלכם סומכת עליו. רשימת מרכיבים לבדה אינה מספיקה, כי טעמים ותוספים יכולים להגיע מבעלי חיים. פירות וירקות טריים ואורז רגיל בדרך כלל בסדר גם בלי הכשר.",
+    "topic": "ingredients-labels"
+  },
+  {
+    "id": "wait-ashkenazi",
+    "qEn": "How long do I wait between meat and dairy?",
+    "qHe": "כמה זמן מחכים בין בשר לחלב?",
+    "aEn": "Most Ashkenazim wait six hours after meat, some families wait three hours, and Dutch Jews traditionally wait one hour. Keep your family's custom, or ask your rabbi. After dairy, it is usually enough to eat something pareve, rinse your mouth and wash your hands before meat; many wait longer after hard, aged cheese.",
+    "aHe": "רוב האשכנזים ממתינים שש שעות אחרי בשר, יש משפחות שממתינות שלוש שעות, ויהודי הולנד נהגו להמתין שעה אחת. כדאי לשמור על מנהג המשפחה או לשאול רב. אחרי חלב בדרך כלל מספיק לאכול משהו פרווה, לשטוף את הפה ואת הידיים ואז לאכול בשר. רבים ממתינים יותר אחרי גבינה קשה ומיושנת.",
+    "tradition": "ashkenazi",
+    "topic": "meat-and-dairy",
+    "source": "Rema, Yoreh De'ah 89:1-2"
+  },
+  {
+    "id": "wait-sephardi",
+    "qEn": "How long do I wait between meat and dairy?",
+    "qHe": "כמה זמן מחכים בין בשר לחלב?",
+    "aEn": "Sephardim wait six hours after meat before eating dairy, following the Shulchan Aruch. After dairy, it is usually enough to eat something pareve, rinse your mouth and wash your hands before meat; many wait longer after hard, aged cheese.",
+    "aHe": "ספרדים ממתינים שש שעות אחרי בשר לפני אכילת חלב, כפי שנפסק בשולחן ערוך. אחרי חלב בדרך כלל מספיק לאכול משהו פרווה, לשטוף את הפה ואת הידיים ואז לאכול בשר. רבים ממתינים יותר אחרי גבינה קשה ומיושנת.",
+    "tradition": "sephardi",
+    "topic": "meat-and-dairy",
+    "source": "Shulchan Aruch, Yoreh De'ah 89:1-2"
+  },
+  {
+    "id": "pareve",
+    "qEn": "What does pareve mean?",
+    "qHe": "מה זה פרווה?",
+    "aEn": "Pareve foods are neither meat nor dairy, so they can be eaten with either. Fruit, vegetables, grains and eggs are naturally pareve, and so is fish (though fish is traditionally not eaten together with meat). On packaged food, \"pareve\" appears next to the kosher symbol.",
+    "aHe": "מאכל פרווה אינו בשרי ואינו חלבי, ולכן אפשר לאכול אותו עם בשר או עם חלב. פירות, ירקות, דגנים וביצים הם פרווה מטבעם, וכך גם דגים (אף שמסורת היא שלא אוכלים דג יחד עם בשר). על מוצרים ארוזים כתוב \"פרווה\" ליד סימן ההכשר.",
+    "topic": "shechita-supervision"
+  },
+  {
+    "id": "fish-meat",
+    "qEn": "Can fish and meat be eaten together?",
+    "qHe": "האם אפשר לאכול דג ובשר יחד?",
+    "aEn": "Fish is pareve, so this isn't a meat-and-dairy question, but fish is traditionally not eaten together with meat or poultry. If you'd like both in one meal, people usually serve them as separate courses, with something plain and a drink in between. Ask your rabbi about your family's custom.",
+    "aHe": "דג הוא פרווה, ולכן אין כאן שאלה של בשר וחלב, אבל מסורת היא שלא אוכלים דג יחד עם בשר או עוף. מי שרוצה את שניהם בסעודה אחת נוהג בדרך כלל להגיש אותם במנות נפרדות, עם משהו פשוט ושתייה ביניהן. כדאי לשאול רב מהו מנהג משפחתכם.",
+    "topic": "meat-and-dairy",
+    "source": "Shulchan Aruch, Yoreh De'ah 116:2"
+  },
+  {
+    "id": "produce",
+    "qEn": "Do I need to check fruit and vegetables?",
+    "qHe": "האם צריך לבדוק פירות וירקות?",
+    "aEn": "Some, yes. The Torah forbids eating insects, so leafy greens, fresh herbs, broccoli, cauliflower and some berries need checking. Only insects visible to the naked eye count. Many people buy produce certified as checked.",
+    "aHe": "חלק מהם כן. התורה אוסרת אכילת חרקים, ולכן עלים ירוקים, עשבי תיבול טריים, ברוקולי, כרובית וכמה פירות יער דורשים בדיקה. רק חרקים הנראים לעין בלתי מזוינת אסורים. רבים קונים תוצרת שהוסמכה כבדוקה.",
+    "topic": "checking-produce",
+    "source": "Shulchan Aruch, Yoreh De'ah 84"
+  },
+  {
+    "id": "wine",
+    "qEn": "Does wine or grape juice need to be kosher?",
+    "qHe": "האם יין או מיץ ענבים צריכים להיות כשרים?",
+    "aEn": "Yes. Wine and every grape product need kosher certification, because wine has a special place in the Torah's rules. \"Mevushal\" (heated) kosher wine may be served by anyone without concern.",
+    "aHe": "כן. יין וכל מוצרי הענבים צריכים הכשר, כי ליין יש מקום מיוחד בדיני התורה. יין מבושל כשר אפשר להגיש בלי חשש על ידי כל אדם.",
+    "topic": "milk-bread-wine",
+    "source": "Shulchan Aruch, Yoreh De'ah 123"
+  },
+  {
+    "id": "eggs",
+    "qEn": "Are eggs kosher?",
+    "qHe": "האם ביצים כשרות?",
+    "aEn": "Eggs from kosher birds are kosher. Crack each egg into a clear glass before using it, to check for a blood spot. If you find one, ask your rabbi.",
+    "aHe": "ביצים מעופות כשרים הן כשרות. שוברים כל ביצה לכוס שקופה לפני השימוש, כדי לבדוק אם יש בה כתם דם. אם מוצאים כתם, שואלים רב.",
+    "topic": "blood-eggs",
+    "source": "Shulchan Aruch, Yoreh De'ah 66:3"
+  },
+  {
+    "id": "chalav-yisrael",
+    "qEn": "Do I have to buy chalav Yisrael?",
+    "qHe": "האם חייבים לקנות חלב ישראל?",
+    "aEn": "Customs differ. Many communities keep it strictly, and others rely on the government regulation of milk in countries such as the US. Follow your family's custom or ask your rabbi.",
+    "aHe": "המנהגים שונים. קהילות רבות מקפידות על כך, ואחרות סומכות על הפיקוח הממשלתי על החלב במדינות כמו ארצות הברית. כדאי לשמור על מנהג המשפחה או לשאול רב.",
+    "topic": "milk-bread-wine",
+    "source": "Shulchan Aruch, Yoreh De'ah 115:1"
+  },
+  {
+    "id": "kitniyot-ashkenazi",
+    "qEn": "Can I eat rice and beans on Pesach?",
+    "qHe": "האם אפשר לאכול אורז וקטניות בפסח?",
+    "aEn": "Ashkenazim don't eat kitniyot on Pesach: rice, corn, beans, lentils, peas and similar foods. It is a custom rather than a Torah law, so ask your rabbi about specific foods.",
+    "aHe": "אשכנזים אינם אוכלים קטניות בפסח: אורז, תירס, שעועית, עדשים, אפונה ומאכלים דומים. זהו מנהג ולא איסור מהתורה, ולכן כדאי לשאול רב על מאכלים מסוימים.",
+    "tradition": "ashkenazi",
+    "topic": "pesach-kitniyot",
+    "source": "Rema, Orach Chaim 453:1"
+  },
+  {
+    "id": "kitniyot-sephardi",
+    "qEn": "Can I eat rice and beans on Pesach?",
+    "qHe": "האם אפשר לאכול אורז וקטניות בפסח?",
+    "aEn": "Sephardim do eat kitniyot on Pesach. Rice and legumes are checked carefully beforehand for stray grains of wheat, and some communities keep their own restrictions.",
+    "aHe": "ספרדים אוכלים קטניות בפסח. אורז וקטניות נבדקים היטב מראש כדי שלא יהיו בהם גרגירי חיטה, ויש קהילות שנוהגות בהגבלות משלהן.",
+    "tradition": "sephardi",
+    "topic": "pesach-kitniyot",
+    "source": "Shulchan Aruch, Orach Chaim 453:1"
+  },
+  {
+    "id": "friends",
+    "qEn": "How do I eat at a friend's or family member's home that isn't kosher?",
+    "qHe": "איך אוכלים בבית של חברים או קרובים שאינם שומרים כשרות?",
+    "aEn": "Be warm and gracious, because relationships matter too. Explain gently, bring sealed kosher food or drinks, and use disposable plates if needed.",
+    "aHe": "להיות חמים ואדיבים, כי גם יחסים חשובים. להסביר בעדינות, להביא אוכל או משקאות כשרים וסגורים, ולהשתמש בצלחות חד־פעמיות אם צריך.",
+    "topic": "eating-out"
+  },
+  {
+    "id": "mixup",
+    "qEn": "Meat and dairy got mixed by accident. What do I do?",
+    "qHe": "בשר וחלב התערבבו בטעות. מה עושים?",
+    "aEn": "Don't throw anything away yet. Keep the food and the pot, note what happened (which foods, roughly how much, how hot, and whether the pot was used in the last 24 hours) and ask a rabbi. Many cases have simple answers.",
+    "aHe": "לא זורקים כלום בינתיים. שומרים את האוכל ואת הסיר, רושמים מה קרה (אילו מאכלים, בערך כמה, כמה חם, והאם הסיר היה בשימוש ב־24 השעות האחרונות) ושואלים רב. לרבים מהמקרים יש תשובות פשוטות.",
+    "topic": "mixups"
+  },
+  {
+    "id": "appliances",
+    "qEn": "Can I use one oven, dishwasher or sink for both meat and dairy?",
+    "qHe": "האם אפשר להשתמש באותו תנור, מדיח או כיור לבשר ולחלב?",
+    "aEn": "Practice varies, and it depends on your appliance and how you use it. Many homes use one oven for both, covered and not at the same time, and many wash meat and dairy separately. Ask your rabbi how to set yours up.",
+    "aHe": "המנהגים שונים, וזה תלוי במכשיר ובדרך השימוש. בתים רבים משתמשים בתנור אחד לשניהם, כשהאוכל מכוסה ולא באותו זמן, ורבים שוטפים בשר וחלב בנפרד. כדאי לשאול רב איך להסדיר זאת אצלכם.",
+    "topic": "appliances"
+  },
+  {
+    "id": "ask",
+    "qEn": "Who can I ask when I'm not sure?",
+    "qHe": "את מי אפשר לשאול כשיש ספק?",
+    "aEn": "A local rabbi or your kashrut agency. Many keep a phone number or email for exactly these questions, and it is always fine to ask.",
+    "aHe": "רב מקומי או גוף הכשרות שלכם. רבים מקצים מספר טלפון או כתובת דוא\"ל בדיוק לשאלות כאלה, ותמיד אפשר לשאול."
+  }
+]

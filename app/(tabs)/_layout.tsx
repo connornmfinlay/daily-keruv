@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { BrandTitle } from '../../src/components/BrandTitle';
 import { SettingsButton } from '../../src/components/SettingsButton';
 import { BookIcon } from '../../src/components/siddur/BookIcon';
+import { GuideIcon, HomeIcon, KavanahIcon, LearnIcon } from '../../src/components/TabIcons';
 import { useTheme } from '../../src/theme/ThemeProvider';
 
 export default function TabLayout() {
@@ -25,6 +26,7 @@ export default function TabLayout() {
         name="index"
         options={{
           title: t('tabs.home'),
+          tabBarIcon: ({ color, size }) => <HomeIcon color={color} size={size} />,
           headerTitle: () => <BrandTitle />,
           headerRight: () => (
             <Link href="/settings" asChild>
@@ -40,10 +42,27 @@ export default function TabLayout() {
           tabBarIcon: ({ color, size }) => <BookIcon color={color} size={size} />,
         }}
       />
-      <Tabs.Screen name="learn"options={{ title: t('tabs.learn') }} />
-      <Tabs.Screen name="kavanah" options={{ title: t('tabs.kavanah') }} />
-      <Tabs.Screen name="shabbat" options={{ title: t('tabs.shabbat') }} />
-      <Tabs.Screen name="kashrut" options={{ title: t('tabs.kashrut') }} />
+      <Tabs.Screen
+        name="learn"
+        options={{
+          title: t('tabs.learn'),
+          tabBarIcon: ({ color, size }) => <LearnIcon color={color} size={size} />,
+        }}
+      />
+      <Tabs.Screen
+        name="kavanah"
+        options={{
+          title: t('tabs.kavanah'),
+          tabBarIcon: ({ color, size }) => <KavanahIcon color={color} size={size} />,
+        }}
+      />
+      <Tabs.Screen
+        name="guide"
+        options={{
+          title: t('tabs.guide'),
+          tabBarIcon: ({ color, size }) => <GuideIcon color={color} size={size} />,
+        }}
+      />
     </Tabs>
   );
 }

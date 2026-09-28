@@ -28,7 +28,8 @@ function s(
 const AMIDAH_RULES: SegmentRule[] = [
   // Two whole alternative blessings (Shacharit 19-20 summer, 21-22 winter).
   {
-    matchHe: ['בקיץ', 'ברכנו'],
+    // Not bare 'ברכנו': that also opens Birkat Kohanim ("אלהינו ואלהי אבותינו, ברכנו בברכה").
+    matchHe: ['בקיץ', 'ברכנו יהוה'],
     notHe: 'בחורף',
     when: { rainRequest: 'tenBeracha' },
   },
@@ -37,8 +38,13 @@ const AMIDAH_RULES: SegmentRule[] = [
     notHe: 'בקיץ',
     when: { rainRequest: 'tenTalUmatar' },
   },
-  // Aneinu: chazan's (Shacharit 15-17) and individual's in Shema Koleinu (30-31).
-  { matchHe: ['עננו', 'תענית', 'העונה בעת צרה'], when: { aneinu: true } },
+  // Aneinu: chazan's (Shacharit 15-17) and individual's in Shema Koleinu (30-31). Anchored on
+  // the fast-day wording so that Avinu Malkeinu's "חננו ועננו", the Arvit Kedushah and the
+  // Mincha notes on accepting a private fast ("הרוצה להתענות", "ביום תענית") do not match.
+  {
+    matchHe: ['בתענית', 'בתשעה באב', 'עננו אבינו עננו', 'נוסח עננו', 'ברוך אתה יהוה העונה בעת צרה'],
+    when: { aneinu: true },
+  },
   // Ya'aleh V'Yavo with its Rosh Chodesh / Pesach / Sukkot variants (Shacharit 34-39).
   {
     matchHe: [

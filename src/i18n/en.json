@@ -8,6 +8,7 @@
     "kavanah": "Kavanah",
     "shabbat": "Shabbat",
     "kashrut": "Kashrut",
+    "guide": "Guide",
     "siddur": "Siddur"
   },
   "screens": {
@@ -48,6 +49,18 @@
       "noLocation": "Set your location to see this week's candle lighting and havdalah times.",
       "openSettings": "Open Settings",
       "kept": "Shabbatot and Yom Tov kept"
+    },
+    "checklist": {
+      "title": "Getting ready for Shabbat",
+      "titleYomTov": "Getting ready for Shabbat and Yom Tov",
+      "intro": "A little preparation makes Shabbat calmer. Tick things off as you go; the list starts fresh each week.",
+      "progress": "{{done}} of {{total}} ready",
+      "ready": "All ready. Shabbat shalom!"
+    },
+    "questions": {
+      "title": "Common questions",
+      "intro": "Quick answers to what people often ask. Tap a question to open it.",
+      "moreAbout": "Read more: {{topic}}"
     }
   },
   "home": {
@@ -462,6 +475,10 @@
       "none": "The siddur is not downloaded yet.",
       "partial": "Part of the siddur is downloaded.",
       "rest": "Downloads wait until after Shabbat and Yom Tov.",
+      "title": "Offline siddur",
+      "errorCount_one": "{{count}} section could not be downloaded. The rest works offline; it will fill in when you try again.",
+      "errorCount_other": "{{count}} sections could not be downloaded. The rest works offline; they will fill in when you try again.",
+      "progressShort": "{{done}} of {{total}} sections",
       "error": "Some sections could not be downloaded."
     },
     "noLocation": "Set your location in Settings so today's inserts match where you are.",
