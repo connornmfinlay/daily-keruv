@@ -90,75 +90,6 @@ export const TALMUD_TRACTATES: readonly { name: string; he: string; first: numbe
   { name: 'Niddah', he: 'נדה', first: 2, last: 73 },
 ];
 
-/** Sefaria's Midrash Tanchuma parasha nodes (English title, Hebrew title). */
-const TANCHUMA_PARSHIYOT: readonly [string, string][] = [
-  ['Bereshit', 'בראשית'],
-  ['Noach', 'נח'],
-  ['Lech Lecha', 'לך לך'],
-  ['Vayera', 'וירא'],
-  ['Chayei Sara', 'חיי שרה'],
-  ['Toldot', 'תולדות'],
-  ['Vayetzei', 'ויצא'],
-  ['Vayishlach', 'וישלח'],
-  ['Vayeshev', 'וישב'],
-  ['Miketz', 'מקץ'],
-  ['Vayigash', 'ויגש'],
-  ['Vayechi', 'ויחי'],
-  ['Shemot', 'שמות'],
-  ['Vaera', 'וארא'],
-  ['Bo', 'בא'],
-  ['Beshalach', 'בשלח'],
-  ['Yitro', 'יתרו'],
-  ['Mishpatim', 'משפטים'],
-  ['Terumah', 'תרומה'],
-  ['Tetzaveh', 'תצוה'],
-  ['Ki Tisa', 'כי תשא'],
-  ['Vayakhel', 'ויקהל'],
-  ['Pekudei', 'פקודי'],
-  ['Vayikra', 'ויקרא'],
-  ['Tzav', 'צו'],
-  ['Shmini', 'שמיני'],
-  ['Tazria', 'תזריע'],
-  ['Metzora', 'מצורע'],
-  ['Achrei Mot', 'אחרי מות'],
-  ['Kedoshim', 'קדושים'],
-  ['Emor', 'אמור'],
-  ['Behar', 'בהר'],
-  ['Bechukotai', 'בחוקותי'],
-  ['Bamidbar', 'במדבר'],
-  ['Nasso', 'נשא'],
-  ["Beha'alotcha", 'בהעלותך'],
-  ["Sh'lach", 'שלח'],
-  ['Korach', 'קרח'],
-  ['Chukat', 'חקת'],
-  ['Balak', 'בלק'],
-  ['Pinchas', 'פינחס'],
-  ['Matot', 'מטות'],
-  ['Masei', 'מסעי'],
-  ['Devarim', 'דברים'],
-  ['Vaetchanan', 'ואתחנן'],
-  ['Eikev', 'עקב'],
-  ["Re'eh", 'ראה'],
-  ['Shoftim', 'שופטים'],
-  ['Ki Teitzei', 'כי תצא'],
-  ['Ki Tavo', 'כי תבוא'],
-  ['Nitzavim', 'נצבים'],
-  ['Vayeilech', 'וילך'],
-  ["Ha'Azinu", 'האזינו'],
-  ["V'Zot HaBerachah", 'וזאת הברכה'],
-];
-/** From Vayikra on, the free English (Townsend) translates the Buber recension. */
-const TANCHUMA_TOWNSEND_FROM = 23;
-
-/** Orot (Rav Kook): top-level sections as Sefaria nodes. */
-const OROT_SECTIONS: readonly [string, string, string][] = [
-  ['Orot, Orot from Darkness, Land of Israel', 'Land of Israel', 'ארץ ישראל'],
-  ['Orot, Orot from Darkness, War', 'War', 'המלחמה'],
-  ['Orot, Orot from Darkness, Israel and its Revival', 'Israel and its Revival', 'ישראל ותחייתו'],
-  ['Orot, Orot from Darkness, Lights of Revival', 'Lights of Revival', 'אורות התחייה'],
-  ['Orot, Lights of Israel', 'Lights of Israel', 'אורות ישראל'],
-];
-
 export const MB_WIKISOURCE_LAST_SIMAN = 186;
 
 export const BOOKS: readonly Book[] = [
@@ -172,33 +103,6 @@ export const BOOKS: readonly Book[] = [
     unit: 'daf',
     source: 'sefaria',
     dafYomi: true,
-  },
-  {
-    id: 'midrash-rabbah',
-    titleEn: 'Midrash Rabbah',
-    titleHe: 'מדרש רבה',
-    sefariaIndex: 'Bereshit Rabbah',
-    versions: { he: 'Daat Midrash Rabbah', heFallback: 'Wikisource Midrash Rabbah', en: 'The Sefaria Midrash Rabbah, 2022' },
-    unit: 'chapter',
-    source: 'sefaria',
-  },
-  {
-    id: 'tanchuma',
-    titleEn: 'Midrash Tanchuma',
-    titleHe: 'מדרש תנחומא',
-    sefariaIndex: 'Midrash Tanchuma',
-    versions: { he: 'Torat Emet 357', en: 'Midrash Tanhuma, translated by Samuel A. Berman' },
-    unit: 'section',
-    source: 'sefaria',
-  },
-  {
-    id: 'orot',
-    titleEn: 'Orot (Rav Kook)',
-    titleHe: 'אורות (הראי״ה קוק)',
-    sefariaIndex: 'Orot',
-    versions: { he: 'Wikisource Orot' },
-    unit: 'section',
-    source: 'sefaria',
   },
   {
     id: 'shulchan-aruch-oc',
@@ -225,8 +129,6 @@ export const BOOKS: readonly Book[] = [
     source: 'sefaria',
   },
 ];
-
-export const TANCHUMA_TOWNSEND_EN = 'Midrash Tanhuma, translated by John T. Townsend';
 
 export function findBook(id: string): Book | undefined {
   return BOOKS.find((b) => b.id === id);
@@ -278,27 +180,6 @@ function buildUnits(book: Book): BookUnit[] {
           );
         }),
       );
-    case 'midrash-rabbah':
-      return [
-        ...Array.from({ length: 100 }, (_, i) =>
-          sefariaUnit(book, `Bereshit Rabbah ${i + 1}`, `Bereshit Rabbah ${i + 1}`, `בראשית רבה ${heNum(i + 1)}`, book.versions.en),
-        ),
-        ...Array.from({ length: 52 }, (_, i) =>
-          sefariaUnit(book, `Shemot Rabbah ${i + 1}`, `Shemot Rabbah ${i + 1}`, `שמות רבה ${heNum(i + 1)}`, book.versions.en),
-        ),
-      ];
-    case 'tanchuma':
-      return TANCHUMA_PARSHIYOT.map(([en, he], i) =>
-        sefariaUnit(
-          book,
-          `Midrash Tanchuma, ${en}`,
-          `Tanchuma, ${en}`,
-          `תנחומא, ${he}`,
-          i >= TANCHUMA_TOWNSEND_FROM ? TANCHUMA_TOWNSEND_EN : book.versions.en,
-        ),
-      );
-    case 'orot':
-      return OROT_SECTIONS.map(([ref, en, he]) => sefariaUnit(book, ref, en, he, book.versions.en));
     case 'shulchan-aruch-oc':
       return simanUnits(book, 697, 'Orach Chaim', 'אורח חיים');
     case 'mishnah-berurah':

@@ -43,10 +43,10 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="learn"
+        name="guide"
         options={{
-          title: t('tabs.learn'),
-          tabBarIcon: ({ color, size }) => <LearnIcon color={color} size={size} />,
+          title: t('tabs.guide'),
+          tabBarIcon: ({ color, size }) => <GuideIcon color={color} size={size} />,
         }}
       />
       <Tabs.Screen
@@ -57,10 +57,10 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="guide"
+        name="learn"
         options={{
-          title: t('tabs.guide'),
-          tabBarIcon: ({ color, size }) => <GuideIcon color={color} size={size} />,
+          title: t('tabs.learn'),
+          tabBarIcon: ({ color, size }) => <LearnIcon color={color} size={size} />,
         }}
       />
     </Tabs>

@@ -44,8 +44,8 @@ beforeEach(async () => {
   await setLanguage('en');
 });
 
-const orot = findBook('orot')!;
-const orotUnits = bookUnits(orot);
+const mb = findBook('mishnah-berurah')!;
+const mbUnits = bookUnits(mb);
 
 describe('Learn tab', () => {
   it('lists the books for the tradition with progress rings', async () => {
@@ -54,17 +54,18 @@ describe('Learn tab', () => {
     expect(screen.getByTestId('learn-book-talmud')).toBeTruthy();
     expect(screen.getByTestId('learn-book-shulchan-aruch-oc')).toBeTruthy();
     expect(screen.queryByTestId('learn-book-mishnah-berurah')).toBeNull();
-    expect(screen.getByTestId('learn-ring-orot')).toBeTruthy();
+    expect(screen.getByTestId('learn-ring-shulchan-aruch-oc')).toBeTruthy();
     expect(screen.getByText(/Choose a book/)).toBeTruthy();
   });
 
   it('continues the last book and toggles Daf Yomi', async () => {
     const push = jest.spyOn(router, 'push').mockImplementation(() => {});
-    useReading.setState({ lastBookId: 'orot', positions: { orot: { unitIndex: 1, chunkIndex: 0 } } });
+    useSettings.setState({ tradition: 'ashkenazi' });
+    useReading.setState({ lastBookId: 'mishnah-berurah', positions: { 'mishnah-berurah': { unitIndex: 1, chunkIndex: 0 } } });
     await render(<LearnScreen />);
-    expect(screen.getAllByText(orotUnits[1].labelEn).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(mbUnits[1].labelEn).length).toBeGreaterThan(0);
     await fireEvent.press(screen.getByTestId('learn-continue'));
-    expect(push).toHaveBeenCalledWith({ pathname: '/learn/[bookId]', params: { bookId: 'orot' } });
+    expect(push).toHaveBeenCalledWith({ pathname: '/learn/[bookId]', params: { bookId: 'mishnah-berurah' } });
     await fireEvent(screen.getByTestId('learn-daf-yomi-toggle'), 'valueChange', true);
     expect(useReading.getState().dafYomi).toBe(true);
     expect(screen.getByText(/Today's daf:/)).toBeTruthy();
@@ -74,13 +75,13 @@ describe('Learn tab', () => {
 
 describe('BookReader', () => {
   it('shows a chunk, awards XP once per chunk and counts the day', async () => {
-    texts.set(orotUnits[0].ref, { ref: 'x', he: [words(150), words(150)], en: ['one', 'two'] });
-    await render(<BookReader book={orot} units={orotUnits} />);
+    texts.set(mbUnits[0].ref, { ref: 'x', he: [words(150), words(150)], en: ['one', 'two'] });
+    await render(<BookReader book={mb} units={mbUnits} />);
     expect(await screen.findByTestId('reader-chunk')).toHaveTextContent(/Part 1 of 2/);
-    // Orot has no free English: only Hebrew is shown.
+    // Mishnah Berurah has no free English: only Hebrew is shown.
     expect(screen.getByText(/Hebrew only/)).toBeTruthy();
     expect(screen.queryByText('one')).toBeNull();
-    expect(useReading.getState().lastBookId).toBe('orot');
+    expect(useReading.getState().lastBookId).toBe('mishnah-berurah');
 
     await fireEvent.press(screen.getByTestId('reader-done'));
     expect(screen.getByTestId('reader-result')).toHaveTextContent(new RegExp(`\\+${XP_RULES.learningChunk} XP`));
@@ -89,18 +90,18 @@ describe('BookReader', () => {
     expect(screen.getByTestId('reader-chunk')).toHaveTextContent(/Part 2 of 2/);
 
     // Reading the same chunk again gives no more XP.
-    await act(async () => useReading.setState({ positions: { orot: { unitIndex: 0, chunkIndex: 0 } } }));
+    await act(async () => useReading.setState({ positions: { 'mishnah-berurah': { unitIndex: 0, chunkIndex: 0 } } }));
     await fireEvent.press(screen.getByTestId('reader-done'));
     expect(screen.getByTestId('reader-result')).toHaveTextContent(/Already read/);
     expect(useProgress.getState().progress.xp).toBe(XP_RULES.learningChunk);
   });
 
   it('prefetches the units the next 3 chunks need', async () => {
-    texts.set(orotUnits[0].ref, { ref: 'x', he: [words(150)], en: [] });
-    await render(<BookReader book={orot} units={orotUnits} />);
+    texts.set(mbUnits[0].ref, { ref: 'x', he: [words(150)], en: [] });
+    await render(<BookReader book={mb} units={mbUnits} />);
     await screen.findByTestId('reader-chunk');
     expect(mockStore.prefetch).toHaveBeenCalledWith(
-      [1, 2, 3].map((i) => ({ ref: orotUnits[i].ref, versions: orotUnits[i].versions })),
+      [1, 2, 3].map((i) => ({ ref: mbUnits[i].ref, versions: mbUnits[i].versions })),
     );
   });
 
@@ -122,7 +123,7 @@ describe('BookReader', () => {
   });
 
   it('explains when a text is not downloaded and offline', async () => {
-    await render(<BookReader book={orot} units={orotUnits} />);
+    await render(<BookReader book={mb} units={mbUnits} />);
     expect(await screen.findByTestId('reader-error')).toBeTruthy();
   });
 

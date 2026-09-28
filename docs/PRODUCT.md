@@ -76,8 +76,7 @@ Kavanah, Guide).
   from candle lighting to havdalah for the user's location.
 - **Books for bite-sized reading (first set):**
   - Talmud (Bavli; Daf Yomi-style option)
-  - Midrash (e.g. Midrash Rabbah, Tanchuma)
-  - Orot (Rav Kook)
+  - **Midrash (Rabbah, Tanchuma) and Orot (Rav Kook) removed (decided 2026-09-28):** they didn't work.
   - Shulchan Aruch: follows the tradition setting (Sephardi → Mechaber;
     Ashkenazi → include the Rema's glosses, optionally Mishnah Berurah)
   - **Tanya is dropped (decided 2026-09-28).** Its only digitised text on Sefaria, in both
@@ -186,6 +185,17 @@ Kavanah, Guide).
     - **Off (default):** normalise every form to the standard spelling.
     - **On:** show the source's vocalisations exactly as they are.
     - The option only has an effect where the source text has these forms.
+- **Holidays guide (added 2026-09-28):** a third switch option, "Holidays", in the Guide tab. Practical
+  info for every holiday and fast day: what to **buy or prepare** beforehand (e.g. a lulav and etrog
+  for Sukkot), what we **do**, and what we **avoid** (e.g. leather shoes on Yom Kippur, with the other
+  afflictions). Tradition-aware, sourced, "ask a rabbi" where practice varies. Bundled bilingual content in
+  `src/content/holidays.json`; dates come from hebcal. Also planned: a Home card only in the weeks before a
+  holiday, with a tick-off prep list (no XP), and holiday/fast-day reminders (never on Shabbat or Yom Tov).
+- **Planned additions (proposed 2026-09-28, tasks 035–045 in `.work/tasks/`):** holidays (035–037), counting
+  the Omer (038), personal dates such as yahrzeits and Hebrew birthdays, on-device only (039), in-app partner
+  nudges (040), an optional private mitzvah journal (041), a Friday weekly recap merged with the pre-Shabbat
+  reminder (042), search (043), a Jewish calendar of fasts, holidays and important dates (045), and a home-screen widget, research first (044). Home stays simple: new cards
+  appear only when relevant.
 - **Compass (added 2026-09-27):** a compass that points towards Jerusalem, for facing the
   right way when davening.
   - The target is the Temple Mount (Kodesh HaKodashim, about 31.7781 N, 35.2354 E).

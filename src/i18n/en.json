@@ -324,7 +324,7 @@
     },
     "wikisource": {
       "name": "Hebrew Wikisource",
-      "body": "Talmud Bavli and Orot (via Sefaria), Mishnah Berurah (simanim 1–186) and other Hebrew texts from he.wikisource.org, licensed under Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)."
+      "body": "Talmud Bavli (via Sefaria), Mishnah Berurah (simanim 1–186) and other Hebrew texts from he.wikisource.org, licensed under Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)."
     },
     "hebcal": {
       "name": "Hebcal",
@@ -337,7 +337,7 @@
     "rabbi": "This app is a learning companion, not a halachic authority. Where practice varies, ask a rabbi.",
     "books": {
       "name": "Books for daily reading",
-      "body": "Via Sefaria, with the licence of each version: Talmud Bavli Hebrew from Wikisource (CC BY-SA); Berakhot English translated by A. Cohen (1921, public domain). Midrash Rabbah English: The Sefaria Midrash Rabbah, 2022 (CC BY); Hebrew from Daat (public domain) and Wikisource (CC BY-SA). Midrash Tanchuma Hebrew: Torat Emet (public domain); English by Samuel A. Berman and, from Vayikra, John T. Townsend (Buber recension) (CC BY). Orot: Wikisource (CC BY-SA). Shulchan Aruch, Orach Chaim: Maginei Eretz, Lemberg 1893 (public domain); Sefaria Community Translation (CC0). Mishnah Berurah simanim 187–697: On Your Way (public domain). Torah portions: Miqra according to the Masorah (CC BY-SA) and JPS 1917 (public domain). Texts are split into short parts for daily reading."
+      "body": "Via Sefaria, with the licence of each version: Talmud Bavli Hebrew from Wikisource (CC BY-SA); Berakhot English translated by A. Cohen (1921, public domain). Shulchan Aruch, Orach Chaim: Maginei Eretz, Lemberg 1893 (public domain); Sefaria Community Translation (CC0). Mishnah Berurah simanim 187–697: On Your Way (public domain). Torah portions: Miqra according to the Masorah (CC BY-SA) and JPS 1917 (public domain). Texts are split into short parts for daily reading."
     }
   },
   "notifications": {
