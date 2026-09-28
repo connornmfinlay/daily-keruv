@@ -1,5 +1,5 @@
 # Text-style settings, fonts on demand, and About/credits
-Status: todo
+Status: done
 Blocked by: 004
 
 ## Goal

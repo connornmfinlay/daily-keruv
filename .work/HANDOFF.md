@@ -93,3 +93,4 @@ Each item was merged after inline review only. For each one, run `scripts/review
 - 024 Fix flaky settings-screen test (`bc727bd`)
 - 018 Cartoon Third Temple logo + app icon (`6077921`): USER: confirm the logo look and the Hebrew app name קירוב יומי
 - 012 Schedule notifications on device + notification settings UI (`b7f8f5d`): needs a development build to test real notifications on a device
+- 026 Text-style settings, fonts on demand, and About/credits (`4ef89b9`): check Metsudah CC-BY version on Sefaria for the credit line
