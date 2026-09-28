@@ -1,5 +1,5 @@
 # Family facts in the Home daily-fact rotation
-Status: todo
+Status: done
 Blocked by: 046
 
 ## Goal
@@ -17,3 +17,7 @@ The Home fact card alternates Shabbat and Kashrut facts day by day. Add Family f
 
 ## Out of scope
 - New guide topics.
+
+- NOTE: verify: family fact 'blessing-sephardi' cites Genesis 48:20; Numbers 6:24-26 only as the shared verses; the claim that Sephardi wording differs by community came unsourced from familyGuide.json
+
+- NOTE: verify: 'shabbat-two-loaves' (Shabbat 117b; Ex 16:22), 'shabbat-kiddush-wine' (Pesachim 106a), 'chanukah-household' (Shabbat 21b), 'sukkah-dwelling', 'pursue-peace' (Avot 1:12), 'names-avraham-sarah' were newly written with Hebrew by the dev; please have the Hebrew and citations spot-checked. Other facts reuse text and sources already in familyGuide.json

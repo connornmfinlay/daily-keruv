@@ -76,7 +76,8 @@
   "guide": {
     "fact": {
       "shabbat": "Shabbat fact of the day",
-      "kashrut": "Kashrut fact of the day"
+      "kashrut": "Kashrut fact of the day",
+      "family": "Family fact of the day"
     },
     "topics": "Topics",
     "source": "Source: {{source}}",
@@ -142,6 +143,7 @@
     "facts": {
       "shabbat": "Shabbat fact",
       "kashrut": "Kashrut fact",
+      "family": "Family fact",
       "source": "Source: {{source}}",
       "read": "I read it",
       "readDone": "Read today ✓"

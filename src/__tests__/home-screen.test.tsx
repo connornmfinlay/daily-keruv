@@ -46,7 +46,9 @@ describe('HomeScreen', () => {
     const { kind, fact } = getFactOfDay(DAY, 'ashkenazi');
     expect(screen.getByText(fact.en)).toBeTruthy();
     expect(screen.getByTestId(`${kind}-fact-card`)).toBeTruthy();
-    expect(screen.queryByTestId(`${kind === 'shabbat' ? 'kashrut' : 'shabbat'}-fact-card`)).toBeNull();
+    for (const other of ['shabbat', 'kashrut', 'family'].filter((k) => k !== kind)) {
+      expect(screen.queryByTestId(`${other}-fact-card`)).toBeNull();
+    }
     expect(screen.getByTestId('streak-card')).toBeTruthy();
     expect(screen.getByText('Joint streak')).toBeTruthy();
     expect(screen.getByText('Parsha of the week')).toBeTruthy();

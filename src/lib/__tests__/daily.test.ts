@@ -1,5 +1,6 @@
 import {
   getFactOfDay,
+  getFamilyFact,
   filterByTradition,
   getKashrutFact,
   getMitzvahOfDay,
@@ -80,6 +81,7 @@ describe('content loaders', () => {
   it.each([
     ['getShabbatFact', getShabbatFact],
     ['getKashrutFact', getKashrutFact],
+    ['getFamilyFact', getFamilyFact],
   ])('%s never shows the other tradition', (_name, get) => {
     for (const day of days) {
       expect(get(day, 'ashkenazi').tradition).not.toBe('sephardi');
@@ -94,16 +96,47 @@ describe('content loaders', () => {
 });
 
 describe('getFactOfDay', () => {
-  it('alternates the Shabbat and Kashrut fact day by day, deterministically', () => {
-    const kinds = ['2026-09-26', '2026-09-27', '2026-09-28', '2026-09-29'].map(
-      (d) => getFactOfDay(d, 'ashkenazi').kind,
+  const addDays = (day: string, n: number) =>
+    new Date(Date.parse(`${day}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
+  const from = '2026-09-26';
+  const span = Array.from({ length: 300 }, (_, i) => addDays(from, i));
+
+  it('takes turns through Shabbat, Kashrut and Family day by day', () => {
+    const kinds = span.slice(0, 9).map((d) => getFactOfDay(d, 'ashkenazi').kind);
+    expect(new Set(kinds.slice(0, 3)).size).toBe(3);
+    expect(kinds.slice(3, 6)).toEqual(kinds.slice(0, 3));
+    expect(kinds.slice(6, 9)).toEqual(kinds.slice(0, 3));
+  });
+
+  it('is deterministic: the same day always gives the same fact', () => {
+    for (const day of span.slice(0, 6)) {
+      expect(getFactOfDay(day, 'sephardi')).toEqual(getFactOfDay(day, 'sephardi'));
+    }
+  });
+
+  it('never shows the same fact on consecutive days', () => {
+    for (let i = 1; i < span.length; i++) {
+      expect(getFactOfDay(span[i], 'ashkenazi').fact.id).not.toBe(
+        getFactOfDay(span[i - 1], 'ashkenazi').fact.id,
+      );
+    }
+  });
+
+  it('filters by tradition', () => {
+    for (const day of span) {
+      expect(getFactOfDay(day, 'ashkenazi').fact.tradition).not.toBe('sephardi');
+      expect(getFactOfDay(day, 'sephardi').fact.tradition).not.toBe('ashkenazi');
+    }
+  });
+
+  it('reaches every family fact for a tradition (no facts are skipped by the rotation)', () => {
+    const seen = new Set(
+      Array.from({ length: 3 * 40 }, (_, i) => addDays(from, i))
+        .map((d) => getFactOfDay(d, 'ashkenazi'))
+        .filter((f) => f.kind === 'family')
+        .map((f) => f.fact.id),
     );
-    expect(kinds[0]).not.toBe(kinds[1]);
-    expect(kinds[0]).toBe(kinds[2]);
-    expect(kinds[1]).toBe(kinds[3]);
-    const { kind, fact } = getFactOfDay('2026-09-27', 'sephardi');
-    expect(fact).toEqual(
-      kind === 'shabbat' ? getShabbatFact('2026-09-27', 'sephardi') : getKashrutFact('2026-09-27', 'sephardi'),
-    );
+    const all = new Set(span.map((d) => getFamilyFact(d, 'ashkenazi').id));
+    expect(seen).toEqual(all);
   });
 });

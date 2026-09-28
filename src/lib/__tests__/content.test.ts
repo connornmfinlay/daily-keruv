@@ -1,3 +1,4 @@
+import familyFacts from '../../content/familyFacts.json';
 import kashrutFacts from '../../content/kashrutFacts.json';
 import kashrutGuide from '../../content/kashrutGuide.json';
 import mitzvot from '../../content/mitzvot.json';
@@ -53,6 +54,7 @@ describe('mitzvot.json', () => {
 describe.each([
   ['shabbatFacts.json', shabbatFacts as Json[]],
   ['kashrutFacts.json', kashrutFacts as Json[]],
+  ['familyFacts.json', familyFacts as Json[]],
 ])('%s', (_name, items) => {
   it('has at least 20 entries with unique ids', () => {
     expect(items.length).toBeGreaterThanOrEqual(20);

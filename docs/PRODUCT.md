@@ -49,7 +49,7 @@ Beginner-friendly, but respectful and accurate.
 ## Home screen (sketch)
 - Greeting + Hebrew date, today's zmanim (next prayer highlighted)
 - Mitzvah of the day
-- One daily fact card (Shabbat and Kashrut facts alternate day by day)
+- One daily fact card (Shabbat, Kashrut and Family facts take turns, day by day)
 - Today's bite-sized reading + kavanah lesson
 - One progress card: streak, XP and level together
 - Parsha of the week card

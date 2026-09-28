@@ -8,7 +8,7 @@ import { KashrutGuide } from '../components/KashrutGuide';
 import { ShabbatGuide } from '../components/ShabbatGuide';
 import TopicScreen from '../../app/topic/[section]/[id]';
 import { setLanguage } from '../i18n';
-import { getKashrutFact, getShabbatFact } from '../lib/daily';
+import { getFamilyFact, getKashrutFact, getShabbatFact } from '../lib/daily';
 import { checklistItemIds } from '../lib/shabbatChecklist';
 import { useSettings, type Location } from '../state/settings';
 import { useShabbatChecklist } from '../state/shabbatChecklist';
@@ -238,10 +238,11 @@ describe('GuideTab', () => {
 });
 
 describe('FamilyGuide', () => {
-  it('shows a welcome and the topic list, with no fact card', async () => {
+  it('shows a fact of the day, a welcome and the topic list', async () => {
     await render(<FamilyGuide />);
     expect(screen.getByTestId('family-intro')).toBeTruthy();
-    expect(screen.queryByTestId('family-fact-card')).toBeNull();
+    expect(screen.getByTestId('family-fact-card')).toBeTruthy();
+    expect(screen.getByText(getFamilyFact(DAY, 'ashkenazi').en)).toBeTruthy();
     expect(screen.getByTestId('topic-mezuzah')).toHaveTextContent('The mezuzah');
     expect(screen.getByTestId('topic-family-purity')).toBeTruthy();
   });

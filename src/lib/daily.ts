@@ -1,5 +1,6 @@
 /** Deterministic "of the day" selection over bundled content. No React. */
 
+import familyFactsJson from '@/content/familyFacts.json';
 import kashrutFactsJson from '@/content/kashrutFacts.json';
 import mitzvotJson from '@/content/mitzvot.json';
 import shabbatFactsJson from '@/content/shabbatFacts.json';
@@ -32,6 +33,7 @@ export type Fact = Bilingual & { id: string; source?: string; tradition?: Tradit
 const mitzvot = mitzvotJson as Mitzvah[];
 const shabbatFacts = shabbatFactsJson as Fact[];
 const kashrutFacts = kashrutFactsJson as Fact[];
+const familyFacts = familyFactsJson as Fact[];
 
 /** Keeps items with no tradition tag, or tagged with the given tradition. */
 export function filterByTradition<T extends { id: string; tradition?: Tradition }>(
@@ -78,6 +80,11 @@ function rng(seed: number): () => number {
  * (when there is more than one item) and every item appears once per cycle.
  */
 export function pickOfTheDay<T extends { id: string }>(items: T[], day: string, salt: string): T {
+  return pickAtIndex(items, dayNumber(day), salt);
+}
+
+/** The salted shuffled order walked one item per step; `index` may be any integer. */
+function pickAtIndex<T extends { id: string }>(items: T[], index: number, salt: string): T {
   if (items.length === 0) throw new Error('pickOfTheDay: no items');
   const order = items.map((_, i) => i);
   const rand = rng(hash(salt));
@@ -86,7 +93,7 @@ export function pickOfTheDay<T extends { id: string }>(items: T[], day: string, 
     [order[i], order[j]] = [order[j], order[i]];
   }
   const n = order.length;
-  const pos = ((dayNumber(day) % n) + n) % n;
+  const pos = ((index % n) + n) % n;
   return items[order[pos]];
 }
 
@@ -108,14 +115,27 @@ export function getKashrutFact(day: string, tradition: Tradition): Fact {
   return pickOfTheDay(filterByTradition(kashrutFacts, tradition), day, 'kashrut');
 }
 
-export type FactKind = 'shabbat' | 'kashrut';
+export function getFamilyFact(day: string, tradition: Tradition): Fact {
+  return pickOfTheDay(filterByTradition(familyFacts, tradition), day, 'family');
+}
+
+export type FactKind = 'shabbat' | 'kashrut' | 'family';
+
+const FACT_KINDS: FactKind[] = ['shabbat', 'kashrut', 'family'];
+const FACT_POOLS: Record<FactKind, { facts: Fact[]; salt: string }> = {
+  shabbat: { facts: shabbatFacts, salt: 'shabbat' },
+  kashrut: { facts: kashrutFacts, salt: 'kashrut' },
+  family: { facts: familyFacts, salt: 'family' },
+};
 
 /**
- * One interesting fact for Home: the Shabbat fact and the Kashrut fact take turns, day by day,
- * so both sections still surface without two cards on the screen.
+ * One interesting fact for Home: the Shabbat, Kashrut and Family facts take turns, day by day,
+ * so every section still surfaces without several cards on the screen. Each section walks its own
+ * shuffled order one step per turn (not per day), so all of its facts appear before any repeats.
  */
 export function getFactOfDay(day: string, tradition: Tradition): { kind: FactKind; fact: Fact } {
-  return dayNumber(day) % 2 === 0
-    ? { kind: 'shabbat', fact: getShabbatFact(day, tradition) }
-    : { kind: 'kashrut', fact: getKashrutFact(day, tradition) };
+  const dn = dayNumber(day);
+  const kind = FACT_KINDS[((dn % 3) + 3) % 3];
+  const { facts, salt } = FACT_POOLS[kind];
+  return { kind, fact: pickAtIndex(filterByTradition(facts, tradition), Math.floor(dn / 3), salt) };
 }
