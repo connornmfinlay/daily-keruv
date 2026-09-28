@@ -4,24 +4,15 @@ For the next orchestrator (Claude). Read this after `docs/PRODUCT.md` (the produ
 
 ## Where things stand
 - Branch: **`claude/sleepy-maxwell-yxx1lo`** (the cloud session's branch; development continues here). `claude/eager-volta-9vva92` (the local Sefaria work) was fast-forwarded into it on 2026-09-28, so the two are the same up to `8b99592`. **Not merged to `main`**, which is still the initial agent-structure commit. The user tests from this branch with Expo Go (`npm install && npx expo start`).
-- Stack: Expo SDK 57, expo-router, TypeScript strict, zustand + AsyncStorage, i18next, @hebcal/core, react-native-svg, expo-file-system. `scripts/check.sh` passes (303 tests).
+- Stack: Expo SDK 57, expo-router, TypeScript strict, zustand + AsyncStorage, i18next, @hebcal/core, react-native-svg, expo-file-system. `scripts/check.sh` passes (620 tests).
 - Mode: `.work/mode` = `claude-all` (dev = Claude `dev` agent, reviewer = headless Claude via `scripts/review.sh NNN`). Codex is not installed in the cloud container.
 
-### Tasks (`scripts/task.sh list`)
-- **Done and merged:** 001 scaffold, 002 theme, 003 i18n, 004 settings, 005 zmanim/calendar, 006 Shabbat/Yom Tov windows, 007 streak engine, 008 content and daily picks, 009 home screen, 013 Jerusalem bearing, 015 siddur calendar flags, 016 offline text store, 017 XP/levels/badges, 019 Kavanah curriculum (with the Sefaria §A5 corrections applied).
-- **Todo, already specified:** 010 Shabbat rule on app open, 011 notification planner, 012 notifications UI and wiring, 014 compass screen, 018 Third Temple logo, 020 Kavanah UI, 021 Shabbat/Kashrut sections. Dependencies are in each file's `Blocked by:` line.
-- **Not yet written as tasks** (all in the brief):
-  - siddur text structure (Sefaria refs per nusach)
-  - siddur reader UI, with text styles, fonts and the Koren-style layout
-  - pinning the siddur download
-  - compass button in the Amidah
-  - bite-sized book reader (Talmud, Midrash, Orot, Shulchan Aruch, Mishnah Berurah; **no Tanya**)
-  - parsha recap and explanation
-  - Supabase pairing and joint-streak sync (either partner's Shabbat open breaks it)
-  - partner features
-  - onboarding that explains the Shabbat rule
-  - cache-size setting
-  - more Kavanah paths
+### Tasks (`scripts/task.sh list`) — updated 2026-09-28
+- **Done and merged:** 001 002 003 004 005 006 007 008 009 010 011 012 013 014 015 016 017 018 019 020 021 022 023 024 025 026 030 033 034
+- **In progress in agent worktrees** (if this session died, their work is lost unless committed; re-dispatch from the task file): 027 siddur reader, 029 onboarding, 032 book reader.
+- **Todo:** 027-siddur-reader 028-siddur-kavanah-compass 029-onboarding 031-partner-pairing-ui 032-book-reader. Next after the in-progress ones: 028 (siddur kavanah notes + compass button, needs 027), 031 (partner pairing UI, needs 029).
+- **Merging method:** each dev works in `isolation: "worktree"`; on finish the orchestrator commits in the worktree and cherry-picks (or `git merge --squash` if the dev merged the branch in). i18n JSON conflicts are resolved by a union of keys. If the conflicts are in code, ask the dev (via SendMessage) to `git merge claude/sleepy-maxwell-yxx1lo` in its worktree and resolve them.
+- **Not yet written as tasks:** more Kavanah paths; mitzvot browse screen (the list exists only as the daily pick); Tanakh / Mishnah / Pirkei Avot reading; partner nudges; Nusach Sefard option.
 
 ## Blockers / what the user must know
 1. **Review policy (user decision, 2026-09-28): develop here, batch the double-checks.** The auto-mode classifier blocks `scripts/review.sh` (headless `claude -p`) in the cloud session, and editing `review.sh` is blocked too. Do not route around that. Instead the orchestrator reviews each diff inline against the task's criteria (plus `scripts/check.sh`), merges, and adds the task to **"Double-check batch"** below. The user runs the batch later (independent `scripts/review.sh` runs and Sefaria checks, e.g. with a local agent).
