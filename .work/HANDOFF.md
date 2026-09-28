@@ -73,6 +73,29 @@ The full report is in **`.work/research/sefaria.md`**. Raw samples are in `.work
   - Yom HaAtzmaut and Yom Yerushalayim tachanun/hallel are not handled
   - it exports `dayIn` from `calendar.ts`
 
+## Double-check results (local agent with Sefaria access, 2026-09-28): START HERE
+Full reports are in `.work/double-check/NNN.md`. **Fix the REVISE items first**, as new tasks.
+- **023 REVISE (blocking; the siddur is broken without this):**
+  - `Ingathering of Exiles` → `Gathering the Exiles` (404 in all 3 Amidot).
+  - 6 parent-node refs return 400 from the v3 API; list their leaf refs instead.
+  - Ashkenaz Mincha and Maariv segment rules reuse Shacharit's numbers, so core text is hidden on ordinary days (the opening Avot blessing at Mincha; the end of Modim and "האל הקדוש" at Maariv).
+  - Edot rules have false positives (`ברכנו` hits Birkat Kohanim; `עננו` hits Avinu Malkeinu).
+- **022/025/032 root cause: `stripHtml` in `src/services/sefaria.ts` drops `<small>`/`<big>`/footnote markup before storing.**
+  - The Edot insert rules miss their headings, so Ya'aleh V'Yavo shows every day.
+  - Instructions aren't styled, footnotes appear inline, and Rema glosses can't be told apart.
+  - Store the raw HTML and parse at display time.
+- **032 REVISE:**
+  - Most book version titles are wrong, so Rabbah, Tanchuma and Orot show no text; `032.md` has a table of the real titles.
+  - Orot node names are wrong.
+  - Shekalim isn't in the Bavli (404).
+  - The Rema is also marked by `<small>(…)</small>`, not only הגה.
+- **025 REVISE:** depends on 023. Pin `DAAT_HE = 'Daat Siddur Ashkenaz'`.
+- **021 APPROVE** after fixing the YD 39 se'if (39:10 / Rema 39:13).
+- **019, 028, 033 APPROVE.** 033 needs one tweak: cite Arakhin 15b–16a.
+- **026 APPROVE**, but there's a **licence decision for the user:** `@hebcal/core` and `@hebcal/hdate` are GPL-2.0 (`@hebcal/noaa` LGPL-2.1). A closed-source App Store app can't normally bundle GPL code; either open-source the app under the GPL or replace hebcal.
+- **018:** logo redrawn to the user's reference; waiting on the user's approval. App name stays "Daily Keruv" in English in both languages.
+- Not yet double-checked (no Sefaria dependency; need `scripts/review.sh` or a device): 010, 011, 012, 014, 015, 017, 020, 024, 027, 029, 030, 031, 034.
+
 ## Double-check batch (run when convenient; the user decides when)
 Each item was merged after inline review only. For each one, run `scripts/review.sh NNN` against the commit's diff (e.g. `git show <sha>`), or have a local agent review it.
 - 015 siddur calendar flags (`54e002c`): check the tachanun-free days and the Sephardi/Ashkenazi Hallel and Tal differences against a luach.
