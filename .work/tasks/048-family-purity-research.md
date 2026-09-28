@@ -1,5 +1,5 @@
 # Family purity (niddah) helper: research and spec
-Status: todo
+Status: done
 Blocked by: 046
 
 ## Decision (user, 2026-09-28)
