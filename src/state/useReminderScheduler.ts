@@ -1,10 +1,12 @@
 import * as Notifications from 'expo-notifications';
 import { useRouter } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 
 import i18n from '../i18n';
+import { privateReminders as buildPrivateReminders } from '../lib/familyPurity';
 import { RECAP_ROUTE, rescheduleNotifications } from '../services/scheduler';
+import { useFamilyPurity } from './familyPurity';
 import { useNotificationPrefs } from './notifications';
 import { usePersonalDates } from './personalDates';
 import { useSettings } from './settings';
@@ -49,12 +51,30 @@ export function useReminderScheduler(active: boolean): void {
   const dates = usePersonalDates((s) => s.entries);
   const datesOn = usePersonalDates((s) => s.remindersEnabled);
   const genericNames = usePersonalDates((s) => s.genericNotifications);
+  // The private helper is read only while it is switched on; when off, nothing of it is scheduled
+  // and the next run cancels whatever was scheduled before.
+  const familyOn = useSettings((s) => s.familyPurityEnabled);
+  const familyLoaded = useFamilyPurity((s) => s.loaded);
+  const familyRules = useFamilyPurity((s) => s.reminders);
+  const familyEntries = useFamilyPurity((s) => s.entries);
+  useEffect(() => {
+    if (hydrated && familyOn && !familyLoaded) void useFamilyPurity.getState().load();
+  }, [hydrated, familyOn, familyLoaded]);
+  const privateReminders = useMemo(
+    () =>
+      buildPrivateReminders(familyOn && familyLoaded, familyRules, familyEntries, location, {
+        candleLightingMinutes,
+        havdalahMinutes,
+      }),
+    [familyOn, familyLoaded, familyRules, familyEntries, location, candleLightingMinutes, havdalahMinutes],
+  );
 
   useEffect(() => {
     if (!hydrated || !active) return;
     const run = () => {
       rescheduleNotifications({
         prefs,
+        privateReminders,
         location,
         restOpts: { candleLightingMinutes, havdalahMinutes },
         t: (key, params) => i18n.t(key, { ...params, lng: language }),
@@ -76,6 +96,7 @@ export function useReminderScheduler(active: boolean): void {
     hydrated,
     active,
     prefs,
+    privateReminders,
     location,
     tradition,
     language,

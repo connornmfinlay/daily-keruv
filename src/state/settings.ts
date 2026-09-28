@@ -30,6 +30,8 @@ export type SettingsValues = {
   compassMode: BearingMode;
   /** First-run onboarding completed. */
   onboarded: boolean;
+  /** "We are married": turns on the private family purity helper. Off by default; per device, never synced. */
+  familyPurityEnabled: boolean;
 };
 
 export type SettingsState = SettingsValues & {
@@ -41,6 +43,7 @@ export type SettingsState = SettingsValues & {
   setHavdalahMinutes: (minutes: number) => void;
   setCompassMode: (compassMode: BearingMode) => void;
   setOnboarded: (onboarded: boolean) => void;
+  setFamilyPurityEnabled: (enabled: boolean) => void;
 };
 
 export const SETTINGS_STORAGE_KEY = 'daily-keruv/settings';
@@ -56,6 +59,7 @@ export function mergePersistedSettings<T extends SettingsValues>(persisted: unkn
     ...current,
     ...stored,
     onboarded: stored.onboarded ?? (stored.location != null),
+    familyPurityEnabled: stored.familyPurityEnabled === true,
   };
 }
 
@@ -70,6 +74,7 @@ export const useSettings = create<SettingsState>()(
       havdalahMinutes: 50,
       compassMode: 'greatCircle',
       onboarded: false,
+      familyPurityEnabled: false,
       setLanguage: (language) => set({ language }),
       setThemePref: (themePref) => set({ themePref }),
       setTradition: (tradition) => set({ tradition }),
@@ -78,6 +83,7 @@ export const useSettings = create<SettingsState>()(
       setHavdalahMinutes: (havdalahMinutes) => set({ havdalahMinutes }),
       setCompassMode: (compassMode) => set({ compassMode }),
       setOnboarded: (onboarded) => set({ onboarded }),
+      setFamilyPurityEnabled: (familyPurityEnabled) => set({ familyPurityEnabled }),
     }),
     {
       name: SETTINGS_STORAGE_KEY,
@@ -91,6 +97,7 @@ export const useSettings = create<SettingsState>()(
         havdalahMinutes,
         compassMode,
         onboarded,
+        familyPurityEnabled,
       }): SettingsValues => ({
         language,
         themePref,
@@ -100,6 +107,7 @@ export const useSettings = create<SettingsState>()(
         havdalahMinutes,
         compassMode,
         onboarded,
+        familyPurityEnabled,
       }),
       merge: mergePersistedSettings,
     },

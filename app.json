@@ -41,6 +41,13 @@
           "resizeMode": "contain",
           "backgroundColor": "#FFFFFF"
         }
+      ],
+      "expo-secure-store",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Daily Keruv uses Face ID to unlock private content on this device."
+        }
       ]
     ],
     "extra": {

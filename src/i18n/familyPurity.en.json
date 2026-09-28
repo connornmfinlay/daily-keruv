@@ -1,0 +1,178 @@
+{
+  "title": "Private dates",
+  "disclaimer": "Dates only. Not a halachic ruling. Ask your rabbi or yoetzet halacha.",
+  "setting": {
+    "label": "We are married: turn on family purity features",
+    "help": "A private helper for recording dates your rabbi or yoetzet gave you. It is not a source of halacha. It stays on this phone, and each partner chooses on their own phone.",
+    "delete": "Delete family purity data"
+  },
+  "confirmOn": {
+    "title": "Turn on family purity features?",
+    "body": "This adds a private section to the Family guide where you can record dates and convert them between the Hebrew and civil calendars. It does not give halachic rulings. For any question, ask your rabbi or yoetzet halacha. You can turn it off at any time.",
+    "turnOn": "Turn on",
+    "notNow": "Not now"
+  },
+  "confirmOff": {
+    "title": "Turn off family purity features?",
+    "body": "This hides the private section and cancels its reminders. Your saved dates stay on this phone until you delete them. Delete them now?",
+    "justHide": "Just hide",
+    "deleteHide": "Delete and hide",
+    "cancel": "Cancel"
+  },
+  "deleteAll": {
+    "label": "Delete all my saved dates",
+    "title": "Delete everything?",
+    "body": "Delete everything? This cannot be undone.",
+    "confirm": "Delete",
+    "cancel": "Cancel"
+  },
+  "guideCard": {
+    "title": "Private dates",
+    "body": "A private place on this phone to keep dates your rabbi or yoetzet gave you.",
+    "open": "Open"
+  },
+  "intro": {
+    "title": "A private helper, not a rabbi",
+    "lead": "This helper keeps a private record of dates you enter and shows them on the Hebrew and civil calendars.",
+    "b1": "It does not decide anything and gives no rulings. It can't judge situations, medical circumstances or timing that is unclear.",
+    "b2": "Enter what your rabbi or yoetzet told you. If your rabbi gave you a different date, type it in and the app will show it.",
+    "b3": "Customs differ between families and communities. Set the numbers to match yours in \"My customs\".",
+    "b4": "Nightfall and sunset are calculated for your saved location. If a moment is close to sunset, ask your rabbi which day counts.",
+    "b5": "It is stored only on this phone. You can lock it, and delete everything in one tap.",
+    "b6": "Notifications have neutral wording and never come on Shabbat or Yom Tov. Please don't open the app on Shabbat or Yom Tov.",
+    "b7": "For any doubt, ask your rabbi or yoetzet halacha. Asking is part of the mitzvah.",
+    "understand": "I understand",
+    "learnMore": "Learn more in the Family guide"
+  },
+  "menu": {
+    "customs": "My customs",
+    "reminders": "Reminders",
+    "history": "History",
+    "privacy": "Privacy and lock",
+    "intro": "How to use this responsibly"
+  },
+  "home": {
+    "title": "Private dates",
+    "empty": "Nothing saved yet. Add the dates your rabbi or yoetzet gave you.",
+    "add": "Add dates",
+    "edit": "Edit",
+    "noLocation": "Set your location in Settings to see nightfall and sunset times.",
+    "dayCount": "Day {{n}} since the date you entered",
+    "dayOne": "Day 1: {{date}}",
+    "earliest": "The earliest day from your numbers ({{n}} days): {{date}}",
+    "hefsek": "Hefsek date you entered: {{date}}",
+    "mikvehComputed": "Based on the hefsek date you entered and a count of {{n}}: the night of {{date}}",
+    "mikvehEntered": "The night of {{date}}",
+    "nightFrom": "From {{time}} (your setting: {{boundary}})",
+    "sunsetToday": "Sunset that day: {{time}}",
+    "sunsetMargin": "Sunset that day: {{time}} (minus {{n}} minutes: {{margin}})",
+    "fromNumbers": "from your numbers",
+    "youEntered": "you entered this",
+    "restTitle": "Calendar information",
+    "restNight": "This night falls on Shabbat or Yom Tov. Please ask your rabbi or yoetzet how to proceed.",
+    "specialNight": "This night is {{name}}. Please ask your rabbi or yoetzet how to proceed.",
+    "restEarliest": "The earliest day from your numbers falls on Shabbat or Yom Tov. Ask your rabbi.",
+    "restLabel": {
+      "shabbat": "Shabbat",
+      "yomtov": "Yom Tov",
+      "both": "Shabbat / Yom Tov",
+      "yomKippur": "Yom Kippur",
+      "tishaBav": "Tisha B'Av"
+    }
+  },
+  "boundary": {
+    "tzeit": "nightfall",
+    "sunset": "sunset",
+    "minutes": "{{n}} minutes after sunset"
+  },
+  "entry": {
+    "addTitle": "Add dates",
+    "editTitle": "Edit dates",
+    "dayOne": "Date you count as day 1",
+    "dayOneHelp": "The date your rabbi or yoetzet told you to count from.",
+    "afterDark": "It was after dark: enter the time",
+    "time": "Time (24-hour, HH:MM)",
+    "convertedNight": "That time is after nightfall, so the Hebrew day is {{date}}.",
+    "convertedDay": "That time is before sunset, so the Hebrew day is {{date}}.",
+    "twilight": "That time is between sunset and nightfall. The app does not choose a day here. Ask your rabbi which day counts, then pick it below.",
+    "chooseDay": "Which day did your rabbi say to count?",
+    "hefsek": "Hefsek date (optional)",
+    "hefsekHelp": "Leave empty until you have the date.",
+    "sunsetOnHefsek": "Sunset that day: {{time}}",
+    "mikveh": "Date of the mikveh night from your rabbi (optional)",
+    "mikvehHelp": "This is the civil date whose evening it is. If you enter one it is shown instead of the date from your numbers.",
+    "preview": "From your numbers",
+    "hebrew": "Hebrew date: {{date}}",
+    "clear": "Clear",
+    "dateInput": "Date (YYYY-MM-DD)",
+    "invalid": "That date is not valid.",
+    "save": "Save",
+    "cancel": "Cancel",
+    "full": "The history is full. Delete an old entry first.",
+    "needChoice": "Pick a day above to save."
+  },
+  "date": {
+    "prevDay": "Previous day",
+    "nextDay": "Next day",
+    "prevWeek": "Back a week",
+    "nextWeek": "Forward a week"
+  },
+  "customs": {
+    "title": "My customs",
+    "intro": "Set these as your rabbi or yoetzet told you. If unsure, ask.",
+    "minNiddahDays": "Days from day 1 to the earliest day",
+    "minNiddahDaysHelp": "Used to show \"the earliest day from your numbers\". 5 is the number many people are given.",
+    "cleanDays": "Count of days before the mikveh night",
+    "cleanDaysHelp": "The count your rabbi gave you. 7 is the standard count. Change it only if your rabbi told you to.",
+    "margin": "Minutes to show before sunset",
+    "marginHelp": "Only changes the sunset line, for families whose custom is to finish earlier.",
+    "boundary": "Which nightfall",
+    "boundaryHelp": "Decides which Hebrew day a time you enter belongs to, and the time printed for the night. Between sunset and this time the app never chooses a day.",
+    "minutes": "Minutes after sunset",
+    "reset": "Back to the defaults",
+    "note": "Changes apply to dates you save from now on. Saving an entry again updates it to your current customs."
+  },
+  "reminders": {
+    "title": "Reminders",
+    "intro": "Each reminder is optional and off until you turn it on. They use the same neutral text: \"You have a private reminder.\" They never come on Shabbat or Yom Tov, or in your quiet hours.",
+    "earliestHefsek": "On the earliest day from your numbers",
+    "mikvehNight": "On the date of the mikveh night",
+    "dayBeforeRest": "Heads-up when that night falls on Shabbat or Yom Tov",
+    "time": "Time (24-hour, HH:MM)",
+    "atClock": "At a set time",
+    "beforeSunset": "Minutes before sunset",
+    "dayBefore": "The day before",
+    "sameDay": "On the day",
+    "lockScreen": "To hide previews on the lock screen, use your phone's notification settings.",
+    "needLocation": "Set your location in Settings first: reminders need it to avoid Shabbat and Yom Tov.",
+    "on": "On",
+    "off": "Off"
+  },
+  "history": {
+    "title": "History",
+    "empty": "Nothing saved.",
+    "line": "Day 1: {{date}}",
+    "remove": "Delete",
+    "removeTitle": "Delete this entry?",
+    "removeBody": "It will be removed from this phone."
+  },
+  "privacy": {
+    "title": "Privacy and lock",
+    "stored": "Everything here is stored only on this phone, in its protected storage. It is never sent anywhere, never shared with your partner, and never included in backups.",
+    "lock": "Lock this section",
+    "lockHelp": "Ask for your fingerprint, face or phone passcode to open it.",
+    "noDeviceLock": "Your phone has no screen lock, so anyone holding it could open this. Set one in your phone settings.",
+    "lockOn": "On",
+    "lockOff": "Off"
+  },
+  "lock": {
+    "title": "Locked",
+    "reason": "Unlock to continue.",
+    "retry": "Try again",
+    "back": "Back"
+  },
+  "notification": {
+    "body": "You have a private reminder.",
+    "channel": "Personal"
+  }
+}

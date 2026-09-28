@@ -71,6 +71,7 @@ function ThemedStack() {
           <Stack.Screen name="search" options={{ title: t('search.title') }} />
           <Stack.Screen name="recap" options={{ title: t('recap.title') }} />
           <Stack.Screen name="mitzvah/[id]" />
+          <Stack.Screen name="family-purity" options={{ headerShown: false }} />
           <Stack.Screen name="kavanah/[lessonId]" />
           <Stack.Screen name="siddur/[service]" />
           <Stack.Screen name="topic/[section]/[id]" />

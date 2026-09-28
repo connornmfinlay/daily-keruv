@@ -5,7 +5,13 @@ import { Platform } from 'react-native';
 
 import type { Lang, Loc } from '../lib/calendar';
 import { holidayTitle } from '../lib/holidays';
-import { planNotifications, type NotificationPrefs, type PlannedNotification } from '../lib/notifications';
+import { opaqueId } from '../lib/familyPurity';
+import {
+  planNotifications,
+  type NotificationPrefs,
+  type PlannedNotification,
+  type Reminder,
+} from '../lib/notifications';
 import { planPersonalReminders, type PersonalDate } from '../lib/personalDates';
 import type { RestOpts } from '../lib/shabbat';
 
@@ -18,6 +24,11 @@ export const PLAN_DAYS = 7;
 
 export type RescheduleInput = {
   prefs: NotificationPrefs;
+  /**
+   * Private helper reminders (kind `private`), already empty when the helper is off. Their text is the
+   * same neutral line for all of them and they carry no data.
+   */
+  privateReminders?: Reminder[];
   location: Loc | null;
   restOpts: RestOpts;
   /** Translates a string key into the user's language. */
@@ -29,13 +40,21 @@ export type RescheduleInput = {
   now?: Date;
 };
 
-async function ensurePermission(t: RescheduleInput['t']): Promise<boolean> {
+async function ensurePermission(t: RescheduleInput['t'], withPrivate: boolean): Promise<boolean> {
   // Android 13+ needs a channel before it will show the permission prompt.
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync('reminders', {
       name: t('notifications.channel'),
       importance: Notifications.AndroidImportance.DEFAULT,
     });
+    if (withPrivate) {
+      // Hidden from the lock screen. The channel name is neutral too.
+      await Notifications.setNotificationChannelAsync('private', {
+        name: t('fp.notification.channel'),
+        importance: Notifications.AndroidImportance.DEFAULT,
+        lockscreenVisibility: Notifications.AndroidNotificationVisibility.SECRET,
+      });
+    }
   }
   const current = await Notifications.getPermissionsAsync();
   if (current.granted) return true;
@@ -51,17 +70,28 @@ function bodyParams(params: PlannedNotification['params'], lang: Lang) {
   return holidayId === undefined ? rest : { ...rest, holiday: holidayTitle(String(holidayId), lang) };
 }
 
-async function run({ prefs, location, restOpts, t, lang = 'en', personal, now = new Date() }: RescheduleInput) {
-  const wanted = prefs.reminders.some((r) => r.enabled) || (personal?.entries.length ?? 0) > 0;
+async function run({
+  prefs,
+  privateReminders = [],
+  location,
+  restOpts,
+  t,
+  lang = 'en',
+  personal,
+  now = new Date(),
+}: RescheduleInput) {
+  const wanted =
+    prefs.reminders.some((r) => r.enabled) || privateReminders.length > 0 || (personal?.entries.length ?? 0) > 0;
   // Without a location the Shabbat / Yom Tov window is unknown, so nothing is scheduled.
   if (!wanted || !location) {
     await Notifications.cancelAllScheduledNotificationsAsync();
     return 0;
   }
-  if (!(await ensurePermission(t))) return 0;
+  if (!(await ensurePermission(t, privateReminders.length > 0))) return 0;
   await Notifications.cancelAllScheduledNotificationsAsync();
+  const all = { ...prefs, reminders: [...prefs.reminders, ...privateReminders] };
   const planned = [
-    ...planNotifications(prefs, now, PLAN_DAYS, location, restOpts),
+    ...planNotifications(all, now, PLAN_DAYS, location, restOpts),
     ...(personal
       ? planPersonalReminders(personal.entries, now, PLAN_DAYS, location, restOpts, {
           nameFor: personal.nameFor,
@@ -72,6 +102,20 @@ async function run({ prefs, location, restOpts, t, lang = 'en', personal, now = 
     .sort((a, b) => a.fireAt.getTime() - b.fireAt.getTime())
     .slice(0, MAX_SCHEDULED);
   for (const item of planned) {
+    if (item.kind === 'private') {
+      // One neutral text for every private reminder: no dates, counts or feature words, and an
+      // opaque identifier, so nothing can be inferred from the notification.
+      await Notifications.scheduleNotificationAsync({
+        identifier: opaqueId(`${item.reminderId}${item.fireAt.getTime()}`),
+        content: { title: t('notifications.appName'), body: t('fp.notification.body'), data: {} },
+        trigger: {
+          type: Notifications.SchedulableTriggerInputTypes.DATE,
+          date: item.fireAt,
+          channelId: 'private',
+        },
+      });
+      continue;
+    }
     await Notifications.scheduleNotificationAsync({
       content: {
         title: t('notifications.appName'),

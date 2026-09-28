@@ -1,11 +1,13 @@
 import { Link } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Alert, ScrollView, Text } from 'react-native';
+import { Alert, ScrollView, Switch, Text, View } from 'react-native';
 
+import { confirmDeleteAll } from '../src/components/family/parts';
 import { Button, Section, Segmented, SettingsLink, type Option } from '../src/components/FormControls';
 import { LocationForm } from '../src/components/LocationForm';
 import { setLanguage, type Language } from '../src/i18n';
 import type { BearingMode } from '../src/lib/jerusalem';
+import { useFamilyPurity } from '../src/state/familyPurity';
 import { useJournal } from '../src/state/journal';
 import { useSettings, type Tradition } from '../src/state/settings';
 import { useTheme } from '../src/theme/ThemeProvider';
@@ -23,6 +25,32 @@ export default function SettingsScreen() {
   const journalCount = useJournal((s) => s.entries.length);
   const compassMode = useSettings((s) => s.compassMode);
   const setCompassMode = useSettings((s) => s.setCompassMode);
+  const familyOn = useSettings((s) => s.familyPurityEnabled);
+  const setFamilyOn = useSettings((s) => s.setFamilyPurityEnabled);
+
+  // Off: hides the private section and (through the scheduler) cancels its reminders. The saved dates
+  // stay on this phone unless the user chooses to delete them too.
+  const changeFamily = (on: boolean) => {
+    if (on) {
+      Alert.alert(t('fp.confirmOn.title'), t('fp.confirmOn.body'), [
+        { text: t('fp.confirmOn.notNow'), style: 'cancel' },
+        { text: t('fp.confirmOn.turnOn'), onPress: () => setFamilyOn(true) },
+      ]);
+      return;
+    }
+    Alert.alert(t('fp.confirmOff.title'), t('fp.confirmOff.body'), [
+      { text: t('fp.confirmOff.cancel'), style: 'cancel' },
+      { text: t('fp.confirmOff.justHide'), onPress: () => setFamilyOn(false) },
+      {
+        text: t('fp.confirmOff.deleteHide'),
+        style: 'destructive',
+        onPress: () => {
+          void useFamilyPurity.getState().deleteAll();
+          setFamilyOn(false);
+        },
+      },
+    ]);
+  };
 
   const languages: Option<Language>[] = [
     { value: 'en', label: t('settings.language.en') },
@@ -111,6 +139,24 @@ export default function SettingsScreen() {
             ])
           }
         />
+      </Section>
+      <Section title={t('fp.setting.label')}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.spacing.sm }}>
+          <Switch
+            testID="family-purity-switch"
+            value={familyOn}
+            onValueChange={changeFamily}
+            accessibilityLabel={t('fp.setting.label')}
+          />
+        </View>
+        <Text style={{ color: theme.colors.textMuted, fontSize: theme.font.sm }}>{t('fp.setting.help')}</Text>
+        {familyOn ? (
+          <Button
+            testID="family-purity-delete"
+            label={t('fp.setting.delete')}
+            onPress={() => confirmDeleteAll(t)}
+          />
+        ) : null}
       </Section>
       <Section title={t('about.title')}>
         <SettingsLink href="/about" label={t('about.title')} testID="open-about" />

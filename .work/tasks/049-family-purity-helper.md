@@ -1,5 +1,5 @@
 # Family purity helper (private, opt-in via "married" setting)
-Status: todo
+Status: done
 Blocked by: 048, 046
 
 ## User decisions (2026-09-28, on the 048 open questions)
@@ -23,3 +23,17 @@ Implement the helper specified in `.work/research/family-purity.md` (task 048). 
 
 ## Out of scope
 - Any halachic ruling; sharing with the partner; medical features.
+
+- NOTE: verify: RELEASE GATE. A rabbi or yoetzet halacha must review all en/he wording (src/i18n/familyPurity.{en,he}.json), the defaults (5 min days, count of 7, tzeit 8.5 degrees) and the twilight/nightfall handling before release. Add to the HANDOFF double-check batch. The UI states no halachic source citations at all, so the spec's Shulchan Aruch / Rema / Niddah citations (spec section 4, all from memory) are unused and still unverified.
+
+- NOTE: verify: SecureStore with WHEN_UNLOCKED_THIS_DEVICE_ONLY is excluded from iCloud backup / device migration on iOS, and Android Keystore-encrypted values cannot be restored from Auto Backup. Confirm in the SDK 57 docs and on a device.
+
+- NOTE: verify: expo-screen-capture usePreventScreenCapture (FLAG_SECURE on Android; partial on iOS) and the JS PrivacyCover on inactive/background: check the app switcher on real iOS and Android devices. Also expo-local-authentication (Face ID plugin string in app.json, passcode fallback via getEnrolledLevelAsync) needs a device run in a dev build, not Expo Go.
+
+- NOTE: verify: Android notification channel 'private' with lockscreenVisibility SECRET and neutral title/body; iOS may still show the body on the lock screen (the Reminders screen tells the user to use phone notification settings). Check on devices.
+
+- NOTE: NOTE: Hebrew-to-civil conversion exists as fromHebrew() in src/lib/familyPurity.ts (tested) but has no UI yet; the entry screen shows each date's Hebrew date (civil to Hebrew only).
+
+- NOTE: NOTE: Settings shows 'Delete family purity data' only while the switch is on (nothing reads the store while off); after 'Just hide' the saved dates can be deleted by switching on again. Strings live in src/i18n/familyPurity.{en,he}.json merged under the fp key in src/i18n/index.ts (avoids clashing with en/he.json edits); own parity and forbidden-word test.
+
+- NOTE: NOTE: dropped per user decisions: countHefsekDay, done ticks, free-text notes, N-days-after reminders, partner sharing. Planner change: Reminder.onDates and kind 'private' in src/lib/notifications.ts; scheduler takes privateReminders and schedules them on channel 'private' with one neutral text.

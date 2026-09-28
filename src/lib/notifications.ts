@@ -29,6 +29,7 @@ export type ReminderKind =
   | 'yahrzeit'
   | 'birthday'
   | 'anniversary'
+  | 'private'
   | 'custom';
 
 /**
@@ -48,6 +49,8 @@ export type Reminder = {
   days: number[];
   at: ReminderTime;
   titleKey?: string;
+  /** Fires only on these civil dates ('YYYY-MM-DD'); used by the private `private` kind. */
+  onDates?: string[];
 };
 
 export type NotificationPrefs = {
@@ -196,6 +199,10 @@ export function dayOf(date: Date, timeZone: string): Day {
 function addDays(day: Day, n: number): Day {
   const t = new Date(Date.UTC(day.y, day.m - 1, day.d + n));
   return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() };
+}
+
+function isoOf(day: Day): string {
+  return `${day.y}-${String(day.m).padStart(2, '0')}-${String(day.d).padStart(2, '0')}`;
 }
 
 function weekday(day: Day): number {
@@ -407,6 +414,7 @@ export function planNotifications(
     for (let i = 0; i < days; i++) {
       const day = addDays(firstDay, i);
       if (!reminder.days.includes(weekday(day))) continue;
+      if (reminder.onDates && !reminder.onDates.includes(isoOf(day))) continue;
       // The Omer is counted at night, so it fires only on evenings that start a count.
       if (reminder.kind === 'omer' && !omerCountOnEvening(new Date(day.y, day.m - 1, day.d, 12))) {
         continue;

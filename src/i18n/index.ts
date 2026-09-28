@@ -5,13 +5,16 @@ import { I18nManager } from 'react-native';
 import { useSettings } from '../state/settings';
 import en from './en.json';
 import he from './he.json';
+import fpEn from './familyPurity.en.json';
+import fpHe from './familyPurity.he.json';
 import { languageFromLocale, type Language } from './locale';
 
 export { languageFromLocale, type Language };
 
 export const resources = {
-  en: { translation: en },
-  he: { translation: he },
+  // The family purity helper's strings live in their own files, under the `fp` key.
+  en: { translation: { ...en, fp: fpEn } },
+  he: { translation: { ...he, fp: fpHe } },
 } as const;
 
 const i18n = createInstance();
