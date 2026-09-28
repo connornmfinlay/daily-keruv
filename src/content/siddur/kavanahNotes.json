@@ -1,0 +1,45 @@
+{
+  "morningBlessings": {
+    "en": "Modeh Ani, said on waking, starts the day with thanks, and the morning blessings carry it on. Each one thanks God for a gift we easily take for granted: opening our eyes, standing up straight, taking a step. Try saying each blessing slowly and picturing the gift it names.",
+    "he": "\"מודה אני\", שאומרים מיד עם היקיצה, פותח את היום בתודה, וברכות השחר ממשיכות אותה. כל ברכה מודה לה׳ על מתנה שקל לקבל כמובנת מאליה: לפקוח את העיניים, להזדקף, לצעוד צעד. נסו לומר כל ברכה לאט ולדמיין את המתנה שהיא מזכירה.",
+    "source": { "en": "Berakhot 60b", "he": "ברכות ס ע״ב" }
+  },
+  "asherYatzar": {
+    "en": "Asher Yatzar thanks God for a body that works as it should, a daily wonder we mostly notice only when something goes wrong. Pause for a moment of real gratitude for your health.",
+    "he": "אשר יצר מודה לה׳ על גוף שפועל כראוי, פלא יומיומי שאנחנו שמים לב אליו בעיקר כשמשהו משתבש. עצרו לרגע של תודה אמיתית על הבריאות.",
+    "source": { "en": "Berakhot 60b", "he": "ברכות ס ע״ב" }
+  },
+  "pesukeiDezimra": {
+    "en": "These psalms and verses of praise are a warm-up for the heart. The sages taught that we first praise God, and only then ask for what we need. Let one verse that speaks to you set the mood.",
+    "he": "המזמורים והפסוקים האלה הם הכנה ללב. חז״ל לימדו שקודם משבחים את ה׳, ורק אחר כך מבקשים את מה שאנחנו צריכים. תנו לפסוק אחד שמדבר אליכם לקבוע את מצב הרוח.",
+    "source": { "en": "Berakhot 32a", "he": "ברכות לב ע״א" }
+  },
+  "barchu": {
+    "en": "Barchu is the prayer leader's call to bless God together, and everyone answers as one. It is said only with a minyan; praying alone, you can simply pause here and feel part of the wider community.",
+    "he": "ברכו היא הזמנה של שליח הציבור לברך את ה׳ יחד, וכולם עונים כאחד. אומרים אותה רק במניין; מי שמתפלל ביחידות יכול פשוט לעצור כאן ולהרגיש חלק מהקהילה הרחבה."
+  },
+  "shema": {
+    "en": "The first verse, Shema Yisrael, is the heart of the Shema: the Lord is our God, the Lord is One. Many cover their eyes with the right hand to shut out distractions and say it slowly, thinking about the meaning. Halacha asks for special focus on this verse.",
+    "he": "הפסוק הראשון, שמע ישראל, הוא לב קריאת שמע: ה׳ אלוקינו, ה׳ אחד. רבים מכסים את העיניים ביד ימין כדי להתרחק מהסחות דעת, ואומרים אותו לאט מתוך מחשבה על פירוש המילים. ההלכה מבקשת כוונה מיוחדת בפסוק הזה.",
+    "source": { "en": "Berakhot 13b; Shulchan Aruch OC 61:5, 63:4", "he": "ברכות יג ע״ב; שולחן ערוך או״ח סא:ה, סג:ד" }
+  },
+  "amidah": {
+    "en": "Now you stand before the King. Picture yourself standing in God's presence, and let your words come from the heart. If full focus is hard, aim for it at least in the first blessing, Avot, where we recall Avraham, Yitzchak and Yaakov.",
+    "he": "עכשיו עומדים לפני המלך. דמיינו שאתם עומדים לפני השכינה, ותנו למילים לצאת מהלב. אם קשה להתכוון בכל התפילה, השתדלו לפחות בברכה הראשונה, אבות, שבה אנחנו נזכרים באברהם, יצחק ויעקב.",
+    "source": { "en": "Shulchan Aruch OC 98:1, 101:1", "he": "שולחן ערוך או״ח צח:א, קא:א" }
+  },
+  "aleinu": {
+    "en": "Aleinu closes every service with hope: that one day the whole world will recognise God. Bow at \"va'anachnu kor'im\" and carry that hope with you into the day.",
+    "he": "עלינו חותם כל תפילה בתקווה: שיום אחד כל העולם יכיר בה׳. משתחווים ב\"ואנחנו כורעים\" ולוקחים את התקווה הזאת איתנו אל היום."
+  },
+  "birkatHamazon": {
+    "en": "The Torah teaches that when you eat and are satisfied, you bless God. Birkat HaMazon turns a full plate into a moment of thanks: for the food, the Land and Jerusalem. Saying it slowly, even once a week, can change how a meal feels.",
+    "he": "התורה מלמדת שכאשר אוכלים ושבעים, מברכים את ה׳. ברכת המזון הופכת צלחת מלאה לרגע של תודה: על המזון, על הארץ ועל ירושלים. לומר אותה לאט, אפילו פעם בשבוע, יכול לשנות את התחושה של הארוחה.",
+    "source": { "en": "Deuteronomy 8:10", "he": "דברים ח:י" }
+  },
+  "kriatShemaAlHamita": {
+    "en": "Before sleep we say the Shema once more and place the day in God's hands. Many begin by forgiving anyone who hurt them today, so they go to sleep with a lighter heart.",
+    "he": "לפני השינה אומרים שוב את שמע ומפקידים את היום בידי ה׳. רבים פותחים בסליחה לכל מי שפגע בהם היום, כדי ללכת לישון בלב קל יותר.",
+    "source": { "en": "Berakhot 4b", "he": "ברכות ד ע״ב" }
+  }
+}

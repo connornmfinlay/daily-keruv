@@ -458,7 +458,20 @@
     "sectionPending": "הקטע יופיע ברגע שיורד.",
     "jumpToAmidah": "מעבר לעמידה",
     "sections": "קטעים",
-    "unknownService": "התפילה לא נמצאה."
+    "unknownService": "התפילה לא נמצאה.",
+    "kavanah": {
+      "title": "כוונה",
+      "show": "הצגת הערת כוונה",
+      "hide": "הסתרת הערת כוונה",
+      "source": "בעיבוד חופשי על פי {{source}}",
+      "lessons": "שיעורים קשורים",
+      "faceJerusalem": "פנו לירושלים"
+    },
+    "prayed": {
+      "mark": "התפללתי {{service}} ✓",
+      "done": "{{service}}: התפללתי ✓",
+      "xp": "+{{xp}} XP"
+    }
   },
   "learn": {
     "today": "הלימוד של היום",

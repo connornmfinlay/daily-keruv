@@ -458,7 +458,20 @@
     "sectionPending": "This section will appear once it is downloaded.",
     "jumpToAmidah": "Jump to Amidah",
     "sections": "Sections",
-    "unknownService": "This prayer was not found."
+    "unknownService": "This prayer was not found.",
+    "kavanah": {
+      "title": "Kavanah",
+      "show": "Show kavanah note",
+      "hide": "Hide kavanah note",
+      "source": "Paraphrased from {{source}}",
+      "lessons": "Related lessons",
+      "faceJerusalem": "Face Jerusalem"
+    },
+    "prayed": {
+      "mark": "I davened {{service}} ✓",
+      "done": "{{service}} davened ✓",
+      "xp": "+{{xp}} XP"
+    }
   },
   "learn": {
     "today": "Today's reading",

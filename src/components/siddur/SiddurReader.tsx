@@ -4,7 +4,8 @@ import { Pressable, ScrollView, SectionList, Text, useWindowDimensions, View } f
 
 import { dayIn, type Loc } from '../../lib/calendar';
 import { TEMPLE_MOUNT } from '../../lib/jerusalem';
-import { resolveService, type ResolvedSection, type ServiceId } from '../../lib/siddur';
+import type { Service } from '../../lib/progress';
+import { resolveService, type ResolvedSection, type ServiceId, type SiddurSectionId } from '../../lib/siddur';
 import { getSiddurFlags } from '../../lib/siddurFlags';
 import { buildRows, flagsService, specialToday, type SiddurRow } from '../../lib/siddurReader';
 import { useSettings } from '../../state/settings';
@@ -12,6 +13,8 @@ import { nusachFor, useSiddurDownload } from '../../state/siddur';
 import { useTheme } from '../../theme/ThemeProvider';
 import { useReadingStyle } from '../useReadingStyle';
 import { DownloadBanner } from './DownloadBanner';
+import { PrayedButton } from './PrayedButton';
+import { hasSectionKavanah, SectionKavanah } from './SectionKavanah';
 import { SiddurRowView } from './SiddurRowView';
 import { useSectionTexts } from './useSectionTexts';
 
@@ -22,7 +25,12 @@ const FALLBACK_LOC: Loc = { ...TEMPLE_MOUNT, timeZone: 'Asia/Jerusalem', israel:
 const WIDE_DP = 600;
 
 type Pending = { key: string; pending: true };
-type Item = SiddurRow | Pending;
+/** The kavanah note, lesson links and compass shown above a section's text. */
+type Intro = { key: string; intro: SiddurSectionId };
+type Item = SiddurRow | Pending | Intro;
+
+/** Services that can be marked as davened (XP and the joint streak). */
+const PRAYER_SERVICES: readonly Service[] = ['shacharit', 'mincha', 'maariv'];
 type ReaderSection = { key: string; resolved: ResolvedSection; special: boolean; data: Item[] };
 
 type Props = {
@@ -67,13 +75,19 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
     () =>
       resolved.map((r) => {
         const text = texts[r.section.ref];
+        const intro: Item[] = hasSectionKavanah(r.section.id)
+          ? [{ key: `${r.section.id}-kavanah`, intro: r.section.id }]
+          : [];
         return {
           key: r.section.id,
           resolved: r,
           special: specialToday(r.section.when, flags, weekday),
-          data: text
-            ? buildRows(text, r, { nikud, kabbalisticName })
-            : [{ key: `${r.section.id}-pending`, pending: true as const }],
+          data: [
+            ...intro,
+            ...(text
+              ? buildRows(text, r, { nikud, kabbalisticName })
+              : [{ key: `${r.section.id}-pending`, pending: true as const }]),
+          ],
         };
       }),
     [resolved, texts, flags, weekday, nikud, kabbalisticName],
@@ -86,6 +100,7 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
     listRef.current?.scrollToLocation({ sectionIndex, itemIndex: 0, viewOffset: 0 });
   };
   const amidahIndex = sections.findIndex((s) => s.key === 'amidah');
+  const prayer = PRAYER_SERVICES.find((s) => s === service);
   const title = (r: ResolvedSection) => (lang === 'he' ? r.section.titleHe : r.section.titleEn);
 
   const chip = {
@@ -156,6 +171,7 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
             )}
           </View>
         }
+        ListFooterComponent={prayer ? <PrayedButton service={prayer} /> : null}
         renderSectionHeader={({ section }) => (
           <View
             testID={`section-${section.key}`}
@@ -188,7 +204,9 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
           </View>
         )}
         renderItem={({ item }) =>
-          'pending' in item ? (
+          'intro' in item ? (
+            <SectionKavanah id={item.intro} lang={lang} />
+          ) : 'pending' in item ? (
             <Text style={{ color: colors.textMuted, fontSize: font.sm, padding: spacing.md }}>
               {t('siddur.sectionPending')}
             </Text>

@@ -18,3 +18,13 @@ Connect the siddur to the flagship Kavanah section and the compass (docs/PRODUCT
 
 ## Out of scope
 - New kavanah lessons.
+
+- NOTE: verify SA OC 61:5 (covering the eyes for the first verse of Shema) and OC 63:4 (kavanah required in the first verse) cited in kavanahNotes.json shema note
+
+- NOTE: verify SA OC 98:1 (standing as before the Shechinah) and OC 101:1 (kavanah at least in Avot) cited in the amidah note
+
+- NOTE: verify Berakhot 60b (morning blessings tied to waking; Asher Yatzar), Berakhot 32a (praise before requests, R. Simlai), Berakhot 4b (Shema on one's bed) and Deuteronomy 8:10 cited in kavanahNotes.json
+
+- NOTE: Barchu is its own section only in Edot HaMizrach (Arvit); in Ashkenaz it sits inside the 'shema' section, so the barchu note shows only for Edot
+
+- NOTE: Face Jerusalem shows only at the 'amidah' section (start of the Amidah), not on each of the 19 blessing sections
