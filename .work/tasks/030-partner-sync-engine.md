@@ -1,5 +1,5 @@
 # Joint streak sync engine + Supabase schema (no UI)
-Status: todo
+Status: done
 Blocked by: 007, 010
 
 ## Goal
