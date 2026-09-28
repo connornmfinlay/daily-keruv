@@ -4,7 +4,15 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 
 import { PARSHA_BOOK_ID } from '../content/books';
 import type { Lang } from '../lib/calendar';
-import { formatRef, formatWeekRange, getParshaWeek, loadParsha, type ParshaContent } from '../lib/parsha';
+import { holidayTitle } from '../lib/holidays';
+import {
+  formatReadingRefs,
+  formatRef,
+  formatWeekRange,
+  getParshaWeek,
+  loadParsha,
+  type ParshaContent,
+} from '../lib/parsha';
 import { useTheme } from '../theme/ThemeProvider';
 
 type Props = {
@@ -92,7 +100,20 @@ export function ParshaView({ date, israel, lang, ids }: Props) {
           {t('parsha.week', { range: formatWeekRange(week, lang) })}
         </Text>
       )}
-      {!ids && week.holiday ? <Text style={body}>{t('parsha.holiday')}</Text> : null}
+      {!ids && week.holiday ? (
+        week.reading ? (
+          <View testID="parsha-holiday" style={{ gap: theme.spacing.sm }}>
+            <Text accessibilityRole="header" style={{ ...body, fontWeight: '600' }}>
+              {t('home.parsha.holidayNamed', { holiday: holidayTitle(week.reading.holidayId, lang) })}
+            </Text>
+            {week.reading.refs.length > 0 ? (
+              <Text style={body}>{t('home.parsha.reading', { ref: formatReadingRefs(week.reading, lang) })}</Text>
+            ) : null}
+          </View>
+        ) : (
+          <Text style={body}>{t('parsha.holiday')}</Text>
+        )
+      ) : null}
       {parts.map((p, i) => (p ? section(p) : <Text key={shown[i]} style={body}>{t('parsha.missing')}</Text>))}
     </ScrollView>
   );

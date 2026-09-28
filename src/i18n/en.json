@@ -2,6 +2,9 @@
   "app": {
     "name": "Daily Keruv"
   },
+  "nav": {
+    "back": "Back"
+  },
   "tabs": {
     "home": "Home",
     "learn": "Learn",
@@ -170,6 +173,8 @@
     "parsha": {
       "title": "Parsha of the week",
       "holiday": "A holiday reading replaces the weekly parsha this Shabbat.",
+      "holidayNamed": "{{holiday}}: a holiday reading replaces the weekly parsha this Shabbat.",
+      "reading": "Torah reading: {{ref}}",
       "open": "Read the recap ›"
     },
     "level": {

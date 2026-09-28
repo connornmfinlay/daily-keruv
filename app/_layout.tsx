@@ -51,6 +51,8 @@ function ThemedStack() {
         screenOptions={{
           headerStyle: { backgroundColor: theme.colors.surface },
           headerTintColor: theme.colors.text,
+          // Screens opened from the tabs would otherwise be labelled with the route name "(tabs)".
+          headerBackTitle: t('nav.back'),
           contentStyle: { backgroundColor: theme.colors.background },
         }}
       >

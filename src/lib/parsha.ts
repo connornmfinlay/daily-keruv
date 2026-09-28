@@ -1,7 +1,9 @@
 /** Weekly parsha: which parsha(s) this week, and their bundled recap content. No React. */
 import { HDate, HebrewCalendar, parshiot } from '@hebcal/core';
+import { getLeyningOnDate, type Leyning } from '@hebcal/leyning';
 
 import { getHebrewDate, type Lang } from './calendar';
+import { holidayIdFor } from './holidays';
 
 export type ParshaTheme = { en: string; he: string };
 
@@ -94,15 +96,48 @@ export function loadParsha(id: string): ParshaContent | null {
   return content;
 }
 
+/** The Torah reading of the holiday that replaces the weekly parsha on a Shabbat. */
+export type HolidayReading = {
+  /** Holidays-guide id, e.g. "sukkot". */
+  holidayId: string;
+  /** Sefaria-style refs in reading order, the last usually the maftir. Empty if not known. */
+  refs: string[];
+};
+
 export type ParshaWeek = {
   /** Parsha ids read on this week's Shabbat: one, two when combined, none on a holiday. */
   ids: string[];
   /** True when a holiday reading replaces the weekly parsha. */
   holiday: boolean;
+  /** Which holiday it is and what is read; null on an ordinary week (or an unrecognised chag). */
+  reading: HolidayReading | null;
   /** Sunday and Shabbat of the week that ends with that Shabbat. */
   start: Date;
   end: Date;
 };
+
+/** Holidays that can replace the weekly parsha on Shabbat. */
+const CHAG_IDS = new Set(['rosh-hashana', 'yom-kippur', 'sukkot', 'pesach', 'shavuot']);
+
+/** The Torah passages hebcal's leyning lists for `date`, without the megillah read that day. */
+function torahRefs(date: HDate, israel: boolean): string[] {
+  // A Shabbat or holiday result always has the full-reading fields.
+  const leyning = getLeyningOnDate(date, israel) as Leyning | undefined;
+  if (!leyning?.summary) return [];
+  const megillahBooks = Object.values(leyning.megillah ?? {}).map((a) => a.k);
+  return leyning.summary
+    .split('; ')
+    .filter((part) => !megillahBooks.some((book) => part.startsWith(`${book} `)));
+}
+
+/** The chag on `shabbat` and what is read, from hebcal's holiday events. Null if none is found. */
+function chagReading(shabbat: HDate, israel: boolean): HolidayReading | null {
+  for (const event of HebrewCalendar.getHolidaysOnDate(shabbat, israel) ?? []) {
+    const holidayId = holidayIdFor(event.getDesc());
+    if (holidayId && CHAG_IDS.has(holidayId)) return { holidayId, refs: torahRefs(shabbat, israel) };
+  }
+  return null;
+}
 
 /** The week (Sunday to Shabbat) ending on the Shabbat on or after `date`, and its parsha(s). */
 export function getParshaWeek(date: Date, israel: boolean): ParshaWeek {
@@ -111,9 +146,15 @@ export function getParshaWeek(date: Date, israel: boolean): ParshaWeek {
   return {
     ids: result.chag ? [] : [...result.parsha],
     holiday: result.chag,
+    reading: result.chag ? chagReading(shabbat, israel) : null,
     start: shabbat.subtract(6, 'd').greg(),
     end: shabbat.greg(),
   };
+}
+
+/** A holiday reading's refs for display, e.g. "Exodus 12:21–51 · Numbers 28:16–25". */
+export function formatReadingRefs(reading: HolidayReading, lang: Lang): string {
+  return reading.refs.map((ref) => formatRef(ref, lang)).join(' · ');
 }
 
 /** Hebrew date range of the week, e.g. "12 Tishrei 5787 – 18 Tishrei 5787". */
