@@ -1,5 +1,5 @@
 # Mitzvah and kavanah journal
-Status: todo
+Status: done
 Blocked by: 019, 020
 
 ## Goal

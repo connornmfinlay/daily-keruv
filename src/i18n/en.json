@@ -342,6 +342,37 @@
     "sampleInstruction": "On waking",
     "sampleCaption": "Modeh Ani"
   },
+  "journal": {
+    "title": "Journal",
+    "prompts": {
+      "stayed": "What stayed with you?",
+      "noticed": "What did you notice?",
+      "grateful": "What are you grateful for right now?"
+    },
+    "optional": "Optional, just for you",
+    "placeholder": "A line or two…",
+    "save": "Save",
+    "skip": "Skip",
+    "saved": "Saved to your private journal.",
+    "kind": { "mitzvah": "Mitzvah", "kavanah": "Kavanah lesson" },
+    "privacy": "Stays on this device only. It is never shared with your partner or sent anywhere.",
+    "empty": "Nothing here yet. After a mitzvah or a Kavanah lesson you can leave a line if you like.",
+    "monthAgo": "This day last month",
+    "yearAgo": "This day last year",
+    "edit": "Edit",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "deleteTitle": "Delete this entry?",
+    "deleteBody": "This can't be undone.",
+    "export": "Export as text",
+    "exportTitle": "Daily Keruv journal",
+    "open": "Open journal",
+    "settingsHint": "Your reflections are kept privately on this device.",
+    "wipe": "Delete all journal entries",
+    "wipeTitle": "Delete the whole journal?",
+    "wipeBody": "Every entry will be removed from this device. This can't be undone.",
+    "wipeConfirm": "Delete everything"
+  },
   "about": {
     "title": "About & credits",
     "version": "Version {{version}}",

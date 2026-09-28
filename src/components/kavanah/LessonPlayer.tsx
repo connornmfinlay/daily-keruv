@@ -10,6 +10,7 @@ import { civilDay } from '../../lib/time';
 import { noteKey, useProgress, type LessonCompletion } from '../../state/progress';
 import { useSettings } from '../../state/settings';
 import { useTheme } from '../../theme/ThemeProvider';
+import { JournalPrompt } from '../JournalPrompt';
 import { CelebrationBurst } from './CelebrationBurst';
 
 type Props = { lessonId: string; path?: Path };
@@ -37,7 +38,7 @@ export function LessonPlayer({ lessonId, path = foundationsPath }: Props) {
     );
   }
 
-  if (result) return <Completion result={result} />;
+  if (result) return <Completion result={result} lessonId={lesson.id} day={civilDay(new Date(), timeZone)} />;
 
   const blocks = lesson.blocks;
   const block = blocks[step];
@@ -231,7 +232,7 @@ function BlockView({ block, he, noteId, answer, onAnswer }: BlockProps) {
   }
 }
 
-function Completion({ result }: { result: LessonCompletion }) {
+function Completion({ result, lessonId, day }: { result: LessonCompletion; lessonId: string; day: string }) {
   const { theme } = useTheme();
   const { colors } = theme;
   const { t } = useTranslation();
@@ -269,6 +270,7 @@ function Completion({ result }: { result: LessonCompletion }) {
       {result.newBadges.map((b) => (
         <View key={b.id}>{line(t('kavanah.complete.badge', { name: he ? b.name.he : b.name.en }))}</View>
       ))}
+      <JournalPrompt kind="kavanah" refId={lessonId} day={day} />
       <Pressable
         testID="lesson-back"
         accessibilityRole="button"

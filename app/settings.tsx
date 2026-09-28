@@ -1,11 +1,12 @@
 import { Link } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, Text } from 'react-native';
+import { Alert, ScrollView, Text } from 'react-native';
 
 import { Button, Section, Segmented, SettingsLink, type Option } from '../src/components/FormControls';
 import { LocationForm } from '../src/components/LocationForm';
 import { setLanguage, type Language } from '../src/i18n';
 import type { BearingMode } from '../src/lib/jerusalem';
+import { useJournal } from '../src/state/journal';
 import { useSettings, type Tradition } from '../src/state/settings';
 import { useTheme } from '../src/theme/ThemeProvider';
 import type { ColorSchemePreference } from '../src/theme/resolve';
@@ -18,6 +19,8 @@ export default function SettingsScreen() {
   const setThemePref = useSettings((s) => s.setThemePref);
   const tradition = useSettings((s) => s.tradition);
   const setTradition = useSettings((s) => s.setTradition);
+  const clearJournal = useJournal((s) => s.clear);
+  const journalCount = useJournal((s) => s.entries.length);
   const compassMode = useSettings((s) => s.compassMode);
   const setCompassMode = useSettings((s) => s.setCompassMode);
 
@@ -85,6 +88,23 @@ export default function SettingsScreen() {
         <Text style={{ color: theme.colors.textMuted, fontSize: theme.font.sm }}>
           {t('settings.compass.rabbi')}
         </Text>
+      </Section>
+      <Section title={t('journal.title')}>
+        <Text style={{ color: theme.colors.textMuted, fontSize: theme.font.sm }}>
+          {t('journal.settingsHint')}
+        </Text>
+        <SettingsLink href="/journal" label={t('journal.open')} testID="open-journal" />
+        <Button
+          testID="journal-wipe"
+          label={t('journal.wipe')}
+          disabled={journalCount === 0}
+          onPress={() =>
+            Alert.alert(t('journal.wipeTitle'), t('journal.wipeBody'), [
+              { text: t('journal.cancel'), style: 'cancel' },
+              { text: t('journal.wipeConfirm'), style: 'destructive', onPress: clearJournal },
+            ])
+          }
+        />
       </Section>
       <Section title={t('about.title')}>
         <SettingsLink href="/about" label={t('about.title')} testID="open-about" />

@@ -66,6 +66,7 @@ function ThemedStack() {
           <Stack.Screen name="parsha" options={{ title: t('parsha.title') }} />
           <Stack.Screen name="omer" options={{ title: t('omer.title') }} />
           <Stack.Screen name="calendar" options={{ title: t('jcal.title') }} />
+          <Stack.Screen name="journal" options={{ title: t('journal.title') }} />
           <Stack.Screen name="kavanah/[lessonId]" />
           <Stack.Screen name="siddur/[service]" />
           <Stack.Screen name="topic/[section]/[id]" />

@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, Text, View } from 'react-native';
 
 import { BadgeGrid } from '../src/components/BadgeGrid';
+import { SettingsLink } from '../src/components/FormControls';
 import { LEVELS, levelFor } from '../src/lib/progress';
 import { useProgress } from '../src/state/progress';
 import { useSettings } from '../src/state/settings';
@@ -99,6 +100,8 @@ export default function ProgressScreen() {
 
       {heading(t('progress.badges'))}
       <BadgeGrid />
+
+      <SettingsLink href="/journal" label={t('journal.open')} testID="open-journal" />
     </ScrollView>
   );
 }
