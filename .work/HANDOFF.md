@@ -122,3 +122,4 @@ Each item was merged after inline review only. For each one, run `scripts/review
 - 029 First-run onboarding (`249d156`): try the first-run flow on a device (both languages); check the gate redirect to Home
 - 028 Siddur: inline kavanah notes + compass at the Amidah (`ef8a4e2`): NEEDS SEFARIA: verify kavanah-note sources listed as NOTE in .work/tasks/028-siddur-kavanah-compass.md
 - 031 Partner pairing UI + sync triggers (`4c54e86`): USER: also run supabase/migrations/0002_leave_couple.sql; test pairing end-to-end on two phones (needs a development build + .env)
+- 038 Omer counting (2026-09-28, inline review only): NEEDS native/print check: nikud of the blessing, HaRachaman and count words; בָּעֹמֶר vs לָעֹמֶר by tradition; missed-night guidance (SA OC 489:8, "practice differs"); semi-mourning periods for both traditions. Try the nightly reminder on a device.
