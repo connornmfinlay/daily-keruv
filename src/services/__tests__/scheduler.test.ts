@@ -1,7 +1,7 @@
 import * as Notifications from 'expo-notifications';
 
 import { defaultPrefs, type NotificationPrefs, type Reminder } from '../../lib/notifications';
-import { MAX_SCHEDULED, rescheduleNotifications } from '../scheduler';
+import { MAX_SCHEDULED, PLAN_DAYS, rescheduleNotifications, selectScheduled } from '../scheduler';
 
 jest.mock('expo-notifications', () => ({
   getPermissionsAsync: jest.fn(),
@@ -103,6 +103,21 @@ describe('rescheduleNotifications', () => {
     expect(mocked.scheduleNotificationAsync).toHaveBeenCalledTimes(MAX_SCHEDULED);
   });
 
+  it('schedules a long-lead holiday prep reminder from a 7-day plan', async () => {
+    // Fri 2026-08-28 in Jerusalem: Sukkot prep (28 days ahead, moved off Shabbat) fires today.
+    const early = new Date('2026-08-27T21:00:00Z');
+    const prefs: NotificationPrefs = {
+      quietHours: null,
+      reminders: defaultPrefs().reminders.filter((r) => r.id === 'holidayPrep'),
+    };
+    const count = await rescheduleNotifications({ prefs, location: jerusalem, restOpts, now: early, t });
+    expect(count).toBeGreaterThan(0);
+    const dates = mocked.scheduleNotificationAsync.mock.calls.map(
+      ([r]) => (r.trigger as { date: Date }).date.getTime(),
+    );
+    expect(Math.max(...dates)).toBeGreaterThan(early.getTime() + PLAN_DAYS * 86400000);
+  });
+
   it('asks for permission when not yet granted, and schedules nothing if refused', async () => {
     mocked.getPermissionsAsync.mockResolvedValue(granted('denied'));
     mocked.requestPermissionsAsync.mockResolvedValue(granted('denied'));
@@ -139,5 +154,25 @@ describe('rescheduleNotifications', () => {
     expect(count).toBe(0);
     expect(mocked.requestPermissionsAsync).not.toHaveBeenCalled();
     expect(mocked.cancelAllScheduledNotificationsAsync).toHaveBeenCalled();
+  });
+});
+
+describe('selectScheduled', () => {
+  const at = (days: number, id: string) => ({
+    id,
+    fireAt: new Date(now.getTime() + days * 86400000),
+  });
+
+  it('keeps every near-term item before far ones, sorted by time', () => {
+    const near = Array.from({ length: 5 }, (_, i) => at(0.5 + i, `n${i}`));
+    const far = Array.from({ length: 10 }, (_, i) => at(20 + i, `f${i}`));
+    const out = selectScheduled([...far, ...near], now, 8);
+    expect(out.map((o) => o.id)).toEqual(['n0', 'n1', 'n2', 'n3', 'n4', 'f0', 'f1', 'f2']);
+  });
+
+  it('never drops a near-term item for a far one, even when the cap is tight', () => {
+    const near = Array.from({ length: 6 }, (_, i) => at(0.1 * (i + 1), `n${i}`));
+    const out = selectScheduled([at(28, 'far'), ...near], now, 6);
+    expect(out.map((o) => o.id)).toEqual(['n0', 'n1', 'n2', 'n3', 'n4', 'n5']);
   });
 });

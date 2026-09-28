@@ -1,5 +1,5 @@
 # Long-lead holiday reminders: reliable scheduling
-Status: todo
+Status: done
 Blocked by: 037
 
 ## Goal

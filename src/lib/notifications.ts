@@ -8,6 +8,8 @@ import {
   fastDaysBetween,
   FastDay,
   holidayPrepDays,
+  MAX_PREP_SHIFT_DAYS,
+  prepHorizonDays,
   shiftDay,
 } from './holidayDates';
 import { omerCountOnEvening } from './omer';
@@ -287,6 +289,8 @@ function preShabbatFire(reminder: Reminder, window: RestWindow, loc: Loc): Date 
  * Concrete notifications for the `days` civil days (in `loc.timeZone`) starting with the
  * day containing `from`, at or after `from`, sorted by time. Anything inside a Shabbat /
  * Yom Tov window or quiet hours is dropped. `preShabbat` fires once per rest window.
+ * `holidayPrep` reminders look further ahead than `days` (the longest lead time in
+ * `holidays.json`) so long-lead ones such as the lulav are not missed.
  */
 export function planNotifications(
   prefs: NotificationPrefs,
@@ -299,7 +303,10 @@ export function planNotifications(
   const tz = loc.timeZone;
   const firstDay = dayOf(from, tz);
   const until = zonedTime(addDays(firstDay, days), 0, 0, tz);
-  const windows = getRestWindows(from, until, loc, restOpts);
+  // Only `holidayPrep` looks beyond `days`; every other kind keeps the caller's horizon.
+  const prepDays = Math.max(days, prepHorizonDays());
+  const prepUntil = zonedTime(addDays(firstDay, prepDays), 0, 0, tz);
+  const windows = getRestWindows(from, prepUntil, loc, restOpts);
   const out: PlannedNotification[] = [];
 
   const push = (
@@ -307,7 +314,8 @@ export function planNotifications(
     fireAt: Date | null,
     extra: Pick<PlannedNotification, 'titleKey' | 'params'> = {},
   ) => {
-    if (!fireAt || fireAt < from || fireAt >= until) return;
+    const limit = reminder.kind === 'holidayPrep' ? prepUntil : until;
+    if (!fireAt || fireAt < from || fireAt >= limit) return;
     if (inRest(fireAt, windows) || inQuietHours(fireAt, prefs.quietHours, tz)) return;
     out.push({
       reminderId: reminder.id,
@@ -321,7 +329,9 @@ export function planNotifications(
   };
 
   const lastDay = addDays(firstDay, days - 1);
-  const inPlan = (d: CivilDay) => dayNum(d) >= dayNum(firstDay) && dayNum(d) <= dayNum(lastDay);
+  const lastPrepDay = addDays(firstDay, prepDays - 1);
+  const inPrepPlan = (d: CivilDay) =>
+    dayNum(d) >= dayNum(firstDay) && dayNum(d) <= dayNum(lastPrepDay);
 
   /** Start of the fast: dawn for minor fasts, sunset (or candle lighting) the evening before. */
   const fastBegins = (fast: FastDay): Date | null => {
@@ -364,12 +374,12 @@ export function planNotifications(
         let early = 0;
         let day = shiftDay(prep.start, -prep.leadDays);
         let fireAt = fireOnDay(reminder, day, loc);
-        while (fireAt && inRest(fireAt, windows) && early < 3) {
+        while (fireAt && inRest(fireAt, windows) && early < MAX_PREP_SHIFT_DAYS) {
           early++;
           day = shiftDay(day, -1);
           fireAt = fireOnDay(reminder, day, loc);
         }
-        if (!inPlan(day)) continue;
+        if (!inPrepPlan(day)) continue;
         const ahead = prep.leadDays + early;
         push(reminder, fireAt, {
           titleKey: ahead === 1 ? 'holidayReminders.prepTomorrow' : 'holidayReminders.prep',

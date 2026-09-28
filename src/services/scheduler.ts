@@ -22,6 +22,25 @@ export const RECAP_ROUTE = '/recap';
 /** How many days ahead to schedule; re-run on each app open to roll forward. */
 export const PLAN_DAYS = 7;
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * Keeps at most `cap` notifications, earliest first. Everything in the near-term window
+ * (`PLAN_DAYS` from `now`) is kept before any long-lead reminder (such as the lulav prep), so
+ * far-off reminders can never crowd out the coming week; they use whatever room is left.
+ */
+export function selectScheduled<T extends { fireAt: Date }>(
+  planned: T[],
+  now: Date,
+  cap = MAX_SCHEDULED,
+): T[] {
+  const sorted = [...planned].sort((a, b) => a.fireAt.getTime() - b.fireAt.getTime());
+  const nearEnd = now.getTime() + PLAN_DAYS * DAY_MS;
+  const near = sorted.filter((n) => n.fireAt.getTime() < nearEnd).slice(0, cap);
+  const far = sorted.filter((n) => n.fireAt.getTime() >= nearEnd).slice(0, cap - near.length);
+  return [...near, ...far];
+}
+
 export type RescheduleInput = {
   prefs: NotificationPrefs;
   /**
@@ -90,17 +109,18 @@ async function run({
   if (!(await ensurePermission(t, privateReminders.length > 0))) return 0;
   await Notifications.cancelAllScheduledNotificationsAsync();
   const all = { ...prefs, reminders: [...prefs.reminders, ...privateReminders] };
-  const planned = [
-    ...planNotifications(all, now, PLAN_DAYS, location, restOpts),
-    ...(personal
-      ? planPersonalReminders(personal.entries, now, PLAN_DAYS, location, restOpts, {
-          nameFor: personal.nameFor,
-          quietHours: prefs.quietHours,
-        })
-      : []),
-  ]
-    .sort((a, b) => a.fireAt.getTime() - b.fireAt.getTime())
-    .slice(0, MAX_SCHEDULED);
+  const planned = selectScheduled(
+    [
+      ...planNotifications(all, now, PLAN_DAYS, location, restOpts),
+      ...(personal
+        ? planPersonalReminders(personal.entries, now, PLAN_DAYS, location, restOpts, {
+            nameFor: personal.nameFor,
+            quietHours: prefs.quietHours,
+          })
+        : []),
+    ],
+    now,
+  );
   for (const item of planned) {
     if (item.kind === 'private') {
       // One neutral text for every private reminder: no dates, counts or feature words, and an

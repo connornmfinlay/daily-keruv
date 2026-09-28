@@ -128,6 +128,24 @@ describe('holiday prep reminders', () => {
     }
   });
 
+  it('plans a 28-day lead from a 7-day plan, while other kinds keep the 7-day horizon', () => {
+    const from = new Date('2026-08-27T21:00:00Z');
+    for (const loc of [JERUSALEM, NEW_YORK]) {
+      const prefs = only('holidayPrep', 'shacharit');
+      const plan = planNotifications(prefs, from, 7, loc, OPTS);
+      const sukkot = plan.filter((n) => n.params?.holidayId === 'sukkot');
+      expect(sukkot.length).toBeGreaterThanOrEqual(1);
+      expect(sukkot[0].params?.days).toBe(29);
+      expect(inRest(plan, loc, from, 40)).toEqual([]);
+      // Prep reminders reach past the week; nothing else does.
+      const weekEnd = from.getTime() + 8 * DAY;
+      expect(plan.some((n) => n.kind === 'holidayPrep' && n.fireAt.getTime() > weekEnd)).toBe(true);
+      expect(
+        plan.filter((n) => n.kind !== 'holidayPrep' && n.fireAt.getTime() > weekEnd),
+      ).toEqual([]);
+    }
+  });
+
   it('does not fire on Shabbat or Yom Tov itself', () => {
     const from = new Date('2026-08-01T00:00:00Z');
     const plan = planNotifications(only('holidayPrep'), from, 120, NEW_YORK, OPTS);

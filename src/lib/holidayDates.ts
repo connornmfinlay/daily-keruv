@@ -107,6 +107,30 @@ function leadTimes(holidayId: string): number[] {
 }
 
 /**
+ * The longest prep lead time (days) in `holidays.json` across both traditions, so planners can
+ * look far enough ahead without a hard-coded number.
+ */
+export function maxPrepLeadDays(): number {
+  let max = 0;
+  for (const tradition of ['ashkenazi', 'sephardi'] as const) {
+    for (const holiday of getHolidays(tradition)) {
+      for (const item of holiday.prep ?? []) {
+        if (item.leadDays !== undefined && item.leadDays > max) max = item.leadDays;
+      }
+    }
+  }
+  return max;
+}
+
+/** How many days a reminder can be moved earlier to avoid Shabbat / Yom Tov. */
+export const MAX_PREP_SHIFT_DAYS = 3;
+
+/** Days ahead the planner must look so every `holidayPrep` reminder is found, from the data. */
+export function prepHorizonDays(): number {
+  return maxPrepLeadDays() + 1;
+}
+
+/**
  * The prep reminders (from `holidays.json` `leadDays`) for the next occurrence of every
  * holiday. The caller keeps those whose day (start minus lead) it is planning.
  */
