@@ -4,6 +4,7 @@ import { FrankRuhlLibre_700Bold } from '@expo-google-fonts/frank-ruhl-libre/700B
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { CelebrationModal } from '../src/components/CelebrationModal';
@@ -11,12 +12,23 @@ import { RestScreen } from '../src/components/RestScreen';
 import '../src/i18n';
 import { useAppLifecycle } from '../src/state/useAppLifecycle';
 import { useReminderScheduler } from '../src/state/useReminderScheduler';
+import { useSettings } from '../src/state/settings';
 import { ThemeProvider, useTheme } from '../src/theme/ThemeProvider';
+
+/** True once the persisted settings (including `onboarded`) have loaded from storage. */
+function useSettingsHydrated(): boolean {
+  return useSyncExternalStore(
+    (onChange) => useSettings.persist.onFinishHydration(onChange),
+    () => useSettings.persist.hasHydrated(),
+  );
+}
 
 function ThemedStack() {
   const { theme, scheme } = useTheme();
   const { t } = useTranslation();
   const restWindow = useAppLifecycle();
+  const hydrated = useSettingsHydrated();
+  const onboarded = useSettings((s) => s.onboarded);
   useReminderScheduler(restWindow === null);
   if (restWindow) {
     return (
@@ -26,6 +38,8 @@ function ThemedStack() {
       </>
     );
   }
+  // Wait for stored settings so returning users never flash the onboarding flow.
+  if (!hydrated) return null;
   return (
     <>
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
@@ -36,14 +50,22 @@ function ThemedStack() {
           contentStyle: { backgroundColor: theme.colors.background },
         }}
       >
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="settings" options={{ title: t('settings.title') }} />
-        <Stack.Screen name="compass" options={{ title: t('compass.title') }} />
-        <Stack.Screen name="text-style" options={{ title: t('textStyle.title') }} />
-        <Stack.Screen name="about" options={{ title: t('about.title') }} />
-        <Stack.Screen name="reminders" options={{ title: t('reminders.title') }} />
-        <Stack.Screen name="progress" options={{ title: t('progress.title') }} />
-        <Stack.Screen name="parsha" options={{ title: t('parsha.title') }} />
+        <Stack.Protected guard={onboarded}>
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="settings" options={{ title: t('settings.title') }} />
+          <Stack.Screen name="compass" options={{ title: t('compass.title') }} />
+          <Stack.Screen name="text-style" options={{ title: t('textStyle.title') }} />
+          <Stack.Screen name="about" options={{ title: t('about.title') }} />
+          <Stack.Screen name="reminders" options={{ title: t('reminders.title') }} />
+          <Stack.Screen name="progress" options={{ title: t('progress.title') }} />
+          <Stack.Screen name="parsha" options={{ title: t('parsha.title') }} />
+          <Stack.Screen name="kavanah/[lessonId]" />
+          <Stack.Screen name="siddur/[service]" />
+          <Stack.Screen name="topic/[section]/[id]" />
+        </Stack.Protected>
+        <Stack.Protected guard={!onboarded}>
+          <Stack.Screen name="onboarding" options={{ headerShown: false }} />
+        </Stack.Protected>
       </Stack>
       <CelebrationModal />
     </>

@@ -28,6 +28,8 @@ export type SettingsValues = {
   havdalahMinutes: number;
   /** Jerusalem compass direction: great-circle (shortest path, default) or rhumb line ("mizrach"). */
   compassMode: BearingMode;
+  /** First-run onboarding completed. */
+  onboarded: boolean;
 };
 
 export type SettingsState = SettingsValues & {
@@ -38,9 +40,24 @@ export type SettingsState = SettingsValues & {
   setCandleLightingMinutes: (minutes: number) => void;
   setHavdalahMinutes: (minutes: number) => void;
   setCompassMode: (compassMode: BearingMode) => void;
+  setOnboarded: (onboarded: boolean) => void;
 };
 
 export const SETTINGS_STORAGE_KEY = 'daily-keruv/settings';
+
+/**
+ * Merge stored settings over the defaults. Settings saved before onboarding existed have no
+ * `onboarded` flag; users who had already set a location count as onboarded.
+ */
+export function mergePersistedSettings<T extends SettingsValues>(persisted: unknown, current: T): T {
+  if (persisted == null || typeof persisted !== 'object') return current;
+  const stored = persisted as Partial<SettingsValues>;
+  return {
+    ...current,
+    ...stored,
+    onboarded: stored.onboarded ?? (stored.location != null),
+  };
+}
 
 export const useSettings = create<SettingsState>()(
   persist(
@@ -52,6 +69,7 @@ export const useSettings = create<SettingsState>()(
       candleLightingMinutes: 18,
       havdalahMinutes: 50,
       compassMode: 'greatCircle',
+      onboarded: false,
       setLanguage: (language) => set({ language }),
       setThemePref: (themePref) => set({ themePref }),
       setTradition: (tradition) => set({ tradition }),
@@ -59,6 +77,7 @@ export const useSettings = create<SettingsState>()(
       setCandleLightingMinutes: (candleLightingMinutes) => set({ candleLightingMinutes }),
       setHavdalahMinutes: (havdalahMinutes) => set({ havdalahMinutes }),
       setCompassMode: (compassMode) => set({ compassMode }),
+      setOnboarded: (onboarded) => set({ onboarded }),
     }),
     {
       name: SETTINGS_STORAGE_KEY,
@@ -71,6 +90,7 @@ export const useSettings = create<SettingsState>()(
         candleLightingMinutes,
         havdalahMinutes,
         compassMode,
+        onboarded,
       }): SettingsValues => ({
         language,
         themePref,
@@ -79,7 +99,9 @@ export const useSettings = create<SettingsState>()(
         candleLightingMinutes,
         havdalahMinutes,
         compassMode,
+        onboarded,
       }),
+      merge: mergePersistedSettings,
     },
   ),
 );

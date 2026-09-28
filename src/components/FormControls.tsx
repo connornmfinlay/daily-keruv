@@ -115,20 +115,25 @@ export function Button({
   testID,
   onPress,
   primary,
+  disabled,
 }: {
   label: string;
   testID: string;
   /** Optional so the button can be wrapped in `<Link asChild>`. */
   onPress?: () => void;
   primary?: boolean;
+  disabled?: boolean;
 }) {
   const { theme } = useTheme();
   return (
     <Pressable
       testID={testID}
       accessibilityRole="button"
+      accessibilityState={disabled ? { disabled } : undefined}
+      disabled={disabled}
       onPress={onPress}
       style={{
+        opacity: disabled ? 0.5 : 1,
         alignItems: 'center',
         paddingVertical: theme.spacing.sm,
         borderRadius: theme.radius.md,

@@ -28,6 +28,7 @@ describe('settings store defaults', () => {
     expect(s.candleLightingMinutes).toBe(18);
     expect(s.havdalahMinutes).toBe(50);
     expect(s.compassMode).toBe('greatCircle');
+    expect(s.onboarded).toBe(false);
   });
 });
 
@@ -84,6 +85,40 @@ describe('settings store setters', () => {
     expect(useSettings.getState().themePref).toBe('light');
     expect(useSettings.getState().language).toBe('he');
     expect(useSettings.getState().candleLightingMinutes).toBe(18);
+  });
+
+  it('persists the onboarded flag', async () => {
+    useSettings.getState().setOnboarded(true);
+    await new Promise((r) => setTimeout(r, 0));
+    const saved = JSON.parse((await AsyncStorage.getItem(SETTINGS_STORAGE_KEY)) ?? '{}').state;
+    expect(saved.onboarded).toBe(true);
+  });
+
+  it('treats earlier users with a saved location as onboarded', async () => {
+    await AsyncStorage.setItem(
+      SETTINGS_STORAGE_KEY,
+      JSON.stringify({ state: { location: jerusalem }, version: 0 }),
+    );
+    await useSettings.persist.rehydrate();
+    expect(useSettings.getState().onboarded).toBe(true);
+  });
+
+  it('keeps earlier users without a location un-onboarded', async () => {
+    await AsyncStorage.setItem(
+      SETTINGS_STORAGE_KEY,
+      JSON.stringify({ state: { language: 'he', location: null }, version: 0 }),
+    );
+    await useSettings.persist.rehydrate();
+    expect(useSettings.getState().onboarded).toBe(false);
+  });
+
+  it('respects a stored onboarded flag', async () => {
+    await AsyncStorage.setItem(
+      SETTINGS_STORAGE_KEY,
+      JSON.stringify({ state: { location: jerusalem, onboarded: false }, version: 0 }),
+    );
+    await useSettings.persist.rehydrate();
+    expect(useSettings.getState().onboarded).toBe(false);
   });
 });
 

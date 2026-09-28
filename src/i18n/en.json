@@ -296,7 +296,7 @@
     },
     "wikisource": {
       "name": "Hebrew Wikisource",
-      "body": "Talmud Bavli and Orot (via Sefaria), Mishnah Berurah (simanim 1–186) and other Hebrew texts from he.wikisource.org, licensed under Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)."
+      "body": "Mishnah Berurah (simanim 1–186) and other Hebrew texts from he.wikisource.org, licensed under Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)."
     },
     "hebcal": {
       "name": "Hebcal",
@@ -485,5 +485,62 @@
     "notFound": "This book could not be found.",
     "percent": "{{percent}}% read",
     "parshaTitle": "This week's Torah portion"
+  },
+  "onboarding": {
+    "step": "Step {{n}} of {{total}}",
+    "next": "Next",
+    "back": "Back",
+    "skip": "Skip for now",
+    "welcome": {
+      "title": "Welcome to Daily Keruv",
+      "tagline": "Drawing near, one day at a time",
+      "body": "A few quick questions and you're ready. You can change any of this later in Settings.",
+      "language": "Language"
+    },
+    "tradition": {
+      "title": "Your tradition",
+      "body": "Where customs differ, the app follows yours: the siddur's nusach, Pesach food and more.",
+      "ashkenazi": "Customs of Central and Eastern European Jewry. The siddur follows Nusach Ashkenaz.",
+      "sephardi": "Customs of Spanish, North African and Middle Eastern Jewry. The siddur follows Edot HaMizrach.",
+      "unsure": "Not sure? Choose the one closest to your family or community, or ask a rabbi."
+    },
+    "location": {
+      "title": "Where are you?",
+      "body": "Your location lets the app work out zmanim and Shabbat times on this phone. It stays on your device.",
+      "useDevice": "Use my location",
+      "locating": "Finding you…",
+      "manual": "Enter it myself",
+      "denied": "Location permission wasn't given. You can enter your location yourself instead.",
+      "failed": "We couldn't find your location. Try again, or enter it yourself.",
+      "myLocation": "My location",
+      "timeZone": "Time zone: {{timeZone}}",
+      "israel": "I'm in Israel",
+      "israelHint": "This decides whether Yom Tov follows the Israel or diaspora calendar.",
+      "lookUp": "Look up place name",
+      "lookUpNote": "This sends your coordinates to your phone's map service.",
+      "lookupFailed": "We couldn't look up a place name. You can type one instead."
+    },
+    "shabbat": {
+      "title": "Shabbat and Yom Tov",
+      "body": "Shabbat and Yom Tov are a time to rest from screens, and this app rests with you.",
+      "rule": "From candle lighting until havdalah where you are, please don't open the app. Opening it then resets your joint streak, for both of you, and the weekly grace day doesn't cover it.",
+      "counter": "Each Shabbat or Yom Tov you keep without opening the app adds one to your \"Shabbatot and Yom Tov kept\" counter.",
+      "quiet": "No notifications are sent then, and you'll get a gentle reminder before it begins.",
+      "understand": "I understand"
+    },
+    "reminders": {
+      "title": "Gentle reminders",
+      "body": "Choose the nudges you'd like. You can set times, days and quiet hours later in Settings."
+    },
+    "partner": {
+      "title": "Your partner",
+      "body": "Daily Keruv is made for two. You'll share one streak and grow together.",
+      "later": "Invite your partner later from Settings."
+    },
+    "done": {
+      "title": "You're all set!",
+      "body": "Welcome aboard. A few minutes a day is all it takes.",
+      "start": "Let's begin"
+    }
   }
 }
