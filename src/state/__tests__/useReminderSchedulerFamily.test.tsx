@@ -7,8 +7,11 @@ import { useSettings } from '../settings';
 import { useReminderScheduler } from '../useReminderScheduler';
 
 jest.mock('../../services/scheduler', () => ({
+  RECAP_ROUTE: '/recap',
   rescheduleNotifications: jest.fn(() => Promise.resolve(0)),
 }));
+jest.mock('expo-notifications', () => ({ useLastNotificationResponse: () => null }));
+jest.mock('expo-router', () => ({ useRouter: () => ({ push: jest.fn() }) }));
 jest.mock('expo-secure-store', () => ({
   WHEN_UNLOCKED_THIS_DEVICE_ONLY: 'this-device-only',
   getItemAsync: jest.fn(async () => null),
