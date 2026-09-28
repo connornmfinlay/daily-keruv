@@ -41,9 +41,9 @@ describe('BrandTitle', () => {
     expect(screen.getByText('Daily Keruv')).toBeTruthy();
   });
 
-  it('shows the Hebrew app name', async () => {
+  it('keeps the English app name in the Hebrew UI', async () => {
     await setLanguage('he');
     await render(<BrandTitle />);
-    expect(screen.getByText('קירוב יומי')).toBeTruthy();
+    expect(screen.getByText('Daily Keruv')).toBeTruthy();
   });
 });

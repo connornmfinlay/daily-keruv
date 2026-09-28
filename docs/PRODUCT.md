@@ -95,7 +95,7 @@ Beginner-friendly, but respectful and accurate.
   - Dark mode is Jerusalem at night: deep blue sky, stone lit up warm, stars.
   - **Logo:** a cartoon, friendly **Third Temple**: rounded, warm and welcoming
     (not photorealistic).
-- **App name:** Daily Keruv.
+- **App name:** Daily Keruv, shown in English in both the English and Hebrew UI (decided 2026-09-28; no Hebrew name).
 - **Grace day:** the joint streak allows one grace day **per week**, so one missed day a week
   does not break it.
 - **Shabbat & Yom Tov counter and rule** (Yom Tov is treated the same as Shabbat):

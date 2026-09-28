@@ -86,7 +86,7 @@ Each item was merged after inline review only. For each one, run `scripts/review
 - 023 Siddur structure data for both nusachim + service resolver (pure) (`c7e5b1b`): NEEDS SEFARIA: verify every guessed ref and Edot heading match string listed as NOTE in .work/tasks/023-siddur-structure.md (fetch each ref, confirm node names/segment numbers)
 - 021 Shabbat and Kashrut section screens (`d0e914b`): NEEDS SEFARIA: verify the guide sources listed as NOTE in .work/tasks/021-shabbat-kashrut-sections.md (incl. the unsourced Sephardi bracha-before-lighting item)
 - 024 Fix flaky settings-screen test (`bc727bd`)
-- 018 Cartoon Third Temple logo + app icon (`6077921`): USER: confirm the logo look and the Hebrew app name קירוב יומי
+- 018 Cartoon Third Temple logo + app icon (`6077921`): USER: confirm the logo look (preview: `.work/preview/logo.png`). App name: the user chose to keep **"Daily Keruv" in English in both languages** (2026-09-28; `he.json` `app.name` changed)
 - 012 Schedule notifications on device + notification settings UI (`b7f8f5d`): needs a development build to test real notifications on a device
 - 026 Text-style settings, fonts on demand, and About/credits (`4ef89b9`): check Metsudah CC-BY version on Sefaria for the credit line
 - 030 Joint streak sync engine + Supabase schema (no UI) (`7aedf68`): USER: create a Supabase project, enable anonymous sign-in, run supabase/migrations/0001_joint_streak.sql, put URL + anon key in a local .env; review RLS policies
