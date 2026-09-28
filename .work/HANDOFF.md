@@ -9,7 +9,7 @@ For the next orchestrator (Claude). Read this after `docs/PRODUCT.md` (the produ
 
 ### Tasks (`scripts/task.sh list`) — updated 2026-09-28
 - **All 34 planned tasks (001–034) are done and merged.** `scripts/check.sh` passes (757 tests).
-- **Nothing is in progress.** New tasks **035–045** (status: todo) were written 2026-09-28: holidays guide/card/reminders, Omer, calendar (045), personal dates, partner nudges, journal, weekly recap, search, widget research. Suggested order: 035 → 036/037 (parallel, different files except i18n), then 038, 042, 039, 041, 043, 040, 044. Also: Midrash Rabbah, Tanchuma and Orot were removed from the book list (2026-09-28); tab order is Home, Siddur, Guide, Kavanah, Learn.
+- **Nothing is in progress.** New tasks **035–048** (046 family guide, 047 home checklist, 048 family-purity proposal: research and ask the user first) (status: todo) were written 2026-09-28: holidays guide/card/reminders, Omer, calendar (045), personal dates, partner nudges, journal, weekly recap, search, widget research. Suggested order: 035 → 036/037 (parallel, different files except i18n), then 038, 042, 039, 041, 043, 040, 044. Also: Midrash Rabbah, Tanchuma and Orot were removed from the book list (2026-09-28); tab order is Home, Siddur, Guide, Kavanah, Learn.
 - **Next steps (suggested; confirm with the user):**
   1. Run the **Double-check batch** below: independent reviews plus Sefaria/Wikisource verification, e.g. with a local agent that can reach them.
   2. Test on a device with a **development build** (`npx expo run:ios` / `run:android` or EAS). Notifications, the compass heading, haptics and fonts don't work fully in Expo Go.

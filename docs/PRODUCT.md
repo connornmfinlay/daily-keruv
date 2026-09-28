@@ -191,7 +191,14 @@ Kavanah, Guide).
   afflictions). Tradition-aware, sourced, "ask a rabbi" where practice varies. Bundled bilingual content in
   `src/content/holidays.json`; dates come from hebcal. Also planned: a Home card only in the weeks before a
   holiday, with a tick-off prep list (no XP), and holiday/fast-day reminders (never on Shabbat or Yom Tov).
-- **Planned additions (proposed 2026-09-28, tasks 035–045 in `.work/tasks/`):** holidays (035–037), counting
+- **Family life (added 2026-09-28):** a fourth Guide switch option, "Family", on building a Jewish home:
+  shalom bayit, mezuzah, hospitality, Shabbat and holidays with children, blessing children, marriage in
+  outline, raising children Jewishly, and the laws of family purity as a respectful overview only. Bundled
+  bilingual content in `src/content/familyGuide.json`. It does not assume the couple's status or plans. A
+  home-setup checklist (mezuzot, Shabbat items, kitchen; on-device, no XP) follows. Any family-purity tracker
+  is **not** planned until the user decides (see task 048): it is very sensitive, must stay on-device, and
+  the app must never give a psak.
+- **Planned additions (proposed 2026-09-28, tasks 035–048 in `.work/tasks/`):** holidays (035–037), counting
   the Omer (038), personal dates such as yahrzeits and Hebrew birthdays, on-device only (039), in-app partner
   nudges (040), an optional private mitzvah journal (041), a Friday weekly recap merged with the pre-Shabbat
   reminder (042), search (043), a Jewish calendar of fasts, holidays and important dates (045), and a home-screen widget, research first (044). Home stays simple: new cards
