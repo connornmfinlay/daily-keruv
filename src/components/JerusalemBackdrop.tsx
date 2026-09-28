@@ -1,39 +1,85 @@
 import { View } from 'react-native';
-import Svg, { Circle, Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
+import Svg, {
+  Circle,
+  Defs,
+  Ellipse,
+  LinearGradient,
+  Path,
+  RadialGradient,
+  Rect,
+  Stop,
+} from 'react-native-svg';
 
 import { useTheme } from '../theme/ThemeProvider';
+import art from './backdropArt.json';
 
 type Props = { height?: number };
 
-const palettes = {
-  light: {
-    skyTop: '#9CC8F2',
-    skyBottom: '#FFF6E0',
-    far: '#D9C9A6',
-    mid: '#C7B084',
-    near: '#E8DCC0',
-    orb: '#F7C948',
-  },
-  dark: {
-    skyTop: '#050B1F',
-    skyBottom: '#1B2C5E',
-    far: '#1F2B4D',
-    mid: '#3A3124',
-    near: '#5A4A33',
-    orb: '#F3E7C4',
-  },
-} as const;
+type Shape = {
+  el: 'rect' | 'circle' | 'ellipse' | 'path';
+  fill: string;
+  [attr: string]: string | number;
+};
+type GradientStop = { offset: number; color: string; opacity: number };
+type Gradient = {
+  id: string;
+  type: 'linear' | 'radial';
+  stops: GradientStop[];
+  [attr: string]: string | number | GradientStop[];
+};
+type Scene = { defs: Gradient[]; shapes: Shape[] };
 
-const STARS: [number, number, number][] = [
-  [30, 20, 1.2], [80, 45, 0.8], [130, 15, 1], [190, 35, 1.4], [240, 12, 0.9],
-  [300, 40, 1.1], [330, 22, 0.8], [60, 70, 0.9], [220, 65, 0.8], [160, 55, 1],
-];
+// The scene is drawn by scripts/make-backdrop.mjs (which also writes PNG previews).
+const [WIDTH, HEIGHT] = art.viewBox;
+const scenes = { light: art.light, dark: art.dark } as unknown as Record<'light' | 'dark', Scene>;
 
-/** Decorative header: Judean hills under the sun by day, moon and stars by night. */
-export function JerusalemBackdrop({ height = 160 }: Props) {
+function GradientDef({ g }: { g: Gradient }) {
+  const stops = g.stops.map((s, i) => (
+    <Stop key={i} offset={s.offset} stopColor={s.color} stopOpacity={s.opacity} />
+  ));
+  if (g.type === 'linear') {
+    return (
+      <LinearGradient
+        id={g.id}
+        x1={g.x1 as number}
+        y1={g.y1 as number}
+        x2={g.x2 as number}
+        y2={g.y2 as number}
+      >
+        {stops}
+      </LinearGradient>
+    );
+  }
+  return (
+    <RadialGradient
+      id={g.id}
+      cx={g.cx as number}
+      cy={g.cy as number}
+      r={g.r as number}
+      fx={g.fx as number}
+      fy={g.fy as number}
+      gradientUnits="userSpaceOnUse"
+    >
+      {stops}
+    </RadialGradient>
+  );
+}
+
+function ArtShape({ shape }: { shape: Shape }) {
+  const { el, ...props } = shape;
+  if (el === 'circle') return <Circle {...props} />;
+  if (el === 'ellipse') return <Ellipse {...props} />;
+  if (el === 'path') return <Path {...props} d={String(props.d)} />;
+  return <Rect {...props} />;
+}
+
+/**
+ * Decorative header: the Judean hills and an Old City skyline in honey-coloured stone under the
+ * sun by day, or under the moon and stars by night. Illustrated, shows no specific holy site.
+ */
+export function JerusalemBackdrop({ height = 200 }: Props) {
   const { scheme } = useTheme();
-  const p = palettes[scheme];
-  const isDark = scheme === 'dark';
+  const scene = scenes[scheme];
 
   return (
     <View
@@ -42,31 +88,15 @@ export function JerusalemBackdrop({ height = 160 }: Props) {
       importantForAccessibility="no-hide-descendants"
       style={{ height, width: '100%' }}
     >
-      <Svg width="100%" height="100%" viewBox="0 0 360 160" preserveAspectRatio="xMidYMax slice">
+      <Svg width="100%" height="100%" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="xMidYMax slice">
         <Defs>
-          <LinearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-            <Stop offset="0" stopColor={p.skyTop} />
-            <Stop offset="1" stopColor={p.skyBottom} />
-          </LinearGradient>
+          {scene.defs.map((g) => (
+            <GradientDef key={g.id} g={g} />
+          ))}
         </Defs>
-        <Rect x="0" y="0" width="360" height="160" fill="url(#sky)" />
-        {isDark ? (
-          <>
-            {STARS.map(([cx, cy, r]) => (
-              <Circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={r} fill="#FFFFFF" opacity={0.85} />
-            ))}
-            <Circle cx="280" cy="45" r="18" fill={p.orb} />
-            <Circle cx="288" cy="40" r="16" fill={p.skyTop} />
-          </>
-        ) : (
-          <>
-            <Circle cx="280" cy="55" r="34" fill={p.orb} opacity={0.3} />
-            <Circle cx="280" cy="55" r="22" fill={p.orb} />
-          </>
-        )}
-        <Path d="M0 110 Q60 70 120 100 T240 90 T360 95 V160 H0 Z" fill={p.far} />
-        <Path d="M0 125 Q80 95 170 120 T360 115 V160 H0 Z" fill={p.mid} />
-        <Path d="M0 145 Q90 125 190 142 T360 138 V160 H0 Z" fill={p.near} />
+        {scene.shapes.map((s, i) => (
+          <ArtShape key={i} shape={s} />
+        ))}
       </Svg>
     </View>
   );
