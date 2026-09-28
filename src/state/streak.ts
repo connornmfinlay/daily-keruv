@@ -9,6 +9,8 @@ import {
   type StreakEvent,
   type StreakState,
 } from '../lib/streak';
+import { STREAK_MILESTONE_BONUS, type ProgressAction } from '../lib/progress';
+import { useProgress } from './progress';
 
 export type StreakStore = StreakState & {
   /** Last time the app was seen in the foreground (ISO string), for Shabbat / day rollover. */
@@ -51,6 +53,33 @@ export function streakValues(s: StreakState): StreakState {
   };
 }
 
+const MILESTONES = Object.keys(STREAK_MILESTONE_BONUS).map(Number);
+
+/**
+ * Progress rewards for a streak change: a milestone when the streak first reaches 7/30/100/365,
+ * and `shabbatKept` for each newly counted rest window (keyed by the window id, so once each).
+ */
+export function streakRewards(
+  before: StreakState,
+  after: StreakState,
+): { action: ProgressAction; dayKey: string }[] {
+  const out: { action: ProgressAction; dayKey: string }[] = [];
+  for (const days of MILESTONES) {
+    if (before.current < days && after.current >= days) {
+      out.push({ action: { type: 'streakMilestone', days }, dayKey: after.lastCountedDay ?? '' });
+    }
+  }
+  for (const id of after.countedRestWindowIds) {
+    if (!before.countedRestWindowIds.includes(id)) out.push({ action: { type: 'shabbatKept' }, dayKey: id });
+  }
+  return out;
+}
+
+function awardRewards(before: StreakState, after: StreakState): void {
+  const { recordAction } = useProgress.getState();
+  for (const r of streakRewards(before, after)) recordAction(r.action, r.dayKey);
+}
+
 export const useStreak = create<StreakStore>()(
   persist(
     (set, get) => ({
@@ -58,11 +87,19 @@ export const useStreak = create<StreakStore>()(
       lastSeen: null,
       dispatch: (event, ctx) => {
         if (ctx) lastContext = ctx;
-        set(reduce(streakValues(get()), event, lastContext));
+        const before = streakValues(get());
+        const after = reduce(before, event, lastContext);
+        set(after);
+        awardRewards(before, after);
         eventListener?.(event);
       },
       setLastSeen: (lastSeen) => set({ lastSeen }),
-      applyRebuilt: (state) => set(streakValues(state)),
+      applyRebuilt: (state) => {
+        const before = streakValues(get());
+        const after = streakValues(state);
+        set(after);
+        awardRewards(before, after);
+      },
     }),
     {
       name: STREAK_STORAGE_KEY,

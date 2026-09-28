@@ -55,3 +55,37 @@ describe('progress store', () => {
     expect(JSON.parse(raw ?? '{}').state.notes['l1#3']).toBe('my thought');
   });
 });
+
+describe('recordAction', () => {
+  it('awards XP once per action per day', () => {
+    const { recordAction } = useProgress.getState();
+    expect(recordAction({ type: 'factRead', factId: 'f1' }, DAY).gained).toBe(XP_RULES.factRead);
+    expect(recordAction({ type: 'factRead', factId: 'f1' }, DAY).gained).toBe(0);
+    expect(recordAction({ type: 'factRead', factId: 'f1' }, '2026-09-28').gained).toBe(XP_RULES.factRead);
+    expect(useProgress.getState().progress.xp).toBe(2 * XP_RULES.factRead);
+  });
+
+  it('queues a new badge once, with its date, and dismisses it', () => {
+    const { recordAction } = useProgress.getState();
+    recordAction({ type: 'mitzvahRead', mitzvahId: 'm1' }, DAY);
+    recordAction({ type: 'mitzvahRead', mitzvahId: 'm2' }, '2026-09-28');
+    const s = useProgress.getState();
+    expect(s.celebrations.map((c) => (c.kind === 'badge' ? c.badge.id : c.kind))).toEqual(['first-mitzvah']);
+    expect(s.badgeDates['first-mitzvah']).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    s.dismissCelebration();
+    expect(useProgress.getState().celebrations).toEqual([]);
+  });
+
+  it('queues a level-up', () => {
+    useProgress.getState().recordAction({ type: 'streakMilestone', days: 30 }, DAY);
+    expect(useProgress.getState().celebrations[0].kind).toBe('level');
+  });
+
+  it('does not persist the celebration queue', async () => {
+    useProgress.getState().recordAction({ type: 'mitzvahRead', mitzvahId: 'm1' }, DAY);
+    const raw = await AsyncStorage.getItem(PROGRESS_STORAGE_KEY);
+    const saved = JSON.parse(raw ?? '{}').state;
+    expect(saved.celebrations).toBeUndefined();
+    expect(saved.badgeDates['first-mitzvah']).toBeDefined();
+  });
+});

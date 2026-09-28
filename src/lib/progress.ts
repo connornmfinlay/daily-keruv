@@ -7,6 +7,7 @@ export type Service = 'shacharit' | 'mincha' | 'maariv';
 
 export type ProgressAction =
   | { type: 'mitzvahRead'; mitzvahId?: string }
+  | { type: 'dayCompleted' }
   | { type: 'factRead'; factId: string }
   | { type: 'prayerMarked'; service: Service }
   | { type: 'learningChunk'; chunkId: string }
@@ -28,6 +29,7 @@ export const STREAK_MILESTONE_BONUS: Readonly<Record<number, number>> = {
 
 export const XP_RULES = {
   mitzvahRead: 5,
+  dayCompleted: 10,
   factRead: 2,
   prayerMarked: 10,
   learningChunk: 10,
@@ -237,9 +239,32 @@ function bumpCounts(c: ProgressCounts, a: ProgressAction): ProgressCounts {
   }
 }
 
+/** The idempotency key of an action on a day (see `ProgressState.done`). */
+export function actionKey(action: ProgressAction, dayKey: string): string {
+  return `${dayKey}|${action.type}|${subjectOf(action)}`;
+}
+
+/** Whether `action` was already rewarded on `dayKey`. */
+export function isDone(state: ProgressState, action: ProgressAction, dayKey: string): boolean {
+  return !!state.done[actionKey(action, dayKey)];
+}
+
+/** Minutes before a prayer's start in which using the compass earns XP. */
+export const COMPASS_BEFORE_PRAYER_MIN = 15;
+
+/**
+ * Whether `now` is within `COMPASS_BEFORE_PRAYER_MIN` minutes before the start of `next`
+ * (the upcoming prayer, e.g. from `getNextPrayer`). A prayer already under way does not count.
+ */
+export function isShortlyBeforePrayer(now: Date, next: { startsAt: Date } | null): boolean {
+  if (!next) return false;
+  const ms = next.startsAt.getTime() - now.getTime();
+  return ms > 0 && ms <= COMPASS_BEFORE_PRAYER_MIN * 60_000;
+}
+
 /** Apply one action. Idempotent per (action type, day, subject): repeats gain nothing. */
 export function applyAction(state: ProgressState, action: ProgressAction, dayKey: string): ApplyResult {
-  const key = `${dayKey}|${action.type}|${subjectOf(action)}`;
+  const key = actionKey(action, dayKey);
   if (state.done[key]) return { state, gained: 0, newBadges: [] };
 
   const gained = xpFor(action);

@@ -18,3 +18,5 @@ Make the whole app feel game-like (docs/PRODUCT.md feature 6): XP and level visi
 
 ## Out of scope
 - Partner-joint badges sync.
+
+- NOTE: Added 'dayCompleted' action (10 XP) to src/lib/progress.ts for 'Mark today done' since the engine had no matching action. Compass XP is once per day (engine key has no subject); per-prayer would need a subject. Kavanah lesson level-ups/badges stay on the lesson completion screen, not the global modal, to avoid double celebration.

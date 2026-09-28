@@ -76,12 +76,16 @@
     },
     "mitzvah": {
       "title": "Mitzvah of the day",
-      "source": "Source: {{source}}"
+      "source": "Source: {{source}}",
+      "read": "I read it",
+      "readDone": "Read today ✓"
     },
     "facts": {
       "shabbat": "Shabbat fact",
       "kashrut": "Kashrut fact",
-      "source": "Source: {{source}}"
+      "source": "Source: {{source}}",
+      "read": "I read it",
+      "readDone": "Read today ✓"
     },
     "streak": {
       "title": "Joint streak",
@@ -94,6 +98,13 @@
     "parsha": {
       "title": "Parsha of the week",
       "holiday": "A holiday reading replaces the weekly parsha this Shabbat."
+    },
+    "level": {
+      "title": "Your journey to Jerusalem",
+      "xp": "{{xp}} XP",
+      "toNext": "{{xp}} XP to {{name}}",
+      "top": "You have reached Jerusalem!",
+      "open": "See your levels and badges"
     }
   },
   "settings": {
@@ -373,5 +384,24 @@
       "hint": "No reminders are sent during quiet hours."
     },
     "reset": "Restore default reminders"
+  },
+  "progress": {
+    "title": "Your progress",
+    "totalXp": "Total XP",
+    "levels": "The journey",
+    "levelFrom": "from {{xp}} XP",
+    "current": "You are here",
+    "badges": "Badges",
+    "earnedOn": "Earned {{date}}",
+    "earned": "Earned",
+    "locked": "Not yet earned",
+    "shabbatot": "Shabbatot and Yom Tov kept",
+    "bestStreak": "Best streak"
+  },
+  "celebration": {
+    "level": "New level!",
+    "levelBody": "You are now: {{name}}",
+    "badge": "New badge!",
+    "continue": "Continue"
   }
 }

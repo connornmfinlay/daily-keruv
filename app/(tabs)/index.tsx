@@ -5,6 +5,7 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 
 import { FactCard } from '../../src/components/FactCard';
 import { JerusalemBackdrop } from '../../src/components/JerusalemBackdrop';
+import { LevelCard } from '../../src/components/LevelCard';
 import { MitzvahCard } from '../../src/components/MitzvahCard';
 import { ParshaCard } from '../../src/components/ParshaCard';
 import { StreakCard } from '../../src/components/StreakCard';
@@ -81,20 +82,23 @@ export default function HomeScreen() {
         </Link>
       </View>
       <ZmanimCard now={now} location={location} lang={lang} />
-      <MitzvahCard mitzvah={getMitzvahOfDay(today, tradition)} tradition={tradition} lang={lang} />
+      <MitzvahCard mitzvah={getMitzvahOfDay(today, tradition)} tradition={tradition} lang={lang} today={today} />
       <FactCard
         title={t('home.facts.shabbat')}
         fact={getShabbatFact(today, tradition)}
         lang={lang}
+        today={today}
         testID="shabbat-fact-card"
       />
       <FactCard
         title={t('home.facts.kashrut')}
         fact={getKashrutFact(today, tradition)}
         lang={lang}
+        today={today}
         testID="kashrut-fact-card"
       />
       <StreakCard today={today} />
+      <LevelCard />
       <ParshaCard date={todayDate} israel={location?.israel ?? false} lang={lang} />
     </ScrollView>
   );

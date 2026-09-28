@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Animated, Pressable, Text, View } from 'react-native';
 
+import { useProgress } from '../state/progress';
 import { useStreak } from '../state/streak';
 import { useTheme } from '../theme/ThemeProvider';
 import { Card, CardText } from './Card';
@@ -16,6 +17,7 @@ export function StreakCard({ today }: Props) {
   const shabbatot = useStreak((s) => s.shabbatotKept);
   const lastCountedDay = useStreak((s) => s.lastCountedDay);
   const dispatch = useStreak((s) => s.dispatch);
+  const recordAction = useProgress((s) => s.recordAction);
   const done = lastCountedDay !== null && lastCountedDay >= today;
 
   // The check pops in (overshooting spring) when today is marked done; it rests at 1 so an
@@ -25,6 +27,7 @@ export function StreakCard({ today }: Props) {
 
   const markDone = () => {
     dispatch({ type: 'dayCompleted', day: today, by: 'me' });
+    recordAction({ type: 'dayCompleted' }, today);
     pop.setValue(0);
     Animated.spring(pop, { toValue: 1, friction: 4, tension: 120, useNativeDriver: true }).start();
   };

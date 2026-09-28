@@ -3,10 +3,11 @@ import { useTranslation } from 'react-i18next';
 import type { Lang } from '../lib/calendar';
 import type { Mitzvah, Tradition } from '../lib/daily';
 import { Card, CardText } from './Card';
+import { ReadButton } from './ReadButton';
 
-type Props = { mitzvah: Mitzvah; tradition: Tradition; lang: Lang };
+type Props = { mitzvah: Mitzvah; tradition: Tradition; lang: Lang; today: string };
 
-export function MitzvahCard({ mitzvah, tradition, lang }: Props) {
+export function MitzvahCard({ mitzvah, tradition, lang, today }: Props) {
   const { t } = useTranslation();
   const note = mitzvah.traditionNote?.[tradition]?.[lang];
   return (
@@ -15,6 +16,13 @@ export function MitzvahCard({ mitzvah, tradition, lang }: Props) {
       <CardText>{lang === 'he' ? mitzvah.summaryHe : mitzvah.summaryEn}</CardText>
       {note ? <CardText>{note}</CardText> : null}
       <CardText muted>{t('home.mitzvah.source', { source: mitzvah.source })}</CardText>
+      <ReadButton
+        action={{ type: 'mitzvahRead', mitzvahId: mitzvah.id }}
+        today={today}
+        label={t('home.mitzvah.read')}
+        doneLabel={t('home.mitzvah.readDone')}
+        testID="mitzvah-read"
+      />
     </Card>
   );
 }

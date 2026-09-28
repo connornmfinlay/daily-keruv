@@ -6,6 +6,7 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useTranslation } from 'react-i18next';
 
+import { CelebrationModal } from '../src/components/CelebrationModal';
 import { RestScreen } from '../src/components/RestScreen';
 import '../src/i18n';
 import { useAppLifecycle } from '../src/state/useAppLifecycle';
@@ -41,7 +42,9 @@ function ThemedStack() {
         <Stack.Screen name="text-style" options={{ title: t('textStyle.title') }} />
         <Stack.Screen name="about" options={{ title: t('about.title') }} />
         <Stack.Screen name="reminders" options={{ title: t('reminders.title') }} />
+        <Stack.Screen name="progress" options={{ title: t('progress.title') }} />
       </Stack>
+      <CelebrationModal />
     </>
   );
 }

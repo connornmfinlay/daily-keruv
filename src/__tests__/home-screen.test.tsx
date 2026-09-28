@@ -3,6 +3,8 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import HomeScreen from '../../app/(tabs)/index';
 import { setLanguage } from '../i18n';
 import { getKashrutFact, getMitzvahOfDay, getShabbatFact } from '../lib/daily';
+import { initialProgress, XP_RULES } from '../lib/progress';
+import { useProgress } from '../state/progress';
 import { useSettings, type Location } from '../state/settings';
 import { useStreak } from '../state/streak';
 
@@ -21,12 +23,14 @@ const DAY = '2026-09-27';
 
 const initialSettings = useSettings.getState();
 const initialStreak = useStreak.getState();
+const initialProgressStore = useProgress.getState();
 
 describe('HomeScreen', () => {
   beforeEach(async () => {
     jest.useFakeTimers({ now: NOW });
     useSettings.setState({ ...initialSettings, location: jerusalem, tradition: 'ashkenazi' }, true);
     useStreak.setState(initialStreak, true);
+    useProgress.setState(initialProgressStore, true);
     await setLanguage('en');
   });
 
@@ -79,5 +83,37 @@ describe('HomeScreen', () => {
     await render(<HomeScreen />);
     expect(screen.getByText(getMitzvahOfDay(DAY, 'ashkenazi').titleHe)).toBeTruthy();
     expect(screen.getByText('מצוות היום')).toBeTruthy();
+  });
+
+  it('shows the level card with XP and the next level', async () => {
+    useProgress.setState({ progress: { ...initialProgress, xp: 100 } });
+    await render(<HomeScreen />);
+    expect(screen.getByTestId('level-card')).toBeTruthy();
+    expect(screen.getByText('Traveller')).toBeTruthy();
+    expect(screen.getByTestId('level-xp')).toHaveTextContent('100 XP');
+    expect(screen.getByText('50 XP to Pilgrim')).toBeTruthy();
+    expect(screen.getByTestId('level-ring').props.accessibilityValue.now).toBe(67);
+  });
+
+  it('awards XP once for reading the mitzvah and each fact', async () => {
+    await render(<HomeScreen />);
+    await fireEvent.press(screen.getByTestId('mitzvah-read'));
+    expect(screen.queryByTestId('mitzvah-read')).toBeNull();
+    expect(screen.getByTestId('mitzvah-read-done')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('shabbat-fact-card-read'));
+    await fireEvent.press(screen.getByTestId('kashrut-fact-card-read'));
+    const expected = XP_RULES.mitzvahRead + 2 * XP_RULES.factRead;
+    expect(useProgress.getState().progress.xp).toBe(expected);
+    // Tapping again is not possible and recording again gives nothing.
+    const fact = getShabbatFact(DAY, 'ashkenazi');
+    expect(useProgress.getState().recordAction({ type: 'factRead', factId: fact.id }, DAY).gained).toBe(0);
+    expect(screen.getByTestId('level-xp')).toHaveTextContent(`${expected} XP`);
+  });
+
+  it('awards XP for marking today done', async () => {
+    await render(<HomeScreen />);
+    await fireEvent.press(screen.getByTestId('streak-mark-done'));
+    await act(() => jest.runOnlyPendingTimers());
+    expect(useProgress.getState().progress.xp).toBe(XP_RULES.dayCompleted);
   });
 });

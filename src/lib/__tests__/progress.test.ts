@@ -3,6 +3,8 @@ import {
   BADGES,
   COMPASS_EXPLORER_USES,
   initialProgress,
+  isDone,
+  isShortlyBeforePrayer,
   LEVELS,
   levelFor,
   ProgressAction,
@@ -222,5 +224,36 @@ describe('badges', () => {
     };
     const r = applyAction(near, { type: 'prayerMarked', service: 'maariv' }, D1);
     expect(r.newBadges.map((b) => b.id)).toEqual(['prayers-100']);
+  });
+});
+
+describe('dayCompleted', () => {
+  it('awards XP once per day', () => {
+    const { state, results } = run([
+      [{ type: 'dayCompleted' }, D1],
+      [{ type: 'dayCompleted' }, D1],
+      [{ type: 'dayCompleted' }, D2],
+    ]);
+    expect(results.map((r) => r.gained)).toEqual([XP_RULES.dayCompleted, 0, XP_RULES.dayCompleted]);
+    expect(state.xp).toBe(2 * XP_RULES.dayCompleted);
+    expect(isDone(state, { type: 'dayCompleted' }, D1)).toBe(true);
+    expect(isDone(state, { type: 'dayCompleted' }, '2026-09-29')).toBe(false);
+  });
+});
+
+describe('isShortlyBeforePrayer', () => {
+  const now = new Date('2026-09-27T12:00:00Z');
+  const at = (min: number) => ({ startsAt: new Date(now.getTime() + min * 60_000) });
+
+  it('is true within 15 minutes before the start', () => {
+    expect(isShortlyBeforePrayer(now, at(1))).toBe(true);
+    expect(isShortlyBeforePrayer(now, at(15))).toBe(true);
+  });
+
+  it('is false further ahead, once started, or with no prayer', () => {
+    expect(isShortlyBeforePrayer(now, at(16))).toBe(false);
+    expect(isShortlyBeforePrayer(now, at(0))).toBe(false);
+    expect(isShortlyBeforePrayer(now, at(-5))).toBe(false);
+    expect(isShortlyBeforePrayer(now, null)).toBe(false);
   });
 });

@@ -6,8 +6,12 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 
 import { CompassDial } from '../src/components/CompassDial';
 import { useFacingState } from '../src/components/useFacingState';
+import { getNextPrayer } from '../src/lib/calendar';
 import { needsCalibration, resolveHeading, type ResolvedHeading } from '../src/lib/facing';
 import { bearingToJerusalem, distanceKm, relativeAngle, TEMPLE_MOUNT, type LatLng } from '../src/lib/jerusalem';
+import { isShortlyBeforePrayer } from '../src/lib/progress';
+import { civilDay } from '../src/lib/time';
+import { useProgress } from '../src/state/progress';
 import { useSettings } from '../src/state/settings';
 import { useTheme } from '../src/theme/ThemeProvider';
 
@@ -83,6 +87,16 @@ export default function CompassScreen() {
   const resolved = headingState && headingState !== 'unavailable' ? headingState.resolved : null;
   const heading = resolved?.heading ?? null;
   const facing = useFacingState(heading, bearing);
+  const recordAction = useProgress((s) => s.recordAction);
+
+  // Facing Jerusalem shortly before a prayer earns a little XP (once a day).
+  useEffect(() => {
+    if (!facing || !saved) return;
+    const now = new Date();
+    if (isShortlyBeforePrayer(now, getNextPrayer(now, saved))) {
+      recordAction({ type: 'compassUsedBeforePrayer' }, civilDay(now, saved.timeZone));
+    }
+  }, [facing, saved, recordAction]);
 
   const muted = { color: theme.colors.textMuted, fontSize: theme.font.sm, textAlign: 'center' as const };
   const body = { color: theme.colors.text, fontSize: theme.font.md, textAlign: 'center' as const };

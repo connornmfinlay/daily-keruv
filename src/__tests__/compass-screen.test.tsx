@@ -4,7 +4,10 @@ import * as Location from 'expo-location';
 
 import CompassScreen from '../../app/compass';
 import { setLanguage } from '../i18n';
+import { getNextPrayer } from '../lib/calendar';
 import { bearingToJerusalem } from '../lib/jerusalem';
+import { XP_RULES } from '../lib/progress';
+import { useProgress } from '../state/progress';
 import { useSettings, type Location as SavedLocation } from '../state/settings';
 
 jest.mock('expo-haptics', () => ({
@@ -37,6 +40,7 @@ let emitHeading: HeadingCb;
 const remove = jest.fn();
 
 const initial = useSettings.getState();
+const initialProgressStore = useProgress.getState();
 
 function grantDevice(coords: typeof LONDON | null) {
   mockLocation.requestForegroundPermissionsAsync.mockResolvedValue({ status: 'granted' } as never);
@@ -124,6 +128,50 @@ describe('CompassScreen', () => {
     const bearing = bearingToJerusalem(newYork, 'rhumb');
     expect(screen.getByText(`Jerusalem is at ${Math.round(bearing)}°`)).toBeTruthy();
     expect(screen.getByText('Waiting for the compass…')).toBeTruthy();
+  });
+
+  it('awards compass XP once when facing Jerusalem within 15 minutes before a prayer', async () => {
+    const next = getNextPrayer(new Date('2026-09-28T12:00:00Z'), newYork);
+    if (!next) throw new Error('no prayer');
+    jest.useFakeTimers({
+      now: new Date(next.startsAt.getTime() - 10 * 60_000),
+      doNotFake: ['queueMicrotask', 'nextTick', 'setImmediate'],
+    });
+    try {
+      useProgress.setState(initialProgressStore, true);
+      mockLocation.requestForegroundPermissionsAsync.mockResolvedValue({ status: 'denied' } as never);
+      useSettings.setState({ location: newYork });
+      await renderScreen();
+      const bearing = bearingToJerusalem(newYork, 'greatCircle');
+      await heading(bearing);
+      await heading(bearing + 30);
+      await heading(bearing);
+      const p = useProgress.getState().progress;
+      expect(p.xp).toBe(XP_RULES.compassUsedBeforePrayer);
+      expect(p.counts.compassUses).toBe(1);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it('gives no compass XP well before a prayer', async () => {
+    const next = getNextPrayer(new Date('2026-09-28T12:00:00Z'), newYork);
+    if (!next) throw new Error('no prayer');
+    jest.useFakeTimers({
+      now: new Date(next.startsAt.getTime() - 60 * 60_000),
+      doNotFake: ['queueMicrotask', 'nextTick', 'setImmediate'],
+    });
+    try {
+      useProgress.setState(initialProgressStore, true);
+      mockLocation.requestForegroundPermissionsAsync.mockResolvedValue({ status: 'denied' } as never);
+      useSettings.setState({ location: newYork });
+      await renderScreen();
+      await heading(bearingToJerusalem(newYork, 'greatCircle'));
+      expect(screen.getByText("You're facing Jerusalem")).toBeTruthy();
+      expect(useProgress.getState().progress.xp).toBe(0);
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   it('asks for a location when there is none', async () => {

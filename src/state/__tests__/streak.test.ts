@@ -1,7 +1,9 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import { STREAK_MILESTONE_BONUS, XP_RULES } from '../../lib/progress';
 import { initialStreak } from '../../lib/streak';
-import { setStreakEventListener, STREAK_STORAGE_KEY, useStreak } from '../streak';
+import { useProgress } from '../progress';
+import { setStreakEventListener, STREAK_STORAGE_KEY, streakRewards, useStreak } from '../streak';
 
 const initial = useStreak.getState();
 
@@ -84,5 +86,51 @@ describe('streak store', () => {
     setStreakEventListener(null);
     useStreak.getState().dispatch({ type: 'dayRolled', today: '2026-09-28' });
     expect(seen).toEqual(['dayCompleted']);
+  });
+});
+
+describe('streak rewards', () => {
+  const progressInitial = useProgress.getState();
+  beforeEach(() => useProgress.setState(progressInitial, true));
+
+  it('awards the 7-day milestone once, when the streak reaches it', () => {
+    useStreak.setState({ ...initialStreak, current: 6, best: 6, lastCountedDay: '2026-09-26' });
+    useStreak.getState().dispatch({ type: 'dayCompleted', day: '2026-09-27', by: 'me' });
+    useStreak.getState().dispatch({ type: 'dayCompleted', day: '2026-09-27', by: 'partner' });
+    const p = useProgress.getState().progress;
+    expect(p.xp).toBe(STREAK_MILESTONE_BONUS[7]);
+    expect(p.counts.bestStreak).toBe(7);
+    expect(p.badges).toContain('streak-7');
+  });
+
+  it('awards shabbatKept once per counted rest window', () => {
+    const { dispatch } = useStreak.getState();
+    dispatch({ type: 'restWindowEnded', windowId: '2026-10-02-shabbat' });
+    dispatch({ type: 'restWindowEnded', windowId: '2026-10-02-shabbat' });
+    const p = useProgress.getState().progress;
+    expect(useStreak.getState().shabbatotKept).toBe(1);
+    expect(p.xp).toBe(XP_RULES.shabbatKept);
+    expect(p.counts.shabbatotKept).toBe(1);
+  });
+
+  it('rewards a rebuilt joint streak only for crossings and newly counted windows', () => {
+    useStreak.setState({ ...initialStreak, current: 6, countedRestWindowIds: ['2026-09-25-shabbat'], shabbatotKept: 1 });
+    const rebuilt = {
+      ...initialStreak,
+      current: 8,
+      best: 8,
+      lastCountedDay: '2026-09-28',
+      countedRestWindowIds: ['2026-09-25-shabbat', '2026-10-02-shabbat'],
+      shabbatotKept: 2,
+    };
+    useStreak.getState().applyRebuilt(rebuilt);
+    useStreak.getState().applyRebuilt(rebuilt);
+    const p = useProgress.getState().progress;
+    expect(p.xp).toBe(STREAK_MILESTONE_BONUS[7] + XP_RULES.shabbatKept);
+    expect(p.counts.shabbatotKept).toBe(1);
+  });
+
+  it('lists nothing when the streak does not grow', () => {
+    expect(streakRewards(initialStreak, initialStreak)).toEqual([]);
   });
 });
