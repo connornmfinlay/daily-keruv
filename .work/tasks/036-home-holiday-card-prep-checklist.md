@@ -1,5 +1,5 @@
 # Home: upcoming-holiday card and prep checklist
-Status: todo
+Status: done
 Blocked by: 035
 
 ## Goal

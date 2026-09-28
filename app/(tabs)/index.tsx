@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 
 import { FactCard } from '../../src/components/FactCard';
+import { HolidayCard } from '../../src/components/HolidayCard';
 import { JerusalemBackdrop } from '../../src/components/JerusalemBackdrop';
 import { MitzvahCard } from '../../src/components/MitzvahCard';
 import { OmerCard } from '../../src/components/OmerCard';
@@ -84,6 +85,7 @@ export default function HomeScreen() {
       </View>
       <ZmanimCard now={now} location={location} lang={lang} />
       <OmerCard now={now} />
+      <HolidayCard now={now} lang={lang} />
       <MitzvahCard
         mitzvah={getMitzvahOfDay(today, tradition)}
         tradition={tradition}

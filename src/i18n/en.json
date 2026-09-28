@@ -45,6 +45,12 @@
       "days": "Plan ahead: about {{count}} days",
       "weeks": "Plan ahead: about {{count}} weeks"
     },
+    "prep": {
+      "intro": "Tick things off as you get them. The list starts fresh each year.",
+      "soon": "Worth getting soon",
+      "ready": "Everything is ready. Enjoy!",
+      "open": "Open the checklist"
+    },
     "section": {
       "prep": "Before the holiday: what to get",
       "observe": "What we do",

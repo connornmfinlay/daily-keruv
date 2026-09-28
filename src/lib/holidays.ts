@@ -15,6 +15,8 @@ export type HolidayItem = Bilingual & {
   tradition?: Tradition;
   /** prep items only: roughly how many days ahead to get it. */
   leadDays?: number;
+  /** prep items only: position in the full (both traditions) prep list, a stable tick key. */
+  n?: number;
 };
 
 export type Holiday = {
@@ -40,7 +42,7 @@ function forTradition(holiday: Holiday, tradition: Tradition): Holiday {
   const keep = (i: HolidayItem) => i.tradition === undefined || i.tradition === tradition;
   return {
     ...holiday,
-    prep: holiday.prep.filter(keep),
+    prep: holiday.prep.map((i, n) => ({ ...i, n })).filter(keep),
     observe: holiday.observe.filter(keep),
     avoid: holiday.avoid.filter(keep),
     customs: holiday.customs.filter(keep),
@@ -182,4 +184,41 @@ export function upcomingHolidays(now: Date, timeZone: string, israel: boolean): 
 /** The Hebrew date the holiday starts on, e.g. "1 Tishrei 5787". */
 export function holidayHebrewDate(occurrence: HolidayOccurrence, lang: Lang): string {
   return getHebrewDate(occurrence.start, lang);
+}
+
+/** Days ahead the Home card starts to appear. */
+export const PREP_CARD_DAYS = 21;
+
+/** Minor days that never get a Home card. */
+const NO_CARD = new Set(['rosh-chodesh', 'tu-bishvat', 'lag-baomer']);
+
+/** The holiday the Home prep card is about: the first one still ahead, within 21 days. */
+export function prepCardOccurrence(occurrences: HolidayOccurrence[]): HolidayOccurrence | null {
+  return (
+    occurrences.find((o) => !o.inProgress && o.daysUntil <= PREP_CARD_DAYS && !NO_CARD.has(o.id)) ?? null
+  );
+}
+
+/** Identifies one holiday in one Hebrew year, so ticks start fresh each year. */
+export function prepYearKey(occurrence: HolidayOccurrence): string {
+  return `${occurrence.id}:${new HDate(occurrence.start).getFullYear()}`;
+}
+
+/** True when the item's usual lead time has already passed. */
+export function isPrepOverdue(item: HolidayItem, daysUntil: number): boolean {
+  return item.leadDays !== undefined && daysUntil < item.leadDays;
+}
+
+/** Prep items not yet ticked, the ones needed earliest (largest `leadDays`) first. */
+export function nextPrepItems(
+  holiday: Holiday,
+  isDone: (item: HolidayItem) => boolean,
+  limit = 3,
+): HolidayItem[] {
+  return holiday.prep
+    .map((item, i) => ({ item, i }))
+    .filter(({ item }) => !isDone(item))
+    .sort((a, b) => (b.item.leadDays ?? 0) - (a.item.leadDays ?? 0) || a.i - b.i)
+    .slice(0, limit)
+    .map(({ item }) => item);
 }
