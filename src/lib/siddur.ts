@@ -135,6 +135,11 @@ export type SiddurSection = {
   ref: string;
   /** No freely licensed English exists (research §B): show Hebrew only. */
   hebrewOnly?: boolean;
+  /**
+   * Version titles for this section, overriding the nusach's `versions` (e.g. where Sefaria has
+   * the Hebrew only in another version). An empty string means Sefaria's default version.
+   */
+  versions?: Partial<SiddurVersions>;
   when?: Condition;
   segmentRules?: SegmentRule[];
   kavanahLessonIds?: string[];
@@ -256,5 +261,24 @@ export function allRefs(nusach: Nusach): string[] {
   return refs.filter((r) => {
     const m = /^(.*) \d+(?:-\d+)?$/.exec(r);
     return !(m && set.has(m[1]));
+  });
+}
+
+/** Version titles to fetch a section in: the nusach's versions with the section's overrides. */
+export function sectionVersions(nusach: Nusach, section: SiddurSection): SiddurVersions {
+  return { ...CONTENT[nusach].versions, ...section.versions };
+}
+
+export type SiddurRequest = { ref: string; versions: SiddurVersions };
+
+/** `allRefs(nusach)`, each with the versions to fetch it in. */
+export function allRequests(nusach: Nusach): SiddurRequest[] {
+  const sections = Object.values(CONTENT[nusach].services).flat();
+  return allRefs(nusach).map((ref) => {
+    const section = sections.find((x) => x.ref === ref);
+    return {
+      ref,
+      versions: section ? sectionVersions(nusach, section) : { ...CONTENT[nusach].versions },
+    };
   });
 }

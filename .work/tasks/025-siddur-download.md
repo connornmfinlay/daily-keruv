@@ -23,3 +23,9 @@ Download the whole weekday siddur for the user's nusach once and keep it permane
 - Reader UI, fonts.
 
 - NOTE (orchestrator): per 023's notes, some Ashkenaz sections (Hallel, Al Hamichyah, Barachot Rishonot, Tefillat HaDerech) have Hebrew only in the Daat version, not Metsudah. Support an optional per-section `versions` override in `SiddurSection` (src/lib/siddur.ts) and use it when fetching; set it for those sections (he version title per `.work/research/sefaria.md` §B/§C; if unsure, add `- NOTE: verify`).
+
+- NOTE: verify: Ashkenaz Daat overrides use he '' (Sefaria default Hebrew) since the exact Daat versionTitle is not in research; pin the real title in src/content/siddur/ashkenaz.ts DAAT_HE.
+
+- NOTE: fixed per orchestrator review: evict() now compares only unpinned bytes against maxBytes.
+
+- NOTE: useSiddurDownload reacts to a tradition change only while mounted (siddur screen); otherwise the switch happens next time the siddur opens. Added src/state/textStore.ts (shared getTextStore singleton).

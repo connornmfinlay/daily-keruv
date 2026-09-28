@@ -22,4 +22,13 @@ describe('isRestNow', () => {
     expect(isRestNow(new Date('2026-11-07T09:00:00Z'))).toBe(true); // Shabbat, noon
     expect(isRestNow(new Date('2026-11-04T09:00:00Z'))).toBe(false); // Wednesday
   });
+
+  it('follows the saved candle-lighting setting', () => {
+    useSettings.getState().setLocation(jerusalem);
+    // Friday 17:45 in Jerusalem (sunset ~18:14): in the window only with a 40-minute lead time.
+    const friday = new Date('2026-10-09T14:45:00Z');
+    expect(isRestNow(friday)).toBe(false);
+    useSettings.setState({ candleLightingMinutes: 40 });
+    expect(isRestNow(friday)).toBe(true);
+  });
 });

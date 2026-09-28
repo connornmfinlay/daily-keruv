@@ -16,6 +16,15 @@ export const METSUDAH_ATTRIBUTION = {
 
 const P = 'Siddur Ashkenaz, ';
 
+/**
+ * Sections whose Hebrew is only in the Daat version on Sefaria, not Metsudah (research §B/§C).
+ * '' asks Sefaria for its default Hebrew, which for these nodes is Daat (PD).
+ * NOTE: verify the exact Daat versionTitle and pin it here instead of ''.
+ */
+const DAAT_HE = { he: '' } as const;
+/** Daat Hebrew with the Sefaria Community Translation (CC0) English (research §C). */
+const DAAT_HE_CC0_EN = { he: '', en: 'Sefaria Community Translation' } as const;
+
 const ASY = { aseretYemeiTeshuva: true } as const;
 
 function s(
@@ -123,6 +132,7 @@ const shacharit: SiddurSection[] = [
   ...amidah('Weekday, Shacharit, Amidah', { kedushah: 'Kedushah' }),
   s('hallel', 'Hallel', 'הלל', 'Festivals, Rosh Chodesh, Hallel', {
     hebrewOnly: true,
+    versions: DAAT_HE,
     when: { hallel: true },
   }),
   s(
@@ -247,6 +257,7 @@ export const ASHKENAZ: SiddurContent = {
         'Berachot, Birkat Hanehenin, Eating, Brachot Achronot, Al Hamichyah',
         {
           hebrewOnly: true,
+          versions: DAAT_HE,
         },
       ),
     ],
@@ -266,10 +277,13 @@ export const ASHKENAZ: SiddurContent = {
         'Blessings on Food',
         'ברכות הנהנין',
         'Berachot, Birkat Hanehenin, Eating, Barachot Rishonot',
+        { versions: DAAT_HE_CC0_EN },
       ),
     ],
     tefilatHaderech: [
-      s('tefilatHaderech', 'Tefilat HaDerech', 'תפילת הדרך', 'Berachot, Tefillat HaDerech'),
+      s('tefilatHaderech', 'Tefilat HaDerech', 'תפילת הדרך', 'Berachot, Tefillat HaDerech', {
+        versions: DAAT_HE_CC0_EN,
+      }),
     ],
   },
 };

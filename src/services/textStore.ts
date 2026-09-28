@@ -1,8 +1,10 @@
 /**
  * Hybrid-offline text store: memory -> disk -> network (Sefaria).
- * Each ref is stored as its own JSON file; an index file tracks size + lastAccess per ref and pinned sets.
- * Unpinned entries are evicted least-recently-used first whenever the total exceeds maxBytes.
- * Pinned refs are never evicted.
+ * Entries are keyed by ref + Hebrew/English version pair (see `cacheKey`), so different versions of
+ * the same ref (e.g. two nusachim) never collide. Each entry is its own JSON file; an index file
+ * tracks size + lastAccess per key and pinned sets (lists of keys).
+ * Unpinned entries are evicted least-recently-used first whenever their total exceeds maxBytes.
+ * Pinned refs are never evicted and do not count towards maxBytes.
  */
 import { createExpoFileSystem, type FileSystemAdapter } from './fileSystem';
 import { fetchText, type FetchLike, type SefariaText } from './sefaria';
@@ -24,15 +26,30 @@ export type TextStoreOptions = {
   now?: () => number;
 };
 
+/**
+ * Version titles to request. Omitted fields fall back to the store's defaults; an empty string
+ * means Sefaria's default version for that language.
+ */
+export type TextVersions = { he?: string; en?: string };
+
+/** A ref with the store's default versions, or a ref with explicit versions. */
+export type TextRequest = string | { ref: string; versions?: TextVersions };
+
 export type TextStore = {
-  get(ref: string): Promise<SefariaText>;
-  pin(setId: string, refs: string[]): Promise<void>;
+  get(ref: string, versions?: TextVersions): Promise<SefariaText>;
+  /** True when the ref + versions is stored on disk (per the index); never fetches. */
+  has(req: TextRequest): Promise<boolean>;
+  /** How many of `reqs` are stored, and their total bytes. */
+  stat(reqs: TextRequest[]): Promise<{ stored: number; bytes: number }>;
+  pin(setId: string, refs: TextRequest[]): Promise<void>;
   unpin(setId: string): Promise<void>;
   /** Fetches refs not yet stored. Never throws; reports which refs are available and which failed. */
-  prefetch(refs: string[]): Promise<{ ok: string[]; failed: string[] }>;
+  prefetch(refs: TextRequest[]): Promise<{ ok: string[]; failed: string[] }>;
   /** pinnedBytes: refs in any pinned set; cachedBytes: all other stored refs. */
   usage(): Promise<{ pinnedBytes: number; cachedBytes: number }>;
   setMaxBytes(maxBytes: number): Promise<void>;
+  /** The rest-window guard the store was created with: no network while it returns true. */
+  isRestNow(): boolean;
 };
 
 export function utf8ByteLength(s: string): number {
@@ -53,6 +70,15 @@ export function fileNameForRef(ref: string): string {
   return `t_${encodeURIComponent(ref)}.json`;
 }
 
+/**
+ * Index/file key for a ref and version pair. With no versions it is the bare ref, so entries
+ * stored before versions were part of the key stay valid.
+ */
+export function cacheKey(ref: string, versions: TextVersions = {}): string {
+  const { he, en } = versions;
+  return he || en ? `${ref}|he:${he ?? ''}|en:${en ?? ''}` : ref;
+}
+
 export function createTextStore(opts: TextStoreOptions): TextStore {
   let fsAdapter = opts.fs;
   const fs = () => (fsAdapter ??= createExpoFileSystem());
@@ -61,6 +87,13 @@ export function createTextStore(opts: TextStoreOptions): TextStore {
   const memory = new Map<string, SefariaText>();
   const inflight = new Map<string, Promise<SefariaText>>();
   let indexPromise: Promise<StoreIndex> | null = null;
+
+  const resolve = (req: TextRequest) => {
+    const ref = typeof req === 'string' ? req : req.ref;
+    const v = typeof req === 'string' ? undefined : req.versions;
+    const versions = { he: v?.he ?? opts.versionHe, en: v?.en ?? opts.versionEn };
+    return { ref, versions, key: cacheKey(ref, versions) };
+  };
 
   const loadIndex = () =>
     (indexPromise ??= (async () => {
@@ -80,29 +113,34 @@ export function createTextStore(opts: TextStoreOptions): TextStore {
     await fs().write(INDEX_FILE, JSON.stringify(index));
   };
 
-  const pinnedRefs = (index: StoreIndex) => new Set(Object.values(index.pins).flat());
+  const pinnedKeys = (index: StoreIndex) => new Set(Object.values(index.pins).flat());
 
   const evict = async (index: StoreIndex) => {
-    const pinned = pinnedRefs(index);
-    let total = Object.values(index.entries).reduce((sum, e) => sum + e.size, 0);
+    const pinned = pinnedKeys(index);
+    // Pinned entries (e.g. the siddur) neither count towards maxBytes nor get evicted.
+    const unpinned = Object.entries(index.entries).filter(([key]) => !pinned.has(key));
+    let total = unpinned.reduce((sum, [, e]) => sum + e.size, 0);
     if (total <= maxBytes) return;
-    const candidates = Object.entries(index.entries)
-      .filter(([ref]) => !pinned.has(ref))
+    const candidates = unpinned
       .sort(([, a], [, b]) => a.lastAccess - b.lastAccess);
-    for (const [ref, entry] of candidates) {
+    for (const [key, entry] of candidates) {
       if (total <= maxBytes) break;
       await fs().remove(entry.file);
-      delete index.entries[ref];
-      memory.delete(ref);
+      delete index.entries[key];
+      memory.delete(key);
       total -= entry.size;
     }
   };
 
-  const load = async (ref: string): Promise<SefariaText> => {
+  const load = async (
+    ref: string,
+    key: string,
+    versions: { he?: string; en?: string },
+  ): Promise<SefariaText> => {
     const index = await loadIndex();
-    const entry = index.entries[ref];
+    const entry = index.entries[key];
 
-    const mem = memory.get(ref);
+    const mem = memory.get(key);
     if (mem && entry) {
       entry.lastAccess = now();
       await saveIndex(index);
@@ -113,43 +151,60 @@ export function createTextStore(opts: TextStoreOptions): TextStore {
       const raw = await fs().read(entry.file);
       if (raw) {
         const text = JSON.parse(raw) as SefariaText;
-        memory.set(ref, text);
+        memory.set(key, text);
         entry.lastAccess = now();
         await saveIndex(index);
         return text;
       }
-      delete index.entries[ref];
+      delete index.entries[key];
     }
 
     const text = await fetchText(ref, {
-      versionHe: opts.versionHe,
-      versionEn: opts.versionEn,
+      versionHe: versions.he,
+      versionEn: versions.en,
       isRestNow: opts.isRestNow,
       fetch: opts.fetch,
     });
     const json = JSON.stringify(text);
-    const file = fileNameForRef(ref);
+    const file = fileNameForRef(key);
     await fs().write(file, json);
-    index.entries[ref] = { file, size: utf8ByteLength(json), lastAccess: now() };
-    memory.set(ref, text);
+    index.entries[key] = { file, size: utf8ByteLength(json), lastAccess: now() };
+    memory.set(key, text);
     await evict(index);
     await saveIndex(index);
     return text;
   };
 
-  const get = (ref: string) => {
-    const pending = inflight.get(ref);
+  const get = (ref: string, v?: TextVersions) => {
+    const { key, versions } = resolve({ ref, versions: v });
+    const pending = inflight.get(key);
     if (pending) return pending;
-    const p = load(ref).finally(() => inflight.delete(ref));
-    inflight.set(ref, p);
+    const p = load(ref, key, versions).finally(() => inflight.delete(key));
+    inflight.set(key, p);
     return p;
   };
 
   return {
     get,
+    async has(req) {
+      const index = await loadIndex();
+      return resolve(req).key in index.entries;
+    },
+    async stat(reqs) {
+      const index = await loadIndex();
+      let stored = 0;
+      let bytes = 0;
+      for (const key of new Set(reqs.map((r) => resolve(r).key))) {
+        const e = index.entries[key];
+        if (!e) continue;
+        stored++;
+        bytes += e.size;
+      }
+      return { stored, bytes };
+    },
     async pin(setId, refs) {
       const index = await loadIndex();
-      index.pins[setId] = [...new Set(refs)];
+      index.pins[setId] = [...new Set(refs.map((r) => resolve(r).key))];
       await saveIndex(index);
     },
     async unpin(setId) {
@@ -161,9 +216,10 @@ export function createTextStore(opts: TextStoreOptions): TextStore {
     async prefetch(refs) {
       const ok: string[] = [];
       const failed: string[] = [];
-      for (const ref of refs) {
+      for (const req of refs) {
+        const { ref, versions } = typeof req === 'string' ? { ref: req, versions: undefined } : req;
         try {
-          await get(ref);
+          await get(ref, versions);
           ok.push(ref);
         } catch {
           failed.push(ref);
@@ -173,15 +229,16 @@ export function createTextStore(opts: TextStoreOptions): TextStore {
     },
     async usage() {
       const index = await loadIndex();
-      const pinned = pinnedRefs(index);
+      const pinned = pinnedKeys(index);
       let pinnedBytes = 0;
       let cachedBytes = 0;
-      for (const [ref, e] of Object.entries(index.entries)) {
-        if (pinned.has(ref)) pinnedBytes += e.size;
+      for (const [key, e] of Object.entries(index.entries)) {
+        if (pinned.has(key)) pinnedBytes += e.size;
         else cachedBytes += e.size;
       }
       return { pinnedBytes, cachedBytes };
     },
+    isRestNow: () => opts.isRestNow(),
     async setMaxBytes(n) {
       maxBytes = n;
       const index = await loadIndex();

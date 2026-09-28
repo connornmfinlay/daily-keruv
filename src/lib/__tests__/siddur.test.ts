@@ -1,6 +1,7 @@
 import { foundationsPath, pathLessons } from '../kavanah';
 import {
   allRefs,
+  allRequests,
   evalCondition,
   Nusach,
   resolveService,
@@ -260,5 +261,25 @@ describe('allRefs', () => {
     expect(allRefs('ashkenaz')).toContain(
       'Siddur Ashkenaz, Weekday, Shacharit, Preparatory Prayers, Asher Yatzar',
     );
+  });
+});
+
+describe('allRequests', () => {
+  it.each(NUSACHIM)('%s: one request per ref, nusach versions by default', (n) => {
+    const reqs = allRequests(n);
+    expect(reqs.map((r) => r.ref)).toEqual(allRefs(n));
+    const amidah = reqs.find((r) => r.ref.includes('Amid'))!;
+    expect(amidah.versions).toEqual(siddurContent(n).versions);
+  });
+
+  it('applies the Ashkenaz Daat overrides (Hebrew only outside Metsudah)', () => {
+    const reqs = allRequests('ashkenaz');
+    const v = (suffix: string) => reqs.find((r) => r.ref.endsWith(suffix))!.versions;
+    const metsudahEn = siddurContent('ashkenaz').versions.en;
+    expect(v('Rosh Chodesh, Hallel')).toEqual({ he: '', en: metsudahEn });
+    expect(v('Al Hamichyah')).toEqual({ he: '', en: metsudahEn });
+    const cc0 = { he: '', en: 'Sefaria Community Translation' };
+    expect(v('Barachot Rishonot')).toEqual(cc0);
+    expect(v('Tefillat HaDerech')).toEqual(cc0);
   });
 });
