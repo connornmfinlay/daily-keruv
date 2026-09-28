@@ -10,6 +10,8 @@ import type { RestOpts } from '../lib/shabbat';
 
 /** iOS keeps at most 64 pending local notifications; stay safely under it. */
 export const MAX_SCHEDULED = 60;
+/** Route carried in the pre-Shabbat notification's `data`, opened when it is tapped. */
+export const RECAP_ROUTE = '/recap';
 /** How many days ahead to schedule; re-run on each app open to roll forward. */
 export const PLAN_DAYS = 7;
 
@@ -64,6 +66,8 @@ async function run({ prefs, location, restOpts, t, lang = 'en', now = new Date()
       content: {
         title: t('notifications.appName'),
         body: t(item.titleKey ?? `notifications.${item.kind}`, bodyParams(item.params, lang)),
+        // The pre-Shabbat reminder opens the weekly recap when tapped.
+        ...(item.kind === 'preShabbat' ? { data: { route: RECAP_ROUTE } } : {}),
       },
       trigger: {
         type: Notifications.SchedulableTriggerInputTypes.DATE,

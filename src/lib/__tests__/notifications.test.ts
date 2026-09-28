@@ -49,7 +49,7 @@ describe('defaultPrefs', () => {
     expect(byId.mincha.at).toEqual({ type: 'zman', zman: 'sunset', offsetMinutes: -30 });
     expect(byId.maariv.at).toEqual({ type: 'zman', zman: 'tzeit', offsetMinutes: 10 });
     expect(byId.dailyLearning.at).toEqual({ type: 'clock', hhmm: '20:00' });
-    expect(byId.preShabbat.at).toMatchObject({ type: 'zman', offsetMinutes: -60 });
+    expect(byId.preShabbat.at).toMatchObject({ type: 'zman', offsetMinutes: -180 });
     expect(byId.preShabbat.titleKey).toBe('notifications.preShabbatRule');
   });
 });
@@ -145,7 +145,7 @@ describe('planNotifications', () => {
     expect(plan.map((n) => n.reminderId)).toEqual(['seven', 'noon']);
   });
 
-  it('fires preShabbat once per rest window, 60 min before candle lighting', () => {
+  it('fires preShabbat once per rest window, 3 hours before candle lighting', () => {
     const prefs: NotificationPrefs = {
       reminders: defaultPrefs().reminders.filter((r) => r.kind === 'preShabbat'),
       quietHours: null,
@@ -154,7 +154,7 @@ describe('planNotifications', () => {
     const windows = getRestWindows(SUN_11_OCT, new Date('2026-10-24T21:00:00Z'), JERUSALEM, OPTS);
     expect(plan).toHaveLength(2);
     expect(plan.map((n) => n.fireAt)).toEqual(
-      windows.map((w) => new Date(w.start.getTime() - 60 * MIN)),
+      windows.map((w) => new Date(w.start.getTime() - 180 * MIN)),
     );
     expect(plan.every((n) => n.kind === 'preShabbat' && n.titleKey === 'notifications.preShabbatRule')).toBe(true);
   });

@@ -417,7 +417,7 @@
     "dailyLearning": "Today's bite of learning is ready for you.",
     "kavanah": "A short kavanah lesson is waiting for you.",
     "mitzvah": "Have a look at today's mitzvah.",
-    "preShabbatRule": "Shabbat is almost here! A reminder: opening the app on Shabbat or Yom Tov resets your joint streak, so it's best left closed until havdalah.",
+    "preShabbatRule": "Shabbat is almost here! Tap for a look at your week. A reminder: opening the app on Shabbat or Yom Tov resets your joint streak, so it's best left closed until havdalah.",
     "custom": "A gentle reminder from Daily Keruv."
   },
   "reminders": {
@@ -431,7 +431,7 @@
       "dailyLearning": "Daily learning",
       "kavanah": "Kavanah lesson",
       "mitzvah": "Mitzvah of the day",
-      "preShabbat": "Before Shabbat and Yom Tov",
+      "preShabbat": "Weekly recap before Shabbat and Yom Tov",
       "custom": "Custom reminder"
     },
     "days": "Days",
@@ -461,7 +461,7 @@
     "clock": "Time (HH:MM, 24-hour)",
     "offset": "Minutes after the zman (negative for before)",
     "beforeCandleLighting": "Minutes before candle lighting",
-    "preShabbatHint": "Sent on the day before Shabbat or Yom Tov, with a reminder that opening the app on Shabbat or Yom Tov resets the joint streak.",
+    "preShabbatHint": "Sent on the day before Shabbat or Yom Tov, a few hours before candle lighting by default. It opens your weekly recap, with a reminder that opening the app on Shabbat or Yom Tov resets the joint streak.",
     "invalidTime": "Enter a time as HH:MM, e.g. 07:30.",
     "invalidMinutes": "Enter a whole number of minutes.",
     "zmanim": {
@@ -817,5 +817,26 @@
     "fastDayMinor": "Today is {{holiday}}. The fast begins at {{begins}} and ends at {{ends}}. Wishing you an easy fast.",
     "fastDayMajor": "Today is {{holiday}}. The fast ends at {{ends}}. Wishing you an easy and meaningful fast.",
     "chanukah": "Time to light the Chanukah candles: night {{night}} tonight."
+  },
+  "recap": {
+    "title": "Your week",
+    "open": "Your week so far",
+    "intro": "A quiet look back before Shabbat.",
+    "range": "Sunday {{from}} to Friday {{to}}",
+    "mitzvot": "Mitzvot read",
+    "chunks": "Text chunks read",
+    "lessons": "Kavanah lessons",
+    "prayers": "Prayers marked",
+    "xp": "XP earned",
+    "streak": "Joint streak: {{count}}",
+    "graceUsed": "Your grace day this week is in use. That is what it is there for.",
+    "message": {
+      "fresh": "A new week of small steps is coming. Whatever you did this week counts, and so does rest.",
+      "gentle": "Every step counts. Well done for showing up this week.",
+      "steady": "A steady week. Thank you for making room for this each day.",
+      "strong": "What a lovely week of showing up. May it carry you into Shabbat."
+    },
+    "rest": "The app rests from candle lighting until havdalah. Opening it during Shabbat or Yom Tov resets the joint streak, so it is best left closed. Have a peaceful Shabbat.",
+    "prepare": "Getting ready for Shabbat"
   }
 }

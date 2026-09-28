@@ -1,5 +1,5 @@
 # Friday weekly recap (doubles as the pre-Shabbat reminder)
-Status: todo
+Status: done
 Blocked by: 011, 012, 017
 
 ## Goal

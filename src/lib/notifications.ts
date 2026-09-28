@@ -63,6 +63,8 @@ export type PlannedNotification = {
 
 const MIN_MS = 60 * 1000;
 const ALL_DAYS = [0, 1, 2, 3, 4, 5, 6];
+/** Default `preShabbat` (weekly recap) time: minutes relative to candle lighting. */
+export const PRE_SHABBAT_OFFSET_MIN = -180;
 
 export function defaultPrefs(): NotificationPrefs {
   return {
@@ -104,9 +106,9 @@ export function defaultPrefs(): NotificationPrefs {
         kind: 'preShabbat',
         enabled: true,
         days: ALL_DAYS,
-        // 60 minutes before candle lighting; the zman key is ignored for preShabbat.
-        at: { type: 'zman', zman: 'sunset', offsetMinutes: -60 },
-        // The string explains that opening the app on Shabbat / Yom Tov loses the streak.
+        // The weekly recap reminder: 3 hours before candle lighting (the zman key is ignored).
+        at: { type: 'zman', zman: 'sunset', offsetMinutes: PRE_SHABBAT_OFFSET_MIN },
+        // Invites a look at the recap and explains that opening the app on Shabbat / Yom Tov loses the streak.
         titleKey: 'notifications.preShabbatRule',
       },
       {

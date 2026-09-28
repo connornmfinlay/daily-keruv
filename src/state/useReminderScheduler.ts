@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react';
+import * as Notifications from 'expo-notifications';
+import { useRouter } from 'expo-router';
+import { useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 
 import i18n from '../i18n';
-import { rescheduleNotifications } from '../services/scheduler';
+import { RECAP_ROUTE, rescheduleNotifications } from '../services/scheduler';
 import { useNotificationPrefs } from './notifications';
 import { useSettings } from './settings';
 
@@ -30,6 +32,7 @@ function useHydrated(): boolean {
  * Pass `active = false` to skip (e.g. during Shabbat / Yom Tov).
  */
 export function useReminderScheduler(active: boolean): void {
+  useOpenRecapFromNotification(active);
   const hydrated = useHydrated();
   const prefs = useNotificationPrefs((s) => s.prefs);
   const location = useSettings((s) => s.location);
@@ -56,4 +59,16 @@ export function useReminderScheduler(active: boolean): void {
     return () => sub.remove();
     // `tradition` is a dependency so a tradition change re-plans (content may differ).
   }, [hydrated, active, prefs, location, tradition, language, candleLightingMinutes, havdalahMinutes]);
+}
+
+/** Opens the weekly recap when the pre-Shabbat notification is tapped (once per tap). */
+function useOpenRecapFromNotification(active: boolean): void {
+  const router = useRouter();
+  const response = Notifications.useLastNotificationResponse();
+  const handled = useRef<unknown>(null);
+  useEffect(() => {
+    if (!active || !response || handled.current === response) return;
+    handled.current = response;
+    if (response.notification.request.content.data?.route === RECAP_ROUTE) router.push(RECAP_ROUTE);
+  }, [active, response, router]);
 }

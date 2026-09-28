@@ -4,7 +4,7 @@ import { Pressable, ScrollView, Switch, Text, View } from 'react-native';
 
 import { Button, Field, Section, Segmented, type Option } from '../src/components/FormControls';
 import { ZMAN_KEYS, type ZmanKey } from '../src/lib/calendar';
-import type { Reminder, ReminderTime } from '../src/lib/notifications';
+import { PRE_SHABBAT_OFFSET_MIN, type Reminder, type ReminderTime } from '../src/lib/notifications';
 import { useNotificationPrefs } from '../src/state/notifications';
 import { useSettings } from '../src/state/settings';
 import { useTheme } from '../src/theme/ThemeProvider';
@@ -135,7 +135,7 @@ function TimePicker({ reminder }: { reminder: Reminder }) {
       reminder.id,
       type === 'clock'
         ? { type: 'clock', hhmm: preShabbat ? '14:00' : '08:00' }
-        : { type: 'zman', zman: 'sunset', offsetMinutes: preShabbat ? -60 : 0 },
+        : { type: 'zman', zman: 'sunset', offsetMinutes: preShabbat ? PRE_SHABBAT_OFFSET_MIN : 0 },
     );
   };
 

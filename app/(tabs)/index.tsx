@@ -9,6 +9,7 @@ import { JerusalemBackdrop } from '../../src/components/JerusalemBackdrop';
 import { MitzvahCard } from '../../src/components/MitzvahCard';
 import { OmerCard } from '../../src/components/OmerCard';
 import { ParshaCard } from '../../src/components/ParshaCard';
+import { RecapLink } from '../../src/components/RecapLink';
 import { SearchButton } from '../../src/components/SearchButton';
 import { StreakCard } from '../../src/components/StreakCard';
 import { ZmanimCard } from '../../src/components/ZmanimCard';
@@ -92,6 +93,7 @@ export default function HomeScreen() {
           <Link href="/search" asChild>
             <SearchButton />
           </Link>
+          <RecapLink today={today} />
         </View>
       </View>
       <ZmanimCard now={now} location={location} lang={lang} />
