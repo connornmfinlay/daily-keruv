@@ -22,3 +22,7 @@ Make the streak truly joint across two phones (docs/PRODUCT.md → Joint streak,
 
 ## Out of scope
 - Pairing UI (task 031), partner nudges.
+
+- NOTE: connectStreakSync() is not yet called at app start: wire it (e.g. in useAppLifecycle / 031) with isRestNow from src/state/rest.ts (025) and calendar=(from)=>syncCalendar(from,new Date(),location,restOpts); call syncNow() on foreground.
+
+- NOTE: Joint rebuild replaces the local streak once 2 members exist; history from before sync was wired is not in the log. Partners in different locations (Israel vs diaspora) may produce different rest-window ids for Yom Tov.

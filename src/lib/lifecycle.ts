@@ -24,7 +24,7 @@ function addDays(day: string, n: number): string {
 }
 
 /** The civil days a window covers, excluding erev (the day candles are lit). */
-function daysOf(w: RestWindow, timeZone: string): string[] {
+export function daysOf(w: RestWindow, timeZone: string): string[] {
   const erev = civilDay(w.start, timeZone);
   let last = civilDay(w.end, timeZone);
   // Havdalah after midnight (far north in summer) still belongs to the previous day.

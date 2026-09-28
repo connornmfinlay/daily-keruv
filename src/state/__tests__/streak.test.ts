@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { initialStreak } from '../../lib/streak';
-import { STREAK_STORAGE_KEY, useStreak } from '../streak';
+import { setStreakEventListener, STREAK_STORAGE_KEY, useStreak } from '../streak';
 
 const initial = useStreak.getState();
 
@@ -12,7 +12,8 @@ beforeEach(async () => {
 
 describe('streak store', () => {
   it('starts from the engine initial state', () => {
-    const { dispatch, setLastSeen, lastSeen, ...values } = useStreak.getState();
+    const { dispatch, setLastSeen, applyRebuilt, lastSeen, ...values } = useStreak.getState();
+    expect(typeof applyRebuilt).toBe('function');
     expect(typeof dispatch).toBe('function');
     expect(typeof setLastSeen).toBe('function');
     expect(lastSeen).toBeNull();
@@ -61,5 +62,27 @@ describe('streak store', () => {
     await new Promise((r) => setTimeout(r, 0));
     const raw = await AsyncStorage.getItem(STREAK_STORAGE_KEY);
     expect(JSON.parse(raw ?? '{}').state.lastSeen).toBe('2026-10-18T06:00:00.000Z');
+  });
+
+  it('replaces engine values with a rebuilt joint streak, keeping lastSeen', () => {
+    useStreak.getState().setLastSeen('2026-10-18T06:00:00.000Z');
+    const rebuilt = { ...initialStreak, current: 5, best: 7, lastCountedDay: '2026-10-18' };
+    useStreak.getState().applyRebuilt(rebuilt);
+    const { current, best, lastCountedDay, lastSeen } = useStreak.getState();
+    expect({ current, best, lastCountedDay, lastSeen }).toEqual({
+      current: 5,
+      best: 7,
+      lastCountedDay: '2026-10-18',
+      lastSeen: '2026-10-18T06:00:00.000Z',
+    });
+  });
+
+  it('notifies the registered listener of dispatched events', () => {
+    const seen: string[] = [];
+    setStreakEventListener((e) => seen.push(e.type));
+    useStreak.getState().dispatch({ type: 'dayCompleted', day: '2026-09-27', by: 'me' });
+    setStreakEventListener(null);
+    useStreak.getState().dispatch({ type: 'dayRolled', today: '2026-09-28' });
+    expect(seen).toEqual(['dayCompleted']);
   });
 });

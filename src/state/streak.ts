@@ -19,13 +19,24 @@ export type StreakStore = StreakState & {
    */
   dispatch: (event: StreakEvent, ctx?: StreakContext) => void;
   setLastSeen: (lastSeen: string) => void;
+  /** Replace the engine values with a joint streak rebuilt from the synced log (when paired). */
+  applyRebuilt: (state: StreakState) => void;
 };
+
+/** Called for every dispatched event, e.g. so partner sync can queue this device's events. */
+export type StreakEventListener = (event: StreakEvent) => void;
 
 type Persisted = StreakState & { lastSeen: string | null };
 
 export const STREAK_STORAGE_KEY = 'daily-keruv/streak';
 
 let lastContext: StreakContext = { restDays: new Set() };
+let eventListener: StreakEventListener | null = null;
+
+/** Register (or clear, with null) the single listener for dispatched events. */
+export function setStreakEventListener(listener: StreakEventListener | null): void {
+  eventListener = listener;
+}
 
 /** The plain engine values of the store (no actions, no lastSeen). */
 export function streakValues(s: StreakState): StreakState {
@@ -48,8 +59,10 @@ export const useStreak = create<StreakStore>()(
       dispatch: (event, ctx) => {
         if (ctx) lastContext = ctx;
         set(reduce(streakValues(get()), event, lastContext));
+        eventListener?.(event);
       },
       setLastSeen: (lastSeen) => set({ lastSeen }),
+      applyRebuilt: (state) => set(streakValues(state)),
     }),
     {
       name: STREAK_STORAGE_KEY,
