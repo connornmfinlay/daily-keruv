@@ -62,6 +62,9 @@ export default function SettingsScreen() {
       <Section title={t('settings.tradition.label')}>
         <Segmented testID="tradition" options={traditions} value={tradition} onChange={setTradition} />
       </Section>
+      <Section title={t('settings.partner.label')}>
+        <SettingsLink href="/partner" label={t('settings.partner.open')} testID="open-partner" />
+      </Section>
       <Section title={t('settings.reminders.label')}>
         <Text style={{ color: theme.colors.textMuted, fontSize: theme.font.sm }}>
           {t('settings.reminders.hint')}

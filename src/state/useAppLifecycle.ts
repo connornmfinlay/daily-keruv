@@ -4,6 +4,7 @@ import { create } from 'zustand';
 
 import { eventsForAppOpen } from '../lib/lifecycle';
 import type { RestWindow } from '../lib/shabbat';
+import { startSyncInterval, syncPartnerNow } from './partner';
 import { useSettings } from './settings';
 import { streakValues, useStreak } from './streak';
 
@@ -32,7 +33,8 @@ function useHydrated(): boolean {
 
 /**
  * Applies the Shabbat / Yom Tov rule and day rollover on mount and whenever the app
- * returns to the foreground. Everything is computed locally: no network calls.
+ * returns to the foreground. Everything is computed locally. Outside a rest window it then
+ * syncs with the partner (pushing any Shabbat opens after havdalah) and every few minutes.
  * Returns the rest window in effect now (the app should show only the rest screen), or null.
  */
 export function useAppLifecycle(): RestWindow | null {
@@ -46,6 +48,7 @@ export function useAppLifecycle(): RestWindow | null {
     // Without a location there is no rest window to compute: the rule is not applied.
     if (!location) {
       setRestWindow(null);
+      void syncPartnerNow();
       return;
     }
     const now = new Date();
@@ -61,6 +64,7 @@ export function useAppLifecycle(): RestWindow | null {
     for (const event of events) store.dispatch(event, ctx);
     store.setLastSeen(now.toISOString());
     setRestWindow(current);
+    if (!current) void syncPartnerNow();
   }, [location, candleLightingMinutes, havdalahMinutes]);
 
   useEffect(() => {
@@ -71,6 +75,12 @@ export function useAppLifecycle(): RestWindow | null {
     });
     return () => sub.remove();
   }, [hydrated, onOpen]);
+
+  // A light periodic sync while open, paused during a rest window.
+  useEffect(() => {
+    if (!hydrated || restWindow) return;
+    return startSyncInterval();
+  }, [hydrated, restWindow]);
 
   // If the app stays open until havdalah, re-check when the window ends.
   useEffect(() => {

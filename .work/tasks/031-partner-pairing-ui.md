@@ -18,3 +18,5 @@ Let the couple link their phones and see the joint streak together.
 
 ## Out of scope
 - Push notifications between partners.
+
+- NOTE: Added supabase/migrations/0002_leave_couple.sql (leave_couple RPC dissolves the couple) since unlink needs a server call; USER must run it on the Supabase project.

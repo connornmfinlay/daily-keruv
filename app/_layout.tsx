@@ -10,10 +10,14 @@ import { useTranslation } from 'react-i18next';
 import { CelebrationModal } from '../src/components/CelebrationModal';
 import { RestScreen } from '../src/components/RestScreen';
 import '../src/i18n';
+import { startPartnerSync } from '../src/state/partner';
 import { useAppLifecycle } from '../src/state/useAppLifecycle';
 import { useReminderScheduler } from '../src/state/useReminderScheduler';
 import { useSettings } from '../src/state/settings';
 import { ThemeProvider, useTheme } from '../src/theme/ThemeProvider';
+
+// Queue this device's streak events for the partner from the start (a no-op without config).
+startPartnerSync();
 
 /** True once the persisted settings (including `onboarded`) have loaded from storage. */
 function useSettingsHydrated(): boolean {
@@ -56,6 +60,7 @@ function ThemedStack() {
           <Stack.Screen name="compass" options={{ title: t('compass.title') }} />
           <Stack.Screen name="text-style" options={{ title: t('textStyle.title') }} />
           <Stack.Screen name="about" options={{ title: t('about.title') }} />
+          <Stack.Screen name="partner" options={{ title: t('partner.title') }} />
           <Stack.Screen name="reminders" options={{ title: t('reminders.title') }} />
           <Stack.Screen name="progress" options={{ title: t('progress.title') }} />
           <Stack.Screen name="parsha" options={{ title: t('parsha.title') }} />

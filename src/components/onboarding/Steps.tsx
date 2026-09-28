@@ -8,6 +8,7 @@ import { useTheme } from '../../theme/ThemeProvider';
 import { Button, Segmented, type Option } from '../FormControls';
 import { CelebrationBurst } from '../kavanah/CelebrationBurst';
 import { Logo } from '../Logo';
+import { PartnerPanel } from '../PartnerPanel';
 import { StepHeader } from './StepHeader';
 
 function useMuted() {
@@ -183,7 +184,8 @@ export function PartnerStep() {
   return (
     <View style={{ gap: theme.spacing.md }}>
       <StepHeader title={t('onboarding.partner.title')} body={t('onboarding.partner.body')} />
-      <Text style={{ color: theme.colors.text, fontSize: theme.font.md }}>{t('onboarding.partner.later')}</Text>
+      <PartnerPanel />
+      <Text style={{ color: theme.colors.textMuted, fontSize: theme.font.sm }}>{t('onboarding.partner.later')}</Text>
     </View>
   );
 }

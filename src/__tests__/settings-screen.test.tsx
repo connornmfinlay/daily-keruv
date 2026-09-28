@@ -38,6 +38,7 @@ describe('SettingsScreen', () => {
     await render(<SettingsScreen />);
     expect(screen.getByTestId('open-text-style')).toHaveTextContent(/Text & reading/);
     expect(screen.getByTestId('open-about')).toHaveTextContent(/About & credits/);
+    expect(screen.getByTestId('open-partner')).toHaveTextContent(/Partner/);
   });
 
   it('switches language via the store', async () => {

@@ -94,7 +94,18 @@
       "best": "Best",
       "shabbatot": "Shabbatot kept",
       "markDone": "Mark today done ✓",
-      "done": "Done for today ✓"
+      "done": "Done for today ✓",
+      "together": {
+        "label": "Today together",
+        "me": "Y",
+        "partner": "P",
+        "meName": "You",
+        "partnerName": "Partner",
+        "none": "Not done yet today",
+        "mine": "You’re done; waiting for your partner",
+        "theirs": "Your partner is done; your turn!",
+        "both": "You both did it today!"
+      }
     },
     "parsha": {
       "title": "Parsha of the week",
@@ -162,6 +173,10 @@
       "label": "Reminders",
       "hint": "Choose which reminders you get, and when.",
       "open": "Customise reminders"
+    },
+    "partner": {
+      "label": "Partner",
+      "open": "Partner"
     }
   },
   "rest": {
@@ -548,12 +563,44 @@
     "partner": {
       "title": "Your partner",
       "body": "Daily Keruv is made for two. You'll share one streak and grow together.",
-      "later": "Invite your partner later from Settings."
+      "later": "You can also do this later in Settings → Partner."
     },
     "done": {
       "title": "You're all set!",
       "body": "Welcome aboard. A few minutes a day is all it takes.",
       "start": "Let's begin"
+    }
+  },
+  "partner": {
+    "title": "Partner",
+    "intro": "Link your phones to share one joint streak. Only your streak days (and any Shabbat opens) are shared; everything else stays on your phone.",
+    "notConfigured": "Partner sync isn’t set up in this build. (For developers: set EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY in a local .env.)",
+    "invite": "Invite partner",
+    "inviteHint": "Give this code to your partner. It works once, for 48 hours.",
+    "share": "Share code",
+    "shareMessage": "Join me on Daily Keruv! Open Settings → Partner → “I have a code” and enter: {{code}}",
+    "waiting": "Once your partner has entered the code, your phones link up.",
+    "haveCode": "I have a code",
+    "codeLabel": "Your partner’s 6-character code",
+    "join": "Join",
+    "joined": "You’re linked! Your streak is now shared.",
+    "linked": "You’re linked with your partner. You share one streak.",
+    "lastSynced": "Last synced: {{time}}",
+    "neverSynced": "Not synced yet",
+    "syncNow": "Sync now",
+    "unlink": "Unlink partner",
+    "unlinkTitle": "Unlink partner?",
+    "unlinkBody": "This unlinks both phones and deletes your shared streak history from the server. Each of you keeps the streak as it is now.",
+    "unlinkConfirm": "Unlink",
+    "cancel": "Cancel",
+    "later": "You can also do this later in Settings → Partner.",
+    "errors": {
+      "invalid": "That code isn’t valid or has expired. Ask your partner for a new one.",
+      "full": "That couple is already complete.",
+      "alreadyPaired": "You’re already linked with a partner. Unlink first to join someone else.",
+      "rest": "Linking is paused during Shabbat and Yom Tov.",
+      "disabled": "Partner sync isn’t set up in this build.",
+      "error": "Couldn’t reach the server. Please check your connection and try again."
     }
   }
 }

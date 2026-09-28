@@ -24,6 +24,21 @@ const CURSOR_OVERLAP_MS = 5 * 60 * 1000;
 
 export type SyncStatus = 'disabled' | 'rest' | 'unpaired' | 'synced' | 'error';
 
+/** What a sync learned about the couple, for the Partner screen and the streak card. */
+export type SyncInfo = {
+  paired: boolean;
+  /** Latest day this device's user completed (from the log and the outbox). */
+  myLastDay: string | null;
+  /** Latest day the partner completed (from the log). */
+  partnerLastDay: string | null;
+  /** When the last successful sync finished (ISO), or null. */
+  syncedAt: string | null;
+};
+
+/** Why a pairing call failed. `disabled` = no config, `rest` = Shabbat / Yom Tov now. */
+export type PairError = 'disabled' | 'rest' | 'invalid' | 'full' | 'alreadyPaired' | 'error';
+export type PairResult<T> = { ok: true; value: T } | { ok: false; error: PairError };
+
 type StorageLike = Pick<typeof AsyncStorage, 'getItem' | 'setItem'>;
 
 type Persisted = {
@@ -53,6 +68,8 @@ export type PartnerSyncDeps = {
   calendar: (fromDay: string) => SyncCalendar | null;
   /** Receives the rebuilt joint streak. */
   apply: (state: StreakState) => void;
+  /** Receives what each sync (or pairing change) learned; a partial update when a day is queued. */
+  onInfo?: (info: Partial<SyncInfo>) => void;
   storage?: StorageLike;
   now?: () => Date;
   newId?: () => string;
@@ -62,6 +79,12 @@ export type PartnerSync = {
   /** Queue one of this device's events (persisted; no network). */
   record: (event: StreakEvent) => Promise<void>;
   syncNow: () => Promise<SyncStatus>;
+  /** Create a 6-character invite code for this user's couple (`create_invite`). */
+  createInvite: () => Promise<PairResult<string>>;
+  /** Join the partner's couple with their code (`redeem_invite`), then sync. */
+  redeemInvite: (code: string) => Promise<PairResult<null>>;
+  /** Dissolve the couple for both partners (`leave_couple`); the local streak is kept. */
+  unlink: () => Promise<PairResult<null>>;
 };
 
 /** The Supabase client from EXPO_PUBLIC_SUPABASE_URL / _ANON_KEY, or null if either is missing. */
@@ -90,6 +113,27 @@ function fromRow(r: Row): SyncEvent {
     windowId: r.window_id,
     createdAt: r.created_at,
   };
+}
+
+function pairError(message: string | undefined): PairError {
+  if (message?.includes('invalid_or_expired')) return 'invalid';
+  if (message?.includes('couple_full')) return 'full';
+  if (message?.includes('already_paired')) return 'alreadyPaired';
+  return 'error';
+}
+
+const later = (a: string | null, b: string): string => (a !== null && a > b ? a : b);
+
+/** Latest completed day per side: this user's (log + outbox) and the partner's. */
+function lastDays(log: SyncEvent[], outbox: SyncEvent[], uid: string) {
+  let myLastDay: string | null = null;
+  let partnerLastDay: string | null = null;
+  for (const e of [...log, ...outbox.map((o) => ({ ...o, author: uid }))]) {
+    if (e.kind !== 'dayCompleted' || !e.day) continue;
+    if (e.author === uid) myLastDay = later(myLastDay, e.day);
+    else partnerLastDay = later(partnerLastDay, e.day);
+  }
+  return { myLastDay, partnerLastDay };
 }
 
 export function createPartnerSync(deps: PartnerSyncDeps): PartnerSync {
@@ -129,7 +173,12 @@ export function createPartnerSync(deps: PartnerSyncDeps): PartnerSync {
     const rows = (members.data ?? []) as { user_id: string; couple_id: string }[];
     const coupleId = rows.find((m) => m.user_id === uid)?.couple_id;
     // Until a partner has joined, keep the outbox and the solo streak as they are.
-    if (!coupleId || rows.length < 2) return 'unpaired';
+    if (!coupleId || rows.length < 2) {
+      // Unlinked (by either partner): forget the old couple's log so it never mixes with a new one.
+      if (!coupleId) await forgetCouple();
+      deps.onInfo?.({ paired: false, partnerLastDay: null });
+      return 'unpaired';
+    }
 
     const state = await load();
     if (state.outbox.length > 0) {
@@ -168,7 +217,40 @@ export function createPartnerSync(deps: PartnerSyncDeps): PartnerSync {
     const from = earliestDay(all);
     const cal = from ? deps.calendar(from) : null;
     if (cal) deps.apply(rebuildStreak(all, uid, cal));
+    deps.onInfo?.({ paired: true, ...lastDays(state.log, state.outbox, uid), syncedAt: now().toISOString() });
     return 'synced';
+  }
+
+  async function forgetCouple(): Promise<void> {
+    const state = await load();
+    if (state.log.length === 0 && state.cursor === null) return;
+    await save({ ...state, log: [], cursor: null });
+  }
+
+  /** Runs a pairing RPC as the signed-in user; never during a rest window. */
+  function pairCall<T>(fn: (client: SupabaseClient) => Promise<PairResult<T>>): Promise<PairResult<T>> {
+    return serial(async () => {
+      if (!deps.client) return { ok: false, error: 'disabled' };
+      if (deps.isRestNow()) return { ok: false, error: 'rest' };
+      try {
+        if (!(await userId(deps.client))) return { ok: false, error: 'error' };
+        return await fn(deps.client);
+      } catch {
+        return { ok: false, error: 'error' };
+      }
+    });
+  }
+
+  function syncNowImpl(): Promise<SyncStatus> {
+    return serial(async () => {
+      if (!deps.client) return 'disabled';
+      if (deps.isRestNow()) return 'rest';
+      try {
+        return await sync(deps.client);
+      } catch {
+        return 'error';
+      }
+    });
   }
 
   return {
@@ -187,16 +269,33 @@ export function createPartnerSync(deps: PartnerSyncDeps): PartnerSync {
         // The author is set to the signed-in user id when pushed.
         state.outbox.push({ ...e, clientId: newId(), author: '', createdAt: now().toISOString() });
         await save(state);
+        if (e.kind === 'dayCompleted') deps.onInfo?.({ myLastDay: e.day });
       }),
-    syncNow: () =>
-      serial(async () => {
-        if (!deps.client) return 'disabled';
-        if (deps.isRestNow()) return 'rest';
-        try {
-          return await sync(deps.client);
-        } catch {
-          return 'error';
-        }
+    syncNow: syncNowImpl,
+    createInvite: () =>
+      pairCall(async (client) => {
+        const { data, error } = await client.rpc('create_invite');
+        if (error || typeof data !== 'string') return { ok: false, error: pairError(error?.message) };
+        return { ok: true, value: data };
+      }),
+    redeemInvite: async (code) => {
+      const result = await pairCall<null>(async (client) => {
+        const { error } = await client.rpc('redeem_invite', { code: code.trim().toUpperCase() });
+        if (error) return { ok: false, error: pairError(error.message) };
+        // A fresh couple: start its log from scratch.
+        await forgetCouple();
+        return { ok: true, value: null };
+      });
+      if (result.ok) await syncNowImpl();
+      return result;
+    },
+    unlink: () =>
+      pairCall(async (client) => {
+        const { error } = await client.rpc('leave_couple');
+        if (error) return { ok: false, error: pairError(error.message) };
+        await forgetCouple();
+        deps.onInfo?.({ paired: false, partnerLastDay: null });
+        return { ok: true, value: null };
       }),
   };
 }
@@ -207,7 +306,7 @@ export function createPartnerSync(deps: PartnerSyncDeps): PartnerSync {
  * when Supabase is not configured.
  */
 export function connectStreakSync(
-  deps: Pick<PartnerSyncDeps, 'isRestNow' | 'calendar'> & { client?: SupabaseClient | null },
+  deps: Pick<PartnerSyncDeps, 'isRestNow' | 'calendar' | 'onInfo'> & { client?: SupabaseClient | null },
 ): PartnerSync | null {
   const client = deps.client === undefined ? supabaseFromEnv() : deps.client;
   if (!client) return null;
@@ -215,8 +314,13 @@ export function connectStreakSync(
     client,
     isRestNow: deps.isRestNow,
     calendar: deps.calendar,
+    onInfo: deps.onInfo,
     apply: (state) => useStreak.getState().applyRebuilt(state),
   });
-  setStreakEventListener((event) => void sync.record(event));
+  setStreakEventListener((event) => {
+    const queued = sync.record(event);
+    // Share a completed day with the partner straight away (a no-op during a rest window).
+    if (event.type === 'dayCompleted' && event.by === 'me') void queued.then(() => sync.syncNow());
+  });
   return sync;
 }

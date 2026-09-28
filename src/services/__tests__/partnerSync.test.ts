@@ -28,7 +28,9 @@ type Row = {
 };
 
 /** In-memory stand-in for the Supabase client: just the calls partnerSync makes. */
-function fakeSupabase(opts: { members?: string[]; pushError?: boolean; session?: boolean } = {}) {
+function fakeSupabase(
+  opts: { members?: string[]; pushError?: boolean; session?: boolean; rpcError?: string } = {},
+) {
   const rows: Row[] = [];
   const members = (opts.members ?? [ME, PARTNER]).map((user_id) => ({ user_id, couple_id: COUPLE }));
   let clock = Date.parse('2026-10-18T08:00:00Z');
@@ -65,8 +67,14 @@ function fakeSupabase(opts: { members?: string[]; pushError?: boolean; session?:
     };
     return b;
   });
-  const client = { auth, from } as unknown as SupabaseClient;
-  return { client, auth, from, rows, insert, gteCalls };
+  const rpc = jest.fn(async (fn: string, _args?: Record<string, unknown>) => {
+    if (opts.rpcError) return { data: null, error: { message: opts.rpcError } };
+    if (fn === 'create_invite') return { data: 'K7M2QX', error: null };
+    if (fn === 'leave_couple') members.splice(0);
+    return { data: null, error: null };
+  });
+  const client = { auth, from, rpc } as unknown as SupabaseClient;
+  return { client, auth, from, rpc, rows, insert, gteCalls, members };
 }
 
 const partnerRow = (kind: string, day: string | null, windowId: string | null, id: string) => ({
@@ -198,6 +206,77 @@ describe('partnerSync', () => {
     expect(await sync.syncNow()).toBe('error');
     expect(await outbox()).toHaveLength(1);
     expect(applied).toEqual([]);
+  });
+});
+
+describe('partnerSync info and pairing', () => {
+  it('reports who completed which day after a sync', async () => {
+    const fake = fakeSupabase();
+    fake.insert(partnerRow('dayCompleted', '2026-10-13', null, 'p1'));
+    const info = jest.fn();
+    const { sync } = setup({ fake, onInfo: info });
+    await sync.record({ type: 'dayCompleted', day: '2026-10-14', by: 'me' });
+    expect(info).toHaveBeenLastCalledWith({ myLastDay: '2026-10-14' });
+    await sync.syncNow();
+    expect(info).toHaveBeenLastCalledWith({
+      paired: true,
+      myLastDay: '2026-10-14',
+      partnerLastDay: '2026-10-13',
+      syncedAt: '2026-10-14T09:00:00.000Z',
+    });
+  });
+
+  it('reports unpaired while waiting for the partner', async () => {
+    const info = jest.fn();
+    const { sync } = setup({ fake: fakeSupabase({ members: [ME] }), onInfo: info });
+    await sync.syncNow();
+    expect(info).toHaveBeenLastCalledWith({ paired: false, partnerLastDay: null });
+  });
+
+  it('creates an invite code', async () => {
+    const { sync, fake } = setup({});
+    expect(await sync.createInvite()).toEqual({ ok: true, value: 'K7M2QX' });
+    expect(fake.rpc).toHaveBeenCalledWith('create_invite');
+  });
+
+  it('redeems a code (trimmed, upper-cased) and then syncs', async () => {
+    const { sync, fake } = setup({});
+    expect(await sync.redeemInvite(' k7m2qx ')).toEqual({ ok: true, value: null });
+    expect(fake.rpc).toHaveBeenCalledWith('redeem_invite', { code: 'K7M2QX' });
+    expect(fake.from).toHaveBeenCalledWith('members');
+  });
+
+  it.each([
+    ['invalid_or_expired', 'invalid'],
+    ['couple_full', 'full'],
+    ['already_paired', 'alreadyPaired'],
+    ['boom', 'error'],
+  ])('maps the server error %s to %s', async (message, error) => {
+    const { sync } = setup({ fake: fakeSupabase({ rpcError: message }) });
+    expect(await sync.redeemInvite('K7M2QX')).toEqual({ ok: false, error });
+  });
+
+  it('makes no pairing calls during a rest window or without config', async () => {
+    const { sync, fake } = setup({ isRestNow: () => true });
+    expect(await sync.createInvite()).toEqual({ ok: false, error: 'rest' });
+    expect(fake.rpc).not.toHaveBeenCalled();
+    const solo = setup({ client: null });
+    expect(await solo.sync.unlink()).toEqual({ ok: false, error: 'disabled' });
+  });
+
+  it('unlinks: forgets the couple log, keeps the outbox and reports unpaired', async () => {
+    const fake = fakeSupabase();
+    fake.insert(partnerRow('dayCompleted', '2026-10-13', null, 'p1'));
+    const info = jest.fn();
+    const { sync } = setup({ fake, onInfo: info });
+    await sync.syncNow();
+    await sync.record({ type: 'dayCompleted', day: '2026-10-14', by: 'me' });
+    expect(await sync.unlink()).toEqual({ ok: true, value: null });
+    expect(fake.rpc).toHaveBeenCalledWith('leave_couple');
+    expect(info).toHaveBeenLastCalledWith({ paired: false, partnerLastDay: null });
+    const stored = JSON.parse((await AsyncStorage.getItem(SYNC_STORAGE_KEY)) ?? '{}');
+    expect(stored).toMatchObject({ log: [], cursor: null });
+    expect(stored.outbox).toHaveLength(1);
   });
 });
 

@@ -97,7 +97,10 @@ describe('OnboardingScreen', () => {
     await next();
 
     onStep('partner');
-    expect(screen.getByText('Invite your partner later from Settings.')).toBeTruthy();
+    expect(screen.getByText('You can also do this later in Settings → Partner.')).toBeTruthy();
+    // No sync config in tests: the pairing panel explains it and shows no actions.
+    expect(screen.getByTestId('partner-not-configured')).toBeTruthy();
+    expect(screen.queryByTestId('partner-invite')).toBeNull();
     await next();
 
     onStep('done');
