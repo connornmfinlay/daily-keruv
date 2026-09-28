@@ -239,5 +239,163 @@
         "he": "לא בטוחים אם משהו כשר? רב מקומי או גוף כשרות יוכלו לעזור. תמיד אפשר לשאול."
       }
     ]
+  },
+  {
+    "id": "blood-eggs",
+    "titleEn": "Blood, liver and eggs",
+    "titleHe": "דם, כבד וביצים",
+    "items": [
+      {
+        "en": "The Torah forbids eating blood. After shechita, meat is soaked and salted to draw the blood out. Kosher butchers and packaged kosher meat are almost always already soaked and salted, so at home you usually need only rinse it.",
+        "he": "התורה אוסרת לאכול דם. אחרי השחיטה משרים את הבשר ומולחים אותו כדי להוציא ממנו את הדם. אצל קצבים כשרים ובבשר כשר ארוז הבשר כמעט תמיד כבר מושרה ומולח, ולכן בבית בדרך כלל רק שוטפים אותו.",
+        "source": "Leviticus 7:26-27, 17:10-14; Shulchan Aruch, Yoreh De'ah 69"
+      },
+      {
+        "en": "Liver is full of blood, so salting is not enough: it must be broiled over a flame. Buy it already broiled, or ask your butcher how to prepare it.",
+        "he": "הכבד מלא דם, ולכן מליחה אינה מספיקה: יש לצלות אותו על האש. קנו כבד שכבר נצלה, או שאלו את הקצב כיצד להכין אותו.",
+        "source": "Shulchan Aruch, Yoreh De'ah 73:1"
+      },
+      {
+        "en": "A blood spot found in an egg is a question: customs differ about whether the spot may simply be removed, and the usual practice is to discard that egg. So crack each egg into a clear glass before it goes into other food. If in doubt, ask a rabbi.",
+        "he": "כשמוצאים כתם דם בביצה יש לכך דינים, ומנהגים שונים אם אפשר להסירו: המנהג הרווח הוא לזרוק ביצה כזו. לכן שוברים כל ביצה לכוס שקופה לפני שמוסיפים אותה למאכל. במקרה של ספק שאלו רב.",
+        "source": "Shulchan Aruch, Yoreh De'ah 66:3"
+      }
+    ]
+  },
+  {
+    "id": "milk-bread-wine",
+    "titleEn": "Milk, cheese, bread and wine",
+    "titleHe": "חלב, גבינה, לחם ויין",
+    "items": [
+      {
+        "en": "The Sages required that milk be milked under Jewish supervision (chalav Yisrael), so that nothing non-kosher is mixed in. Many communities keep this strictly. Others rely on the government regulation of milk in countries such as the US. Follow your family's custom or ask your rabbi.",
+        "he": "חכמים קבעו שהחלב יחלב בהשגחת יהודי (חלב ישראל), כדי שלא יתערב בו חלב של בהמה טמאה. קהילות רבות נוהגות בכך בקפדנות, ואחרות סומכות על הפיקוח הממשלתי על החלב במדינות כמו ארצות הברית. נהגו כמנהג משפחתכם או שאלו את רבכם.",
+        "source": "Shulchan Aruch, Yoreh De'ah 115:1"
+      },
+      {
+        "en": "Cheese has its own rules, because it is made with rennet, which can come from a non-kosher source. Look for a kosher certificate on cheese, especially on hard and aged cheeses.",
+        "he": "לגבינה יש דינים משלה, משום שמייצרים אותה בעזרת חלב קיבה (רנט) שעשוי להגיע ממקור שאינו כשר. חפשו תעודת כשרות על גבינות, ובמיוחד על גבינות קשות ומיושנות.",
+        "source": "Shulchan Aruch, Yoreh De'ah 115:2"
+      },
+      {
+        "en": "The Sages also set rules for bread baked by non-Jews (pat Yisrael). Practice varies between communities about commercial bakeries. The simple path is bread and baked goods with a kosher certificate.",
+        "he": "חכמים קבעו גם דינים לפת שאפו נכרים (פת ישראל). המנהג בנוגע למאפיות מסחריות שונה בין קהילות. הדרך הפשוטה היא לקנות לחם ומאפים עם תעודת כשרות.",
+        "source": "Shulchan Aruch, Yoreh De'ah 112"
+      },
+      {
+        "en": "Wine and every grape product (grape juice, and foods made with them) need kosher certification, because wine has a special place in the Torah's rules. This is one of the few foods where a plain-looking label is not enough.",
+        "he": "יין וכל מוצרי הענבים (מיץ ענבים ומאכלים שנעשו מהם) צריכים תעודת כשרות, משום שליין יש מקום מיוחד בדיני התורה. זה אחד המאכלים הבודדים שבהם תווית רגילה אינה מספיקה.",
+        "source": "Shulchan Aruch, Yoreh De'ah 123"
+      }
+    ]
+  },
+  {
+    "id": "ingredients-labels",
+    "titleEn": "Ingredients, labels and medicine",
+    "titleHe": "מרכיבים, תוויות ותרופות",
+    "items": [
+      {
+        "en": "An ingredient list cannot show everything. Flavourings, emulsifiers and colourings can come from animals, and the label often does not say. A kosher symbol is the most reliable check for packaged foods.",
+        "he": "רשימת מרכיבים אינה מראה הכול. טעמים, מייצבים וצבעי מאכל עשויים להיות ממקור מן החי, והתווית לרוב לא מציינת זאת. סמל כשרות הוא הבדיקה האמינה ביותר במזון ארוז."
+      },
+      {
+        "en": "Gelatin (in sweets, yoghurts and capsules) is often made from pork or non-kosher beef. Kosher gelatin exists, from kosher fish or kosher-slaughtered beef, and is marked with a certificate.",
+        "he": "ג'לטין (בממתקים, ביוגורטים ובכמוסות) עשוי לא פעם מעצמות ועורות של חזיר או של בקר שאינו כשר. קיים ג'לטין כשר, מדגים כשרים או מבקר שנשחט כדין, והוא מסומן בתעודת כשרות."
+      },
+      {
+        "en": "Fresh fruit and vegetables, plain rice, and similar single-ingredient foods are generally fine without a certificate, but check produce for insects (see \"Checking produce for insects\"). Plain coffee and tea are also commonly accepted; lists differ between agencies, so ask if unsure.",
+        "he": "פירות וירקות טריים, אורז רגיל ומאכלים דומים בעלי מרכיב יחיד מותרים בדרך כלל גם ללא תעודה, אך יש לבדוק ירקות ופירות מפני חרקים (ראו \"בדיקת תולעים בפירות וירקות\"). קפה ותה רגילים מקובלים גם הם, אך הרשימות משתנות בין גופי הכשרות, ולכן שאלו אם יש ספק."
+      },
+      {
+        "en": "Health comes first. If a doctor says you need a medicine, take it. Then ask a rabbi whether there is a kosher alternative; it is very often simple.",
+        "he": "הבריאות קודמת. אם רופא אומר שאתם צריכים תרופה, קחו אותה. אחר כך שאלו רב אם קיימת חלופה כשרה, ולעיתים קרובות זה פשוט."
+      }
+    ]
+  },
+  {
+    "id": "appliances",
+    "titleEn": "Ovens, dishwashers and sinks",
+    "titleHe": "תנורים, מדיחי כלים וכיורים",
+    "items": [
+      {
+        "en": "Heat and steam carry taste from one dish to another. That is why kosher kitchens are careful about what shares an oven, a dishwasher or a sink at the same time.",
+        "he": "חום ואדים מעבירים טעם ממאכל אחד למשנהו. לכן במטבחים כשרים נזהרים במה ששותף באותו זמן לתנור, למדיח או לכיור."
+      },
+      {
+        "en": "Ovens: many homes use one oven for both meat and dairy, cooking each covered and not at the same time. Practice varies, so ask your rabbi how to set yours up.",
+        "he": "תנורים: בבתים רבים משתמשים בתנור אחד לבשר ולחלב, כשמכסים כל מאכל ולא מבשלים אותם באותו זמן. המנהגים שונים, לכן שאלו את רבכם כיצד להתקין את התנור שלכם."
+      },
+      {
+        "en": "Dishwashers: some homes keep two, and others wash meat and dairy in separate loads. Ask your rabbi what is right for your machine.",
+        "he": "מדיחי כלים: יש בתים שיש בהם שני מדיחים, ואחרים מדיחים בשר וחלב בהדחות נפרדות. שאלו את רבכם מה מתאים למדיח שלכם."
+      },
+      {
+        "en": "Sinks: avoid pouring hot meat and hot dairy food straight into the same sink. Many homes use separate basins for meat and dairy dishes, and a rabbi can advise on your sink.",
+        "he": "כיורים: הימנעו משפיכת מאכל בשרי חם ומאכל חלבי חם ישירות לאותו כיור. בבתים רבים משתמשים בקערות נפרדות לכלים בשריים וחלביים, ורב יוכל לייעץ לגבי הכיור שלכם."
+      }
+    ]
+  },
+  {
+    "id": "mixups",
+    "titleEn": "When meat and dairy mix",
+    "titleHe": "כשבשר וחלב מתערבבים",
+    "items": [
+      {
+        "en": "A mix-up does not always make the food or the pot forbidden. The answer often depends on how much fell in (often 1 part in 60), how hot it was, and when the pot was last used.",
+        "he": "תערובת לא תמיד אוסרת את המאכל או את הסיר. התשובה תלויה לרוב בכמות שנפלה (לרוב אחד משישים), בחום ובמועד השימוש האחרון בסיר.",
+        "source": "Shulchan Aruch, Yoreh De'ah 92-98"
+      },
+      {
+        "en": "Do not throw the food or the pot away. Keep them and ask a rabbi as soon as you can. Many kosher households keep a rabbi's phone number for exactly this.",
+        "he": "אל תזרקו את המאכל או את הסיר. שמרו אותם ושאלו רב בהקדם. משקי בית כשרים רבים שומרים מספר טלפון של רב בדיוק לשם כך."
+      },
+      {
+        "en": "Note down what happened before you call: which foods, roughly how much, how hot each was, and whether the pot was used in the last 24 hours. A rabbi will ask.",
+        "he": "רשמו מה קרה לפני שאתם מתקשרים: אילו מאכלים, בערך כמה, כמה חם היה כל אחד, והאם השתמשו בסיר ב-24 השעות האחרונות. הרב ישאל על כך."
+      }
+    ]
+  },
+  {
+    "id": "kashrut-in-israel",
+    "titleEn": "Kashrut in the Land of Israel",
+    "titleHe": "כשרות בארץ ישראל",
+    "items": [
+      {
+        "en": "Produce grown in the Land of Israel is subject to extra mitzvot: terumot and ma'aserot (tithes) must be separated from it, and fruit from a tree's first three years (orlah) may not be eaten.",
+        "he": "תבואה ופירות שגדלו בארץ ישראל כפופים למצוות נוספות: יש להפריש מהם תרומות ומעשרות, ופרי של עץ בשלוש שנותיו הראשונות (ערלה) אסור באכילה.",
+        "source": "Leviticus 19:23-25, 27:30; Numbers 18:21-24"
+      },
+      {
+        "en": "Every seventh year is Shemitah, when the land rests and special rules apply to its produce. The next Shemitah year begins on Rosh Hashanah 5789 (autumn 2028). Kosher certificates in Israel take care of these rules, and rabbis can guide you about a farm stand or a friend's garden.",
+        "he": "כל שנה שביעית היא שמיטה, שבה הארץ שובתת ויש דינים מיוחדים לפירותיה. שנת השמיטה הבאה מתחילה בראש השנה תשפ\"ט (סתיו 2028). תעודות הכשרות בישראל מטפלות בדינים אלה, וניתן לשאול רב לגבי דוכן חקלאי או גינה של חבר.",
+        "source": "Leviticus 25:1-7"
+      },
+      {
+        "en": "Restaurants and shops in Israel display a current kashrut certificate from the local Rabbanut or another agency, usually on the wall. Look for it, and check the date.",
+        "he": "במסעדות ובחנויות בישראל תלויה בדרך כלל תעודת כשרות בתוקף מהרבנות המקומית או מגוף כשרות אחר. חפשו אותה ובדקו את התאריך."
+      }
+    ]
+  },
+  {
+    "id": "challah",
+    "titleEn": "Separating challah",
+    "titleHe": "הפרשת חלה",
+    "items": [
+      {
+        "en": "When you bake bread or cake from a large enough amount of flour, you separate a small piece of the dough, called challah. It is a mitzvah that is especially associated with women, and a beautiful one to keep on a Friday.",
+        "he": "כשאופים לחם או עוגה מכמות גדולה מספיק של קמח, מפרישים חתיכה קטנה מהבצק, הנקראת חלה. זו מצווה הקשורה במיוחד לנשים, ויפה לקיימה ביום שישי.",
+        "source": "Numbers 15:18-21; Shulchan Aruch, Yoreh De'ah 322"
+      },
+      {
+        "en": "How much flour is needed varies from about 1.2 kg to about 2.25 kg by custom, and a blessing is said only above a larger amount. Ask your rabbi which to follow.",
+        "he": "כמות הקמח הנדרשת משתנה בין כ-1.2 ק\"ג לכ-2.25 ק\"ג לפי המנהג, וברכה מברכים רק מעל כמות גדולה יותר. שאלו את רבכם איזה מנהג לקיים.",
+        "source": "Shulchan Aruch, Yoreh De'ah 324"
+      },
+      {
+        "en": "The piece that is set aside is not eaten. Traditionally it is burned, or wrapped and thrown away respectfully.",
+        "he": "החתיכה שהופרשה אינה נאכלת. לפי המסורת שורפים אותה, או עוטפים וזורקים אותה בכבוד.",
+        "source": "Shulchan Aruch, Yoreh De'ah 322"
+      }
+    ]
   }
 ]
