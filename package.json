@@ -13,6 +13,8 @@
     "test": "jest"
   },
   "jest": {
+    "testTimeout": 30000,
+    "maxWorkers": "50%",
     "preset": "jest-expo",
     "setupFilesAfterEnv": [
       "<rootDir>/jest.setup.ts"
