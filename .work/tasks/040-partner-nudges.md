@@ -1,5 +1,5 @@
 # Partner nudges (in-app, shown when the app is opened)
-Status: todo
+Status: done
 Blocked by: 030, 031
 
 ## Goal
@@ -19,3 +19,7 @@ Make the joint streak feel shared: each person can see that their partner has do
 
 ## Out of scope
 - Push notifications, free-text messages, shared weekly goals (could follow).
+
+- NOTE: verify: supabase/migrations/0003_nudges.sql RLS needs user review (select own couple via my_couple_id(); insert only as sender=auth.uid() into own couple with day within +-1 of current_date; no update/delete; unique(sender,day) is the rate limit). Apply the migration to the project, then test two devices. The Shabbat quiet window cannot be enforced server-side (location stays on-device); clients gate it.
+
+- NOTE: verify: nudge UI in StreakCard and the Settings -> Partner toggle need on-device check (Hebrew/RTL wording of the three presets).

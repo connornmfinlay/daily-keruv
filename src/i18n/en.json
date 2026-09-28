@@ -748,6 +748,19 @@
     "unlinkConfirm": "Unlink",
     "cancel": "Cancel",
     "later": "You can also do this later in Settings → Partner.",
+    "nudge": {
+      "toggle": "Gentle nudges",
+      "toggleHint": "Send and receive a small encouragement from your partner. Nothing is sent or shown on Shabbat or Yom Tov.",
+      "send": "Send a nudge",
+      "sent": "Nudge sent 💛",
+      "received": "A note from your partner",
+      "dismiss": "Thanks",
+      "kinds": {
+        "cheer": "You’ve got this today 💙",
+        "thinking": "Thinking of you 💛",
+        "together": "Let’s do today’s mitzvah together"
+      }
+    },
     "errors": {
       "invalid": "That code isn’t valid or has expired. Ask your partner for a new one.",
       "full": "That couple is already complete.",

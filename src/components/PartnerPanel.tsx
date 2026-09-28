@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Share, Text, View } from 'react-native';
+import { Alert, Share, Switch, Text, View } from 'react-native';
 
 import type { PairError, PairResult } from '../services/partnerSync';
 import { getPartnerSync, usePartner } from '../state/partner';
@@ -19,6 +19,8 @@ export function PartnerPanel() {
   const paired = usePartner((s) => s.paired);
   const syncedAt = usePartner((s) => s.syncedAt);
   const language = useSettings((s) => s.language);
+  const nudgesEnabled = usePartner((s) => s.nudgesEnabled);
+  const setNudgesEnabled = usePartner((s) => s.setNudgesEnabled);
   const [code, setCode] = useState<string | null>(null);
   const [entering, setEntering] = useState(false);
   const [entry, setEntry] = useState('');
@@ -118,6 +120,18 @@ export function PartnerPanel() {
         <Text testID="partner-last-synced" style={muted}>
           {time ? t('partner.lastSynced', { time }) : t('partner.neverSynced')}
         </Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.spacing.sm }}>
+          <View style={{ flex: 1 }}>
+            <Text style={body}>{t('partner.nudge.toggle')}</Text>
+            <Text style={muted}>{t('partner.nudge.toggleHint')}</Text>
+          </View>
+          <Switch
+            testID="partner-nudges-toggle"
+            accessibilityLabel={t('partner.nudge.toggle')}
+            value={nudgesEnabled}
+            onValueChange={setNudgesEnabled}
+          />
+        </View>
         <Button label={t('partner.syncNow')} testID="partner-sync" onPress={refresh} disabled={busy} />
         <Button label={t('partner.unlink')} testID="partner-unlink" onPress={confirmUnlink} disabled={busy} />
         {errorText}

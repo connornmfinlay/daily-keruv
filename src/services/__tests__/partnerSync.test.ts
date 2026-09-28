@@ -32,6 +32,7 @@ function fakeSupabase(
   opts: { members?: string[]; pushError?: boolean; session?: boolean; rpcError?: string } = {},
 ) {
   const rows: Row[] = [];
+  const nudgeRows: Record<string, unknown>[] = [];
   const members = (opts.members ?? [ME, PARTNER]).map((user_id) => ({ user_id, couple_id: COUPLE }));
   let clock = Date.parse('2026-10-18T08:00:00Z');
   const gteCalls: string[] = [];
@@ -51,13 +52,21 @@ function fakeSupabase(
       select: () => b,
       eq: (col: keyof Row, v: string) => (filters.push((r) => r[col] === v), b),
       gte: (col: keyof Row, v: string) => {
-        gteCalls.push(v);
+        if (table === 'streak_events') gteCalls.push(v);
         filters.push((r) => (r[col] as string) >= v);
         return b;
       },
       order: async () => {
         if (table === 'members') return { data: members, error: null };
+        if (table === 'nudges') return { data: nudgeRows.filter((r) => filters.every((f) => f(r as unknown as Row))), error: null };
         return { data: rows.filter((r) => filters.every((f) => f(r))), error: null };
+      },
+      insert: async (row: Record<string, unknown>) => {
+        if (nudgeRows.some((r) => r.sender === row.sender && r.day === row.day)) {
+          return { error: { message: 'duplicate', code: '23505' } };
+        }
+        nudgeRows.push({ ...row, created_at: new Date((clock += 1000)).toISOString() });
+        return { error: null };
       },
       upsert: async (list: Omit<Row, 'created_at'>[]) => {
         if (opts.pushError) return { error: { message: 'offline' } };
@@ -74,7 +83,7 @@ function fakeSupabase(
     return { data: null, error: null };
   });
   const client = { auth, from, rpc } as unknown as SupabaseClient;
-  return { client, auth, from, rpc, rows, insert, gteCalls, members };
+  return { client, auth, from, rpc, rows, nudgeRows, insert, gteCalls, members };
 }
 
 const partnerRow = (kind: string, day: string | null, windowId: string | null, id: string) => ({
@@ -223,6 +232,8 @@ describe('partnerSync info and pairing', () => {
       myLastDay: '2026-10-14',
       partnerLastDay: '2026-10-13',
       syncedAt: '2026-10-14T09:00:00.000Z',
+      nudge: null,
+      lastNudgeDay: null,
     });
   });
 
@@ -230,7 +241,7 @@ describe('partnerSync info and pairing', () => {
     const info = jest.fn();
     const { sync } = setup({ fake: fakeSupabase({ members: [ME] }), onInfo: info });
     await sync.syncNow();
-    expect(info).toHaveBeenLastCalledWith({ paired: false, partnerLastDay: null });
+    expect(info).toHaveBeenLastCalledWith({ paired: false, partnerLastDay: null, nudge: null });
   });
 
   it('creates an invite code', async () => {
@@ -273,7 +284,7 @@ describe('partnerSync info and pairing', () => {
     await sync.record({ type: 'dayCompleted', day: '2026-10-14', by: 'me' });
     expect(await sync.unlink()).toEqual({ ok: true, value: null });
     expect(fake.rpc).toHaveBeenCalledWith('leave_couple');
-    expect(info).toHaveBeenLastCalledWith({ paired: false, partnerLastDay: null });
+    expect(info).toHaveBeenLastCalledWith({ paired: false, partnerLastDay: null, nudge: null });
     const stored = JSON.parse((await AsyncStorage.getItem(SYNC_STORAGE_KEY)) ?? '{}');
     expect(stored).toMatchObject({ log: [], cursor: null });
     expect(stored.outbox).toHaveLength(1);
@@ -302,5 +313,89 @@ describe('connectStreakSync', () => {
     expect(await sync?.syncNow()).toBe('synced');
     expect(fake.rows.map((r) => r.day)).toEqual(['2026-10-13', '2026-10-14']);
     expect(useStreak.getState().current).toBe(2);
+  });
+});
+
+describe('partnerSync nudges', () => {
+  const nudgeFrom = (day: string, id: string, sender = PARTNER) => ({
+    couple_id: COUPLE,
+    sender,
+    kind: 'cheer',
+    day,
+    client_id: id,
+    created_at: '2026-10-14T07:00:00Z',
+  });
+
+  it('sends one nudge a day: the second is refused without touching the network', async () => {
+    const { sync, fake } = setup({ today: () => '2026-10-14' });
+    expect(await sync.sendNudge('cheer')).toEqual({ ok: true });
+    expect(fake.nudgeRows).toEqual([
+      expect.objectContaining({ couple_id: COUPLE, sender: ME, kind: 'cheer', day: '2026-10-14' }),
+    ]);
+    const calls = fake.from.mock.calls.length;
+    expect(await sync.sendNudge('thinking')).toEqual({ ok: false, error: 'limit' });
+    expect(fake.from.mock.calls.length).toBe(calls);
+  });
+
+  it('treats a server-side unique violation as the daily limit', async () => {
+    const fake = fakeSupabase();
+    fake.nudgeRows.push(nudgeFrom('2026-10-14', 'x', ME));
+    const { sync } = setup({ fake, today: () => '2026-10-14' });
+    expect(await sync.sendNudge('cheer')).toEqual({ ok: false, error: 'limit' });
+  });
+
+  it('cannot send during a rest window or when turned off, and makes no network calls', async () => {
+    const rest = setup({ isRestNow: () => true });
+    expect(await rest.sync.sendNudge('cheer')).toEqual({ ok: false, error: 'rest' });
+    expect(rest.fake.from).not.toHaveBeenCalled();
+    const off = setup({ nudgesEnabled: () => false });
+    expect(await off.sync.sendNudge('cheer')).toEqual({ ok: false, error: 'off' });
+    expect(off.fake.from).not.toHaveBeenCalled();
+  });
+
+  it('does not send before a partner has joined', async () => {
+    const { sync, fake } = setup({ fake: fakeSupabase({ members: [ME] }) });
+    expect(await sync.sendNudge('cheer')).toEqual({ ok: false, error: 'unpaired' });
+    expect(fake.nudgeRows).toEqual([]);
+  });
+
+  it('delivers a partner nudge on sync, once, and never one of my own', async () => {
+    const fake = fakeSupabase();
+    fake.nudgeRows.push(nudgeFrom('2026-10-14', 'n1'), nudgeFrom('2026-10-14', 'n0', ME));
+    const infos: Record<string, unknown>[] = [];
+    const { sync } = setup({ fake, today: () => '2026-10-14', onInfo: (i) => infos.push(i) });
+    expect(await sync.syncNow()).toBe('synced');
+    expect(infos[infos.length - 1]).toMatchObject({ nudge: { id: 'n1', kind: 'cheer', day: '2026-10-14' } });
+    await sync.dismissNudge('n1');
+    expect(infos[infos.length - 1]).toEqual({ nudge: null });
+    await sync.syncNow();
+    expect(infos[infos.length - 1]).toMatchObject({ nudge: null });
+  });
+
+  it('holds pending nudges during a rest window and delivers them after havdalah', async () => {
+    const fake = fakeSupabase();
+    fake.nudgeRows.push(nudgeFrom('2026-10-16', 'n1'));
+    const infos: Record<string, unknown>[] = [];
+    let rest = true;
+    const { sync } = setup({
+      fake,
+      isRestNow: () => rest,
+      today: () => '2026-10-18',
+      onInfo: (i) => infos.push(i),
+    });
+    expect(await sync.syncNow()).toBe('rest');
+    expect(infos).toEqual([]);
+    rest = false;
+    await sync.syncNow();
+    expect(infos[infos.length - 1]).toMatchObject({ nudge: { id: 'n1' } });
+  });
+
+  it('ignores partner nudges when turned off', async () => {
+    const fake = fakeSupabase();
+    fake.nudgeRows.push(nudgeFrom('2026-10-14', 'n1'));
+    const infos: Record<string, unknown>[] = [];
+    const { sync } = setup({ fake, today: () => '2026-10-14', nudgesEnabled: () => false, onInfo: (i) => infos.push(i) });
+    await sync.syncNow();
+    expect(infos[infos.length - 1]).toMatchObject({ nudge: null });
   });
 });

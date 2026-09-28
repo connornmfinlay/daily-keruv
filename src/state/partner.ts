@@ -4,6 +4,7 @@ import { AppState } from 'react-native';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { civilDay } from '../lib/time';
 import { syncCalendar } from '../lib/streakSync';
 import { connectStreakSync, type PartnerSync, type SyncInfo, type SyncStatus } from '../services/partnerSync';
 import { isRestNow } from './restGuard';
@@ -18,24 +19,39 @@ export const PARTNER_STORAGE_KEY = 'daily-keruv/partner';
 export type PartnerStore = SyncInfo & {
   /** Merge what a sync learned (unknown fields are left as they are). */
   applyInfo: (info: Partial<SyncInfo>) => void;
+  /** Whether nudges between partners are sent and shown (Settings → Partner). */
+  nudgesEnabled: boolean;
+  setNudgesEnabled: (enabled: boolean) => void;
 };
 
-const initialInfo: SyncInfo = { paired: false, myLastDay: null, partnerLastDay: null, syncedAt: null };
+const initialInfo: SyncInfo = {
+  paired: false,
+  myLastDay: null,
+  partnerLastDay: null,
+  syncedAt: null,
+  nudge: null,
+  lastNudgeDay: null,
+};
 
 export const usePartner = create<PartnerStore>()(
   persist(
     (set) => ({
       ...initialInfo,
       applyInfo: (info) => set(info),
+      nudgesEnabled: true,
+      setNudgesEnabled: (nudgesEnabled) => set(nudgesEnabled ? { nudgesEnabled } : { nudgesEnabled, nudge: null }),
     }),
     {
       name: PARTNER_STORAGE_KEY,
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: (s): SyncInfo => ({
+      partialize: (s): SyncInfo & { nudgesEnabled: boolean } => ({
         paired: s.paired,
         myLastDay: s.myLastDay,
         partnerLastDay: s.partnerLastDay,
         syncedAt: s.syncedAt,
+        nudge: s.nudge,
+        lastNudgeDay: s.lastNudgeDay,
+        nudgesEnabled: s.nudgesEnabled,
       }),
     },
   ),
@@ -50,6 +66,11 @@ function calendarFromSettings(fromDay: string) {
   return location ? syncCalendar(fromDay, new Date(), location, { candleLightingMinutes, havdalahMinutes }) : null;
 }
 
+/** Today's civil date in the saved location's zone (the device zone without one). */
+function todayFromSettings(): string {
+  return civilDay(new Date(), useSettings.getState().location?.timeZone);
+}
+
 /**
  * Connects partner sync to the streak store once, at app start. `client` is for tests:
  * by default the Supabase client comes from the env config (none: solo mode).
@@ -60,6 +81,8 @@ export function startPartnerSync(client?: SupabaseClient | null): PartnerSync | 
       client,
       isRestNow: () => isRestNow(),
       calendar: calendarFromSettings,
+      today: todayFromSettings,
+      nudgesEnabled: () => usePartner.getState().nudgesEnabled,
       onInfo: (info) => usePartner.getState().applyInfo(info),
     });
   }

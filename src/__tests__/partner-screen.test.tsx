@@ -107,6 +107,17 @@ describe('PartnerScreen', () => {
     expect(screen.getByTestId('partner-invite')).toBeTruthy();
   });
 
+  it('turns partner nudges off and on from the linked view', async () => {
+    usePartner.setState({ paired: true });
+    mockSync();
+    await render(<PartnerScreen />);
+    const toggle = screen.getByTestId('partner-nudges-toggle');
+    expect(toggle.props.value).toBe(true);
+    await fireEvent(toggle, 'valueChange', false);
+    expect(usePartner.getState().nudgesEnabled).toBe(false);
+    expect(usePartner.getState().nudge).toBeNull();
+  });
+
   it('renders in Hebrew', async () => {
     mockSync();
     await setLanguage('he');

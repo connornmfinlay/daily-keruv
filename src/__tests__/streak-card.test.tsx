@@ -3,7 +3,9 @@ import { Animated, Pressable, Text, View } from 'react-native';
 
 import { StreakCard } from '../components/StreakCard';
 import { setLanguage } from '../i18n';
-import { usePartner } from '../state/partner';
+import type { PartnerSync } from '../services/partnerSync';
+import { setPartnerSyncForTests, usePartner } from '../state/partner';
+import { useSettings } from '../state/settings';
 import { useStreak } from '../state/streak';
 
 // Touch lazily-exported RN components at file load, outside the per-test timeout.
@@ -52,5 +54,75 @@ describe('StreakCard together state', () => {
     await render(<StreakCard today={DAY} />);
     expect(screen.getByTestId('streak-together-status')).toHaveTextContent(/waiting for your partner/);
     expect(screen.queryByTestId('streak-mark-done')).toBeNull();
+  });
+});
+
+describe('StreakCard nudges', () => {
+  const sync = (over: Partial<PartnerSync> = {}) =>
+    ({ sendNudge: jest.fn(async () => ({ ok: true })), dismissNudge: jest.fn(async () => undefined), ...over }) as unknown as PartnerSync;
+
+  beforeEach(async () => {
+    usePartner.setState(initialPartner, true);
+    useStreak.setState(initialStreak, true);
+    useSettings.setState({ location: null });
+    await setLanguage('en');
+  });
+  afterEach(() => setPartnerSyncForTests(undefined));
+
+  it('offers no nudge when not paired', async () => {
+    await render(<StreakCard today={DAY} />);
+    expect(screen.queryByTestId('streak-nudge-send')).toBeNull();
+  });
+
+  it('sends a preset nudge when my partner has not done today', async () => {
+    const s = sync();
+    setPartnerSyncForTests(s);
+    usePartner.setState({ paired: true });
+    await render(<StreakCard today={DAY} />);
+    await fireEvent.press(screen.getByTestId('streak-nudge-thinking'));
+    expect(s.sendNudge).toHaveBeenCalledWith('thinking');
+  });
+
+  it('shows "sent" instead of the buttons after today’s nudge', async () => {
+    usePartner.setState({ paired: true, lastNudgeDay: DAY });
+    await render(<StreakCard today={DAY} />);
+    expect(screen.queryByTestId('streak-nudge-cheer')).toBeNull();
+    expect(screen.getByText('Nudge sent 💛')).toBeTruthy();
+  });
+
+  it('shows no send buttons once my partner is done', async () => {
+    usePartner.setState({ paired: true, partnerLastDay: DAY });
+    await render(<StreakCard today={DAY} />);
+    expect(screen.queryByTestId('streak-nudge-send')).toBeNull();
+  });
+
+  it('shows no send buttons or received nudge when nudges are off', async () => {
+    usePartner.setState({ paired: true, nudgesEnabled: false, nudge: { id: 'n1', kind: 'cheer', day: DAY } });
+    await render(<StreakCard today={DAY} />);
+    expect(screen.queryByTestId('streak-nudge-send')).toBeNull();
+    expect(screen.queryByTestId('streak-nudge-received')).toBeNull();
+  });
+
+  it('shows a received nudge and dismisses it', async () => {
+    const s = sync();
+    setPartnerSyncForTests(s);
+    usePartner.setState({ paired: true, nudge: { id: 'n1', kind: 'together', day: DAY } });
+    await render(<StreakCard today={DAY} />);
+    expect(screen.getByTestId('streak-nudge-message')).toHaveTextContent('Let’s do today’s mitzvah together');
+    await fireEvent.press(screen.getByTestId('streak-nudge-dismiss'));
+    expect(s.dismissNudge).toHaveBeenCalledWith('n1');
+    expect(screen.queryByTestId('streak-nudge-received')).toBeNull();
+  });
+
+  it('hides a received nudge and the buttons during Shabbat', async () => {
+    jest.useFakeTimers({ now: new Date('2026-11-07T09:00:00Z'), doNotFake: ['setImmediate', 'nextTick'] });
+    useSettings.setState({
+      location: { name: 'Jerusalem', latitude: 31.778, longitude: 35.235, timeZone: 'Asia/Jerusalem', israel: true },
+    });
+    usePartner.setState({ paired: true, nudge: { id: 'n1', kind: 'cheer', day: DAY } });
+    await render(<StreakCard today={DAY} />);
+    expect(screen.queryByTestId('streak-nudge-received')).toBeNull();
+    expect(screen.queryByTestId('streak-nudge-send')).toBeNull();
+    jest.useRealTimers();
   });
 });

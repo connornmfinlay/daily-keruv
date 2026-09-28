@@ -6,6 +6,16 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
+import {
+  isNudgeKind,
+  markSeen,
+  oldestNudgeDay,
+  pickIncoming,
+  sendBlock,
+  type NudgeBlock,
+  type NudgeEvent,
+  type NudgeKind,
+} from '../lib/nudges';
 import type { StreakEvent, StreakState } from '../lib/streak';
 import {
   earliestDay,
@@ -15,6 +25,7 @@ import {
   type SyncEvent,
   type SyncKind,
 } from '../lib/streakSync';
+import { civilDay } from '../lib/time';
 import { setStreakEventListener, useStreak } from '../state/streak';
 
 export const SYNC_STORAGE_KEY = 'daily-keruv/partner-sync';
@@ -33,7 +44,17 @@ export type SyncInfo = {
   partnerLastDay: string | null;
   /** When the last successful sync finished (ISO), or null. */
   syncedAt: string | null;
+  /** A nudge from the partner waiting to be shown, or null. */
+  nudge: IncomingNudge | null;
+  /** The civil day this device last sent a nudge (the one-a-day limit), or null. */
+  lastNudgeDay: string | null;
 };
+
+export type IncomingNudge = { id: string; kind: NudgeKind; day: string };
+
+/** Why a nudge was not sent. */
+export type NudgeError = NudgeBlock | 'disabled' | 'unpaired' | 'error';
+export type NudgeResult = { ok: true } | { ok: false; error: NudgeError };
 
 /** Why a pairing call failed. `disabled` = no config, `rest` = Shabbat / Yom Tov now. */
 export type PairError = 'disabled' | 'rest' | 'invalid' | 'full' | 'alreadyPaired' | 'error';
@@ -48,6 +69,18 @@ type Persisted = {
   log: SyncEvent[];
   /** Largest created_at pulled so far. */
   cursor: string | null;
+  /** Civil day of this device's last sent nudge. */
+  lastNudgeDay: string | null;
+  /** Ids of nudges already shown (and dismissed). */
+  seenNudges: string[];
+};
+
+type NudgeRow = {
+  client_id: string;
+  sender: string;
+  kind: string;
+  day: string;
+  created_at: string;
 };
 
 type Row = {
@@ -66,6 +99,10 @@ export type PartnerSyncDeps = {
   isRestNow: () => boolean;
   /** Local calendar context for replaying a log that starts on `fromDay`; null if unknown. */
   calendar: (fromDay: string) => SyncCalendar | null;
+  /** Today's civil date in the user's zone, 'YYYY-MM-DD' (for the one-nudge-a-day limit). */
+  today?: () => string;
+  /** False when the user turned partner nudges off: none are sent, pulled or shown. */
+  nudgesEnabled?: () => boolean;
   /** Receives the rebuilt joint streak. */
   apply: (state: StreakState) => void;
   /** Receives what each sync (or pairing change) learned; a partial update when a day is queued. */
@@ -85,6 +122,10 @@ export type PartnerSync = {
   redeemInvite: (code: string) => Promise<PairResult<null>>;
   /** Dissolve the couple for both partners (`leave_couple`); the local streak is kept. */
   unlink: () => Promise<PairResult<null>>;
+  /** Send today's nudge to the partner (once a day; never during a rest window). */
+  sendNudge: (kind: NudgeKind) => Promise<NudgeResult>;
+  /** Mark a received nudge as seen so it is not shown again (no network). */
+  dismissNudge: (id: string) => Promise<void>;
 };
 
 /** The Supabase client from EXPO_PUBLIC_SUPABASE_URL / _ANON_KEY, or null if either is missing. */
@@ -122,6 +163,11 @@ function pairError(message: string | undefined): PairError {
   return 'error';
 }
 
+function fromNudgeRow(r: NudgeRow): NudgeEvent | null {
+  if (!isNudgeKind(r.kind) || typeof r.sender !== 'string' || typeof r.day !== 'string') return null;
+  return { clientId: r.client_id, sender: r.sender, kind: r.kind, day: r.day, createdAt: r.created_at };
+}
+
 const later = (a: string | null, b: string): string => (a !== null && a > b ? a : b);
 
 /** Latest completed day per side: this user's (log + outbox) and the partner's. */
@@ -140,6 +186,8 @@ export function createPartnerSync(deps: PartnerSyncDeps): PartnerSync {
   const storage = deps.storage ?? AsyncStorage;
   const now = deps.now ?? (() => new Date());
   const newId = deps.newId ?? randomId;
+  const today = deps.today ?? (() => civilDay(now()));
+  const nudgesOn = deps.nudgesEnabled ?? (() => true);
   let queue: Promise<unknown> = Promise.resolve();
 
   // Serialise all reads/writes of the persisted state.
@@ -151,7 +199,7 @@ export function createPartnerSync(deps: PartnerSyncDeps): PartnerSync {
 
   async function load(): Promise<Persisted> {
     const raw = await storage.getItem(SYNC_STORAGE_KEY);
-    const empty: Persisted = { outbox: [], log: [], cursor: null };
+    const empty: Persisted = { outbox: [], log: [], cursor: null, lastNudgeDay: null, seenNudges: [] };
     return raw ? { ...empty, ...(JSON.parse(raw) as Partial<Persisted>) } : empty;
   }
 
@@ -176,7 +224,7 @@ export function createPartnerSync(deps: PartnerSyncDeps): PartnerSync {
     if (!coupleId || rows.length < 2) {
       // Unlinked (by either partner): forget the old couple's log so it never mixes with a new one.
       if (!coupleId) await forgetCouple();
-      deps.onInfo?.({ paired: false, partnerLastDay: null });
+      deps.onInfo?.({ paired: false, partnerLastDay: null, nudge: null });
       return 'unpaired';
     }
 
@@ -217,8 +265,47 @@ export function createPartnerSync(deps: PartnerSyncDeps): PartnerSync {
     const from = earliestDay(all);
     const cal = from ? deps.calendar(from) : null;
     if (cal) deps.apply(rebuildStreak(all, uid, cal));
-    deps.onInfo?.({ paired: true, ...lastDays(state.log, state.outbox, uid), syncedAt: now().toISOString() });
+    const nudge = await pullNudge(client, coupleId, uid, state);
+    deps.onInfo?.({
+      paired: true,
+      ...lastDays(state.log, state.outbox, uid),
+      syncedAt: now().toISOString(),
+      nudge,
+      lastNudgeDay: state.lastNudgeDay,
+    });
     return 'synced';
+  }
+
+  /** The partner's newest unseen recent nudge. A failure here never fails the streak sync. */
+  async function pullNudge(
+    client: SupabaseClient,
+    coupleId: string,
+    uid: string,
+    state: Persisted,
+  ): Promise<IncomingNudge | null> {
+    if (!nudgesOn()) return null;
+    try {
+      const day = today();
+      const res = await client
+        .from('nudges')
+        .select('*')
+        .eq('couple_id', coupleId)
+        .gte('day', oldestNudgeDay(day))
+        .order('created_at', { ascending: true });
+      if (res.error) return null;
+      const list = ((res.data ?? []) as NudgeRow[]).flatMap((r) => fromNudgeRow(r) ?? []);
+      // Sync never runs during a rest window, so a nudge is only ever picked up outside one.
+      const pick = pickIncoming(list, {
+        myId: uid,
+        seen: state.seenNudges,
+        today: day,
+        restNow: deps.isRestNow(),
+        enabled: true,
+      });
+      return pick ? { id: pick.clientId, kind: pick.kind, day: pick.day } : null;
+    } catch {
+      return null;
+    }
   }
 
   async function forgetCouple(): Promise<void> {
@@ -289,12 +376,54 @@ export function createPartnerSync(deps: PartnerSyncDeps): PartnerSync {
       if (result.ok) await syncNowImpl();
       return result;
     },
+    sendNudge: (kind) =>
+      serial(async (): Promise<NudgeResult> => {
+        const client = deps.client;
+        if (!client) return { ok: false, error: 'disabled' };
+        const state = await load();
+        const day = today();
+        const block = sendBlock({
+          enabled: nudgesOn(),
+          restNow: deps.isRestNow(),
+          lastSentDay: state.lastNudgeDay,
+          today: day,
+        });
+        if (block) return { ok: false, error: block };
+        try {
+          const uid = await userId(client);
+          if (!uid) return { ok: false, error: 'error' };
+          const members = await client.from('members').select('user_id, couple_id').order('joined_at');
+          if (members.error) return { ok: false, error: 'error' };
+          const rows = (members.data ?? []) as { user_id: string; couple_id: string }[];
+          const coupleId = rows.find((m) => m.user_id === uid)?.couple_id;
+          if (!coupleId || rows.length < 2) return { ok: false, error: 'unpaired' };
+          const insert = await client
+            .from('nudges')
+            .insert({ couple_id: coupleId, sender: uid, kind, day, client_id: newId() });
+          // 23505: already sent today from another device / after a reinstall.
+          const limited = insert.error?.code === '23505';
+          if (insert.error && !limited) return { ok: false, error: 'error' };
+          state.lastNudgeDay = day;
+          await save(state);
+          deps.onInfo?.({ lastNudgeDay: day });
+          return limited ? { ok: false, error: 'limit' } : { ok: true };
+        } catch {
+          return { ok: false, error: 'error' };
+        }
+      }),
+    dismissNudge: (id) =>
+      serial(async () => {
+        const state = await load();
+        state.seenNudges = markSeen(state.seenNudges, id);
+        await save(state);
+        deps.onInfo?.({ nudge: null });
+      }),
     unlink: () =>
       pairCall(async (client) => {
         const { error } = await client.rpc('leave_couple');
         if (error) return { ok: false, error: pairError(error.message) };
         await forgetCouple();
-        deps.onInfo?.({ paired: false, partnerLastDay: null });
+        deps.onInfo?.({ paired: false, partnerLastDay: null, nudge: null });
         return { ok: true, value: null };
       }),
   };
@@ -306,7 +435,7 @@ export function createPartnerSync(deps: PartnerSyncDeps): PartnerSync {
  * when Supabase is not configured.
  */
 export function connectStreakSync(
-  deps: Pick<PartnerSyncDeps, 'isRestNow' | 'calendar' | 'onInfo'> & { client?: SupabaseClient | null },
+  deps: Pick<PartnerSyncDeps, 'isRestNow' | 'calendar' | 'onInfo' | 'today' | 'nudgesEnabled'> & { client?: SupabaseClient | null },
 ): PartnerSync | null {
   const client = deps.client === undefined ? supabaseFromEnv() : deps.client;
   if (!client) return null;
@@ -315,6 +444,8 @@ export function connectStreakSync(
     isRestNow: deps.isRestNow,
     calendar: deps.calendar,
     onInfo: deps.onInfo,
+    today: deps.today,
+    nudgesEnabled: deps.nudgesEnabled,
     apply: (state) => useStreak.getState().applyRebuilt(state),
   });
   setStreakEventListener((event) => {
