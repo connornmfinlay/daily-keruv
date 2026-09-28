@@ -90,3 +90,4 @@ Each item was merged after inline review only. For each one, run `scripts/review
 - 034 Home XP/level + badges screen + daily actions XP (`83e77f9`)
 - 033 Parsha of the week: recap + explanation (`971a862`): verify the NOTE items in .work/tasks/033-parsha-recap.md (refs, attributed ideas); native Hebrew read-through of recaps
 - 027 Siddur: service list + reader (`82cc500`): try on a device with a real download of both nusachim; check layouts, RTL, inserts on a Rosh Chodesh
+- 032 Bite-sized book reader (Learn tab) (`fcf93cd`): NEEDS SEFARIA/WIKISOURCE: verify the version titles, Orot refs, Tanchuma node names and MB Wikisource page titles listed as NOTE in .work/tasks/032-book-reader.md; check the Tanakh versions used by parsha Read it (Miqra al pi ha-Masorah CC-BY-SA, JPS 1917 PD)

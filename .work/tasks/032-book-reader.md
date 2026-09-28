@@ -1,5 +1,5 @@
 # Bite-sized book reader (Learn tab)
-Status: todo
+Status: done
 Blocked by: 016, 022, 026
 
 ## Goal
