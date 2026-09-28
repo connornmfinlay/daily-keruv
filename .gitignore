@@ -9,3 +9,4 @@ expo-env.d.ts
 .claude/worktrees/
 .env
 .env.local
+package-lock.json
