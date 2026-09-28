@@ -1,3 +1,4 @@
+import { allRequests } from '../../lib/siddur';
 import type { FileSystemAdapter } from '../fileSystem';
 import { RestWindowError } from '../sefaria';
 import {
@@ -253,5 +254,19 @@ describe('textStore', () => {
     await store.get(ref);
     expect(fetch).toHaveBeenCalledTimes(1);
     expect(await store.has(ref)).toBe(true);
+  });
+});
+
+describe('fileNameForRef', () => {
+  it('keeps short names readable and unchanged', () => {
+    expect(fileNameForRef('Genesis 1')).toBe('t_Genesis%201.json');
+  });
+
+  it('keeps every siddur file name within the filesystem limit, and unique', () => {
+    for (const nusach of ['ashkenaz', 'edot'] as const) {
+      const names = allRequests(nusach).map((r) => fileNameForRef(cacheKey(r.ref, r.versions)));
+      expect(Math.max(...names.map((n) => n.length))).toBeLessThanOrEqual(200);
+      expect(new Set(names).size).toBe(names.length);
+    }
   });
 });

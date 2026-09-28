@@ -32,7 +32,7 @@ export type TextStoreOptions = {
  * Version titles to request. Omitted fields fall back to the store's defaults; an empty string
  * means Sefaria's default version for that language.
  */
-export type TextVersions = { he?: string; en?: string };
+export type TextVersions = { he?: string; en?: string; raw?: boolean };
 
 /** A ref with the store's default versions, or a ref with explicit versions. */
 export type TextRequest = string | { ref: string; versions?: TextVersions };
@@ -68,8 +68,35 @@ export function utf8ByteLength(s: string): number {
   return n;
 }
 
+/** Longest file name we write; filesystems cap a name at 255 bytes. */
+const MAX_FILE_NAME = 200;
+
+/** cyrb53: a small, stable, non-cryptographic hash, used only to keep long names unique. */
+function hashKey(s: string): string {
+  let h1 = 0xdeadbeef;
+  let h2 = 0x41c6ce57;
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 2654435761);
+    h2 = Math.imul(h2 ^ c, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+}
+
+/**
+ * File name for a cache key. Short keys keep their readable name (so files stored earlier stay
+ * valid); a key whose name would be too long, such as a siddur ref with both version titles,
+ * gets a truncated prefix plus a hash of the whole key.
+ */
 export function fileNameForRef(ref: string): string {
-  return `t_${encodeURIComponent(ref)}.json`;
+  const name = `t_${encodeURIComponent(ref)}`;
+  if (name.length + 5 <= MAX_FILE_NAME) return `${name}.json`;
+  // Cut on an encoded-character boundary so the prefix never ends mid "%XX".
+  let prefix = name.slice(0, 120);
+  prefix = prefix.replace(/%[0-9A-Fa-f]?$/, '');
+  return `${prefix}_${hashKey(ref)}.json`;
 }
 
 /**
@@ -77,8 +104,10 @@ export function fileNameForRef(ref: string): string {
  * stored before versions were part of the key stay valid.
  */
 export function cacheKey(ref: string, versions: TextVersions = {}): string {
-  const { he, en } = versions;
-  return he || en ? `${ref}|he:${he ?? ''}|en:${en ?? ''}` : ref;
+  const { he, en, raw } = versions;
+  const key = he || en ? `${ref}|he:${he ?? ''}|en:${en ?? ''}` : ref;
+  // Raw HTML is stored apart from the stripped text of the same ref.
+  return raw ? `${key}|raw` : key;
 }
 
 export function createTextStore(opts: TextStoreOptions): TextStore {
@@ -93,7 +122,7 @@ export function createTextStore(opts: TextStoreOptions): TextStore {
   const resolve = (req: TextRequest) => {
     const ref = typeof req === 'string' ? req : req.ref;
     const v = typeof req === 'string' ? undefined : req.versions;
-    const versions = { he: v?.he ?? opts.versionHe, en: v?.en ?? opts.versionEn };
+    const versions = { he: v?.he ?? opts.versionHe, en: v?.en ?? opts.versionEn, raw: v?.raw };
     return { ref, versions, key: cacheKey(ref, versions) };
   };
 
@@ -137,7 +166,7 @@ export function createTextStore(opts: TextStoreOptions): TextStore {
   const load = async (
     ref: string,
     key: string,
-    versions: { he?: string; en?: string },
+    versions: TextVersions,
   ): Promise<SefariaText> => {
     const index = await loadIndex();
     const entry = index.entries[key];
@@ -170,6 +199,7 @@ export function createTextStore(opts: TextStoreOptions): TextStore {
       : await fetchText(ref, {
           versionHe: versions.he,
           versionEn: versions.en,
+          raw: versions.raw,
           isRestNow: opts.isRestNow,
           fetch: opts.fetch,
         });
