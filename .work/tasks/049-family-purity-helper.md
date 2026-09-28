@@ -24,7 +24,7 @@ Implement the helper specified in `.work/research/family-purity.md` (task 048). 
 ## Out of scope
 - Any halachic ruling; sharing with the partner; medical features.
 
-- NOTE: verify: RELEASE GATE. A rabbi or yoetzet halacha must review all en/he wording (src/i18n/familyPurity.{en,he}.json), the defaults (5 min days, count of 7, tzeit 8.5 degrees) and the twilight/nightfall handling before release. Add to the HANDOFF double-check batch. The UI states no halachic source citations at all, so the spec's Shulchan Aruch / Rema / Niddah citations (spec section 4, all from memory) are unused and still unverified.
+- NOTE: verify: (release gate waived by the user, 2026-09-28) A rabbi or yoetzet halacha must review all en/he wording (src/i18n/familyPurity.{en,he}.json), the defaults (5 min days, count of 7, tzeit 8.5 degrees) and the twilight/nightfall handling before release. Add to the HANDOFF double-check batch. The UI states no halachic source citations at all, so the spec's Shulchan Aruch / Rema / Niddah citations (spec section 4, all from memory) are unused and still unverified.
 
 - NOTE: verify: SecureStore with WHEN_UNLOCKED_THIS_DEVICE_ONLY is excluded from iCloud backup / device migration on iOS, and Android Keystore-encrypted values cannot be restored from Auto Backup. Confirm in the SDK 57 docs and on a device.
 
