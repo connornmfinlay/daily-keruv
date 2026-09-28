@@ -1,4 +1,5 @@
 import {
+  entryTitle,
   exportText,
   groupByDate,
   JOURNAL_PROMPT_KEYS,
@@ -82,5 +83,35 @@ describe('exportText', () => {
       lang: 'en',
     });
     expect(text).toBe('Journal\n\n1 September 2026 · Mitzvah\nfirst\n\n3 September 2026 · Mitzvah\nlater');
+  });
+});
+
+describe('entryTitle', () => {
+  it('resolves a mitzvah title in both languages', () => {
+    expect(entryTitle({ kind: 'mitzvah', refId: 'shema' }, 'en')).toBe('Saying the Shema');
+    expect(entryTitle({ kind: 'mitzvah', refId: 'shema' }, 'he')).toBe('קריאת שמע');
+  });
+
+  it('resolves a Kavanah lesson title in both languages', () => {
+    const ref = { kind: 'kavanah', refId: 'foundations-what-intention' } as const;
+    expect(entryTitle(ref, 'en')).toBe('Mitzvot need intention');
+    expect(entryTitle(ref, 'he')).toBe('מצוות צריכות כוונה');
+  });
+
+  it('returns null when the ref no longer exists', () => {
+    expect(entryTitle({ kind: 'mitzvah', refId: 'gone' }, 'en')).toBeNull();
+    expect(entryTitle({ kind: 'kavanah', refId: 'gone' }, 'he')).toBeNull();
+  });
+
+  it('puts the title in the export, falling back to the generic label', () => {
+    const text = exportText(
+      [
+        { ...entry('a', '2026-09-01', 'one'), refId: 'shema' },
+        { ...entry('b', '2026-09-02', 'two'), refId: 'gone' },
+      ],
+      { title: 'Journal', kindLabel: () => 'Mitzvah', lang: 'en' },
+    );
+    expect(text).toContain('1 September 2026 · Mitzvah: Saying the Shema\none');
+    expect(text).toContain('2 September 2026 · Mitzvah\ntwo');
   });
 });

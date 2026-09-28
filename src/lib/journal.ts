@@ -1,5 +1,8 @@
 /** Pure helpers for the private journal: prompt rotation, resurfacing, export. No React. */
 
+import { getMitzvah } from './daily';
+import { foundationsPath, pathLessons } from './kavanah';
+
 export type JournalKind = 'mitzvah' | 'kavanah';
 
 export type JournalEntry = {
@@ -83,14 +86,29 @@ export function formatJournalDay(day: string, lang: 'en' | 'he'): string {
   }).format(new Date(Date.UTC(y, m - 1, d)));
 }
 
+/**
+ * Title of what an entry is about, in the given language, resolved at display time.
+ * Null when the mitzvah or lesson no longer exists (callers fall back to the generic label).
+ */
+export function entryTitle(entry: Pick<JournalEntry, 'kind' | 'refId'>, lang: 'en' | 'he'): string | null {
+  if (entry.kind === 'mitzvah') {
+    const m = getMitzvah(entry.refId);
+    return m ? (lang === 'he' ? m.titleHe : m.titleEn) : null;
+  }
+  const l = pathLessons(foundationsPath).find((x) => x.id === entry.refId);
+  return l ? (lang === 'he' ? l.titleHe : l.titleEn) : null;
+}
+
 /** Plain-text export, oldest first, for the share sheet. */
 export function exportText(
   entries: JournalEntry[],
   opts: { title: string; kindLabel: (kind: JournalKind) => string; lang: 'en' | 'he' },
 ): string {
   const sorted = [...entries].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
-  const body = sorted.map(
-    (e) => `${formatJournalDay(e.date, opts.lang)} · ${opts.kindLabel(e.kind)}\n${e.text}`,
-  );
+  const body = sorted.map((e) => {
+    const title = entryTitle(e, opts.lang);
+    const label = title ? `${opts.kindLabel(e.kind)}: ${title}` : opts.kindLabel(e.kind);
+    return `${formatJournalDay(e.date, opts.lang)} · ${label}\n${e.text}`;
+  });
   return [opts.title, ...body].join('\n\n');
 }

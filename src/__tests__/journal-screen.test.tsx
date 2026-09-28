@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import { router } from 'expo-router';
 import { Alert, Pressable, ScrollView, Share, Text, TextInput, View } from 'react-native';
 
 import JournalScreen from '../../app/journal';
@@ -118,6 +119,33 @@ describe('JournalScreen', () => {
     await render(<JournalScreen />);
     expect(screen.getByTestId('journal-month-ago')).toHaveTextContent(/a month back/);
     expect(screen.getByTestId('journal-year-ago')).toHaveTextContent(/a year back/);
+  });
+
+  it('shows the mitzvah or lesson title in the current language and opens it', async () => {
+    const { add } = useJournal.getState();
+    const a = add({ date: '2026-09-01', kind: 'mitzvah', refId: 'shema', text: 'x' }) as string;
+    const b = add({ date: '2026-09-02', kind: 'kavanah', refId: first.id, text: 'y' }) as string;
+    const c = add({ date: '2026-09-03', kind: 'mitzvah', refId: 'gone', text: 'z' }) as string;
+    add({ date: monthAgo(today), kind: 'mitzvah', refId: 'shema', text: 'back' });
+    const push = jest.spyOn(router, 'push').mockImplementation(() => {});
+    await render(<JournalScreen />);
+    expect(screen.getByTestId(`journal-title-${a}`)).toHaveTextContent('Mitzvah: Saying the Shema');
+    expect(screen.getByTestId(`journal-title-${b}`)).toHaveTextContent(`Kavanah lesson: ${first.titleEn}`);
+    expect(screen.queryByTestId(`journal-title-${c}`)).toBeNull();
+    expect(screen.getByTestId('journal-month-ago')).toHaveTextContent(/Saying the Shema/);
+
+    await fireEvent.press(screen.getByTestId(`journal-title-${a}`));
+    expect(push).toHaveBeenCalledWith({ pathname: '/mitzvah/[id]', params: { id: 'shema' } });
+    await fireEvent.press(screen.getByTestId(`journal-title-${b}`));
+    expect(push).toHaveBeenCalledWith({ pathname: '/kavanah/[lessonId]', params: { lessonId: first.id } });
+    push.mockRestore();
+  });
+
+  it('shows titles in Hebrew after switching language', async () => {
+    const a = useJournal.getState().add({ date: '2026-09-01', kind: 'mitzvah', refId: 'shema', text: 'x' }) as string;
+    await setLanguage('he');
+    await render(<JournalScreen />);
+    expect(screen.getByTestId(`journal-title-${a}`)).toHaveTextContent('מצווה: קריאת שמע');
   });
 
   it('exports plain text through the share sheet, only when asked', async () => {

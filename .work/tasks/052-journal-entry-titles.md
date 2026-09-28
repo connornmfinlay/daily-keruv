@@ -1,5 +1,5 @@
 # Journal rows show the mitzvah or lesson title
-Status: todo
+Status: done
 Blocked by: 041
 
 ## Goal

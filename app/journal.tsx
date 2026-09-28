@@ -1,9 +1,11 @@
 import { useState } from 'react';
+import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Alert, ScrollView, Share, Text, TextInput, View } from 'react-native';
 
 import { Button } from '../src/components/FormControls';
 import {
+  entryTitle,
   exportText,
   formatJournalDay,
   groupByDate,
@@ -56,9 +58,10 @@ export default function JournalScreen() {
       >
         <Text style={[{ color: colors.accent, fontSize: theme.font.sm, fontWeight: '700' }, dir]}>{label}</Text>
         {list.map((e) => (
-          <Text key={e.id} style={[{ color: colors.text, fontSize: theme.font.md }, dir]}>
-            {e.text}
-          </Text>
+          <View key={e.id}>
+            <EntryTitle entry={e} testID={`journal-resurfaced-title-${e.id}`} />
+            <Text style={[{ color: colors.text, fontSize: theme.font.md }, dir]}>{e.text}</Text>
+          </View>
         ))}
       </View>
     );
@@ -88,7 +91,7 @@ export default function JournalScreen() {
               {formatJournalDay(group.date, lang)}
             </Text>
             {group.entries.map((e) => (
-              <EntryRow key={e.id} entry={e} kind={kindLabel(e.kind)} onDelete={() => confirmDelete(e.id)} />
+              <EntryRow key={e.id} entry={e} onDelete={() => confirmDelete(e.id)} />
             ))}
           </View>
         ))
@@ -99,7 +102,37 @@ export default function JournalScreen() {
   );
 }
 
-function EntryRow({ entry, kind, onDelete }: { entry: JournalEntry; kind: string; onDelete: () => void }) {
+/** What the entry is about (resolved now, in the current language); tapping opens it. */
+function EntryTitle({ entry, testID }: { entry: JournalEntry; testID: string }) {
+  const { theme } = useTheme();
+  const { t } = useTranslation();
+  const lang = useSettings((s) => s.language);
+  const title = entryTitle(entry, lang);
+  const dir = { writingDirection: lang === 'he' ? 'rtl' : 'ltr', textAlign: 'auto' } as const;
+  const kind = t(`journal.kind.${entry.kind}`);
+  if (!title) {
+    return <Text style={[{ color: theme.colors.textMuted, fontSize: theme.font.sm }, dir]}>{kind}</Text>;
+  }
+  const open = () =>
+    entry.kind === 'mitzvah'
+      ? router.push({ pathname: '/mitzvah/[id]', params: { id: entry.refId } })
+      : router.push({ pathname: '/kavanah/[lessonId]', params: { lessonId: entry.refId } });
+  return (
+    <Text
+      testID={testID}
+      accessibilityRole="link"
+      onPress={open}
+      style={[
+        { color: theme.colors.primary, fontSize: theme.font.sm, fontWeight: '600', paddingVertical: theme.spacing.xs },
+        dir,
+      ]}
+    >
+      {kind}: {title}
+    </Text>
+  );
+}
+
+function EntryRow({ entry, onDelete }: { entry: JournalEntry; onDelete: () => void }) {
   const { theme } = useTheme();
   const { colors } = theme;
   const { t } = useTranslation();
@@ -130,7 +163,7 @@ function EntryRow({ entry, kind, onDelete }: { entry: JournalEntry; kind: string
         backgroundColor: colors.surface,
       }}
     >
-      <Text style={[{ color: colors.textMuted, fontSize: theme.font.sm }, dir]}>{kind}</Text>
+      <EntryTitle entry={entry} testID={`journal-title-${entry.id}`} />
       {draft === null ? (
         <>
           <Text style={[{ color: colors.text, fontSize: theme.font.md, lineHeight: 24 }, dir]}>{entry.text}</Text>
