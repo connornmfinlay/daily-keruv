@@ -49,7 +49,8 @@
     "reminders": "Reminders",
     "history": "History",
     "privacy": "Privacy and lock",
-    "intro": "How to use this responsibly"
+    "intro": "How to use this responsibly",
+    "converter": "Date converter"
   },
   "home": {
     "title": "Private dates",
@@ -174,5 +175,25 @@
   "notification": {
     "body": "You have a private reminder.",
     "channel": "Personal"
+  },
+  "converter": {
+    "title": "Date converter",
+    "intro": "Pick one date to see it in the other calendar. Nothing you pick here is saved.",
+    "modeCivil": "Civil to Hebrew",
+    "modeHebrew": "Hebrew to civil",
+    "civilDate": "Civil date",
+    "afterDark": "It was after dark: enter the time",
+    "result": "{{civil}} is {{hebrew}}.",
+    "resultNight": "After nightfall on {{civil}} the Hebrew date is {{hebrew}}.",
+    "resultDay": "Before sunset on {{civil}} the Hebrew date is {{hebrew}}.",
+    "twilight": "That time is between sunset and nightfall. The app does not choose a day here. Ask your rabbi which day counts. The two dates are:",
+    "twilightOption": "{{civil}} is {{hebrew}}",
+    "startsEvening": "A Hebrew day starts at nightfall the evening before, on {{civil}}.",
+    "noLocation": "Set your location in Settings to enter a time.",
+    "day": "Day",
+    "month": "Month",
+    "year": "Year",
+    "hebrewResult": "{{hebrew}} is {{civil}}.",
+    "invalid": "That Hebrew date does not exist."
   }
 }

@@ -10,6 +10,7 @@ import {
   earliestHefsekDate,
   entryDates,
   fromHebrew,
+  hebrewParts,
   instantOn,
   isIsoDate,
   mikvehNightDate,
@@ -117,6 +118,11 @@ describe('Hebrew and civil conversion', () => {
     expect(fromHebrew(hd.getFullYear(), hd.getMonth(), hd.getDate())).toBe('2026-09-12');
     expect(toHebrew('2026-09-12', 'en')).toBe('1 Tishrei 5787');
     expect(toHebrew('2026-09-12', 'he')).toContain('תשרי');
+  });
+
+  it('gives the Hebrew year, month and day of a civil date', () => {
+    expect(hebrewParts('2026-09-12')).toEqual({ year: 5787, month: 7, day: 1 });
+    expect(fromHebrew(5787, 7, 1)).toBe('2026-09-12');
   });
 
   it('returns null for an impossible Hebrew date', () => {

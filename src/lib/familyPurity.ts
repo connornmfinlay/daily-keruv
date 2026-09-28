@@ -159,6 +159,12 @@ export function fromHebrew(year: number, month: number, day: number): string | n
   }
 }
 
+/** The Hebrew year, month (hebcal's numbering) and day of a civil date, for the date converter. */
+export function hebrewParts(date: string): { year: number; month: number; day: number } {
+  const hd = new HDate(localNoon(date));
+  return { year: hd.getFullYear(), month: hd.getMonth(), day: hd.getDate() };
+}
+
 // ---------------------------------------------------------------- customs
 
 function clamp(n: unknown, min: number, max: number, fallback: number): number {

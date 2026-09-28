@@ -1,5 +1,5 @@
 # Family purity helper: Hebrew-to-civil date converter screen
-Status: todo
+Status: done
 Blocked by: 049
 
 ## Goal

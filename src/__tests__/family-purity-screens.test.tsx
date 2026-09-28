@@ -3,6 +3,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { Alert, AppState, Pressable, ScrollView, Switch, Text, TextInput, View } from 'react-native';
 
 import SettingsScreen from '../../app/settings';
+import FamilyPurityConverter from '../../app/family-purity/converter';
 import FamilyPurityCustomsScreen from '../../app/family-purity/customs';
 import FamilyPurityEntry from '../../app/family-purity/entry';
 import FamilyPurityHistory from '../../app/family-purity/history';
@@ -350,7 +351,7 @@ describe('intro and home', () => {
     const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
     open();
     await render(<FamilyPurityHome />);
-    for (const id of ['customs', 'reminders', 'history', 'privacy', 'intro']) {
+    for (const id of ['customs', 'converter', 'reminders', 'history', 'privacy', 'intro']) {
       expect(screen.getByTestId(`fp-menu-${id}`)).toBeTruthy();
     }
     await fireEvent.press(screen.getByTestId('fp-delete-all'));
@@ -450,6 +451,78 @@ describe('adding dates', () => {
   });
 });
 
+describe('date converter', () => {
+  it('is not reachable while the Settings switch is off', async () => {
+    useSettings.setState({ familyPurityEnabled: false, location: NYC });
+    useFamilyPurity.setState({ loaded: true, introSeen: true });
+    await render(
+      <FamilyGate>
+        <FamilyPurityConverter />
+      </FamilyGate>,
+    );
+    expect(screen.queryByTestId('fp-converter')).toBeNull();
+    expect(screen.getByTestId('redirect')).toHaveTextContent('/guide');
+  });
+
+  it('converts a civil date to its Hebrew date and notes when the Hebrew day starts', async () => {
+    open();
+    await render(<FamilyPurityConverter />);
+    await fireEvent.changeText(screen.getByTestId('fp-conv-civil-input'), '2027-03-05');
+    expect(screen.getByTestId('fp-conv-result')).toHaveTextContent(/Mar 5, 2027 is 26 Adar I 5787/);
+    expect(screen.getByText(/starts at nightfall the evening before, on .*Mar 4, 2027/)).toBeTruthy();
+  });
+
+  it('moves to the next Hebrew date after nightfall', async () => {
+    useSettings.setState({ familyPurityEnabled: true, location: JERUSALEM });
+    useFamilyPurity.setState({ loaded: true, introSeen: true });
+    await render(<FamilyPurityConverter />);
+    await fireEvent.changeText(screen.getByTestId('fp-conv-civil-input'), '2028-02-29');
+    await fireEvent(screen.getByTestId('fp-conv-after-dark'), 'valueChange', true);
+    await fireEvent.changeText(screen.getByTestId('fp-conv-time'), '19:00');
+    expect(screen.getByTestId('fp-conv-result')).toHaveTextContent(/After nightfall on .*Feb 29, 2028 the Hebrew date is 3 Adar 5788/);
+  });
+
+  it('never picks a day between sunset and nightfall', async () => {
+    useSettings.setState({ familyPurityEnabled: true, location: JERUSALEM });
+    useFamilyPurity.setState({ loaded: true, introSeen: true });
+    await render(<FamilyPurityConverter />);
+    await fireEvent.changeText(screen.getByTestId('fp-conv-civil-input'), '2028-02-29');
+    await fireEvent(screen.getByTestId('fp-conv-after-dark'), 'valueChange', true);
+    await fireEvent.changeText(screen.getByTestId('fp-conv-time'), '17:37');
+    expect(screen.getByTestId('fp-conv-twilight')).toHaveTextContent(/Ask your rabbi which day counts/);
+    expect(screen.getByTestId('fp-conv-option-2028-02-29')).toBeTruthy();
+    expect(screen.getByTestId('fp-conv-option-2028-03-01')).toBeTruthy();
+    expect(screen.queryByTestId('fp-conv-result')).toBeNull();
+  });
+
+  it('converts a Hebrew date to a civil date, and says when it does not exist', async () => {
+    open();
+    await render(<FamilyPurityConverter />);
+    await fireEvent.press(screen.getByTestId('fp-conv-mode-hebrew'));
+    await fireEvent.changeText(screen.getByTestId('fp-conv-year'), '5787');
+    await fireEvent.press(screen.getByTestId('fp-conv-month-7'));
+    await fireEvent.press(screen.getByTestId('fp-conv-day-minus'));
+    for (let i = 0; i < 40; i++) await fireEvent.press(screen.getByTestId('fp-conv-day-minus'));
+    expect(screen.getByTestId('fp-conv-result')).toHaveTextContent(/1 Tishrei 5787 is .*Sep 12, 2026/);
+    await fireEvent.changeText(screen.getByTestId('fp-conv-year'), '57');
+    expect(screen.getByTestId('fp-conv-invalid')).toBeTruthy();
+    await fireEvent.changeText(screen.getByTestId('fp-conv-year'), '5787');
+    await fireEvent.press(screen.getByTestId('fp-conv-month-2'));
+    for (let i = 0; i < 30; i++) await fireEvent.press(screen.getByTestId('fp-conv-day-plus'));
+    expect(screen.getByTestId('fp-conv-invalid')).toBeTruthy();
+  });
+
+  it('stores nothing', async () => {
+    open();
+    const before = useFamilyPurity.getState();
+    await render(<FamilyPurityConverter />);
+    await fireEvent.changeText(screen.getByTestId('fp-conv-civil-input'), '2027-03-05');
+    const after = useFamilyPurity.getState();
+    expect(after.entries).toEqual(before.entries);
+    expect(after.customs).toEqual(before.customs);
+  });
+});
+
 describe('customs, reminders, history', () => {
   it('changes the numbers and the nightfall setting', async () => {
     open();
@@ -493,6 +566,7 @@ describe('customs, reminders, history', () => {
     ['intro', FamilyPurityIntro],
     ['entry', FamilyPurityEntry],
     ['customs', FamilyPurityCustomsScreen],
+    ['converter', FamilyPurityConverter],
     ['reminders', FamilyPurityReminders],
     ['history', FamilyPurityHistory],
     ['privacy', FamilyPurityPrivacy],

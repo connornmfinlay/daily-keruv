@@ -24,6 +24,7 @@ export default function FamilyPurityLayout() {
         <Stack.Screen name="intro" options={{ title: t('fp.menu.intro') }} />
         <Stack.Screen name="entry" options={{ title: t('fp.entry.addTitle') }} />
         <Stack.Screen name="customs" options={{ title: t('fp.customs.title') }} />
+        <Stack.Screen name="converter" options={{ title: t('fp.converter.title') }} />
         <Stack.Screen name="reminders" options={{ title: t('fp.reminders.title') }} />
         <Stack.Screen name="history" options={{ title: t('fp.history.title') }} />
         <Stack.Screen name="privacy" options={{ title: t('fp.privacy.title') }} />

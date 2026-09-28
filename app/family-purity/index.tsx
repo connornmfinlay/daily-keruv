@@ -33,6 +33,7 @@ export default function FamilyPurityHome() {
       )}
       <Button testID="fp-add" label={t('fp.home.add')} primary onPress={() => router.push('/family-purity/entry')} />
       <SettingsLink href="/family-purity/customs" label={t('fp.menu.customs')} testID="fp-menu-customs" />
+      <SettingsLink href="/family-purity/converter" label={t('fp.menu.converter')} testID="fp-menu-converter" />
       <SettingsLink href="/family-purity/reminders" label={t('fp.menu.reminders')} testID="fp-menu-reminders" />
       <SettingsLink href="/family-purity/history" label={t('fp.menu.history')} testID="fp-menu-history" />
       <SettingsLink href="/family-purity/privacy" label={t('fp.menu.privacy')} testID="fp-menu-privacy" />
