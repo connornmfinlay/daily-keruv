@@ -1,5 +1,5 @@
 # Home-screen widget (research first)
-Status: todo
+Status: blocked: needs user decision
 Blocked by: 007, 010
 
 ## Goal
@@ -18,3 +18,4 @@ Decide whether a home-screen widget (next zman + streak) is feasible in this man
 
 ## Out of scope
 - Lock-screen or watch complications.
+- NOTE: research + pure snapshot builder done (.work/research/widgets.md, src/lib/widgetSnapshot.ts). Widget itself needs expo-widgets (dev build + iOS App Group); awaiting user.
