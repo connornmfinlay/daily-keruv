@@ -1,0 +1,71 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+import { DEFAULT_TEXT_STYLE, TEXT_STYLE_STORAGE_KEY, useTextStyle } from '../textStyle';
+
+const initial = useTextStyle.getState();
+
+beforeEach(async () => {
+  useTextStyle.setState(initial, true);
+  await AsyncStorage.clear();
+});
+
+describe('text style store', () => {
+  it('has the documented defaults', () => {
+    const s = useTextStyle.getState();
+    expect(s.hebrewFont).toBe('frankRuhl');
+    expect(s.englishFont).toBe('serif');
+    expect(s.fontScale).toBe(1);
+    expect(s.lineSpacing).toBe('normal');
+    expect(s.layout).toBe('koren');
+    expect(s.nikud).toBe(true);
+    expect(s.kabbalisticName).toBe(false);
+  });
+
+  it('sets every option', () => {
+    const s = useTextStyle.getState();
+    s.setHebrewFont('notoSansHebrew');
+    s.setEnglishFont('sans');
+    s.setFontScale(1.3);
+    s.setLineSpacing('airy');
+    s.setLayout('interlinear');
+    s.setNikud(false);
+    s.setKabbalisticName(true);
+    const next = useTextStyle.getState();
+    expect(next).toMatchObject({
+      hebrewFont: 'notoSansHebrew',
+      englishFont: 'sans',
+      fontScale: 1.3,
+      lineSpacing: 'airy',
+      layout: 'interlinear',
+      nikud: false,
+      kabbalisticName: true,
+    });
+  });
+
+  it('clamps and rounds the font scale', () => {
+    useTextStyle.getState().setFontScale(5);
+    expect(useTextStyle.getState().fontScale).toBe(1.8);
+    useTextStyle.getState().setFontScale(0.1);
+    expect(useTextStyle.getState().fontScale).toBe(0.8);
+    useTextStyle.getState().setFontScale(0.9 + 0.1 + 0.1);
+    expect(useTextStyle.getState().fontScale).toBe(1.1);
+  });
+
+  it('persists only the preferences', async () => {
+    useTextStyle.getState().setLayout('sideBySide');
+    await new Promise((r) => setTimeout(r, 0));
+    const saved = JSON.parse((await AsyncStorage.getItem(TEXT_STYLE_STORAGE_KEY)) ?? '{}').state;
+    expect(saved).toEqual({ ...DEFAULT_TEXT_STYLE, layout: 'sideBySide' });
+  });
+
+  it('rehydrates from AsyncStorage', async () => {
+    await AsyncStorage.setItem(
+      TEXT_STYLE_STORAGE_KEY,
+      JSON.stringify({ state: { hebrewFont: 'davidLibre', nikud: false }, version: 0 }),
+    );
+    await useTextStyle.persist.rehydrate();
+    expect(useTextStyle.getState().hebrewFont).toBe('davidLibre');
+    expect(useTextStyle.getState().nikud).toBe(false);
+    expect(useTextStyle.getState().layout).toBe('koren');
+  });
+});

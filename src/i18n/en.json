@@ -142,6 +142,9 @@
       "explain": "By default the compass points along the shortest path to Jerusalem over the globe (the great circle). In some places this is quite different from the constant direction on a flat map (the rhumb line, or \"mizrach\"). For example, many communities in the Americas face east.",
       "rabbi": "Customs differ. If you're not sure which to follow, ask your rabbi."
     },
+    "reading": {
+      "label": "Reading"
+    },
     "reminders": {
       "label": "Reminders",
       "hint": "Choose which reminders you get, and when.",
@@ -214,6 +217,83 @@
       "unitDone": "Unit complete!",
       "badge": "New badge: {{name}}"
     }
+  },
+  "textStyle": {
+    "title": "Text & reading",
+    "preview": "Preview",
+    "hebrewFont": {
+      "label": "Hebrew typeface",
+      "frankRuhl": "Frank Ruhl Libre",
+      "davidLibre": "David Libre",
+      "notoSerifHebrew": "Noto Serif Hebrew",
+      "notoSansHebrew": "Noto Sans Hebrew"
+    },
+    "fontStatus": {
+      "loading": "Getting this typeface ready…",
+      "failed": "This typeface could not be downloaded right now, so Frank Ruhl Libre is shown instead. It will try again later."
+    },
+    "englishFont": {
+      "label": "English typeface",
+      "serif": "Serif",
+      "sans": "Sans"
+    },
+    "fontSize": {
+      "label": "Text size",
+      "value": "{{percent}}%",
+      "smaller": "Smaller text",
+      "larger": "Larger text"
+    },
+    "lineSpacing": {
+      "label": "Line spacing",
+      "compact": "Compact",
+      "normal": "Normal",
+      "airy": "Airy"
+    },
+    "layout": {
+      "label": "Layout",
+      "koren": "Short lines",
+      "he": "Hebrew only",
+      "en": "English only",
+      "sideBySide": "Side by side",
+      "interlinear": "Line by line"
+    },
+    "hebrewText": "Hebrew text",
+    "nikud": "Show nikud (vowels)",
+    "kabbalisticName": "Kabbalistic vocalisation of the Name",
+    "kabbalisticNameHint": "Only affects texts that have these forms (Edot HaMizrach). When off, the Name is shown in its standard spelling.",
+    "sampleInstruction": "On waking",
+    "sampleCaption": "Modeh Ani"
+  },
+  "about": {
+    "title": "About & credits",
+    "version": "Version {{version}}",
+    "tagline": "A small daily step in drawing near.",
+    "sources": "Sources and licences",
+    "sefaria": {
+      "name": "Sefaria",
+      "body": "Texts are fetched on demand from Sefaria (sefaria.org). Each text keeps the licence of its version, credited below."
+    },
+    "metsudah": {
+      "name": "The Metsudah Siddur (1981)",
+      "body": "Nusach Ashkenaz Hebrew text and English translation: The Metsudah Siddur, translated by Rabbi Avrohom Davis (Metsudah Publications, 1981), via Sefaria. Licensed under Creative Commons Attribution (CC BY). The text is shown split into short lines and restyled."
+    },
+    "edot": {
+      "name": "Siddur Edot HaMizrach",
+      "body": "Hebrew text: Siddur Edot HaMizrach, Shaliehsaboo Edition (CC0). English: Sefaria Community Translation (CC0). Both via Sefaria."
+    },
+    "wikisource": {
+      "name": "Hebrew Wikisource",
+      "body": "Mishnah Berurah (simanim 1–186) and other Hebrew texts from he.wikisource.org, licensed under Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)."
+    },
+    "hebcal": {
+      "name": "Hebcal",
+      "body": "Hebrew calendar, zmanim, parsha and Shabbat times are calculated on your device with @hebcal/core, licensed under the GNU General Public License v2.0 (GPL-2.0)."
+    },
+    "fonts": {
+      "name": "Fonts",
+      "body": "Frank Ruhl Libre, David Libre, Noto Serif Hebrew and Noto Sans Hebrew are licensed under the SIL Open Font License (OFL 1.1)."
+    },
+    "rabbi": "This app is a learning companion, not a halachic authority. Where practice varies, ask a rabbi."
   },
   "notifications": {
     "appName": "Daily Keruv",

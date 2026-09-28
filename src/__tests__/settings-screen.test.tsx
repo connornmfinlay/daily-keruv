@@ -34,6 +34,12 @@ describe('SettingsScreen', () => {
     expect(useSettings.getState().compassMode).toBe('rhumb');
   });
 
+  it('links to the text & reading and about screens', async () => {
+    await render(<SettingsScreen />);
+    expect(screen.getByTestId('open-text-style')).toHaveTextContent(/Text & reading/);
+    expect(screen.getByTestId('open-about')).toHaveTextContent(/About & credits/);
+  });
+
   it('switches language via the store', async () => {
     await render(<SettingsScreen />);
     await fireEvent.press(screen.getByTestId('language-he'));

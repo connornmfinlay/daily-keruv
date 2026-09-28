@@ -31,6 +31,8 @@
           "locationWhenInUsePermission": "Daily Keruv uses your location on this device to show zmanim and point the compass towards Jerusalem."
         }
       ],
+      "expo-font",
+      "expo-asset",
       [
         "expo-splash-screen",
         {

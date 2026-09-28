@@ -19,3 +19,5 @@ The siddur/book text styles from docs/PRODUCT.md → Siddur → "Text styles", p
 
 ## Out of scope
 - Siddur reader (task 027).
+
+- NOTE: Metsudah credit says 'CC BY' without a version number; confirm the exact CC BY version on Sefaria's version page and add a licence link if wanted. Added src/state/restGuard.ts (isRestNow from settings) for the font download guard; textStore callers can reuse it. Extracted Segmented/Section into src/components/SettingsControls.tsx for reuse by the new screens.

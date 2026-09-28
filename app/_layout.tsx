@@ -1,3 +1,7 @@
+// Per-weight imports so only these two weights are bundled.
+import { FrankRuhlLibre_400Regular } from '@expo-google-fonts/frank-ruhl-libre/400Regular';
+import { FrankRuhlLibre_700Bold } from '@expo-google-fonts/frank-ruhl-libre/700Bold';
+import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useTranslation } from 'react-i18next';
@@ -34,6 +38,8 @@ function ThemedStack() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="settings" options={{ title: t('settings.title') }} />
         <Stack.Screen name="compass" options={{ title: t('compass.title') }} />
+        <Stack.Screen name="text-style" options={{ title: t('textStyle.title') }} />
+        <Stack.Screen name="about" options={{ title: t('about.title') }} />
         <Stack.Screen name="reminders" options={{ title: t('reminders.title') }} />
       </Stack>
     </>
@@ -41,6 +47,9 @@ function ThemedStack() {
 }
 
 export default function RootLayout() {
+  // The one bundled Hebrew reading font (OFL). Not awaited: only reading text uses it,
+  // and it falls back to the system font for the moment it takes to load.
+  useFonts({ FrankRuhlLibre_400Regular, FrankRuhlLibre_700Bold });
   return (
     <ThemeProvider>
       <ThemedStack />

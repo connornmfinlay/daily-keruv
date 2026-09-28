@@ -1,3 +1,4 @@
+import { Link, type Href } from 'expo-router';
 import type { ReactNode } from 'react';
 import { Pressable, Text, TextInput, View } from 'react-native';
 
@@ -138,5 +139,32 @@ export function Button({
     >
       <Text style={{ color: primary ? theme.colors.primaryText : theme.colors.text }}>{label}</Text>
     </Pressable>
+  );
+}
+
+/** A tappable row that navigates to another settings screen. */
+export function SettingsLink({ href, label, testID }: { href: Href; label: string; testID: string }) {
+  const { theme } = useTheme();
+  return (
+    <Link href={href} asChild>
+      <Pressable
+        testID={testID}
+        accessibilityRole="link"
+        style={{
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          paddingVertical: theme.spacing.sm,
+          paddingHorizontal: theme.spacing.md,
+          borderRadius: theme.radius.md,
+          borderWidth: 1,
+          borderColor: theme.colors.border,
+          backgroundColor: theme.colors.surface,
+        }}
+      >
+        <Text style={{ color: theme.colors.text, fontSize: theme.font.md }}>{label}</Text>
+        <Text style={{ color: theme.colors.textMuted, fontSize: theme.font.md }}>›</Text>
+      </Pressable>
+    </Link>
   );
 }

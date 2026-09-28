@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, Switch, Text, View } from 'react-native';
 
-import { Button, Field, Section, Segmented, type Option } from '../src/components/FormControls';
+import { Button, Field, Section, Segmented, SettingsLink, type Option } from '../src/components/FormControls';
 import { setLanguage, type Language } from '../src/i18n';
 import type { BearingMode } from '../src/lib/jerusalem';
 import {
@@ -166,6 +166,9 @@ export default function SettingsScreen() {
           <Button label={t('settings.reminders.open')} testID="settings-reminders" />
         </Link>
       </Section>
+      <Section title={t('settings.reading.label')}>
+        <SettingsLink href="/text-style" label={t('textStyle.title')} testID="open-text-style" />
+      </Section>
       <LocationForm />
       <Section title={t('settings.compass.label')}>
         <Segmented testID="compass-mode" options={compassModes} value={compassMode} onChange={setCompassMode} />
@@ -175,6 +178,9 @@ export default function SettingsScreen() {
         <Text style={{ color: theme.colors.textMuted, fontSize: theme.font.sm }}>
           {t('settings.compass.rabbi')}
         </Text>
+      </Section>
+      <Section title={t('about.title')}>
+        <SettingsLink href="/about" label={t('about.title')} testID="open-about" />
       </Section>
     </ScrollView>
   );
