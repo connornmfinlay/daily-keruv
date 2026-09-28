@@ -1,0 +1,22 @@
+{
+  "id": "Tazria",
+  "titleEn": "Tazria",
+  "titleHe": "תזריע",
+  "recapEn": "The parsha begins with the laws of purity after childbirth and the mitzvah of circumcision on the eighth day. Most of it deals with tzara'at, a skin affliction often translated as 'leprosy', though it is not the same illness. A kohen examines the person and may declare them pure or impure, or isolate them for seven days. The same laws also apply to tzara'at that appears on clothing.",
+  "recapHe": "הפרשה פותחת בדיני טהרה אחרי לידה ובמצוות ברית המילה ביום השמיני. רובה עוסק בצרעת, נגע בעור שמתורגם לעתים קרובות כ'לפרה', אף על פי שאינו אותה מחלה. הכהן בודק את האדם, ויכול לטהר אותו, לטמא אותו או להסגיר אותו לשבעה ימים. אותם דינים חלים גם על צרעת שמופיעה בבגדים.",
+  "themes": [
+    {
+      "en": "Words matter: the Sages linked tzara'at with lashon hara (harmful speech)",
+      "he": "למילים יש כוח: חז״ל קשרו את הצרעת ללשון הרע"
+    },
+    {
+      "en": "Every new life is a gift",
+      "he": "כל חיים חדשים הם מתנה"
+    }
+  ],
+  "questionEn": "The Sages connected tzara'at with harmful speech. How can you speak more kindly about others this week?",
+  "questionHe": "חז״ל קשרו את הצרעת ללשון הרע. איך תוכלו לדבר בטוב על אחרים השבוע?",
+  "refs": [
+    "Leviticus 12:1-13:59"
+  ]
+}

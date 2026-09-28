@@ -1,0 +1,22 @@
+{
+  "id": "Nasso",
+  "titleEn": "Nasso",
+  "titleHe": "נשא",
+  "recapEn": "The counting of the Levites continues with the families of Gershon and Merari and their duties. The parsha teaches about confession and returning stolen property, the sotah (a wife suspected of unfaithfulness), and the nazir, who vows not to drink wine or cut their hair. It includes Birkat Kohanim, the Priestly Blessing: 'May God bless you and keep you...' Finally, the leaders of the twelve tribes each bring identical gifts for the dedication of the altar, one leader each day for twelve days.",
+  "recapHe": "מניין הלוויים ממשיך עם משפחות גרשון ומררי ותפקידיהן. הפרשה מלמדת על וידוי והשבת גזל, על הסוטה ועל הנזיר, שנודר שלא לשתות יין ושלא לגלח את שערו. יש בה את ברכת כהנים: 'יברכך ה׳ וישמרך...'. לבסוף נשיאי שנים עשר השבטים מביאים קרבנות זהים לחנוכת המזבח, נשיא אחד בכל יום, במשך שנים עשר ימים.",
+  "themes": [
+    {
+      "en": "Blessing others (Birkat Kohanim)",
+      "he": "לברך אחרים (ברכת כהנים)"
+    },
+    {
+      "en": "Each gift is precious, even when it looks the same",
+      "he": "כל מתנה יקרה, גם כשהיא נראית זהה"
+    }
+  ],
+  "questionEn": "Each leader brought the same gift, yet the Torah lists each one in full. Why might repeating something make it special?",
+  "questionHe": "כל נשיא הביא את אותה מתנה, ובכל זאת התורה מפרטת כל אחת במלואה. למה חזרה על משהו יכולה להפוך אותו למיוחד?",
+  "refs": [
+    "Numbers 4:21-7:89"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "Matot",
+  "titleEn": "Matot",
+  "titleHe": "מטות",
+  "recapEn": "Moses teaches the laws of vows: a person must keep their word, with rules for when a father or husband can annul a woman's vow. Israel fights Midian, and the spoils are divided. The tribes of Reuben and Gad, later joined by half the tribe of Manasseh, ask to settle east of the Jordan, where the land is good for cattle. Moses agrees on condition that they first cross over and fight alongside their brothers until the land is conquered.",
+  "recapHe": "משה מלמד את דיני הנדרים: אדם חייב לקיים את מוצא פיו, ויש כללים מתי אב או בעל יכולים להפר נדר של אישה. ישראל נלחמים במדיין, והשלל מתחלק. שבטי ראובן וגד, ואיתם חצי שבט המנשה, מבקשים להתיישב בעבר הירדן המזרחי, שם הארץ טובה למקנה. משה מסכים בתנאי שיעברו קודם ויילחמו לצד אחיהם עד שהארץ תיכבש.",
+  "themes": [
+    {
+      "en": "Keeping our word",
+      "he": "לעמוד במילה שלנו"
+    },
+    {
+      "en": "Not leaving others to carry the load alone",
+      "he": "לא להשאיר אחרים לשאת את המשא לבד"
+    }
+  ],
+  "questionEn": "The Torah takes promises very seriously. What promises have you made to each other, and how do you keep them?",
+  "questionHe": "התורה מתייחסת להבטחות ברצינות רבה. אילו הבטחות נתתם זה לזה, ואיך אתם מקיימים אותן?",
+  "refs": [
+    "Numbers 30:2-32:42"
+  ]
+}

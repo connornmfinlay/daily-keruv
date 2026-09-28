@@ -1,0 +1,138 @@
+/** Weekly parsha: which parsha(s) this week, and their bundled recap content. No React. */
+import { HDate, HebrewCalendar, parshiot } from '@hebcal/core';
+
+import { getHebrewDate, type Lang } from './calendar';
+
+export type ParshaTheme = { en: string; he: string };
+
+export type ParshaContent = {
+  /** The @hebcal/core parsha name, e.g. "Lech-Lecha". */
+  id: string;
+  titleEn: string;
+  titleHe: string;
+  recapEn: string;
+  recapHe: string;
+  themes: ParshaTheme[];
+  /** A discussion question for the couple. */
+  questionEn: string;
+  questionHe: string;
+  /** Sefaria-style references, e.g. "Genesis 1:1-6:8". Reading starts at the first. */
+  refs: string[];
+};
+
+/** All 54 parshiot in Torah order, named as @hebcal/core names them. */
+export const PARSHA_IDS: readonly string[] = parshiot;
+
+// Static requires so Metro bundles each file, but only a requested file is evaluated.
+const LOADERS: Record<string, () => unknown> = {
+  Bereshit: () => require('../content/parsha/bereshit.json'),
+  Noach: () => require('../content/parsha/noach.json'),
+  'Lech-Lecha': () => require('../content/parsha/lech-lecha.json'),
+  Vayera: () => require('../content/parsha/vayera.json'),
+  'Chayei Sara': () => require('../content/parsha/chayei-sara.json'),
+  Toldot: () => require('../content/parsha/toldot.json'),
+  Vayetzei: () => require('../content/parsha/vayetzei.json'),
+  Vayishlach: () => require('../content/parsha/vayishlach.json'),
+  Vayeshev: () => require('../content/parsha/vayeshev.json'),
+  Miketz: () => require('../content/parsha/miketz.json'),
+  Vayigash: () => require('../content/parsha/vayigash.json'),
+  Vayechi: () => require('../content/parsha/vayechi.json'),
+  Shemot: () => require('../content/parsha/shemot.json'),
+  Vaera: () => require('../content/parsha/vaera.json'),
+  Bo: () => require('../content/parsha/bo.json'),
+  Beshalach: () => require('../content/parsha/beshalach.json'),
+  Yitro: () => require('../content/parsha/yitro.json'),
+  Mishpatim: () => require('../content/parsha/mishpatim.json'),
+  Terumah: () => require('../content/parsha/terumah.json'),
+  Tetzaveh: () => require('../content/parsha/tetzaveh.json'),
+  'Ki Tisa': () => require('../content/parsha/ki-tisa.json'),
+  Vayakhel: () => require('../content/parsha/vayakhel.json'),
+  Pekudei: () => require('../content/parsha/pekudei.json'),
+  Vayikra: () => require('../content/parsha/vayikra.json'),
+  Tzav: () => require('../content/parsha/tzav.json'),
+  Shmini: () => require('../content/parsha/shmini.json'),
+  Tazria: () => require('../content/parsha/tazria.json'),
+  Metzora: () => require('../content/parsha/metzora.json'),
+  'Achrei Mot': () => require('../content/parsha/achrei-mot.json'),
+  Kedoshim: () => require('../content/parsha/kedoshim.json'),
+  Emor: () => require('../content/parsha/emor.json'),
+  Behar: () => require('../content/parsha/behar.json'),
+  Bechukotai: () => require('../content/parsha/bechukotai.json'),
+  Bamidbar: () => require('../content/parsha/bamidbar.json'),
+  Nasso: () => require('../content/parsha/nasso.json'),
+  "Beha'alotcha": () => require('../content/parsha/behaalotcha.json'),
+  "Sh'lach": () => require('../content/parsha/shlach.json'),
+  Korach: () => require('../content/parsha/korach.json'),
+  Chukat: () => require('../content/parsha/chukat.json'),
+  Balak: () => require('../content/parsha/balak.json'),
+  Pinchas: () => require('../content/parsha/pinchas.json'),
+  Matot: () => require('../content/parsha/matot.json'),
+  Masei: () => require('../content/parsha/masei.json'),
+  Devarim: () => require('../content/parsha/devarim.json'),
+  Vaetchanan: () => require('../content/parsha/vaetchanan.json'),
+  Eikev: () => require('../content/parsha/eikev.json'),
+  "Re'eh": () => require('../content/parsha/reeh.json'),
+  Shoftim: () => require('../content/parsha/shoftim.json'),
+  'Ki Teitzei': () => require('../content/parsha/ki-teitzei.json'),
+  'Ki Tavo': () => require('../content/parsha/ki-tavo.json'),
+  Nitzavim: () => require('../content/parsha/nitzavim.json'),
+  Vayeilech: () => require('../content/parsha/vayeilech.json'),
+  "Ha'azinu": () => require('../content/parsha/haazinu.json'),
+  'Vezot Haberakhah': () => require('../content/parsha/vezot-haberakhah.json'),
+};
+
+const cache = new Map<string, ParshaContent>();
+
+/** Recap content for one parsha, loaded on first use. Null for an unknown id. */
+export function loadParsha(id: string): ParshaContent | null {
+  const hit = cache.get(id);
+  if (hit) return hit;
+  const load = LOADERS[id];
+  if (!load) return null;
+  const content = load() as ParshaContent;
+  cache.set(id, content);
+  return content;
+}
+
+export type ParshaWeek = {
+  /** Parsha ids read on this week's Shabbat: one, two when combined, none on a holiday. */
+  ids: string[];
+  /** True when a holiday reading replaces the weekly parsha. */
+  holiday: boolean;
+  /** Sunday and Shabbat of the week that ends with that Shabbat. */
+  start: Date;
+  end: Date;
+};
+
+/** The week (Sunday to Shabbat) ending on the Shabbat on or after `date`, and its parsha(s). */
+export function getParshaWeek(date: Date, israel: boolean): ParshaWeek {
+  const shabbat = new HDate(date).onOrAfter(6);
+  const result = HebrewCalendar.getSedra(shabbat.getFullYear(), israel).lookup(shabbat);
+  return {
+    ids: result.chag ? [] : [...result.parsha],
+    holiday: result.chag,
+    start: shabbat.subtract(6, 'd').greg(),
+    end: shabbat.greg(),
+  };
+}
+
+/** Hebrew date range of the week, e.g. "12 Tishrei 5787 – 18 Tishrei 5787". */
+export function formatWeekRange(week: ParshaWeek, lang: Lang): string {
+  return `${getHebrewDate(week.start, lang)} – ${getHebrewDate(week.end, lang)}`;
+}
+
+const BOOKS_HE: Record<string, string> = {
+  Genesis: 'בראשית',
+  Exodus: 'שמות',
+  Leviticus: 'ויקרא',
+  Numbers: 'במדבר',
+  Deuteronomy: 'דברים',
+};
+
+/** A Sefaria-style ref for display: Hebrew book name when `lang` is he, and an en dash. */
+export function formatRef(ref: string, lang: Lang): string {
+  const m = /^(\S+) (.+)$/.exec(ref);
+  if (!m) return ref;
+  const book = lang === 'he' ? (BOOKS_HE[m[1]] ?? m[1]) : m[1];
+  return `${book} ${m[2].replace('-', '–')}`;
+}

@@ -1,0 +1,26 @@
+{
+  "id": "Mishpatim",
+  "titleEn": "Mishpatim",
+  "titleHe": "משפטים",
+  "recapEn": "Right after Sinai, the Torah gives a long list of civil and ethical laws: about servants, damages, loans and honest courts. It commands kindness to the stranger, 'for you were strangers in the land of Egypt,' and care for the widow and orphan. It also teaches the three pilgrimage festivals and not to cook a kid in its mother's milk. The people declare, 'Na'aseh v'nishma, we will do and we will hear,' and Moses goes up the mountain for forty days and nights.",
+  "recapHe": "מיד אחרי מעמד הר סיני התורה נותנת רשימה ארוכה של חוקים אזרחיים ומוסריים: על עבדים, נזיקין, הלוואות ומשפט צדק. היא מצווה לנהוג בחסד בגר, 'כי גרים הייתם בארץ מצרים', ולדאוג לאלמנה וליתום. היא מלמדת גם על שלושת הרגלים ועל האיסור לבשל גדי בחלב אמו. העם אומר 'נעשה ונשמע', ומשה עולה להר לארבעים יום וארבעים לילה.",
+  "themes": [
+    {
+      "en": "Holiness in everyday dealings",
+      "he": "קדושה ביחסים היומיומיים"
+    },
+    {
+      "en": "Caring for the stranger",
+      "he": "לדאוג לגר"
+    },
+    {
+      "en": "The Torah source for separating meat and milk",
+      "he": "המקור בתורה להפרדת בשר וחלב"
+    }
+  ],
+  "questionEn": "'We will do and we will hear': sometimes doing comes before understanding. Has a mitzvah ever made more sense after you tried it?",
+  "questionHe": "'נעשה ונשמע': לפעמים העשייה באה לפני ההבנה. האם מצווה כלשהי התבהרה לכם רק אחרי שניסיתם אותה?",
+  "refs": [
+    "Exodus 21:1-24:18"
+  ]
+}

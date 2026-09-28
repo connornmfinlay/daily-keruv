@@ -43,6 +43,7 @@ function ThemedStack() {
         <Stack.Screen name="about" options={{ title: t('about.title') }} />
         <Stack.Screen name="reminders" options={{ title: t('reminders.title') }} />
         <Stack.Screen name="progress" options={{ title: t('progress.title') }} />
+        <Stack.Screen name="parsha" options={{ title: t('parsha.title') }} />
       </Stack>
       <CelebrationModal />
     </>

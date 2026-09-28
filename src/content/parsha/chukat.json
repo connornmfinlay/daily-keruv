@@ -1,0 +1,22 @@
+{
+  "id": "Chukat",
+  "titleEn": "Chukat",
+  "titleHe": "חוקת",
+  "recapEn": "The parsha opens with the red heifer, whose ashes purify people who have been in contact with the dead. Miriam dies and the people have no water; God tells Moses to speak to the rock, but Moses strikes it, and he and Aaron are told they will not bring the people into the land. Aaron dies on Mount Hor, and his son Elazar becomes high priest. When the people are bitten by snakes, Moses makes a copper snake to heal them, and Israel defeats Sichon and Og.",
+  "recapHe": "הפרשה פותחת בפרה אדומה, שאפרה מטהר אנשים שנטמאו במגע עם מת. מרים מתה ואין לעם מים; ה׳ אומר למשה לדבר אל הסלע, אבל משה מכה בו, ונאמר לו ולאהרן שלא יביאו את העם אל הארץ. אהרן מת בהר ההר, ובנו אלעזר נעשה כהן גדול. כשהעם ננשך על ידי נחשים, משה עושה נחש נחושת כדי לרפא אותם, וישראל מנצחים את סיחון ועוג.",
+  "themes": [
+    {
+      "en": "Some mitzvot are beyond our understanding (chok)",
+      "he": "יש מצוות שמעבר להבנתנו (חוק)"
+    },
+    {
+      "en": "Miriam's well: the Sages linked the water to Miriam's merit",
+      "he": "באר מרים: חז״ל קשרו את המים לזכותה של מרים"
+    }
+  ],
+  "questionEn": "Moses struck the rock instead of speaking to it. When is a gentle word better than force?",
+  "questionHe": "משה הכה בסלע במקום לדבר אליו. מתי מילה רכה עדיפה על כוח?",
+  "refs": [
+    "Numbers 19:1-22:1"
+  ]
+}

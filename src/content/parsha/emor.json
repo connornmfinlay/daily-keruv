@@ -1,0 +1,22 @@
+{
+  "id": "Emor",
+  "titleEn": "Emor",
+  "titleHe": "אמור",
+  "recapEn": "The kohanim receive special laws of holiness, including rules about contact with the dead and whom they may marry. The parsha then lists the holy times of the year: Shabbat, Pesach, the counting of the Omer, Shavuot, Rosh Hashanah, Yom Kippur and Sukkot. It describes the oil for the menorah and the twelve loaves of showbread. It ends with a man who cursed God's name, and the laws of damages: 'an eye for an eye', which the Oral Torah explains as monetary compensation.",
+  "recapHe": "הכוהנים מקבלים דיני קדושה מיוחדים, כולל כללים על מגע עם מתים ועל מי מותר להם לשאת. אחר כך הפרשה מונה את מועדי השנה: שבת, פסח, ספירת העומר, שבועות, ראש השנה, יום הכיפורים וסוכות. היא מתארת את שמן המנורה ואת שתים עשרה חלות לחם הפנים. היא מסתיימת במקלל שקילל את שם ה׳, ובדיני נזיקין: 'עין תחת עין', שהתורה שבעל פה מסבירה כפיצוי כספי.",
+  "themes": [
+    {
+      "en": "Holy times: the Jewish year",
+      "he": "מועדי ה׳: השנה היהודית"
+    },
+    {
+      "en": "Counting the Omer: making every day count",
+      "he": "ספירת העומר: לתת משמעות לכל יום"
+    }
+  ],
+  "questionEn": "Which Jewish festival are you most looking forward to, and why?",
+  "questionHe": "לאיזה חג אתם הכי מחכים, ולמה?",
+  "refs": [
+    "Leviticus 21:1-24:23"
+  ]
+}

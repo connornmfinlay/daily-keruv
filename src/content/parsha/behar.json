@@ -1,0 +1,22 @@
+{
+  "id": "Behar",
+  "titleEn": "Behar",
+  "titleHe": "בהר",
+  "recapEn": "At Mount Sinai, God teaches the laws of shemittah: every seventh year the land of Israel rests and is not farmed. After seven cycles of seven years comes the Jubilee (yovel), when land returns to its original owners and Hebrew servants go free. 'The land is Mine,' says God, 'for you are strangers and residents with Me.' The parsha commands fair dealing in buying and selling, helping a fellow Jew who becomes poor, and lending without interest.",
+  "recapHe": "בהר סיני ה׳ מלמד את דיני השמיטה: בכל שנה שביעית ארץ ישראל שובתת ואין עובדים אותה. אחרי שבע שמיטות מגיעה שנת היובל, שבה הקרקעות חוזרות לבעליהן המקוריים ועבדים עבריים יוצאים לחופשי. 'כי לי הארץ', אומר ה׳, 'כי גרים ותושבים אתם עמדי'. הפרשה מצווה על הגינות במסחר, על עזרה לאח שמך ועל הלוואה בלי ריבית.",
+  "themes": [
+    {
+      "en": "Rest for the land, like Shabbat for people",
+      "he": "מנוחה לאדמה, כמו שבת לאדם"
+    },
+    {
+      "en": "Everything we have is on loan from God",
+      "he": "כל מה שיש לנו הוא פיקדון מה׳"
+    }
+  ],
+  "questionEn": "Shemittah gives the land a rest. Where in your life do you need a pause to recharge?",
+  "questionHe": "השמיטה נותנת לאדמה מנוחה. איפה בחיים שלכם אתם צריכים הפסקה כדי להיטען מחדש?",
+  "refs": [
+    "Leviticus 25:1-26:2"
+  ]
+}

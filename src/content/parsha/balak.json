@@ -1,0 +1,22 @@
+{
+  "id": "Balak",
+  "titleEn": "Balak",
+  "titleHe": "בלק",
+  "recapEn": "Balak, king of Moab, fears Israel and hires the prophet Balaam to curse them. On the way, Balaam's donkey sees an angel blocking the road and refuses to go on, and then speaks to him. Three times Balaam tries to curse Israel, and each time blessings come out instead, including 'How good are your tents, O Jacob, your dwelling places, O Israel' (Mah Tovu). At the end, Israelites sin with Moabite women and idolatry, and Pinchas acts zealously to stop a plague.",
+  "recapHe": "בלק מלך מואב מפחד מישראל ושוכר את הנביא בלעם כדי לקלל אותם. בדרך האתון של בלעם רואה מלאך שחוסם את הדרך ומסרבת להמשיך, ואז מדברת אליו. שלוש פעמים בלעם מנסה לקלל את ישראל, ובכל פעם יוצאות מפיו ברכות, ובהן 'מה טובו אוהליך יעקב, משכנותיך ישראל'. בסוף הפרשה בני ישראל חוטאים עם בנות מואב ובעבודה זרה, ופינחס פועל בקנאות ועוצר את המגפה.",
+  "themes": [
+    {
+      "en": "Curses turned into blessings",
+      "he": "קללה שהפכה לברכה"
+    },
+    {
+      "en": "Mah Tovu: words many say on entering a synagogue",
+      "he": "מה טובו: מילים שרבים אומרים בכניסה לבית הכנסת"
+    }
+  ],
+  "questionEn": "Rashi explains that Balaam praised Israel because their tent doors did not face each other, respecting privacy. How do you protect each other's privacy and dignity?",
+  "questionHe": "רש״י מסביר שבלעם שיבח את ישראל כי ראה שפתחי אוהליהם אינם מכוונים זה מול זה, מתוך כבוד לפרטיות. איך אתם שומרים על הפרטיות והכבוד זה של זה?",
+  "refs": [
+    "Numbers 22:2-25:9"
+  ]
+}

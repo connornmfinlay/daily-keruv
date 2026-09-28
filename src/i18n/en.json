@@ -97,7 +97,8 @@
     },
     "parsha": {
       "title": "Parsha of the week",
-      "holiday": "A holiday reading replaces the weekly parsha this Shabbat."
+      "holiday": "A holiday reading replaces the weekly parsha this Shabbat.",
+      "open": "Read the recap ›"
     },
     "level": {
       "title": "Your journey to Jerusalem",
@@ -403,5 +404,17 @@
     "levelBody": "You are now: {{name}}",
     "badge": "New badge!",
     "continue": "Continue"
+  },
+  "parsha": {
+    "title": "Parsha of the week",
+    "week": "This week: {{range}}",
+    "recap": "What happens",
+    "themes": "Big ideas",
+    "question": "To talk about together",
+    "where": "Where to read it: {{ref}}",
+    "readIt": "Read it",
+    "readSoon": "Reading the text in the app is coming soon with the book reader.",
+    "holiday": "A holiday reading replaces the weekly parsha this Shabbat.",
+    "missing": "The recap for this parsha isn't available yet."
   }
 }

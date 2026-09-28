@@ -1,0 +1,26 @@
+{
+  "id": "Bereshit",
+  "titleEn": "Bereshit",
+  "titleHe": "בראשית",
+  "recapEn": "God creates the world in six days and rests on the seventh, making Shabbat holy. Adam and Eve are placed in the Garden of Eden, eat from the forbidden Tree of Knowledge, and are sent out of the garden. Their son Cain kills his brother Abel and becomes a wanderer. The generations from Adam to Noah are listed, and people live very long lives. By the end, human wickedness grieves God, but Noah finds favour in God's eyes.",
+  "recapHe": "ה׳ בורא את העולם בשישה ימים ושובת ביום השביעי, ומקדש את השבת. אדם וחוה מושמים בגן עדן, אוכלים מעץ הדעת האסור ומגורשים מן הגן. בנם קין הורג את אחיו הבל ונעשה נע ונד. התורה מונה את הדורות מאדם ועד נח, ואנשים חיים שנים רבות מאוד. בסוף הפרשה רעת האדם מעציבה את ה׳, אבל נח מוצא חן בעיני ה׳.",
+  "themes": [
+    {
+      "en": "Every person is created in God's image",
+      "he": "כל אדם נברא בצלם אלוקים"
+    },
+    {
+      "en": "Shabbat: rest built into creation",
+      "he": "השבת: מנוחה שבנויה בתוך הבריאה"
+    },
+    {
+      "en": "Our choices have consequences",
+      "he": "לבחירות שלנו יש השלכות"
+    }
+  ],
+  "questionEn": "Creation pauses for Shabbat. What would you like to pause from together this week?",
+  "questionHe": "הבריאה עוצרת לשבת. ממה הייתם רוצים לעצור יחד השבוע?",
+  "refs": [
+    "Genesis 1:1-6:8"
+  ]
+}

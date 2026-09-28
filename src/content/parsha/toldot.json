@@ -1,0 +1,22 @@
+{
+  "id": "Toldot",
+  "titleEn": "Toldot",
+  "titleHe": "תולדות",
+  "recapEn": "After years of waiting, Rebecca gives birth to twins, Esau and Jacob, who struggle even in the womb. Esau, a hunter, sells his birthright to Jacob for a pot of lentil stew. Isaac lives among the Philistines and re-digs his father's wells. When Isaac is old and his eyes are dim, Rebecca helps Jacob, dressed as Esau, to receive his father's blessing. Esau is furious, and Jacob is sent to Rebecca's family in Haran, both to escape and to find a wife.",
+  "recapHe": "אחרי שנים של המתנה רבקה יולדת תאומים, עשו ויעקב, שמתרוצצים כבר בבטנה. עשו, איש ציד, מוכר את הבכורה ליעקב תמורת נזיד עדשים. יצחק גר בין הפלשתים וחופר מחדש את בארות אביו. כשיצחק זקן ועיניו כהות, רבקה עוזרת ליעקב, מחופש לעשו, לקבל את ברכת אביו. עשו זועם, ויעקב נשלח לבית משפחת רבקה בחרן, כדי לברוח וכדי למצוא אישה.",
+  "themes": [
+    {
+      "en": "Two very different siblings",
+      "he": "שני אחים שונים מאוד"
+    },
+    {
+      "en": "Continuing our parents' path (Isaac's wells)",
+      "he": "להמשיך את דרך ההורים (הבארות של יצחק)"
+    }
+  ],
+  "questionEn": "Isaac re-dug his father's wells. Which family traditions would you like to keep or renew?",
+  "questionHe": "יצחק חפר מחדש את בארות אביו. אילו מסורות משפחתיות הייתם רוצים לשמור או לחדש?",
+  "refs": [
+    "Genesis 25:19-28:9"
+  ]
+}

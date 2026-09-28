@@ -1,0 +1,26 @@
+{
+  "id": "Vayera",
+  "titleEn": "Vayera",
+  "titleHe": "וירא",
+  "recapEn": "Abraham welcomes three guests, who announce that Sarah will have a son. Abraham pleads with God to spare Sodom if righteous people can be found there; Sodom and Gomorrah are destroyed, but Lot is saved. Isaac is born to Abraham and Sarah in their old age, and Hagar and Ishmael are sent away and saved by an angel in the desert. Finally, God tests Abraham by asking him to bring Isaac as an offering, and at the last moment an angel stops him.",
+  "recapHe": "אברהם מכניס לביתו שלושה אורחים, והם מבשרים ששרה תלד בן. אברהם מתחנן לפני ה׳ שיחוס על סדום אם יימצאו בה צדיקים; סדום ועמורה נהפכות, אבל לוט ניצל. יצחק נולד לאברהם ושרה לעת זקנתם, והגר וישמעאל משולחים ומלאך מציל אותם במדבר. לבסוף ה׳ מנסה את אברהם ומבקש ממנו להעלות את יצחק לעולה, וברגע האחרון מלאך עוצר אותו.",
+  "themes": [
+    {
+      "en": "Welcoming guests (hachnasat orchim)",
+      "he": "הכנסת אורחים"
+    },
+    {
+      "en": "Standing up for others, even before God",
+      "he": "לעמוד בפרץ למען אחרים, גם לפני ה׳"
+    },
+    {
+      "en": "The Binding of Isaac (the Akeidah)",
+      "he": "עקדת יצחק"
+    }
+  ],
+  "questionEn": "Abraham ran to welcome strangers. How could your home become even more welcoming?",
+  "questionHe": "אברהם רץ לקבל את פני האורחים. איך הבית שלכם יכול להיות מזמין עוד יותר?",
+  "refs": [
+    "Genesis 18:1-22:24"
+  ]
+}
