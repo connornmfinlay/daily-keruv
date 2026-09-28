@@ -569,6 +569,32 @@
       "personal": "Your dates"
     }
   },
+  "search": {
+    "title": "Search",
+    "open": "Search",
+    "placeholder": "Search mitzvot, guides, holidays, lessons…",
+    "hint": "Type a word in English or Hebrew to search the mitzvot, Shabbat, Kashrut and Family guides, holidays, Kavanah lessons and parsha summaries.",
+    "note": "Search covers the app's own guides and lessons. It does not search the books or the siddur text.",
+    "empty": "Nothing found for \"{{query}}\". Try a different word.",
+    "count": "{{count}} results",
+    "showMore": "Show all {{count}}",
+    "showLess": "Show fewer",
+    "clear": "Clear",
+    "types": {
+      "mitzvah": "Mitzvot",
+      "topic": "Guide topics",
+      "question": "Kashrut questions",
+      "holiday": "Holidays",
+      "lesson": "Kavanah lessons",
+      "parsha": "Parsha"
+    },
+    "section": {
+      "shabbat": "Shabbat",
+      "kashrut": "Kashrut",
+      "family": "Family"
+    },
+    "mitzvahNotFound": "This mitzvah could not be found."
+  },
   "celebration": {
     "level": "New level!",
     "levelBody": "You are now: {{name}}",

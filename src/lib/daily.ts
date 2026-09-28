@@ -95,6 +95,11 @@ export function getMitzvahOfDay(day: string, tradition: Tradition): Mitzvah {
   return pickOfTheDay(filterByTradition(mitzvot, tradition), day, 'mitzvah');
 }
 
+/** One mitzvah by id; null if unknown. */
+export function getMitzvah(id: string): Mitzvah | null {
+  return mitzvot.find((m) => m.id === id) ?? null;
+}
+
 export function getShabbatFact(day: string, tradition: Tradition): Fact {
   return pickOfTheDay(filterByTradition(shabbatFacts, tradition), day, 'shabbat');
 }

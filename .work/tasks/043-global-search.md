@@ -1,5 +1,5 @@
 # Search across mitzvot, guide topics, holidays and kavanah lessons
-Status: todo
+Status: done
 Blocked by: 035
 
 ## Goal

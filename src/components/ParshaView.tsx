@@ -7,10 +7,16 @@ import type { Lang } from '../lib/calendar';
 import { formatRef, formatWeekRange, getParshaWeek, loadParsha, type ParshaContent } from '../lib/parsha';
 import { useTheme } from '../theme/ThemeProvider';
 
-type Props = { date: Date; israel: boolean; lang: Lang };
+type Props = {
+  date: Date;
+  israel: boolean;
+  lang: Lang;
+  /** Show these parshiot instead of the week's (for example, from a search result). */
+  ids?: string[];
+};
 
 /** This week's parsha: recap, big ideas and a question for the couple. Combined parshiot show both. */
-export function ParshaView({ date, israel, lang }: Props) {
+export function ParshaView({ date, israel, lang, ids }: Props) {
   const { theme } = useTheme();
   const { t } = useTranslation();
   const week = getParshaWeek(date, israel);
@@ -72,7 +78,8 @@ export function ParshaView({ date, israel, lang }: Props) {
     </View>
   );
 
-  const parts = week.ids.map((id) => loadParsha(id));
+  const shown = ids ?? week.ids;
+  const parts = shown.map((id) => loadParsha(id));
 
   return (
     <ScrollView
@@ -80,11 +87,13 @@ export function ParshaView({ date, israel, lang }: Props) {
       style={{ flex: 1, backgroundColor: theme.colors.background }}
       contentContainerStyle={{ padding: theme.spacing.md, gap: theme.spacing.md }}
     >
-      <Text testID="parsha-week" style={{ color: theme.colors.textMuted, fontSize: theme.font.md, ...dir }}>
-        {t('parsha.week', { range: formatWeekRange(week, lang) })}
-      </Text>
-      {week.holiday ? <Text style={body}>{t('parsha.holiday')}</Text> : null}
-      {parts.map((p, i) => (p ? section(p) : <Text key={week.ids[i]} style={body}>{t('parsha.missing')}</Text>))}
+      {ids ? null : (
+        <Text testID="parsha-week" style={{ color: theme.colors.textMuted, fontSize: theme.font.md, ...dir }}>
+          {t('parsha.week', { range: formatWeekRange(week, lang) })}
+        </Text>
+      )}
+      {!ids && week.holiday ? <Text style={body}>{t('parsha.holiday')}</Text> : null}
+      {parts.map((p, i) => (p ? section(p) : <Text key={shown[i]} style={body}>{t('parsha.missing')}</Text>))}
     </ScrollView>
   );
 }
