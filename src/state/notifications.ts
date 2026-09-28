@@ -20,6 +20,21 @@ export type NotificationPrefsState = {
 
 export const NOTIFICATIONS_STORAGE_KEY = 'daily-keruv/notifications';
 
+/**
+ * Stored prefs win over the defaults, but default reminders added since they were saved
+ * (e.g. the Omer reminder) are appended so existing users get them too.
+ */
+export function mergePersistedPrefs<T extends { prefs: NotificationPrefs }>(
+  persisted: unknown,
+  current: T,
+): T {
+  const stored = (persisted as { prefs?: NotificationPrefs } | null | undefined)?.prefs;
+  if (!stored || !Array.isArray(stored.reminders)) return current;
+  const have = new Set(stored.reminders.map((r) => r.id));
+  const added = current.prefs.reminders.filter((r) => !have.has(r.id));
+  return { ...current, prefs: { ...stored, reminders: [...stored.reminders, ...added] } };
+}
+
 export const useNotificationPrefs = create<NotificationPrefsState>()(
   persist(
     (set) => {
@@ -43,6 +58,7 @@ export const useNotificationPrefs = create<NotificationPrefsState>()(
       name: NOTIFICATIONS_STORAGE_KEY,
       storage: createJSONStorage(() => AsyncStorage),
       partialize: ({ prefs }) => ({ prefs }),
+      merge: mergePersistedPrefs,
     },
   ),
 );

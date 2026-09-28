@@ -217,6 +217,18 @@ describe('badges', () => {
     expect(results[results.length - 1].newBadges.map((b) => b.id)).toEqual(['compass-explorer']);
   });
 
+  it('awards a little XP once per Omer night and a badge when all 49 are counted', () => {
+    const first = applyAction(initialProgress, { type: 'omerCounted', night: 1 }, 'omer-5786');
+    expect(first.gained).toBe(XP_RULES.omerCounted);
+    const again = applyAction(first.state, { type: 'omerCounted', night: 1 }, 'omer-5786');
+    expect(again.gained).toBe(0);
+    expect(applyAction(first.state, { type: 'omerCounted', night: 2 }, 'omer-5786').gained).toBe(XP_RULES.omerCounted);
+    expect(first.newBadges).toEqual([]);
+    const done = applyAction(first.state, { type: 'omerCompleted', year: 5786 }, 'omer-5786');
+    expect(done.newBadges.map((b) => b.id)).toEqual(['omer-49']);
+    expect(done.gained).toBe(0);
+  });
+
   it('unlocks 100 prayers on the 100th', () => {
     const near: ProgressState = {
       ...initialProgress,

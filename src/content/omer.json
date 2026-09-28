@@ -1,0 +1,44 @@
+{
+  "blessing": {
+    "he": "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֺתָיו וְצִוָּנוּ עַל סְפִירַת הָעֹמֶר.",
+    "en": "Blessed are You, Lord our God, King of the universe, who has sanctified us with His commandments and commanded us concerning the counting of the Omer."
+  },
+  "haRachaman": {
+    "he": "הָרַחֲמָן הוּא יַחֲזִיר לָנוּ עֲבוֹדַת בֵּית הַמִּקְדָּשׁ לִמְקוֹמָהּ, בִּמְהֵרָה בְיָמֵינוּ, אָמֵן סֶלָה.",
+    "en": "May the Merciful One restore the Temple service to its place, speedily in our days. Amen, Selah."
+  },
+  "sources": {
+    "en": "Sources: Leviticus 23:15-16 (the commandment); Shulchan Aruch, Orach Chayim 489 (the laws of counting).",
+    "he": "מקורות: ויקרא כ״ג, ט״ו–ט״ז (המצווה); שולחן ערוך, אורח חיים סימן תפ״ט (דיני הספירה)."
+  },
+  "missed": {
+    "en": [
+      "If you realise during the day that you forgot to count last night, count then without a blessing, and go on counting the following nights with a blessing (Shulchan Aruch, Orach Chayim 489:8).",
+      "If a whole night and day went by without counting, the Shulchan Aruch rules that you keep counting on the following nights, but without a blessing. Other authorities hold that you may still bless, so practice differs between communities.",
+      "One missed night is not a reason for guilt: pick the count up again tonight. If you are unsure what to do, ask a rabbi."
+    ],
+    "he": [
+      "אם נזכרת במהלך היום ששכחת לספור בלילה, ספור אז בלי ברכה, והמשך לספור בלילות הבאים בברכה (שולחן ערוך, אורח חיים תפ״ט, ח׳).",
+      "אם עבר יום שלם, לילה ויום, בלי ספירה, פוסק השולחן ערוך שממשיכים לספור בלילות הבאים אך בלי ברכה. יש פוסקים שסוברים שאפשר עדיין לברך, ולכן המנהג משתנה בין קהילות.",
+      "לילה שהוחמץ אינו סיבה לאשמה: חוזרים לספור הערב. אם אינך בטוח מה לעשות, שאל רב."
+    ]
+  },
+  "mourning": {
+    "intro": {
+      "en": "The Omer is also a time of semi-mourning in memory of the students of Rabbi Akiva (Yevamot 62b). Many people avoid weddings, haircuts and live music for part of it. Lag BaOmer (18 Iyar, the 33rd day) is a day of joy, and many ease the customs then.",
+      "he": "ימי העומר הם גם ימי אבלות חלקית לזכר תלמידי רבי עקיבא (יבמות ס״ב ע״ב). רבים נמנעים מחתונות, מתספורת ומנגינה חיה בחלק מהם. ל״ג בעומר (י״ח באייר, היום ה־33) הוא יום של שמחה, ורבים מקלים בו במנהגים."
+    },
+    "ashkenazi": {
+      "en": "Ashkenazi custom (Rema on Orach Chayim 493, with Mishnah Berurah) varies by community. The stretch is commonly kept until Lag BaOmer, or until 3 Sivan, starting either after Pesach or from Rosh Chodesh Iyar.",
+      "he": "מנהג אשכנז (רמ״א על אורח חיים תצ״ג, עם המשנה ברורה) משתנה בין קהילות. נהוג לשמור על התקופה עד ל״ג בעומר, או עד ג׳ בסיוון, כשההתחלה אחרי הפסח או מראש חודש אייר."
+    },
+    "sephardi": {
+      "en": "Sephardi custom generally follows the Shulchan Aruch (Orach Chayim 493) and is commonly kept until Lag BaOmer. The exact start and end differ between Sephardi communities, so follow your own community's practice.",
+      "he": "מנהג ספרד נוטה לפסוק השולחן ערוך (אורח חיים תצ״ג) ונהוג לשמור אותו עד ל״ג בעומר. ההתחלה והסיום המדויקים משתנים בין קהילות ספרדיות, ולכן נוהגים לפי מנהג הקהילה."
+    },
+    "ask": {
+      "en": "Communities keep these days differently. Please ask your rabbi which dates apply to you.",
+      "he": "קהילות נוהגות באופן שונה בימים אלה. כדאי לשאול את הרב מהם התאריכים שחלים עליך."
+    }
+  }
+}

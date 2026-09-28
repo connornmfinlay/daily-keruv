@@ -16,7 +16,9 @@ export type ProgressAction =
   | { type: 'compassUsedBeforePrayer' }
   | { type: 'siddurUsed' }
   | { type: 'streakMilestone'; days: number }
-  | { type: 'shabbatKept' };
+  | { type: 'shabbatKept' }
+  | { type: 'omerCounted'; night: number }
+  | { type: 'omerCompleted'; year: number };
 
 export type ActionType = ProgressAction['type'];
 
@@ -39,6 +41,8 @@ export const XP_RULES = {
   siddurUsed: 0,
   streakMilestone: STREAK_MILESTONE_BONUS,
   shabbatKept: 50,
+  omerCounted: 3,
+  omerCompleted: 0,
 } as const;
 
 export type Bilingual = { en: string; he: string };
@@ -79,6 +83,8 @@ export type ProgressCounts = {
   siddurUses: number;
   compassUses: number;
   bestStreak: number;
+  /** Omer seasons in which all 49 nights were counted. */
+  omerCompleted: number;
 };
 
 export type ProgressState = {
@@ -100,6 +106,7 @@ export const initialProgress: ProgressState = {
     siddurUses: 0,
     compassUses: 0,
     bestStreak: 0,
+    omerCompleted: 0,
   },
   badges: [],
   done: {},
@@ -183,6 +190,16 @@ export const BADGES: readonly Badge[] = [
     joint: false,
     earned: (c) => c.compassUses >= COMPASS_EXPLORER_USES,
   },
+  {
+    id: 'omer-49',
+    name: { en: 'Forty-Nine Nights', he: 'תשעה וארבעים לילות' },
+    description: {
+      en: 'Counted all 49 nights of the Omer.',
+      he: 'ספרתם את כל 49 לילות העומר.',
+    },
+    joint: false,
+    earned: (c) => (c.omerCompleted ?? 0) >= 1,
+  },
 ];
 
 export type ApplyResult = {
@@ -208,6 +225,10 @@ function subjectOf(a: ProgressAction): string {
       return a.unitId;
     case 'streakMilestone':
       return String(a.days);
+    case 'omerCounted':
+      return String(a.night);
+    case 'omerCompleted':
+      return String(a.year);
     default:
       return '';
   }
@@ -234,6 +255,8 @@ function bumpCounts(c: ProgressCounts, a: ProgressAction): ProgressCounts {
       return { ...c, compassUses: c.compassUses + 1 };
     case 'streakMilestone':
       return { ...c, bestStreak: Math.max(c.bestStreak, a.days) };
+    case 'omerCompleted':
+      return { ...c, omerCompleted: (c.omerCompleted ?? 0) + 1 };
     default:
       return c;
   }

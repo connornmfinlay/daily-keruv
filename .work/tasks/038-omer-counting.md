@@ -1,5 +1,5 @@
 # Counting the Omer
-Status: todo
+Status: done
 Blocked by: 005, 011, 012
 
 ## Goal
@@ -20,3 +20,5 @@ Help with the nightly mitzvah of Sefirat HaOmer from the second night of Pesach 
 
 ## Out of scope
 - A full Maariv service for the Omer nights (the siddur already exists).
+
+- NOTE: verify: Omer content in src/content/omer.json. (1) Hebrew nikud of blessing/HaRachaman and the count number words (src/lib/omer.ts) against a printed siddur / Sefaria. (2) 'בָּעֹמֶר' (Ashkenaz) vs 'לָעֹמֶר' (Sephardi/Edot) wording, and whether HaRachaman text differs by nusach. (3) Missed-night rulings, SA OC 489:8: missed whole day -> continue without blessing (Mechaber), other view keeps blessing; confirm and attribute per tradition. (4) Semi-mourning periods for Ashkenaz (until Lag BaOmer / 3 Sivan; from after Pesach or RC Iyar, Rema OC 493:2 / MB) and Sephardi (until Lag BaOmer) are worded generally; confirm exact ranges. (5) Ledavid/Ana Bekoach/Psalm 67 left out (out of scope).

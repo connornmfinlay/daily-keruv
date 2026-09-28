@@ -2,6 +2,7 @@
 // Never fires during Shabbat / Yom Tov (candle lighting -> havdalah) or quiet hours.
 // Pure TypeScript: no React or expo imports.
 import { getZmanim, Loc, ZmanKey } from './calendar';
+import { omerCountOnEvening } from './omer';
 import { getRestWindows, RestOpts, RestWindow } from './shabbat';
 
 export type ReminderKind =
@@ -12,6 +13,7 @@ export type ReminderKind =
   | 'kavanah'
   | 'mitzvah'
   | 'preShabbat'
+  | 'omer'
   | 'custom';
 
 /**
@@ -92,6 +94,15 @@ export function defaultPrefs(): NotificationPrefs {
         at: { type: 'zman', zman: 'sunset', offsetMinutes: -60 },
         // The string explains that opening the app on Shabbat / Yom Tov loses the streak.
         titleKey: 'notifications.preShabbatRule',
+      },
+      {
+        id: 'omer',
+        kind: 'omer',
+        enabled: true,
+        days: ALL_DAYS,
+        // Only fires on the 49 nights of the Omer, and never when tzeit is in Shabbat / Yom Tov.
+        at: { type: 'zman', zman: 'tzeit', offsetMinutes: 30 },
+        titleKey: 'omer.notification',
       },
     ],
     quietHours: null,
@@ -237,6 +248,10 @@ export function planNotifications(
     for (let i = 0; i < days; i++) {
       const day = addDays(firstDay, i);
       if (!reminder.days.includes(weekday(day))) continue;
+      // The Omer is counted at night, so it fires only on evenings that start a count.
+      if (reminder.kind === 'omer' && !omerCountOnEvening(new Date(day.y, day.m - 1, day.d, 12))) {
+        continue;
+      }
       push(reminder, fireOnDay(reminder, day, loc));
     }
   }

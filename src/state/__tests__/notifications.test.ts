@@ -1,5 +1,5 @@
 import { defaultPrefs } from '../../lib/notifications';
-import { useNotificationPrefs } from '../notifications';
+import { mergePersistedPrefs, useNotificationPrefs } from '../notifications';
 
 const initial = useNotificationPrefs.getState();
 
@@ -35,5 +35,24 @@ describe('useNotificationPrefs', () => {
     });
     s.reset();
     expect(useNotificationPrefs.getState().prefs).toEqual(defaultPrefs());
+  });
+});
+
+describe('mergePersistedPrefs', () => {
+  it('keeps stored reminders and appends default ones added later', () => {
+    const current = { prefs: defaultPrefs() };
+    const stored = defaultPrefs();
+    stored.reminders = stored.reminders.filter((r) => r.id !== 'omer');
+    stored.reminders[0] = { ...stored.reminders[0], enabled: false };
+    const merged = mergePersistedPrefs({ prefs: stored }, current);
+    expect(merged.prefs.reminders[0].enabled).toBe(false);
+    expect(merged.prefs.reminders.map((r) => r.id)).toContain('omer');
+    expect(merged.prefs.reminders.length).toBe(defaultPrefs().reminders.length);
+  });
+
+  it('falls back to the current state when nothing valid is stored', () => {
+    const current = { prefs: defaultPrefs() };
+    expect(mergePersistedPrefs(undefined, current)).toBe(current);
+    expect(mergePersistedPrefs({}, current)).toBe(current);
   });
 });

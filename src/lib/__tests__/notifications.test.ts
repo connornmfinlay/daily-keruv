@@ -171,3 +171,55 @@ describe('planNotifications', () => {
     expect(plan[0].fireAt.toISOString().startsWith('2026-10-02')).toBe(true);
   });
 });
+
+describe('omer reminder', () => {
+  const omerOnly = (offsetMinutes = 30): NotificationPrefs => ({
+    reminders: defaultPrefs()
+      .reminders.filter((r) => r.kind === 'omer')
+      .map((r) => ({ ...r, at: { type: 'zman' as const, zman: 'tzeit' as const, offsetMinutes } })),
+    quietHours: null,
+  });
+  // Year 5786: night 1 is counted on the evening of Thu 2 Apr 2026 (15 Nisan).
+  const FROM = new Date('2026-03-31T21:00:00Z'); // 00:00 Wed 1 Apr in Jerusalem
+
+  const eveningDays = (list: { fireAt: Date }[], tz: string) =>
+    list.map((n) => n.fireAt.toLocaleDateString('en-CA', { timeZone: tz }));
+
+  it('fires at tzeit plus the offset, only from the evening that starts night 1', () => {
+    const plan = planNotifications(omerOnly(30), FROM, 2, JERUSALEM, OPTS);
+    expect(eveningDays(plan, 'Asia/Jerusalem')).toEqual(['2026-04-02']);
+    const tzeit = getZmanim(new Date('2026-04-02T12:00:00Z'), JERUSALEM).tzeit!;
+    expect(plan[0].fireAt.getTime()).toBe(tzeit.getTime() + 30 * MIN);
+    expect(plan[0].kind).toBe('omer');
+  });
+
+  it('honours a different offset', () => {
+    const tzeit = getZmanim(new Date('2026-04-02T12:00:00Z'), JERUSALEM).tzeit!;
+    const plan = planNotifications(omerOnly(5), FROM, 2, JERUSALEM, OPTS);
+    expect(plan[0].fireAt.getTime()).toBe(tzeit.getTime() + 5 * MIN);
+  });
+
+  it('skips Shabbat nights', () => {
+    const plan = planNotifications(omerOnly(), FROM, 5, JERUSALEM, OPTS);
+    // Thu 2, (Fri 3 = Shabbat night, skipped), Sat 4 after havdalah, Sun 5.
+    expect(eveningDays(plan, 'Asia/Jerusalem')).toEqual(['2026-04-02', '2026-04-04', '2026-04-05']);
+  });
+
+  it('skips the second night of Pesach in the diaspora but not in Israel', () => {
+    const ny = planNotifications(omerOnly(), new Date('2026-04-01T04:00:00Z'), 2, NEW_YORK, OPTS);
+    expect(ny).toEqual([]);
+    const il = planNotifications(omerOnly(), FROM, 2, JERUSALEM, OPTS);
+    expect(il).toHaveLength(1);
+  });
+
+  it('does not fire outside the Omer', () => {
+    expect(planNotifications(omerOnly(), WED_14_OCT, 7, JERUSALEM, OPTS)).toEqual([]);
+    // Evening of 5 Sivan (Thu 21 May 2026) starts Shavuot: no count.
+    expect(planNotifications(omerOnly(), new Date('2026-05-20T21:00:00Z'), 1, JERUSALEM, OPTS)).toEqual([]);
+  });
+
+  it('fires on the last night, 49 (evening of 4 Sivan, Wed 20 May)', () => {
+    const plan = planNotifications(omerOnly(), new Date('2026-05-19T21:00:00Z'), 1, JERUSALEM, OPTS);
+    expect(eveningDays(plan, 'Asia/Jerusalem')).toEqual(['2026-05-20']);
+  });
+});

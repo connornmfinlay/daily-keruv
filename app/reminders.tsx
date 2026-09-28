@@ -195,7 +195,7 @@ function ReminderRow({ reminder }: { reminder: Reminder }) {
   const { theme } = useTheme();
   const { t } = useTranslation();
   const setEnabled = useNotificationPrefs((s) => s.setEnabled);
-  const name = t(`reminders.kind.${reminder.kind}`);
+  const name = reminder.kind === 'omer' ? t('omer.reminderName') : t(`reminders.kind.${reminder.kind}`);
   return (
     <View
       style={{
@@ -221,9 +221,9 @@ function ReminderRow({ reminder }: { reminder: Reminder }) {
       </View>
       {reminder.enabled ? (
         <>
-          {reminder.kind === 'preShabbat' ? (
+          {reminder.kind === 'preShabbat' || reminder.kind === 'omer' ? (
             <Text style={{ color: theme.colors.textMuted, fontSize: theme.font.sm }}>
-              {t('reminders.preShabbatHint')}
+              {reminder.kind === 'omer' ? t('omer.reminderHint') : t('reminders.preShabbatHint')}
             </Text>
           ) : (
             <DayPicker reminder={reminder} />

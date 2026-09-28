@@ -6,6 +6,7 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 import { FactCard } from '../../src/components/FactCard';
 import { JerusalemBackdrop } from '../../src/components/JerusalemBackdrop';
 import { MitzvahCard } from '../../src/components/MitzvahCard';
+import { OmerCard } from '../../src/components/OmerCard';
 import { ParshaCard } from '../../src/components/ParshaCard';
 import { StreakCard } from '../../src/components/StreakCard';
 import { ZmanimCard } from '../../src/components/ZmanimCard';
@@ -82,6 +83,7 @@ export default function HomeScreen() {
         </Link>
       </View>
       <ZmanimCard now={now} location={location} lang={lang} />
+      <OmerCard now={now} />
       <MitzvahCard
         mitzvah={getMitzvahOfDay(today, tradition)}
         tradition={tradition}
