@@ -15,7 +15,9 @@ import { StreakCard } from '../../src/components/StreakCard';
 import { ZmanimCard } from '../../src/components/ZmanimCard';
 import { getHebrewDate } from '../../src/lib/calendar';
 import { getFactOfDay, getMitzvahOfDay } from '../../src/lib/daily';
+import { homeLines } from '../../src/lib/personalDates';
 import { civilDay, hourIn, localNoon } from '../../src/lib/time';
+import { usePersonalDates } from '../../src/state/personalDates';
 import { useSettings } from '../../src/state/settings';
 import { useTheme } from '../../src/theme/ThemeProvider';
 
@@ -44,12 +46,16 @@ export default function HomeScreen() {
   const tradition = useSettings((s) => s.tradition);
   const location = useSettings((s) => s.location);
   const now = useNow();
+  const savedDates = usePersonalDates((s) => s.entries);
 
   // "Today" is the civil day at the chosen location (device zone until one is set).
   const timeZone = location?.timeZone;
   const today = civilDay(now, timeZone);
   const todayDate = localNoon(today);
   const daily = getFactOfDay(today, tradition);
+  // Saved dates are private: names are shown here on this device only.
+  const [ty, tm, td] = today.split('-').map(Number);
+  const dateLines = homeLines(savedDates, { y: ty, m: tm, d: td });
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: theme.colors.background }}>
@@ -64,6 +70,16 @@ export default function HomeScreen() {
         <Text testID="home-hebrew-date" style={{ color: theme.colors.textMuted, fontSize: theme.font.md }}>
           {getHebrewDate(todayDate, lang)}
         </Text>
+        {dateLines.map((line) => (
+          <Text key={line.id} testID={`home-date-${line.id}`} style={{ color: theme.colors.text, fontSize: theme.font.md }}>
+            {t(
+              line.kind === 'yahrzeit'
+                ? `personalDates.home.yahrzeit${line.when === 'tonight' ? 'Tonight' : 'Today'}`
+                : `personalDates.home.${line.kind}Today`,
+              { name: line.name },
+            )}
+          </Text>
+        ))}
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: theme.spacing.sm, marginTop: theme.spacing.sm }}>
           {(
             [

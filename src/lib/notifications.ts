@@ -26,6 +26,9 @@ export type ReminderKind =
   | 'fastEve'
   | 'fastDay'
   | 'chanukah'
+  | 'yahrzeit'
+  | 'birthday'
+  | 'anniversary'
   | 'custom';
 
 /**
@@ -185,7 +188,7 @@ function wallParts(date: Date, timeZone: string) {
   };
 }
 
-function dayOf(date: Date, timeZone: string): Day {
+export function dayOf(date: Date, timeZone: string): Day {
   const { y, m, d } = wallParts(date, timeZone);
   return { y, m, d };
 }
@@ -207,7 +210,7 @@ function offsetMs(date: Date, timeZone: string): number {
 }
 
 /** The instant a wall clock in `timeZone` shows `h:mm` on `day`. */
-function zonedTime(day: Day, h: number, min: number, timeZone: string): Date {
+export function zonedTime(day: Day, h: number, min: number, timeZone: string): Date {
   const guess = Date.UTC(day.y, day.m - 1, day.d, h, min);
   const first = guess - offsetMs(new Date(guess), timeZone);
   return new Date(guess - offsetMs(new Date(first), timeZone));
@@ -223,7 +226,7 @@ function parseHhmm(hhmm: string): number | null {
   return h * 60 + min;
 }
 
-function inQuietHours(
+export function inQuietHours(
   date: Date,
   quiet: NotificationPrefs['quietHours'],
   timeZone: string,

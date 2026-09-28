@@ -6,10 +6,15 @@ import { AppState } from 'react-native';
 import i18n from '../i18n';
 import { RECAP_ROUTE, rescheduleNotifications } from '../services/scheduler';
 import { useNotificationPrefs } from './notifications';
+import { usePersonalDates } from './personalDates';
 import { useSettings } from './settings';
 
 function bothHydrated(): boolean {
-  return useNotificationPrefs.persist.hasHydrated() && useSettings.persist.hasHydrated();
+  return (
+    useNotificationPrefs.persist.hasHydrated() &&
+    useSettings.persist.hasHydrated() &&
+    usePersonalDates.persist.hasHydrated()
+  );
 }
 
 function useHydrated(): boolean {
@@ -19,6 +24,7 @@ function useHydrated(): boolean {
     const unsubs = [
       useNotificationPrefs.persist.onFinishHydration(check),
       useSettings.persist.onFinishHydration(check),
+      usePersonalDates.persist.onFinishHydration(check),
     ];
     check();
     return () => unsubs.forEach((u) => u());
@@ -40,6 +46,9 @@ export function useReminderScheduler(active: boolean): void {
   const language = useSettings((s) => s.language);
   const candleLightingMinutes = useSettings((s) => s.candleLightingMinutes);
   const havdalahMinutes = useSettings((s) => s.havdalahMinutes);
+  const dates = usePersonalDates((s) => s.entries);
+  const datesOn = usePersonalDates((s) => s.remindersEnabled);
+  const genericNames = usePersonalDates((s) => s.genericNotifications);
 
   useEffect(() => {
     if (!hydrated || !active) return;
@@ -50,6 +59,11 @@ export function useReminderScheduler(active: boolean): void {
         restOpts: { candleLightingMinutes, havdalahMinutes },
         t: (key, params) => i18n.t(key, { ...params, lng: language }),
         lang: language,
+        // Saved dates stay on this device; names are hidden in notification text by default.
+        personal: {
+          entries: datesOn ? dates : [],
+          nameFor: (e) => (genericNames ? i18n.t('personalDates.someoneDear', { lng: language }) : e.name),
+        },
       }).catch((e: unknown) => console.warn('Could not schedule reminders', e));
     };
     run();
@@ -58,7 +72,19 @@ export function useReminderScheduler(active: boolean): void {
     });
     return () => sub.remove();
     // `tradition` is a dependency so a tradition change re-plans (content may differ).
-  }, [hydrated, active, prefs, location, tradition, language, candleLightingMinutes, havdalahMinutes]);
+  }, [
+    hydrated,
+    active,
+    prefs,
+    location,
+    tradition,
+    language,
+    candleLightingMinutes,
+    havdalahMinutes,
+    dates,
+    datesOn,
+    genericNames,
+  ]);
 }
 
 /** Opens the weekly recap when the pre-Shabbat notification is tapped (once per tap). */

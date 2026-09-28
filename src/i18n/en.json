@@ -838,5 +838,82 @@
     },
     "rest": "The app rests from candle lighting until havdalah. Opening it during Shabbat or Yom Tov resets the joint streak, so it is best left closed. Have a peaceful Shabbat.",
     "prepare": "Getting ready for Shabbat"
+  },
+  "personalDates": {
+    "title": "Important dates",
+    "open": "Yahrzeits and Hebrew birthdays",
+    "settingsHint": "Save yahrzeits, Hebrew birthdays and your keruv anniversary. They stay on this device.",
+    "privacy": "Names and dates stay on this device only. They are never shared with your partner or sent anywhere.",
+    "empty": "Nothing saved yet. Add a yahrzeit, a Hebrew birthday, or the day you began drawing near.",
+    "add": "Add a date",
+    "edit": "Edit",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "deleteTitle": "Delete this date?",
+    "deleteBody": "It will be removed from this device.",
+    "name": "Name",
+    "namePlaceholder": "e.g. Grandma Sarah",
+    "kindLabel": "What kind of date",
+    "kind": {
+      "yahrzeit": "Yahrzeit",
+      "birthday": "Hebrew birthday",
+      "anniversary": "Keruv anniversary"
+    },
+    "mode": {
+      "civil": "Civil date",
+      "hebrew": "Hebrew date"
+    },
+    "civilHint": "Enter the civil date. The app finds the Hebrew date.",
+    "day": "Day",
+    "month": "Month",
+    "year": "Year",
+    "afterNightfall": "It was after nightfall",
+    "afterNightfallHint": "After nightfall a new Hebrew day has already begun, so the Hebrew date is one day later.",
+    "hebrewDate": "Hebrew date: {{date}}",
+    "invalid": "That date does not exist. Please check it.",
+    "nameRequired": "Please enter a name.",
+    "next": "Next: {{date}}",
+    "nextYahrzeitBegins": "Begins at nightfall the evening before.",
+    "nextNone": "No upcoming date.",
+    "reminders": {
+      "label": "Reminders",
+      "enabled": "Remind me on these days",
+      "hideNames": "Keep names out of notifications",
+      "hideNamesHint": "On by default. Notifications say \"someone dear\" so a name never shows on a locked screen. Reminders never come on Shabbat or Yom Tov."
+    },
+    "someoneDear": "someone dear",
+    "wipe": "Delete all saved dates",
+    "wipeTitle": "Delete all saved dates?",
+    "wipeBody": "Every yahrzeit, birthday and anniversary will be removed from this device.",
+    "wipeConfirm": "Delete all",
+    "info": {
+      "title": "About the yahrzeit",
+      "intro": "A yahrzeit is the anniversary of a death on the Hebrew calendar. It begins at nightfall the evening before. Here are some common ways to mark it.",
+      "candle": "Light a memorial candle (ner neshama) that burns through the day. The custom draws on Proverbs 20:27: \"The soul of man is the lamp of the Lord.\"",
+      "learn": "Learn Torah in their memory. Learning Mishnah is a widely kept way to honour a soul.",
+      "tzedakah": "Give tzedakah in their memory.",
+      "kaddish": "Where you pray with a minyan, mourners say Kaddish. Who says it, and how, varies between communities (Shulchan Aruch, Yoreh De'ah 376).",
+      "ashkenazi": "Many Ashkenazi communities also say Yizkor on Yom Kippur, Shemini Atzeret, the last day of Pesach and Shavuot.",
+      "sephardi": "Many Sephardi communities say Hashkavah (memorial prayers) and learn Mishnah in the person's memory. Customs vary by community.",
+      "edge": "When a date does not exist in some years (30 Cheshvan, 30 Kislev, or Adar in a leap year) the app follows the Rema (Yoreh De'ah 402:12) and Reingold and Dershowitz, Calendrical Calculations. Some communities differ.",
+      "rabbi": "This is a general overview, not a ruling. For your family's practice, ask your rabbi."
+    },
+    "notify": {
+      "yahrzeit": "The yahrzeit of {{name}} begins tonight at nightfall. You might light a memorial candle.",
+      "yahrzeitAhead": "The yahrzeit of {{name}} is in {{days}} days.",
+      "birthday": "Today is the Hebrew birthday of {{name}}. Mazal tov!",
+      "birthdayTomorrow": "Tomorrow is the Hebrew birthday of {{name}}. Mazal tov!",
+      "birthdayAhead": "The Hebrew birthday of {{name}} is in {{days}} days. Mazal tov!",
+      "anniversary": "Today is a keruv anniversary you saved. Mazal tov!",
+      "anniversaryTomorrow": "Tomorrow is a keruv anniversary you saved. Mazal tov!",
+      "anniversaryAhead": "A keruv anniversary you saved is in {{days}} days."
+    },
+    "home": {
+      "yahrzeitTonight": "Yahrzeit of {{name}} tonight",
+      "yahrzeitToday": "Yahrzeit of {{name}} today",
+      "birthdayToday": "Hebrew birthday of {{name}} today",
+      "anniversaryToday": "Keruv anniversary today: {{name}}"
+    }
   }
 }

@@ -6,6 +6,7 @@ import { Platform } from 'react-native';
 import type { Lang, Loc } from '../lib/calendar';
 import { holidayTitle } from '../lib/holidays';
 import { planNotifications, type NotificationPrefs, type PlannedNotification } from '../lib/notifications';
+import { planPersonalReminders, type PersonalDate } from '../lib/personalDates';
 import type { RestOpts } from '../lib/shabbat';
 
 /** iOS keeps at most 64 pending local notifications; stay safely under it. */
@@ -23,6 +24,8 @@ export type RescheduleInput = {
   t: (key: string, params?: Record<string, string | number>) => string;
   /** Language for holiday names in the notification text; defaults to English. */
   lang?: Lang;
+  /** Saved dates (yahrzeits, birthdays): planned here, on-device only. `nameFor` may hide names. */
+  personal?: { entries: PersonalDate[]; nameFor: (entry: PersonalDate) => string };
   now?: Date;
 };
 
@@ -48,8 +51,8 @@ function bodyParams(params: PlannedNotification['params'], lang: Lang) {
   return holidayId === undefined ? rest : { ...rest, holiday: holidayTitle(String(holidayId), lang) };
 }
 
-async function run({ prefs, location, restOpts, t, lang = 'en', now = new Date() }: RescheduleInput) {
-  const wanted = prefs.reminders.some((r) => r.enabled);
+async function run({ prefs, location, restOpts, t, lang = 'en', personal, now = new Date() }: RescheduleInput) {
+  const wanted = prefs.reminders.some((r) => r.enabled) || (personal?.entries.length ?? 0) > 0;
   // Without a location the Shabbat / Yom Tov window is unknown, so nothing is scheduled.
   if (!wanted || !location) {
     await Notifications.cancelAllScheduledNotificationsAsync();
@@ -57,10 +60,17 @@ async function run({ prefs, location, restOpts, t, lang = 'en', now = new Date()
   }
   if (!(await ensurePermission(t))) return 0;
   await Notifications.cancelAllScheduledNotificationsAsync();
-  const planned = planNotifications(prefs, now, PLAN_DAYS, location, restOpts).slice(
-    0,
-    MAX_SCHEDULED,
-  );
+  const planned = [
+    ...planNotifications(prefs, now, PLAN_DAYS, location, restOpts),
+    ...(personal
+      ? planPersonalReminders(personal.entries, now, PLAN_DAYS, location, restOpts, {
+          nameFor: personal.nameFor,
+          quietHours: prefs.quietHours,
+        })
+      : []),
+  ]
+    .sort((a, b) => a.fireAt.getTime() - b.fireAt.getTime())
+    .slice(0, MAX_SCHEDULED);
   for (const item of planned) {
     await Notifications.scheduleNotificationAsync({
       content: {

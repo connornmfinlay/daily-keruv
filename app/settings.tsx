@@ -89,6 +89,12 @@ export default function SettingsScreen() {
           {t('settings.compass.rabbi')}
         </Text>
       </Section>
+      <Section title={t('personalDates.title')}>
+        <Text style={{ color: theme.colors.textMuted, fontSize: theme.font.sm }}>
+          {t('personalDates.settingsHint')}
+        </Text>
+        <SettingsLink href="/dates" label={t('personalDates.open')} testID="open-dates" />
+      </Section>
       <Section title={t('journal.title')}>
         <Text style={{ color: theme.colors.textMuted, fontSize: theme.font.sm }}>
           {t('journal.settingsHint')}

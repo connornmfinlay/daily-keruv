@@ -15,6 +15,8 @@ import {
   shiftMonth,
   type CalendarMode,
 } from '../src/lib/jewishCalendar';
+import { personalCalendarHook } from '../src/lib/personalDates';
+import { usePersonalDates } from '../src/state/personalDates';
 import { useSettings } from '../src/state/settings';
 import { useTheme } from '../src/theme/ThemeProvider';
 
@@ -44,6 +46,7 @@ export default function CalendarScreen() {
   const candleLightingMinutes = useSettings((s) => s.candleLightingMinutes);
   const havdalahMinutes = useSettings((s) => s.havdalahMinutes);
   const now = useNow();
+  const savedDates = usePersonalDates((s) => s.entries);
 
   const timeZone = location?.timeZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
   // Dates need no location, only Israel vs. diaspora; without a saved location the times are
@@ -67,8 +70,9 @@ export default function CalendarScreen() {
   const [selected, setSelected] = useState<string>(today);
 
   const opts = useMemo(
-    () => ({ loc, candleLightingMinutes, havdalahMinutes, mode }),
-    [loc, candleLightingMinutes, havdalahMinutes, mode],
+    // Saved dates (yahrzeits, birthdays) are read from this device and shown only here.
+    () => ({ loc, candleLightingMinutes, havdalahMinutes, mode, personal: personalCalendarHook(savedDates) }),
+    [loc, candleLightingMinutes, havdalahMinutes, mode, savedDates],
   );
   const grid = useMemo(() => monthGrid(cursor.year, cursor.month, opts), [cursor, opts]);
   const list = useMemo(
