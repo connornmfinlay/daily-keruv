@@ -200,7 +200,7 @@ Kavanah, Guide).
   **off by default and turned on by a Settings switch once the couple is married**. While off, nothing of it
   appears in the app; the overview in the Family guide stays. It only computes calendar dates from
   what the user enters (customs configurable), never gives a psak, stays on-device (optional lock, never
-  synced or shared, neutral notification text), and has no XP. Spec first (task 048), then build (049).
+  synced or shared, neutral notification text), and has no XP. Spec done (task 048, `.work/research/family-purity.md`); build is task 049. Decided: no reminders counted from a date, no daily ticks, no notes field, no partner sharing in v1; a rabbi or yoetzet must review the wording before release.
 - **Planned additions (proposed 2026-09-28, tasks 035–049 in `.work/tasks/`):** holidays (035–037), counting
   the Omer (038), personal dates such as yahrzeits and Hebrew birthdays, on-device only (039), in-app partner
   nudges (040), an optional private mitzvah journal (041), a Friday weekly recap merged with the pre-Shabbat
