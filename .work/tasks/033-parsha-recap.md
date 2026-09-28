@@ -1,5 +1,5 @@
 # Parsha of the week: recap + explanation
-Status: todo
+Status: done
 Blocked by: 005, 026
 
 ## Goal
