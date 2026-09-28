@@ -1,5 +1,5 @@
 # Partner pairing UI + sync triggers
-Status: todo
+Status: done
 Blocked by: 030, 029
 
 ## Goal

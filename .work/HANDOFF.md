@@ -93,3 +93,4 @@ Each item was merged after inline review only. For each one, run `scripts/review
 - 032 Bite-sized book reader (Learn tab) (`fcf93cd`): NEEDS SEFARIA/WIKISOURCE: verify the version titles, Orot refs, Tanchuma node names and MB Wikisource page titles listed as NOTE in .work/tasks/032-book-reader.md; check the Tanakh versions used by parsha Read it (Miqra al pi ha-Masorah CC-BY-SA, JPS 1917 PD)
 - 029 First-run onboarding (`249d156`): try the first-run flow on a device (both languages); check the gate redirect to Home
 - 028 Siddur: inline kavanah notes + compass at the Amidah (`ef8a4e2`): NEEDS SEFARIA: verify kavanah-note sources listed as NOTE in .work/tasks/028-siddur-kavanah-compass.md
+- 031 Partner pairing UI + sync triggers (`4c54e86`): USER: also run supabase/migrations/0002_leave_couple.sql; test pairing end-to-end on two phones (needs a development build + .env)
