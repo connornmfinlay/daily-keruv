@@ -3,7 +3,7 @@ Status: done
 Blocked by: 048, 046
 
 ## User decisions (2026-09-28, on the 048 open questions)
-Follow all the recommendations in `.work/research/family-purity.md` §14: **no** "N days after date X" reminders; **no** "done" ticks for hefsek/bedikot days; **drop** the advanced `countHefsekDay` option; **no** free-text notes; partner sharing is a separate later opt-in task. Store data in SecureStore (not AsyncStorage). A rabbi/yoetzet review of wording, sources and defaults is a **release gate** (list it in the handoff double-check batch).
+Follow all the recommendations in `.work/research/family-purity.md` §14: **no** "N days after date X" reminders; **no** "done" ticks for hefsek/bedikot days; **drop** the advanced `countHefsekDay` option; **no** free-text notes; partner sharing is a separate later opt-in task. Store data in SecureStore (not AsyncStorage). A rabbi/yoetzet review was proposed as a release gate; **the user decided to skip it (2026-09-28).**
 
 ## Goal
 Implement the helper specified in `.work/research/family-purity.md` (task 048). Read that file first; it is the source of truth for scope, wording and privacy rules. Off by default; the user turns it on in Settings once married.
