@@ -18,3 +18,13 @@ Daily bite-sized study of the chosen books (docs/PRODUCT.md → Books: Talmud Ba
 
 ## Out of scope
 - Tanakh/Mishnah/Pirkei Avot (later), search.
+
+- NOTE: verify: Sefaria version titles in src/content/books.ts are unconfirmed (Sefaria unreachable): 'Wikisource Talmud Bavli', 'Berakhot, translated by A. Cohen, 1921', 'Daat Midrash Rabbah' + fallback 'Wikisource Midrash Rabbah', 'The Sefaria Midrash Rabbah, 2022', 'Torat Emet 357', 'Midrash Tanhuma, translated by Samuel A. Berman', 'Midrash Tanhuma, translated by John T. Townsend', 'Wikisource Orot', 'Maginei Eretz: Shulchan Aruch Orach Chaim, Lemberg, 1893', 'Sefaria Community Translation', 'On Your Way', 'Miqra according to the Masorah', 'The Holy Scriptures: A New Translation (JPS 1917)'.
+
+- NOTE: verify: refs/node names: Talmud daf refs as 'Berakhot 2a-2b' (and Tamid starting 25), Tanchuma parasha node spellings, Orot section node names (OROT_SECTIONS are guesses), Bereshit Rabbah 100 / Shemot Rabbah 52 chapters; Wikisource MB page titles use letters without gershayim (e.g. 'קפו').
+
+- NOTE: verify: Rema gloss is assumed to run from 'הגה' (en 'REMA:'/'Hagahah:') to the end of the se'if; check against Maginei Eretz markup.
+
+- NOTE: @hebcal/core 6 no longer ships DafYomi; added @hebcal/learning (BSD-2) and import '@hebcal/learning/dafYomiBase'. Kinnim and Middot days show a 'Mishnah only' message. Text store routes 'wikisource:'-prefixed refs to src/services/wikisource.ts. Parsha 'Read it' now opens /learn/parsha?ref=... (Tanakh versions above).
+
+- NOTE: idea: Sefaria returns its default English when a book has none; the reader discards it, but requesting only Hebrew would save bytes (needs a sefaria.ts option).

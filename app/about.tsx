@@ -4,7 +4,7 @@ import { ScrollView, Text, View } from 'react-native';
 
 import { useTheme } from '../src/theme/ThemeProvider';
 
-const CREDITS = ['sefaria', 'metsudah', 'edot', 'wikisource', 'hebcal', 'fonts'] as const;
+const CREDITS = ['sefaria', 'metsudah', 'edot', 'wikisource', 'books', 'hebcal', 'fonts'] as const;
 
 export default function AboutScreen() {
   const { theme } = useTheme();

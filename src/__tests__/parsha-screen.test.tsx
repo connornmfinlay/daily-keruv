@@ -1,4 +1,5 @@
-import { render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen } from '@testing-library/react-native';
+import { router } from 'expo-router';
 
 import ParshaScreen from '../../app/parsha';
 import { ParshaCard } from '../components/ParshaCard';
@@ -26,7 +27,17 @@ describe('Parsha screen', () => {
     for (const idea of noach.themes) expect(screen.getByText(`• ${idea.en}`)).toBeTruthy();
     expect(screen.getByText(noach.questionEn)).toBeTruthy();
     expect(screen.getByText('Where to read it: Genesis 6:9–11:32')).toBeTruthy();
-    expect(screen.getByTestId('parsha-read-Noach')).toBeDisabled();
+  });
+
+  it('opens the portion in the book reader', async () => {
+    const push = jest.spyOn(router, 'push').mockImplementation(() => {});
+    await render(<ParshaView date={new Date(2026, 9, 12, 12)} israel={false} lang="en" />);
+    await fireEvent.press(screen.getByTestId('parsha-read-Noach'));
+    expect(push).toHaveBeenCalledWith({
+      pathname: '/learn/[bookId]',
+      params: { bookId: 'parsha', ref: noach.refs[0] },
+    });
+    push.mockRestore();
   });
 
   it('shows both recaps for a combined parsha', async () => {

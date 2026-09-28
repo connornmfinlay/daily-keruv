@@ -1,6 +1,8 @@
+import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 
+import { PARSHA_BOOK_ID } from '../content/books';
 import type { Lang } from '../lib/calendar';
 import { formatRef, formatWeekRange, getParshaWeek, loadParsha, type ParshaContent } from '../lib/parsha';
 import { useTheme } from '../theme/ThemeProvider';
@@ -48,28 +50,25 @@ export function ParshaView({ date, israel, lang }: Props) {
       <Text style={{ color: theme.colors.textMuted, fontSize: theme.font.sm, ...dir }}>
         {t('parsha.where', { ref: formatRef(p.refs[0], lang) })}
       </Text>
-      {/* The book reader (task 032) will open p.refs[0] here; until then the button is disabled. */}
       <Pressable
         testID={`parsha-read-${p.id}`}
         accessibilityRole="button"
-        accessibilityState={{ disabled: true }}
-        accessibilityHint={t('parsha.readSoon')}
-        disabled
+        onPress={() =>
+          router.push({ pathname: '/learn/[bookId]', params: { bookId: PARSHA_BOOK_ID, ref: p.refs[0] } })
+        }
         style={{
           alignSelf: 'flex-start',
           paddingVertical: theme.spacing.sm,
           paddingHorizontal: theme.spacing.md,
           borderRadius: theme.radius.pill,
           borderWidth: 1,
-          borderColor: theme.colors.border,
-          opacity: 0.6,
+          borderColor: theme.colors.primary,
         }}
       >
         <Text style={{ color: theme.colors.primary, fontSize: theme.font.md, fontWeight: '600' }}>
           {t('parsha.readIt')}
         </Text>
       </Pressable>
-      <Text style={{ color: theme.colors.textMuted, fontSize: theme.font.sm, ...dir }}>{t('parsha.readSoon')}</Text>
     </View>
   );
 

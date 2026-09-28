@@ -1,5 +1,6 @@
 /**
- * Hybrid-offline text store: memory -> disk -> network (Sefaria).
+ * Hybrid-offline text store: memory -> disk -> network (Sefaria, or Hebrew Wikisource for
+ * refs prefixed `wikisource:`).
  * Entries are keyed by ref + Hebrew/English version pair (see `cacheKey`), so different versions of
  * the same ref (e.g. two nusachim) never collide. Each entry is its own JSON file; an index file
  * tracks size + lastAccess per key and pinned sets (lists of keys).
@@ -8,6 +9,7 @@
  */
 import { createExpoFileSystem, type FileSystemAdapter } from './fileSystem';
 import { fetchText, type FetchLike, type SefariaText } from './sefaria';
+import { fetchWikisourcePage, WIKISOURCE_REF_PREFIX } from './wikisource';
 
 export const DEFAULT_MAX_BYTES = 25 * 1024 * 1024;
 export const INDEX_FILE = 'index.json';
@@ -159,12 +161,18 @@ export function createTextStore(opts: TextStoreOptions): TextStore {
       delete index.entries[key];
     }
 
-    const text = await fetchText(ref, {
-      versionHe: versions.he,
-      versionEn: versions.en,
-      isRestNow: opts.isRestNow,
-      fetch: opts.fetch,
-    });
+    // Refs prefixed `wikisource:` name a Hebrew Wikisource page; everything else is Sefaria.
+    const text = ref.startsWith(WIKISOURCE_REF_PREFIX)
+      ? await fetchWikisourcePage(ref.slice(WIKISOURCE_REF_PREFIX.length), {
+          isRestNow: opts.isRestNow,
+          fetch: opts.fetch,
+        })
+      : await fetchText(ref, {
+          versionHe: versions.he,
+          versionEn: versions.en,
+          isRestNow: opts.isRestNow,
+          fetch: opts.fetch,
+        });
     const json = JSON.stringify(text);
     const file = fileNameForRef(key);
     await fs().write(file, json);

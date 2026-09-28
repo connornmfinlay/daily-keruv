@@ -296,7 +296,7 @@
     },
     "wikisource": {
       "name": "Hebrew Wikisource",
-      "body": "Mishnah Berurah (simanim 1–186) and other Hebrew texts from he.wikisource.org, licensed under Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)."
+      "body": "Talmud Bavli and Orot (via Sefaria), Mishnah Berurah (simanim 1–186) and other Hebrew texts from he.wikisource.org, licensed under Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)."
     },
     "hebcal": {
       "name": "Hebcal",
@@ -306,7 +306,11 @@
       "name": "Fonts",
       "body": "Frank Ruhl Libre, David Libre, Noto Serif Hebrew and Noto Sans Hebrew are licensed under the SIL Open Font License (OFL 1.1)."
     },
-    "rabbi": "This app is a learning companion, not a halachic authority. Where practice varies, ask a rabbi."
+    "rabbi": "This app is a learning companion, not a halachic authority. Where practice varies, ask a rabbi.",
+    "books": {
+      "name": "Books for daily reading",
+      "body": "Via Sefaria, with the licence of each version: Talmud Bavli Hebrew from Wikisource (CC BY-SA); Berakhot English translated by A. Cohen (1921, public domain). Midrash Rabbah English: The Sefaria Midrash Rabbah, 2022 (CC BY); Hebrew from Daat (public domain) and Wikisource (CC BY-SA). Midrash Tanchuma Hebrew: Torat Emet (public domain); English by Samuel A. Berman and, from Vayikra, John T. Townsend (Buber recension) (CC BY). Orot: Wikisource (CC BY-SA). Shulchan Aruch, Orach Chaim: Maginei Eretz, Lemberg 1893 (public domain); Sefaria Community Translation (CC0). Mishnah Berurah simanim 187–697: On Your Way (public domain). Torah portions: Miqra according to the Masorah (CC BY-SA) and JPS 1917 (public domain). Texts are split into short parts for daily reading."
+    }
   },
   "notifications": {
     "appName": "Daily Keruv",
@@ -455,5 +459,31 @@
     "jumpToAmidah": "Jump to Amidah",
     "sections": "Sections",
     "unknownService": "This prayer was not found."
+  },
+  "learn": {
+    "today": "Today's reading",
+    "continue": "Continue reading",
+    "start": "Start reading",
+    "pickBook": "Choose a book below to begin a few minutes of learning a day.",
+    "books": "Books",
+    "dafYomi": "Daf Yomi",
+    "dafYomiHint": "Learn the same page of Talmud as Jews around the world each day.",
+    "dafYomiToday": "Today's daf: {{label}}",
+    "dafYomiNone": "Today's Daf Yomi ({{label}}) is Mishnah only, so there is no Gemara page to read.",
+    "finished": "You have finished this book. Mazal tov!",
+    "hebrewOnly": "Hebrew only (no freely licensed English)",
+    "loading": "Loading…",
+    "offline": "This text isn't downloaded yet. Connect to the internet and try again.",
+    "retry": "Try again",
+    "chunk": "Part {{n}} of {{total}}",
+    "done": "Done ✓",
+    "gained": "+{{xp}} XP. Lovely work!",
+    "again": "Already read. It's always good to review.",
+    "dafDone": "Today's daf is complete. See you tomorrow!",
+    "next": "Next part",
+    "rema": "Rema",
+    "notFound": "This book could not be found.",
+    "percent": "{{percent}}% read",
+    "parshaTitle": "This week's Torah portion"
   }
 }

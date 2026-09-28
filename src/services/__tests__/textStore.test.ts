@@ -238,4 +238,20 @@ describe('textStore', () => {
     const u = await store.usage();
     expect(st.bytes).toBe(u.pinnedBytes + u.cachedBytes);
   });
+
+  it('fetches and caches wikisource: refs from Hebrew Wikisource', async () => {
+    const fetch = jest.fn(async (_url: string) => ({
+      ok: true,
+      status: 200,
+      json: async () => ({ parse: { text: '<p>משנה ברורה</p>' } }),
+    }));
+    const { store } = setup({ fetch });
+    const ref = 'wikisource:משנה ברורה על אורח חיים א';
+    const text = await store.get(ref);
+    expect(text.he).toEqual(['משנה ברורה']);
+    expect(fetch.mock.calls[0][0]).toMatch(/^https:\/\/he\.wikisource\.org\/w\/api\.php\?action=parse/);
+    await store.get(ref);
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(await store.has(ref)).toBe(true);
+  });
 });
