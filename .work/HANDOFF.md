@@ -4,13 +4,17 @@ For the next orchestrator (Claude). Read this after `docs/PRODUCT.md` (the produ
 
 ## Where things stand
 - Branch: **`claude/sleepy-maxwell-yxx1lo`** (the cloud session's branch; development continues here). `claude/eager-volta-9vva92` (the local Sefaria work) was fast-forwarded into it on 2026-09-28, so the two are the same up to `8b99592`. **Not merged to `main`**, which is still the initial agent-structure commit. The user tests from this branch with Expo Go (`npm install && npx expo start`).
-- Stack: Expo SDK 57, expo-router, TypeScript strict, zustand + AsyncStorage, i18next, @hebcal/core, react-native-svg, expo-file-system. `scripts/check.sh` passes (620 tests).
+- Stack: Expo SDK 57, expo-router, TypeScript strict, zustand + AsyncStorage, i18next, @hebcal/core, react-native-svg, expo-file-system. `scripts/check.sh` passes (757 tests).
 - Mode: `.work/mode` = `claude-all` (dev = Claude `dev` agent, reviewer = headless Claude via `scripts/review.sh NNN`). Codex is not installed in the cloud container.
 
 ### Tasks (`scripts/task.sh list`) — updated 2026-09-28
-- **Done and merged:** 001 002 003 004 005 006 007 008 009 010 011 012 013 014 015 016 017 018 019 020 021 022 023 024 025 026 030 033 034
-- **In progress in agent worktrees** (if this session died, their work is lost unless committed; re-dispatch from the task file): 027 siddur reader, 029 onboarding, 032 book reader.
-- **Todo:** 027-siddur-reader 028-siddur-kavanah-compass 029-onboarding 031-partner-pairing-ui 032-book-reader. Next after the in-progress ones: 028 (siddur kavanah notes + compass button, needs 027), 031 (partner pairing UI, needs 029).
+- **All 34 planned tasks (001–034) are done and merged.** `scripts/check.sh` passes (757 tests).
+- **Nothing is in progress.**
+- **Next steps (suggested; confirm with the user):**
+  1. Run the **Double-check batch** below: independent reviews plus Sefaria/Wikisource verification, e.g. with a local agent that can reach them.
+  2. Test on a device with a **development build** (`npx expo run:ios` / `run:android` or EAS). Notifications, the compass heading, haptics and fonts don't work fully in Expo Go.
+  3. **Supabase setup** (user): create a project, enable anonymous sign-in, run `supabase/migrations/0001_joint_streak.sql` and `0002_leave_couple.sql`, and put the URL and anon key in a local `.env` (see `.env.example`).
+  4. Ideas not yet written as tasks: more Kavanah paths; a mitzvot browse screen; Tanakh / Mishnah / Pirkei Avot reading; partner nudges; a Nusach Sefard option; a dark-mode splash screen.
 - **Merging method:** each dev works in `isolation: "worktree"`; on finish the orchestrator commits in the worktree and cherry-picks (or `git merge --squash` if the dev merged the branch in). i18n JSON conflicts are resolved by a union of keys. If the conflicts are in code, ask the dev (via SendMessage) to `git merge claude/sleepy-maxwell-yxx1lo` in its worktree and resolve them.
 - **Not yet written as tasks:** more Kavanah paths; mitzvot browse screen (the list exists only as the daily pick); Tanakh / Mishnah / Pirkei Avot reading; partner nudges; Nusach Sefard option.
 

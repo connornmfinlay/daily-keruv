@@ -204,8 +204,8 @@ Beginner-friendly, but respectful and accurate.
 - Add Expo-managed deps with `npx expo install <pkg>` (prefix `EXPO_OFFLINE=1` if the Expo API is unreachable). Route-free tests go in `src/__tests__/` (files under `app/` become routes).
 
 ## Status
-- Milestone 1 (foundation) planned in `.work/tasks/` 001–009. Later milestones: notifications,
-  daily siddur, Jerusalem compass, kavanah section, book reader (Sefaria + cache), parsha recap, Supabase pairing and sync,
-  XP and badges, logo and art.
+- 2026-09-28: every feature in this brief has a first implementation (tasks 001–034 in
+  `.work/tasks/`). Items still to verify (sources, Sefaria refs, device testing, Supabase
+  setup) are listed in `.work/HANDOFF.md` → "Double-check batch".
 - Work is planned by the orchestrator into `.work/tasks/*.md` (see `AGENTS.md`).
 - Current state and next steps: `.work/HANDOFF.md`.
