@@ -205,7 +205,7 @@ export function SiddurRowView({ row, layout, styles, wide }: RowProps) {
       }}
     >
       {row.insert ? (
-        <Text style={{ color: colors.accent, fontSize: theme.font.sm }}>{t('siddur.addedToday')}</Text>
+        <Text style={{ color: colors.accent, fontSize: theme.font.sm }}>{t(row.insertLabel ?? 'siddur.addedToday')}</Text>
       ) : null}
       {body}
     </View>

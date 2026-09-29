@@ -1,7 +1,9 @@
 // Siddur reader: turns a section's stored Sefaria text into display rows for today.
 // Pure TypeScript, no React.
 import notesJson from '@/content/siddur/amidahNotes.json';
+import refuahJson from '@/content/siddur/refuahInsert.json';
 
+import type { RefuahNames } from './refuah';
 import type { Condition, Nusach, ResolvedSection, ServiceId, SiddurSectionId } from './siddur';
 import { evalCondition, normaliseHe } from './siddur';
 import type { Service, SiddurFlags } from './siddurFlags';
@@ -49,6 +51,8 @@ export type SiddurRow = {
   en: Segment | null;
   /** A conditional insert that applies today. */
   insert: boolean;
+  /** i18n key for the insert's marker label (default "Added today"). */
+  insertLabel?: string;
   /** A bundled instruction (e.g. when to bow in the Amidah), not part of the source text. */
   note?: boolean;
 };
@@ -197,6 +201,145 @@ export function withAmidahNotes(
         });
       }
       out.push(row);
+    }
+    return out;
+  });
+}
+
+/** A link to the refuah names screen, shown in the Healing blessing. */
+export type RefuahLinkRow = { key: string; refuahLink: 'add' | 'edit' };
+export type ReaderRow = SiddurRow | RefuahLinkRow;
+
+type RefuahText = { he: string; en: string };
+const REFUAH_LABEL = 'refuah.marker';
+const REFUAH_INSERT = refuahJson as { source: string } & Record<Nusach, RefuahText>;
+
+/** Hebrew without marks (maqaf → space), with each kept character's index in the original. */
+function heMatchMap(s: string): { text: string; at: number[] } {
+  let text = '';
+  const at: number[] = [];
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (c !== '־' && /[֑-ׇ‎‏]/.test(c)) continue;
+    text += c === '־' ? ' ' : c;
+    at.push(i);
+  }
+  at.push(s.length);
+  return { text, at };
+}
+
+const joined = (seg: Segment) => seg.runs.map((r) => r.text).join('');
+const plain = (text: string, footnotes: string[] = []): Segment => ({
+  kind: 'text',
+  runs: [{ text, style: 'normal' }],
+  footnotes,
+});
+
+/** Splits a segment's runs at a character offset of its joined text. */
+function splitSegment(seg: Segment, offset: number): [Segment, Segment] {
+  const a: Segment['runs'] = [];
+  const b: Segment['runs'] = [];
+  let pos = 0;
+  for (const r of seg.runs) {
+    const cut = Math.max(0, Math.min(r.text.length, offset - pos));
+    if (cut > 0) a.push({ ...r, text: r.text.slice(0, cut) });
+    if (cut < r.text.length) b.push({ ...r, text: r.text.slice(cut) });
+    pos += r.text.length;
+  }
+  if (a.length) a[a.length - 1] = { ...a[a.length - 1], text: a[a.length - 1].text.trimEnd() };
+  if (b.length) b[0] = { ...b[0], text: b[0].text.trimStart() };
+  return [
+    { ...seg, runs: a },
+    { ...seg, runs: b, footnotes: [] },
+  ];
+}
+
+/** The source's placeholder: לַחוֹלֶה (פלוני/פלונית) בֶּן/בַּת (פלונית). */
+const PLACEHOLDER_HE = /לחולה\s*\(\s*פלוני\s*\/\s*פלונית\s*\)\s*בן\s*\/\s*בת\s*\(\s*פלונית\s*\)/;
+const PLACEHOLDER_EN =
+  /for the ailing\s*\(\s*name\s*\)\s*son\s*\/\s*daughter of\s*\(\s*mother['’]s name\s*\)/i;
+/** Where the Healing blessing's closing starts, when the source prints no insert. */
+const SPLIT_HE = /(^|\s)כי אל (?:מלך )?רופא/;
+const SPLIT_EN = /\s(?:for, G|because You are)/;
+
+/**
+ * Fills the user's names into the Healing blessing of a weekday Amidah. Where the source has
+ * the placeholder (Ashkenaz Shacharit, Minchah) it is replaced; elsewhere (Ashkenaz Maariv,
+ * Edot) the blessing is split before its closing and the bundled request goes between.
+ * Without names, only an "add names" link is added.
+ */
+export function withRefuahNames(
+  sections: { id: SiddurSectionId; rows: SiddurRow[] }[],
+  nusach: Nusach,
+  service: ServiceId,
+  names: RefuahNames | null,
+  nikud: boolean,
+): ReaderRow[][] {
+  if (!AMIDAH_SERVICES.has(service)) return sections.map((s) => s.rows);
+  const he = names && (nikud ? names.he : stripNikud(names.he));
+  let done = false;
+  return sections.map(({ id, rows }) => {
+    if (done || !id.startsWith('amidah')) return rows;
+    const out: ReaderRow[] = [];
+    for (const row of rows) {
+      if (done || !row.he) {
+        out.push(row);
+        continue;
+      }
+      const heText = joined(row.he);
+      const map = heMatchMap(heText);
+      const add: RefuahLinkRow = { key: `${row.key}-refuah-add`, refuahLink: 'add' };
+      const edit: RefuahLinkRow = { key: `${row.key}-refuah-edit`, refuahLink: 'edit' };
+      const ph = PLACEHOLDER_HE.exec(map.text);
+      if (ph) {
+        done = true;
+        if (!names || !he) {
+          // Under the source's instruction, before the request itself.
+          out.push(add, row);
+          continue;
+        }
+        const from = map.at[ph.index];
+        const to = map.at[ph.index + ph[0].length];
+        out.push(
+          {
+            ...row,
+            he: plain(heText.slice(0, from) + he + heText.slice(to), row.he.footnotes),
+            en: row.en && plain(joined(row.en).replace(PLACEHOLDER_EN, names.en), row.en.footnotes),
+            insert: true,
+            insertLabel: REFUAH_LABEL,
+          },
+          edit,
+        );
+        continue;
+      }
+      const split = SPLIT_HE.exec(map.text);
+      if (!split || !map.text.includes('רפאנו')) {
+        out.push(row);
+        continue;
+      }
+      done = true;
+      if (!names || !he) {
+        out.push(row, add);
+        continue;
+      }
+      const [heA, heB] = splitSegment(row.he, map.at[split.index + split[1].length]);
+      const enAt = row.en ? SPLIT_EN.exec(joined(row.en)) : null;
+      const [enA, enB] = row.en && enAt ? splitSegment(row.en, enAt.index) : [row.en, null];
+      const insert = REFUAH_INSERT[nusach];
+      const insertHe = insert.he.replace('{names}', he);
+      out.push(
+        { ...row, he: heA, en: enA },
+        {
+          key: `${row.key}-refuah`,
+          index: row.index,
+          he: plain(nikud ? insertHe : stripNikud(insertHe), [REFUAH_INSERT.source]),
+          en: row.en ? plain(insert.en.replace('{names}', names.en), [REFUAH_INSERT.source]) : null,
+          insert: true,
+          insertLabel: REFUAH_LABEL,
+        },
+        edit,
+        { ...row, key: `${row.key}-rest`, he: heB, en: enB },
+      );
     }
     return out;
   });

@@ -1,5 +1,5 @@
 # Healing blessing: names of the sick, filled into the prayer
-Status: todo
+Status: done
 Blocked by: 057 (reuses its bundled-row mechanism in siddurReader)
 
 ## Goal
@@ -22,3 +22,7 @@ User request (2026-09-29): "add a place to add names for when you read the bless
 
 ## Out of scope
 - Syncing names with the partner. Notifications. Other blessings.
+
+- NOTE: verify the Sephardi (Edot) refuah wording in src/content/siddur/refuahInsert.json against a printed Edot HaMizrach siddur.
+
+- NOTE: The Ashkenaz source's own request segment (Healing 3) parses as a collapsed 'note' until names are filled in; the add-names link sits above it.

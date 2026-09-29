@@ -1,0 +1,13 @@
+{
+  "source": "Personal requests in the relevant blessing of the Amidah: Shulchan Aruch, Orach Chaim 119:1",
+  "ashkenaz": {
+    "he": "יְהִי רָצוֹן מִלְּפָנֶיךָ יְהֹוָה אֱלֹהֵינוּ וֵאלֹהֵי אֲבוֹתֵינוּ, שֶׁתִּשְׁלַח מְהֵרָה רְפוּאָה שְׁלֵמָה מִן הַשָּׁמַיִם, רְפוּאַת הַנֶּפֶשׁ וּרְפוּאַת הַגּוּף, {names} בְּתוֹךְ שְׁאָר חוֹלֵי יִשְׂרָאֵל:",
+    "en": "May it be Your will, Adonoy, our God, and the God of our fathers, that You send, quickly, a complete recovery from the heavens, healing for the soul, and healing for the body, {names} among the ailing of Israel.",
+    "note": "Ashkenaz wording as printed in the Metsudah siddur's Shacharit and Minchah (Sefaria); used where the source has no insert (Maariv)."
+  },
+  "edot": {
+    "he": "יְהִי רָצוֹן מִלְּפָנֶיךָ יְהֹוָה אֱלֹהַי וֵאלֹהֵי אֲבוֹתַי, שֶׁתִּשְׁלַח מְהֵרָה רְפוּאָה שְׁלֵמָה מִן הַשָּׁמַיִם, רְפוּאַת הַנֶּפֶשׁ וּרְפוּאַת הַגּוּף, {names} בְּתוֹךְ שְׁאָר חוֹלֵי יִשְׂרָאֵל.",
+    "en": "May it be Your will, Lord my God and God of my fathers, that You quickly send a complete healing from heaven, healing of the soul and healing of the body, {names} among the other sick of Israel.",
+    "note": "Standard formula; not printed in the Sefaria Edot HaMizrach text. Unverified against a printed Edot siddur."
+  }
+}

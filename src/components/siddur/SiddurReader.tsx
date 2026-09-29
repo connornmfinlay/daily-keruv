@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, SectionList, Text, useWindowDimensions, View } from 'react-native';
@@ -7,7 +8,16 @@ import { TEMPLE_MOUNT } from '../../lib/jerusalem';
 import type { Service } from '../../lib/progress';
 import { resolveService, type ResolvedSection, type ServiceId, type SiddurSectionId } from '../../lib/siddur';
 import { getSiddurFlags } from '../../lib/siddurFlags';
-import { buildRows, flagsService, specialToday, withAmidahNotes, type SiddurRow } from '../../lib/siddurReader';
+import { formatRefuahNames } from '../../lib/refuah';
+import {
+  buildRows,
+  flagsService,
+  specialToday,
+  withAmidahNotes,
+  withRefuahNames,
+  type ReaderRow,
+} from '../../lib/siddurReader';
+import { useRefuahNames } from '../../state/refuahNames';
 import { useSettings } from '../../state/settings';
 import { nusachFor, useSiddurDownload } from '../../state/siddur';
 import { useTheme } from '../../theme/ThemeProvider';
@@ -27,7 +37,7 @@ const WIDE_DP = 600;
 type Pending = { key: string; pending: true };
 /** The kavanah note, lesson links and compass shown above a section's text. */
 type Intro = { key: string; intro: SiddurSectionId };
-type Item = SiddurRow | Pending | Intro;
+type Item = ReaderRow | Pending | Intro;
 
 /** Services that can be marked as davened (XP and the joint streak). */
 const PRAYER_SERVICES: readonly Service[] = ['shacharit', 'mincha', 'maariv'];
@@ -54,6 +64,7 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
   const { prefs, styles } = useReadingStyle();
   const wide = useWindowDimensions().width >= WIDE_DP;
   const listRef = useRef<SectionList<Item, ReaderSection>>(null);
+  const router = useRouter();
 
   const weekday = dayIn(now, loc.timeZone).getDay();
   const flags = useMemo(
@@ -71,15 +82,25 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
   );
 
   const { nikud, kabbalisticName, layout } = prefs;
+  const refuahEntries = useRefuahNames((s) => s.entries);
+  const refuahNames = useMemo(() => formatRefuahNames(refuahEntries), [refuahEntries]);
   const sections: ReaderSection[] = useMemo(() => {
-    // Rows per section, with the Amidah's bowing and stepping notes placed across the service.
-    const rows = withAmidahNotes(
+    // Rows per section, with the Amidah's bowing and stepping notes placed across the service,
+    // and the user's names filled into the Healing blessing.
+    const noted = withAmidahNotes(
       resolved.map((r) => {
         const text = texts[r.section.ref];
         return { id: r.section.id, rows: text ? buildRows(text, r, { nikud, kabbalisticName }) : [] };
       }),
       nusach,
       service,
+    );
+    const rows = withRefuahNames(
+      resolved.map((r, i) => ({ id: r.section.id, rows: noted[i] })),
+      nusach,
+      service,
+      refuahNames,
+      nikud,
     );
     return resolved.map((r, i) => {
       const intro: Item[] = hasSectionKavanah(r.section.id)
@@ -97,7 +118,7 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
         ],
       };
     });
-  }, [resolved, texts, flags, weekday, nikud, kabbalisticName, nusach, service]);
+  }, [resolved, texts, flags, weekday, nikud, kabbalisticName, nusach, service, refuahNames]);
 
   // The section a jump is heading for, retried once if its rows are not laid out yet.
   const jump = useRef<{ sectionIndex: number; retried: boolean } | null>(null);
@@ -212,6 +233,22 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
         renderItem={({ item }) =>
           'intro' in item ? (
             <SectionKavanah id={item.intro} lang={lang} />
+          ) : 'refuahLink' in item ? (
+            <Text
+              testID={`refuah-link-${item.refuahLink}`}
+              accessibilityRole="link"
+              onPress={() => router.push('/refuah-names')}
+              style={{
+                color: colors.primary,
+                fontSize: font.sm,
+                fontWeight: '600',
+                paddingHorizontal: spacing.md,
+                paddingVertical: spacing.xs,
+                textAlign: 'center',
+              }}
+            >
+              {t(item.refuahLink === 'add' ? 'refuah.addLink' : 'refuah.editLink')}
+            </Text>
           ) : 'pending' in item ? (
             <Text style={{ color: colors.textMuted, fontSize: font.sm, padding: spacing.md }}>
               {t('siddur.sectionPending')}

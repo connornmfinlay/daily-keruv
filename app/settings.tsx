@@ -106,6 +106,7 @@ export default function SettingsScreen() {
       </Section>
       <Section title={t('settings.reading.label')}>
         <SettingsLink href="/text-style" label={t('textStyle.title')} testID="open-text-style" />
+        <SettingsLink href="/refuah-names" label={t('refuah.open')} testID="open-refuah-names" />
       </Section>
       <LocationForm />
       <Section title={t('settings.compass.label')}>
