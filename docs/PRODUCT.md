@@ -179,6 +179,13 @@ Kavanah, Guide).
   - **Missing English is fine (decided 2026-09-28):** where no freely licensed English exists
     (e.g. parts of Edot HaMizrach, or Hallel and Al HaMichyah in Ashkenaz), show the Hebrew
     only for those sections. See `.work/research/sefaria.md` for the gaps.
+  - **Siddur improvements (requested 2026-09-29, tasks 055–061):**
+    - Shacharit follows the source siddur's order, starting with Modeh Ani, and includes the Tallit and Tefillin prayers.
+    - Sourced bowing and stepping instructions in every Amidah.
+    - A private, on-device list of names for the sick that fills the prayer in Refa'einu.
+    - A text layout that shows the prayers in Hebrew with the instructions in English.
+    - Every weekday section the source has (Kaddishes, Song of the Day, Rosh Chodesh Musaf, etc.), plus Borei Nefashot, Havdalah, Kiddush Levana and Chanukah lights.
+    - A live validation suite that checks the siddur text against Sefaria.
   - **Kabbalistic Name vocalisations (decided 2026-09-28):** the Edot HaMizrach source spells
     God's Name with a different Kabbalistic vocalisation in each blessing (e.g. יֹהֵוָהֵ,
     יַהַוַהַ). Add a text-style menu option, "Kabbalistic vocalisation of the Name".
