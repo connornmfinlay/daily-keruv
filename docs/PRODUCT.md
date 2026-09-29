@@ -220,6 +220,11 @@ Kavanah, Guide).
   plus Tanakh as a daily bite-sized book. In every Learn book the user can highlight words or phrases
   (long-press to start, tap to end; gold, blue or green) and attach a note; a "My notes" list in Learn.
   Notes stay on the device; each note can optionally be shared with the partner (synced via Supabase).
+- **Names and friends (added 2026-09-29, tasks 070–075):** each person sets a display name (stored in
+  Supabase) so the partner and friends see it. Besides the partner you can add **friends** by invite code.
+  Friends can see notes you share with them (partner, all friends, or chosen friends), exchange the same gentle
+  nudges, and see each other's streak and level (a setting, on by default, turns this off). Keep it gentle:
+  no leaderboards. Opening a note scrolls to its verse.
 - **Compass (added 2026-09-27):** a compass that points towards Jerusalem, for facing the
   right way when davening.
   - The target is the Temple Mount (Kodesh HaKodashim, about 31.7781 N, 35.2354 E).
