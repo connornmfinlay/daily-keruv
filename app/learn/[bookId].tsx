@@ -8,9 +8,12 @@ import { bookUnits, findBook, PARSHA_BOOK_ID, parshaBook } from '../../src/conte
 import { useSettings } from '../../src/state/settings';
 import { useTheme } from '../../src/theme/ThemeProvider';
 
-/** `/learn/<bookId>` reads a catalogue book; `/learn/parsha?ref=<Sefaria ref>` reads a Torah portion. */
+/**
+ * `/learn/<bookId>` reads a catalogue book; `/learn/parsha?ref=<Sefaria ref>` reads a Torah portion.
+ * `at=<unit ref>&seg=<segment>` opens at a place (e.g. from a note) without moving progress.
+ */
 export default function BookScreen() {
-  const { bookId, ref } = useLocalSearchParams<{ bookId: string; ref?: string }>();
+  const { bookId, ref, at, seg } = useLocalSearchParams<{ bookId: string; ref?: string; at?: string; seg?: string }>();
   const { t } = useTranslation();
   const { theme } = useTheme();
   const he = useSettings((s) => s.language) === 'he';
@@ -34,7 +37,12 @@ export default function BookScreen() {
   return (
     <>
       <Stack.Screen options={{ title }} />
-      <BookReader book={target.book} units={target.units} progressId={target.progressId} />
+      <BookReader
+        book={target.book}
+        units={target.units}
+        progressId={target.progressId}
+        focus={at ? { ref: String(at), segment: Number(seg) || 0 } : undefined}
+      />
     </>
   );
 }

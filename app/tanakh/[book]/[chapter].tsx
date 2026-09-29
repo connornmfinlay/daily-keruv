@@ -6,6 +6,7 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 
 import { ReadingText } from '../../../src/components/learn/ReadingText';
 import { TANAKH_VERSIONS } from '../../../src/content/tanakh';
+import { tanakhHighlightBookId } from '../../../src/lib/highlights';
 import {
   chapterRef,
   findTanakhBook,
@@ -140,6 +141,7 @@ export default function TanakhChapterScreen() {
           en={text.en}
           tradition={tradition}
           labels={Array.from({ length: count }, (_, i) => numberLabel(i + 1, he))}
+          anchorBase={{ ref, segmentOffset: 0, bookId: tanakhHighlightBookId(pos.book) }}
         />
         <Pressable
           testID="tanakh-mark-read"

@@ -1,4 +1,7 @@
-import { displayText, normalizeQuote, rangesForSegment, resolveAnchor, tokenizeSegment, type Anchor, type Highlight } from '../highlights';
+import {
+  displayText, groupHighlights, highlightTarget, matchesHighlight, normalizeQuote, rangesForSegment, resolveAnchor,
+  styledWords, tanakhHighlightBookId, tanakhTitleOf, tokenizeSegment, type Anchor, type Highlight,
+} from '../highlights';
 
 const anchor: Anchor = { ref: 'Genesis 1', segment: 0, lang: 'he', start: 0, end: 1, quote: 'בראשית ברא' };
 const highlight = (id: string, start: number, end: number, createdAt: number): Highlight => ({
@@ -64,4 +67,53 @@ it('handles ties, full coverage, disjoint ranges and invalid ranges', () => {
   expect(rangesForSegment([first, last, separate, highlight('invalid', -1, 8, 3)], anchor.ref, 0, 'he')).toEqual([
     { start: 0, end: 3, highlight: last }, { start: 5, end: 5, highlight: separate },
   ]);
+});
+
+describe('styledWords', () => {
+  it('keeps run styles and separators, indexed like tokenizeSegment', () => {
+    const html = 'Hel<b>lo</b>, <b>big</b> world';
+    const { lead, words } = styledWords(html, 'en');
+    expect(lead).toBe('');
+    expect(words.map((w) => w.pieces.map((p) => p.text).join(''))).toEqual(tokenizeSegment(html, 'en').map((t) => t.text));
+    expect(words[0].pieces).toEqual([{ text: 'Hel', style: 'normal' }, { text: 'lo', style: 'bold' }, { text: ',', style: 'normal' }]);
+    expect(words[1]).toEqual({ index: 1, pieces: [{ text: 'big', style: 'bold' }], after: ' ' });
+  });
+
+  it('splits Hebrew at maqaf but keeps it in the rendered text', () => {
+    const { words } = styledWords('עַל־פְּנֵי הַמָּיִם', 'he');
+    expect(words.map((w) => w.pieces[0].text + w.after).join('')).toBe('עַל־פְּנֵי הַמָּיִם');
+    expect(words).toHaveLength(3);
+    expect(tokenizeSegment('עַל־פְּנֵי הַמָּיִם', 'he')).toHaveLength(3);
+  });
+});
+
+describe('notes list helpers', () => {
+  const at = (id: string, bookId: string, ref: string, createdAt: number, note?: string): Highlight => ({
+    ...highlight(id, 0, 1, createdAt), bookId, note, anchor: { ...anchor, ref, segment: 4 },
+  });
+
+  it('targets the Tanakh chapter route, the book reader, or the parsha reader', () => {
+    expect(tanakhTitleOf(tanakhHighlightBookId('I Samuel'))).toBe('I Samuel');
+    expect(tanakhTitleOf('talmud')).toBeNull();
+    expect(highlightTarget(at('a', tanakhHighlightBookId('I Samuel'), 'I Samuel 17', 1)))
+      .toEqual({ pathname: '/tanakh/[book]/[chapter]', params: { book: 'I Samuel', chapter: '17' } });
+    expect(highlightTarget(at('b', 'talmud', 'Berakhot 2a', 1)))
+      .toEqual({ pathname: '/learn/[bookId]', params: { bookId: 'talmud', at: 'Berakhot 2a', seg: '4' } });
+    expect(highlightTarget(at('c', 'parsha', 'Genesis 1:1-6:8', 1)).params)
+      .toEqual({ bookId: 'parsha', at: 'Genesis 1:1-6:8', seg: '4', ref: 'Genesis 1:1-6:8' });
+  });
+
+  it('groups by book, newest first', () => {
+    const list = [at('a', 'x', 'r', 1), at('b', 'y', 'r', 3), at('c', 'x', 'r', 2)];
+    expect(groupHighlights(list).map((g) => [g.bookId, g.items.map((h) => h.id)]))
+      .toEqual([['y', ['b']], ['x', ['c', 'a']]]);
+  });
+
+  it('searches quote and note, ignoring case and vowels', () => {
+    const h = at('a', 'x', 'r', 1, 'Light first');
+    expect(matchesHighlight(h, '')).toBe(true);
+    expect(matchesHighlight(h, 'LIGHT')).toBe(true);
+    expect(matchesHighlight(h, 'בְּרֵאשִׁית')).toBe(true);
+    expect(matchesHighlight(h, 'darkness')).toBe(false);
+  });
 });

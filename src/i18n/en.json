@@ -695,6 +695,37 @@
     },
     "havdalahNote": "For after Shabbat has ended."
   },
+  "highlights": {
+    "barLabel": "Highlight actions",
+    "pickEnd": "Tap the last word to highlight, or pick a colour for just this word.",
+    "oneSegment": "A highlight stays within one verse or paragraph. Tap a word in the same one.",
+    "color": {
+      "gold": "Gold",
+      "blue": "Blue",
+      "green": "Green"
+    },
+    "colorLabel": "Highlight in {{color}}",
+    "addNote": "Add note",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete highlight",
+    "sheetTitle": "Highlight",
+    "noteLabel": "Note",
+    "notePlaceholder": "Write a note (optional)",
+    "openNote": "Open note"
+  },
+  "notes": {
+    "title": "My notes",
+    "card": "Highlight words in any book or Tanakh chapter and add your own notes.",
+    "count": "Highlights and notes: {{count}}",
+    "openList": "Open my notes",
+    "search": "Search your notes",
+    "noMatch": "Nothing matches your search.",
+    "emptyTitle": "No highlights yet",
+    "empty": "While reading any book or Tanakh chapter, long-press a word to start, tap the last word, then pick a colour or add a note. Your notes stay on this device.",
+    "open": "Open: {{quote}}",
+    "textChanged": "Text changed: this passage no longer matches"
+  },
   "tanakh": {
     "title": "Tanakh",
     "card": "Study the Torah, Prophets and Writings chapter by chapter.",

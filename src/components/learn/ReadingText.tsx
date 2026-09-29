@@ -1,12 +1,37 @@
+import * as Haptics from 'expo-haptics';
+import { memo, useCallback, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 
 import type { Tradition } from '../../lib/daily';
+import {
+  rangesForSegment,
+  resolveAnchor,
+  styledWords,
+  type Highlight,
+  type HighlightColor,
+  type HighlightLanguage,
+  type HighlightSpan,
+} from '../../lib/highlights';
 import { filterRema, splitRema, type GlossPart } from '../../lib/reading';
 import { parseSegment, stripCantillation, stripNikud, type RunStyle } from '../../lib/siddurText';
 import type { ReadingTextStyle, ResolvedTextStyle } from '../../lib/textStyle';
+import { useHighlights } from '../../state/highlights';
+import { highlightTint } from '../../theme/highlightColors';
+import type { ResolvedScheme } from '../../theme/resolve';
 import { useTheme } from '../../theme/ThemeProvider';
 import { useReadingStyle } from '../useReadingStyle';
+import { HighlightBar } from './HighlightBar';
+import { NoteSheet } from './NoteSheet';
+
+/** Where this text sits in its unit, so highlights can be anchored to it. */
+export type AnchorBase = {
+  /** The unit's ref (e.g. "Genesis 1", "Berakhot 2a"). */
+  ref: string;
+  /** Index in the unit of the first segment shown (chunks start mid-unit). */
+  segmentOffset: number;
+  bookId: string;
+};
 
 type Props = {
   /** The chunk's segments; `en` may be empty (Hebrew only). */
@@ -17,6 +42,8 @@ type Props = {
   tradition: Tradition;
   /** Optional label shown before each segment (e.g. verse numbers). */
   labels?: readonly string[];
+  /** Turns on word-level highlighting and notes. */
+  anchorBase?: AnchorBase;
 };
 
 function runStyle(style: RunStyle, base: ReadingTextStyle, styles: ResolvedTextStyle): ReadingTextStyle {
@@ -32,14 +59,147 @@ function runStyle(style: RunStyle, base: ReadingTextStyle, styles: ResolvedTextS
   }
 }
 
-/**
- * One chunk of a book in the user's reading styles: a single column, Hebrew and/or English by
- * the layout preference (Hebrew only / English only / both, segment by segment).
- */
-export function ReadingText({ he, en, remaGlosses, tradition, labels }: Props) {
+type WordHandler = (segment: number, lang: HighlightLanguage, index: number, words: readonly string[]) => void;
+type Range = { start: number; end: number };
+type Selection = { segment: number; lang: HighlightLanguage; start: number; end: number | null; words: readonly string[] };
+type Sheet =
+  | { kind: 'new'; selection: Selection & { end: number } }
+  | { kind: 'edit'; id: string };
+
+const NO_SPANS: HighlightSpan[] = [];
+
+type RemaBoxProps = { children: ReactNode; styles: ResolvedTextStyle };
+
+function RemaBox({ children, styles }: RemaBoxProps) {
   const { theme } = useTheme();
   const { t } = useTranslation();
-  const { prefs, styles } = useReadingStyle();
+  return (
+    <View
+      testID="rema-gloss"
+      style={{
+        borderStartWidth: 3,
+        borderColor: theme.colors.accent,
+        paddingStart: theme.spacing.sm,
+        backgroundColor: theme.colors.surfaceAlt,
+        borderRadius: theme.radius.sm,
+      }}
+    >
+      <Text style={styles.instruction}>{t('learn.rema')}</Text>
+      {children}
+    </View>
+  );
+}
+
+type WordSegmentProps = {
+  html: string;
+  lang: HighlightLanguage;
+  segment: number;
+  remaGlosses?: boolean;
+  tradition: Tradition;
+  nikud: boolean;
+  styles: ResolvedTextStyle;
+  scheme: ResolvedScheme;
+  underline: string;
+  spans: HighlightSpan[];
+  selection: Range | null;
+  onPress: WordHandler;
+  onLongPress: WordHandler;
+  onNote: (id: string) => void;
+};
+
+/** One segment in one language, word by word, with highlights painted and a pending selection marked. */
+const WordSegment = memo(function WordSegment({
+  html, lang, segment, remaGlosses, tradition, nikud, styles, scheme, underline, spans, selection,
+  onPress, onLongPress, onNote,
+}: WordSegmentProps) {
+  const { t } = useTranslation();
+  // Tokenise once per segment text, not on every render.
+  const model = useMemo(() => {
+    const all: GlossPart[] = remaGlosses ? splitRema(html, lang) : [{ text: html, rema: false }];
+    const parts: (GlossPart & ReturnType<typeof styledWords> & { offset: number })[] = [];
+    for (const part of all) {
+      const prev = parts[parts.length - 1];
+      parts.push({ ...part, ...styledWords(part.text, lang), offset: prev ? prev.offset + prev.words.length : 0 });
+    }
+    const kept = remaGlosses && tradition === 'sephardi' ? parts.filter((p) => !p.rema) : parts;
+    const texts = parts.flatMap((p) => p.words.map((w) => w.pieces.map((x) => x.text).join('')));
+    return { parts: kept, texts };
+  }, [html, lang, remaGlosses, tradition]);
+
+  const base = lang === 'he' ? styles.he : styles.en;
+  const show = (s: string) => (lang === 'he' ? (nikud ? stripCantillation(s) : stripNikud(s)) : s);
+  const spanAt = (i: number) => spans.find((s) => s.start <= i && s.end >= i);
+  const selected = (i: number) =>
+    !!selection && i >= Math.min(selection.start, selection.end) && i <= Math.max(selection.start, selection.end);
+
+  return model.parts.map((part, p) => {
+    const body = (
+      <Text key={`${lang}${p}`} style={base}>
+        {part.lead}
+        {part.words.map((w) => {
+          const i = part.offset + w.index;
+          const span = spanAt(i);
+          const next = spanAt(i + 1);
+          const tint = span ? { backgroundColor: highlightTint(span.highlight.color, scheme) } : null;
+          const mark = selected(i) ? { textDecorationLine: 'underline', textDecorationColor: underline } as const : null;
+          const joined = span && next === span && i < span.end;
+          const noteMark = span?.highlight.note && i === span.end;
+          return [
+            <Text
+              key={i}
+              testID={`word-${segment}-${lang}-${i}`}
+              onPress={() => onPress(segment, lang, i, model.texts)}
+              onLongPress={() => onLongPress(segment, lang, i, model.texts)}
+              style={[tint, mark]}
+            >
+              {w.pieces.map((piece, k) => (
+                <Text key={k} style={runStyle(piece.style, base, styles)}>
+                  {show(piece.text)}
+                </Text>
+              ))}
+            </Text>,
+            noteMark ? (
+              <Text
+                key={`n${i}`}
+                testID={`note-marker-${span.highlight.id}`}
+                accessibilityRole="button"
+                accessibilityLabel={t('highlights.openNote')}
+                onPress={() => onNote(span.highlight.id)}
+              >
+                {' ✎'}
+              </Text>
+            ) : null,
+            w.after ? (
+              <Text key={`s${i}`} style={joined ? tint : null}>
+                {w.after}
+              </Text>
+            ) : null,
+          ];
+        })}
+      </Text>
+    );
+    return part.rema ? (
+      <RemaBox key={`${lang}${p}`} styles={styles}>
+        {body}
+      </RemaBox>
+    ) : (
+      body
+    );
+  });
+});
+
+/**
+ * One chunk of a book in the user's reading styles: a single column, Hebrew and/or English by
+ * the layout preference (Hebrew only / English only / both, segment by segment). With an
+ * `anchorBase`, words can be highlighted (long-press a word, tap the last) and noted.
+ */
+export function ReadingText({ he, en, remaGlosses, tradition, labels, anchorBase }: Props) {
+  const { theme, scheme } = useTheme();
+  const { t } = useTranslation();
+  const { prefs, styles: rawStyles } = useReadingStyle();
+  const stylesKey = JSON.stringify(rawStyles);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const styles = useMemo(() => rawStyles, [stylesKey]);
   const hasHe = he.some((s) => s.trim());
   const hasEn = en.some((s) => s.trim());
   const hebrewOnly = prefs.layout === 'he' || prefs.layout === 'heEnInstructions';
@@ -47,8 +207,84 @@ export function ReadingText({ he, en, remaGlosses, tradition, labels }: Props) {
   const showEn = hasEn && (!hebrewOnly || !hasHe);
   const heText = (s: string) => (prefs.nikud ? stripCantillation(s) : stripNikud(s));
 
-  const parts = (segment: string, lang: 'he' | 'en'): GlossPart[] =>
-    remaGlosses ? filterRema(splitRema(segment, lang), tradition) : [{ text: segment, rema: false }];
+  const ref = anchorBase?.ref;
+  const offset = anchorBase?.segmentOffset ?? 0;
+  const all = useHighlights((s) => s.highlights);
+  const addHighlight = useHighlights((s) => s.add);
+  const updateHighlight = useHighlights((s) => s.update);
+  const removeHighlight = useHighlights((s) => s.remove);
+  const [selection, setSelection] = useState<Selection | null>(null);
+  const [crossHint, setCrossHint] = useState(false);
+  const [sheet, setSheet] = useState<Sheet | null>(null);
+
+  /** Painted spans per `${segment}:${lang}`, anchors re-resolved against today's text. */
+  const spansByKey = useMemo(() => {
+    const map = new Map<string, HighlightSpan[]>();
+    if (ref === undefined) return map;
+    const resolved: Highlight[] = [];
+    for (const h of all) {
+      if (h.anchor.ref !== ref) continue;
+      const html = (h.anchor.lang === 'he' ? he : en)[h.anchor.segment - offset];
+      const range = html ? resolveAnchor(h.anchor, html) : null;
+      if (range) resolved.push({ ...h, anchor: { ...h.anchor, ...range } });
+    }
+    for (const key of new Set(resolved.map((h) => `${h.anchor.segment}:${h.anchor.lang}`))) {
+      const [segment, lang] = key.split(':');
+      map.set(key, rangesForSegment(resolved, ref, Number(segment), lang as HighlightLanguage));
+    }
+    return map;
+  }, [all, ref, offset, he, en]);
+
+  // Latest values for the stable word handlers below (stable so segments stay memoised).
+  const selectionRef = useRef(selection);
+  const spansRef = useRef(spansByKey);
+  useLayoutEffect(() => {
+    selectionRef.current = selection;
+    spansRef.current = spansByKey;
+  });
+
+  const onLongPress = useCallback<WordHandler>((segment, lang, index, words) => {
+    setSelection({ segment, lang, start: index, end: null, words });
+    setCrossHint(false);
+    Haptics.selectionAsync().catch(() => {});
+  }, []);
+
+  const onPress = useCallback<WordHandler>((segment, lang, index) => {
+    const sel = selectionRef.current;
+    if (sel) {
+      if (sel.end !== null) return;
+      if (sel.segment === segment && sel.lang === lang) {
+        setSelection({ ...sel, end: index });
+        setCrossHint(false);
+      } else {
+        setCrossHint(true);
+      }
+      return;
+    }
+    const span = spansRef.current.get(`${segment}:${lang}`)?.find((s) => s.start <= index && s.end >= index);
+    if (span) setSheet({ kind: 'edit', id: span.highlight.id });
+  }, []);
+
+  const onNote = useCallback((id: string) => setSheet({ kind: 'edit', id }), []);
+
+  const bounds = (sel: Selection) => {
+    const end = sel.end ?? sel.start;
+    return { start: Math.min(sel.start, end), end: Math.max(sel.start, end) };
+  };
+  const create = (sel: Selection, color: HighlightColor, note?: string) => {
+    if (!anchorBase) return;
+    const { start, end } = bounds(sel);
+    addHighlight({
+      anchor: { ref: anchorBase.ref, segment: sel.segment, lang: sel.lang, start, end, quote: sel.words.slice(start, end + 1).join(' ') },
+      color,
+      note: note || undefined,
+      bookId: anchorBase.bookId,
+    });
+  };
+  const quoteOf = (sel: Selection) => {
+    const { start, end } = bounds(sel);
+    return sel.words.slice(start, end + 1).join(' ');
+  };
 
   const renderPart = (part: GlossPart, lang: 'he' | 'en', key: string) => {
     const base = lang === 'he' ? styles.he : styles.en;
@@ -64,23 +300,40 @@ export function ReadingText({ he, en, remaGlosses, tradition, labels }: Props) {
     );
     if (!part.rema) return body;
     return (
-      <View
-        key={key}
-        testID="rema-gloss"
-        style={{
-          borderStartWidth: 3,
-          borderColor: theme.colors.accent,
-          paddingStart: theme.spacing.sm,
-          backgroundColor: theme.colors.surfaceAlt,
-          borderRadius: theme.radius.sm,
-        }}
-      >
-        <Text style={styles.instruction}>{t('learn.rema')}</Text>
+      <RemaBox key={key} styles={styles}>
         {body}
-      </View>
+      </RemaBox>
+    );
+  };
+  const parts = (segment: string, lang: 'he' | 'en'): GlossPart[] =>
+    remaGlosses ? filterRema(splitRema(segment, lang), tradition) : [{ text: segment, rema: false }];
+
+  const renderSegment = (html: string, lang: HighlightLanguage, i: number) => {
+    if (!anchorBase) return parts(html, lang).map((p, j) => renderPart(p, lang, `${lang}${j}`));
+    const segment = offset + i;
+    const sel = selection && selection.segment === segment && selection.lang === lang ? selection : null;
+    return (
+      <WordSegment
+        key={lang}
+        html={html}
+        lang={lang}
+        segment={segment}
+        remaGlosses={remaGlosses}
+        tradition={tradition}
+        nikud={prefs.nikud}
+        styles={styles}
+        scheme={scheme}
+        underline={theme.colors.primary}
+        spans={spansByKey.get(`${segment}:${lang}`) ?? NO_SPANS}
+        selection={sel ? { start: sel.start, end: sel.end ?? sel.start } : null}
+        onPress={onPress}
+        onLongPress={onLongPress}
+        onNote={onNote}
+      />
     );
   };
 
+  const editing = sheet?.kind === 'edit' ? all.find((h) => h.id === sheet.id) : undefined;
   const count = Math.max(he.length, en.length);
   return (
     <View testID="reading-text" style={{ gap: theme.spacing.md }}>
@@ -91,10 +344,54 @@ export function ReadingText({ he, en, remaGlosses, tradition, labels }: Props) {
               {labels[i]}
             </Text>
           ) : null}
-          {showHe && he[i] ? parts(he[i], 'he').map((p, j) => renderPart(p, 'he', `he${j}`)) : null}
-          {showEn && en[i] ? parts(en[i], 'en').map((p, j) => renderPart(p, 'en', `en${j}`)) : null}
+          {showHe && he[i] ? renderSegment(he[i], 'he', i) : null}
+          {showEn && en[i] ? renderSegment(en[i], 'en', i) : null}
+          {selection && selection.segment === offset + i ? (
+            <HighlightBar
+              hint={
+                crossHint ? t('highlights.oneSegment') : selection.end === null ? t('highlights.pickEnd') : null
+              }
+              onColor={(color) => {
+                create(selection, color);
+                setSelection(null);
+                Haptics.selectionAsync().catch(() => {});
+              }}
+              onNote={() => setSheet({ kind: 'new', selection: { ...selection, end: selection.end ?? selection.start } })}
+              onCancel={() => setSelection(null)}
+            />
+          ) : null}
         </View>
       ))}
+      {sheet?.kind === 'new' ? (
+        <NoteSheet
+          key="new"
+          quote={quoteOf(sheet.selection)}
+          initialColor="gold"
+          onCancel={() => setSheet(null)}
+          onSave={({ note, color }) => {
+            create(sheet.selection, color, note);
+            setSheet(null);
+            setSelection(null);
+          }}
+        />
+      ) : null}
+      {editing ? (
+        <NoteSheet
+          key={editing.id}
+          quote={editing.anchor.quote}
+          initialNote={editing.note}
+          initialColor={editing.color}
+          onCancel={() => setSheet(null)}
+          onSave={({ note, color }) => {
+            updateHighlight(editing.id, { note: note || undefined, color });
+            setSheet(null);
+          }}
+          onDelete={() => {
+            removeHighlight(editing.id);
+            setSheet(null);
+          }}
+        />
+      ) : null}
     </View>
   );
 }

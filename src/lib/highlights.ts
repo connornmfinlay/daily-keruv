@@ -1,4 +1,4 @@
-import { parseSegment, stripCantillation, stripNikud } from './siddurText';
+import { parseSegment, stripCantillation, stripNikud, type Run } from './siddurText';
 
 export type HighlightLanguage = 'he' | 'en';
 export type HighlightColor = 'gold' | 'blue' | 'green';
@@ -31,6 +31,38 @@ export function tokenizeSegment(html: string, lang: HighlightLanguage): WordToke
   const text = parseSegment(html, lang).runs.map((run) => run.text).join('');
   return text.split(lang === 'he' ? /[\s־]+/ : /\s+/).filter(Boolean)
     .map((word, index) => ({ index, text: word }));
+}
+
+/** A word as rendered: its styled pieces and the separator text that follows it. */
+export type StyledWord = { index: number; pieces: Run[]; after: string };
+
+/**
+ * Words with their run styles, indexed exactly like `tokenizeSegment`. A word split across
+ * runs (e.g. partly bold) keeps one piece per run; separators (spaces, maqaf) are kept in
+ * `after` so the rendered text reads as before. `lead` is any separator before the first word.
+ */
+export function styledWords(html: string, lang: HighlightLanguage): { lead: string; words: StyledWord[] } {
+  const sep = lang === 'he' ? /([\s־]+)/ : /(\s+)/;
+  const words: StyledWord[] = [];
+  let lead = '';
+  let open: StyledWord | null = null;
+  for (const run of parseSegment(html, lang).runs) {
+    run.text.split(sep).forEach((part, i) => {
+      if (!part) return;
+      if (i % 2 === 1) {
+        if (words.length) words[words.length - 1].after += part;
+        else lead += part;
+        open = null;
+        return;
+      }
+      if (!open) {
+        open = { index: words.length, pieces: [], after: '' };
+        words.push(open);
+      }
+      open.pieces.push({ text: part, style: run.style });
+    });
+  }
+  return { lead, words };
 }
 
 /** Transform a token without changing its identity or the source word indexes. */
@@ -88,4 +120,47 @@ export function rangesForSegment(
     else spans.push({ start, end, highlight: winner });
   }
   return spans;
+}
+
+const TANAKH_PREFIX = 'tanakh:';
+const PARSHA_ID = 'parsha';
+
+/** Highlight book id for a Tanakh chapter-reader book (e.g. "tanakh:Genesis"). */
+export const tanakhHighlightBookId = (title: string) => `${TANAKH_PREFIX}${title}`;
+/** The Tanakh book title of a highlight book id, or null for a Learn catalogue book. */
+export const tanakhTitleOf = (bookId: string): string | null =>
+  bookId.startsWith(TANAKH_PREFIX) ? bookId.slice(TANAKH_PREFIX.length) : null;
+
+export type HighlightTarget =
+  | { pathname: '/tanakh/[book]/[chapter]'; params: { book: string; chapter: string } }
+  | { pathname: '/learn/[bookId]'; params: { bookId: string; at: string; seg: string; ref?: string } };
+
+/** Where a highlight lives: the Tanakh chapter route, or the book reader at its unit. */
+export function highlightTarget(h: Highlight): HighlightTarget {
+  const title = tanakhTitleOf(h.bookId);
+  if (title !== null) {
+    const chapter = h.anchor.ref.slice(h.anchor.ref.lastIndexOf(' ') + 1);
+    return { pathname: '/tanakh/[book]/[chapter]', params: { book: title, chapter } };
+  }
+  const params = { bookId: h.bookId, at: h.anchor.ref, seg: String(h.anchor.segment) };
+  return { pathname: '/learn/[bookId]', params: h.bookId === PARSHA_ID ? { ...params, ref: h.anchor.ref } : params };
+}
+
+/** Highlights grouped by book, newest first inside each group and across groups. */
+export function groupHighlights(highlights: readonly Highlight[]): { bookId: string; items: Highlight[] }[] {
+  const sorted = [...highlights].sort((a, b) => b.createdAt - a.createdAt);
+  const groups = new Map<string, Highlight[]>();
+  for (const h of sorted) {
+    const list = groups.get(h.bookId);
+    if (list) list.push(h);
+    else groups.set(h.bookId, [h]);
+  }
+  return [...groups].map(([bookId, items]) => ({ bookId, items }));
+}
+
+/** Case-insensitive search of the quote and note; Hebrew vowels are ignored. */
+export function matchesHighlight(h: Highlight, query: string): boolean {
+  const q = normalizeQuote(query.trim()).toLowerCase();
+  if (!q) return true;
+  return [h.anchor.quote, h.note ?? ''].some((s) => normalizeQuote(s).toLowerCase().includes(q));
 }

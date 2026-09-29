@@ -1,5 +1,5 @@
 # Highlights and notes: word-level highlighting in every reader, notes list
-Status: todo
+Status: done
 Blocked by: 065, 067
 
 ## Goal
@@ -20,3 +20,5 @@ User request (2026-09-29), decided: word/phrase highlighting (long-press a word 
 
 ## Out of scope
 - Partner sharing (069). Highlighting in the siddur.
+
+- NOTE: Opening a note scrolls to the chunk/chapter but not to the verse itself; a scroll-to-segment could follow. Share action in the note sheet waits for 069.

@@ -25,6 +25,8 @@ type Props = {
   units: readonly BookUnit[];
   /** Key for progress and chunk ids; defaults to the book id. */
   progressId?: string;
+  /** Open at this place (e.g. from a note) instead of the saved position; progress is not moved. */
+  focus?: { ref: string; segment: number };
 };
 
 type Loaded = { unitIndex: number; he: string[]; en: string[] };
@@ -43,7 +45,7 @@ const request = (u: BookUnit) => ({ ref: u.ref, versions: u.versions });
  * Reads a book one bite-size chunk at a time. "Done" awards XP once per chunk and counts the
  * day for the joint streak; the next few chunks are prefetched so reading works offline.
  */
-export function BookReader({ book, units, progressId = book.id }: Props) {
+export function BookReader({ book, units, progressId = book.id, focus }: Props) {
   const { theme } = useTheme();
   const { colors } = theme;
   const { t } = useTranslation();
@@ -65,8 +67,9 @@ export function BookReader({ book, units, progressId = book.id }: Props) {
   const dir = { writingDirection: he ? 'rtl' : 'ltr', textAlign: 'auto' } as const;
 
   const today = civilDay(new Date(), timeZone);
-  const daf = book.dafYomi && dafYomiOn ? dafYomiFor(today) : null;
-  const unitIndex = daf ? daf.unitIndex : stored.unitIndex;
+  const focusIndex = focus ? units.findIndex((u) => u.ref === focus.ref) : -1;
+  const daf = book.dafYomi && dafYomiOn && focusIndex < 0 ? dafYomiFor(today) : null;
+  const unitIndex = focusIndex >= 0 ? focusIndex : daf ? daf.unitIndex : stored.unitIndex;
   const unit = units[unitIndex] as BookUnit | undefined;
   const loadKey = unit ? `${unit.ref}#${attempt}` : null;
   const error = loadKey !== null && failedKey === loadKey;
@@ -97,16 +100,27 @@ export function BookReader({ book, units, progressId = book.id }: Props) {
   );
 
   let chunkIndex: number | null = null;
-  if (chunks) {
+  if (chunks && focusIndex >= 0) {
+    const at = chunks.findIndex((c) => focus!.segment >= c.start && focus!.segment < c.end);
+    chunkIndex = Math.max(0, at);
+  } else if (chunks) {
     chunkIndex = daf
       ? firstOpenChunk(progressId, unitIndex, chunks.length, completed)
       : Math.min(stored.chunkIndex, Math.max(0, chunks.length - 1));
   }
   const pos: Position | null = chunkIndex === null ? null : { unitIndex, chunkIndex };
+  const shownChunk = chunks && chunkIndex !== null ? chunks[chunkIndex] : undefined;
+  // Stable slices so highlighted segments are not re-tokenised on every render.
+  const slice = useMemo(
+    () => (loaded && shownChunk
+      ? { he: loaded.he.slice(shownChunk.start, shownChunk.end), en: loaded.en.slice(shownChunk.start, shownChunk.end) }
+      : null),
+    [loaded, shownChunk],
+  );
 
   useEffect(() => {
-    if (chunks && !daf) setChunkCount(progressId, chunks.length);
-  }, [chunks, daf, progressId, setChunkCount]);
+    if (chunks && !daf && focusIndex < 0) setChunkCount(progressId, chunks.length);
+  }, [chunks, daf, focusIndex, progressId, setChunkCount]);
 
   useEffect(() => {
     if (!chunks || !pos) return;
@@ -159,12 +173,13 @@ export function BookReader({ book, units, progressId = book.id }: Props) {
           {t('learn.chunk', { n: pos.chunkIndex + 1, total: chunks.length })}
         </Text>
         {loaded && !loaded.en.some((s) => s.trim()) ? message(t('learn.hebrewOnly')) : null}
-        {chunk ? (
+        {chunk && slice ? (
           <ReadingText
-            he={loaded!.he.slice(chunk.start, chunk.end)}
-            en={loaded!.en.slice(chunk.start, chunk.end)}
+            he={slice.he}
+            en={slice.en}
             remaGlosses={book.remaGlosses}
             tradition={tradition}
+            anchorBase={{ ref: units[unitIndex].ref, segmentOffset: chunk.start, bookId: book.id }}
           />
         ) : null}
         <Pressable

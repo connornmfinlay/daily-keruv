@@ -8,6 +8,7 @@ import { bookUnits, booksFor, findBook, type Book } from '../../src/content/book
 import { bookFraction, dafYomiFor } from '../../src/lib/reading';
 import { findTanakhBook, numberLabel } from '../../src/lib/tanakh';
 import { civilDay } from '../../src/lib/time';
+import { useHighlights } from '../../src/state/highlights';
 import { START, useReading } from '../../src/state/reading';
 import { useSettings } from '../../src/state/settings';
 import { useTanakh } from '../../src/state/tanakh';
@@ -28,6 +29,7 @@ export default function LearnScreen() {
   const setDafYomi = useReading((s) => s.setDafYomi);
   const lastBookId = useReading((s) => s.lastBookId);
   const lastChapter = useTanakh((s) => s.last);
+  const highlightCount = useHighlights((s) => s.highlights.length);
   const dir = { writingDirection: he ? 'rtl' : 'ltr', textAlign: 'auto' } as const;
 
   const books = booksFor(tradition);
@@ -136,6 +138,18 @@ export default function LearnScreen() {
             <Text style={{ color: colors.primary, fontWeight: '700', fontSize: theme.font.md }}>{t('tanakh.browse')}</Text>
           </Pressable>
         </View>
+      </Card>
+
+      <Card title={t('notes.title')} testID="learn-notes">
+        <CardText muted>{highlightCount ? t('notes.count', { count: highlightCount }) : t('notes.card')}</CardText>
+        <Pressable
+          testID="learn-notes-open"
+          accessibilityRole="button"
+          onPress={() => router.push('/notes')}
+          style={[pillStyle, { borderWidth: 1, borderColor: colors.primary }]}
+        >
+          <Text style={{ color: colors.primary, fontWeight: '700', fontSize: theme.font.md }}>{t('notes.openList')}</Text>
+        </Pressable>
       </Card>
 
       <Card title={t('learn.books')} testID="learn-books">
