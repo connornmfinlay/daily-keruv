@@ -14,6 +14,10 @@ const plain: SiddurFlags = {
   aneinu: false,
   omerDay: null,
   isRestDay: false,
+  roshChodesh: false,
+  cholHamoed: false,
+  ledavid: false,
+  fastDay: null,
 };
 const TUE = 2;
 const MON = 1;
@@ -40,6 +44,11 @@ describe('specialToday', () => {
     const torah = { any: [{ weekdays: [MON] }, { yaalehVeyavo: true }] };
     expect(specialToday(torah, plain, MON)).toBe(false);
     expect(specialToday(torah, { ...plain, yaalehVeyavo: true }, TUE)).toBe(true);
+    // Rosh Chodesh and Chol HaMoed are special; LeDavid's Elul season is routine.
+    expect(specialToday({ roshChodesh: true }, { ...plain, roshChodesh: true }, TUE)).toBe(true);
+    expect(specialToday({ roshChodesh: false }, plain, TUE)).toBe(false);
+    expect(specialToday({ cholHamoed: true }, { ...plain, cholHamoed: true }, TUE)).toBe(true);
+    expect(specialToday({ ledavid: true }, { ...plain, ledavid: true }, TUE)).toBe(false);
   });
 });
 

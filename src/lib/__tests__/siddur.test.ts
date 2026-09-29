@@ -32,6 +32,10 @@ const plain: SiddurFlags = {
   aneinu: false,
   omerDay: null,
   isRestDay: false,
+  roshChodesh: false,
+  cholHamoed: false,
+  ledavid: false,
+  fastDay: null,
 };
 const flags = (over: Partial<SiddurFlags> = {}): SiddurFlags => ({
   ...plain,
@@ -289,3 +293,124 @@ describe('allRequests', () => {
     expect(v('Tefillat HaDerech')).toEqual(cc0);
   });
 });
+
+describe('Shacharit order', () => {
+  const ids = (n: Nusach, f: SiddurFlags = plain, weekday = TUE) =>
+    resolveService(n, 'shacharit', f, weekday)
+      .filter((r) => r.include)
+      .map((r) => r.section.id);
+  const rc = flags({ roshChodesh: true, yaalehVeyavo: true, hallel: 'partial', tachanun: false });
+
+  it.each(NUSACHIM)('%s: starts with Modeh Ani and includes Tallit and Tefillin', (n) => {
+    const all = siddurContent(n).services.shacharit.map((s) => s.id);
+    expect(all[0]).toBe('modehAni');
+    expect(all).toEqual(expect.arrayContaining(['tallit', 'tefillin']));
+    expect(all.indexOf('tallit')).toBeLessThan(all.indexOf('tefillin'));
+  });
+
+  it('Ashkenaz follows the Sefaria index', () => {
+    const all = siddurContent('ashkenaz').services.shacharit.map((s) => s.id);
+    expect(all.slice(0, 16)).toEqual([
+      'modehAni',
+      'netilatYadayim',
+      'asherYatzar',
+      'elokaiNeshama',
+      'tzitzit',
+      'torahBlessings',
+      'torahStudy',
+      'tallit',
+      'tefillin',
+      'maTovu',
+      'adonOlam',
+      'yigdal',
+      'morningBlessings',
+      'akedah',
+      'sovereigntyOfHeaven',
+      'offerings',
+    ]);
+    expect(all.slice(all.indexOf('amidahThanksgiving'), all.indexOf('amidahPeace') + 1)).toEqual([
+      'amidahThanksgiving',
+      'amidahBirkatKohanim',
+      'amidahPeace',
+    ]);
+    expect(all.slice(all.indexOf('ashrei'))).toEqual([
+      'ashrei',
+      'lamenatzeach',
+      'uvaLetzion',
+      'musafRoshChodesh',
+      'kaddishShalem',
+      'aleinu',
+      'mournersKaddish',
+      'songOfTheDay',
+      'barchiNafshi',
+      'ledavid',
+      'sixRemembrances',
+      'thirteenPrinciples',
+    ]);
+  });
+
+  it('Edot follows the Sefaria index', () => {
+    const today = ids('edot');
+    expect(today.slice(0, 10)).toEqual([
+      'modehAni',
+      'morningBlessings',
+      'torahBlessings',
+      'petichatEliyahu',
+      'tallit',
+      'tefillin',
+      'hannahsPrayer',
+      'morningPrayer',
+      'ketoret',
+      'hodu',
+    ]);
+    expect(today.slice(today.indexOf('ashrei'))).toEqual([
+      'ashrei',
+      'uvaLetzion',
+      'beitYaakov',
+      'songOfTheDay',
+      'kaveh',
+      'aleinu',
+    ]);
+  });
+
+  it('Edot uses the Rosh Hodesh node on Rosh Chodesh, in its order', () => {
+    const today = ids('edot', rc);
+    expect(today.slice(today.indexOf('ashrei'))).toEqual([
+      'ashrei',
+      'uvaLetzionRoshChodesh',
+      'beitYaakov',
+      'songOfTheDayRoshChodesh',
+      'musafRoshChodesh',
+      'barchiNafshi',
+      'kavehRoshChodesh',
+      'ketoretRoshChodesh',
+      'aleinuRoshChodesh',
+    ]);
+  });
+
+  it.each(NUSACHIM)('%s: Rosh Chodesh Musaf and Barchi Nafshi only on Rosh Chodesh', (n) => {
+    for (const id of ['musafRoshChodesh', 'barchiNafshi'] as const) {
+      expect(find(n, 'shacharit', id).include).toBe(false);
+      expect(find(n, 'shacharit', id, rc).include).toBe(true);
+    }
+  });
+
+  it('Ashkenaz: Lamenatze\'ach with Tachanun, LeDavid in its season, the rest always', () => {
+    expect(find('ashkenaz', 'shacharit', 'lamenatzeach').include).toBe(true);
+    expect(find('ashkenaz', 'shacharit', 'lamenatzeach', rc).include).toBe(false);
+    expect(find('ashkenaz', 'shacharit', 'ledavid').include).toBe(false);
+    expect(find('ashkenaz', 'shacharit', 'ledavid', flags({ ledavid: true })).include).toBe(true);
+    expect(ids('ashkenaz').slice(-6)).toEqual([
+      'kaddishShalem',
+      'aleinu',
+      'mournersKaddish',
+      'songOfTheDay',
+      'sixRemembrances',
+      'thirteenPrinciples',
+    ]);
+    expect(find('ashkenaz', 'shacharit', 'musafRoshChodesh').section.refs?.[0]).toBe(
+      'Siddur Ashkenaz, Kaddish, Half Kaddish',
+    );
+  });
+});
+

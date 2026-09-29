@@ -49,6 +49,10 @@ describe('getSiddurFlags', () => {
       aneinu: false,
       omerDay: null,
       isRestDay: false,
+      roshChodesh: false,
+      cholHamoed: false,
+      ledavid: false,
+      fastDay: null,
     });
     expect(flags('2026-11-03', 'mincha').tachanun).toBe(true);
     expect(flags('2026-11-03', 'maariv').tachanun).toBe(false);
@@ -101,6 +105,8 @@ describe('getSiddurFlags', () => {
     expect(fast).toMatchObject({ aneinu: true, tachanun: false, alHanissim: null });
     expect(flags('2026-03-02', 'shacharit').tachanun).toBe(true);
     expect(flags('2026-03-02', 'maariv').alHanissim).toBe('purim');
+    expect(flags('2026-03-02', 'shacharit').fastDay).toBe('esther');
+    expect(flags('2026-03-03', 'shacharit').fastDay).toBeNull();
   });
 
   it('Chol HaMoed Pesach 5786 (18 Nisan = Sun 5 Apr 2026)', () => {
@@ -143,6 +149,9 @@ describe('getSiddurFlags', () => {
     expect(flags('2026-12-20', 'shacharit', JERUSALEM, 'sephardi').aneinu).toBe(true);
     expect(flags('2026-12-20', 'maariv').aneinu).toBe(false);
     expect(flags('2026-12-21', 'mincha').aneinu).toBe(false);
+    expect(flags('2026-12-20', 'shacharit').fastDay).toBe('tevet');
+    expect(flags('2026-09-14', 'shacharit').fastDay).toBe('gedaliah'); // 3 Tishrei 5787
+    expect(flags('2026-12-21', 'shacharit').fastDay).toBeNull();
   });
 
   it('Aseret Yemei Teshuva 5787 (5 Tishrei = Wed 16 Sep 2026; Yom Kippur Mon 21 Sep)', () => {
@@ -182,5 +191,28 @@ describe('getSiddurFlags', () => {
     // 01:00 Jerusalem on Tue 5 May 2026 is the night of 18 Iyar.
     const late = getSiddurFlags(new Date('2026-05-04T22:00:00Z'), JERUSALEM, 'ashkenazi', 'maariv');
     expect(late.omerDay).toBe(33);
+  });
+  it('Rosh Chodesh Cheshvan 5787 (30 Tishrei = Sun 11 Oct, 1 Cheshvan = Mon 12 Oct 2026)', () => {
+    expect(flags('2026-10-11', 'shacharit').roshChodesh).toBe(true);
+    expect(flags('2026-10-12', 'shacharit').roshChodesh).toBe(true);
+    expect(flags('2026-10-13', 'shacharit').roshChodesh).toBe(false);
+    // 1 Tishrei is Rosh Hashana, not Rosh Chodesh.
+    expect(flags('2026-09-12', 'shacharit').roshChodesh).toBe(false);
+  });
+
+  it('Chol HaMoed differs in Israel and the diaspora', () => {
+    expect(flags('2026-04-05', 'shacharit').cholHamoed).toBe(true);
+    expect(flags('2026-04-03', 'shacharit').cholHamoed).toBe(true);
+    expect(flags('2026-04-03', 'shacharit', NEW_YORK).cholHamoed).toBe(false);
+    expect(flags('2026-09-28', 'shacharit', NEW_YORK).cholHamoed).toBe(true); // 17 Tishrei
+    expect(flags('2026-04-02', 'shacharit').cholHamoed).toBe(false); // 15 Nisan
+  });
+
+  it('LeDavid (Psalm 27) from 1 Elul to Hoshana Rabba inclusive', () => {
+    expect(flags('2026-08-13', 'shacharit').ledavid).toBe(false); // 30 Av
+    expect(flags('2026-08-14', 'shacharit').ledavid).toBe(true); // 1 Elul
+    expect(flags('2026-09-16', 'shacharit').ledavid).toBe(true);
+    expect(flags('2026-10-02', 'shacharit').ledavid).toBe(true); // 21 Tishrei
+    expect(flags('2026-10-04', 'shacharit').ledavid).toBe(false); // 23 Tishrei
   });
 });

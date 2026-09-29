@@ -33,6 +33,13 @@ export type SiddurFlags = {
   /** The Omer day counted on the night that began this Hebrew day (Maariv: tonight's count). */
   omerDay: number | null;
   isRestDay: boolean;
+  /** 30th or 1st of a month (not Rosh Hashana): Musaf, Barchi Nafshi. */
+  roshChodesh: boolean;
+  cholHamoed: boolean;
+  /** LeDavid (Psalm 27) after the service: 1 Elul to Hoshana Rabba (21 Tishrei) inclusive. */
+  ledavid: boolean;
+  /** Which public fast today is (Shacharit and Mincha's day), e.g. for the Edot Song of the Day. */
+  fastDay: 'gedaliah' | 'tevet' | 'esther' | 'tammuz' | 'av' | null;
 };
 
 const {
@@ -144,18 +151,22 @@ function isTishaBav(hd: HDate): boolean {
   return hd.getDate() === 9 ? !isShabbat(hd) : hd.getDate() === 10 && hd.getDay() === 0;
 }
 
-/** Public fast days on which Aneinu is said, with Shabbat postponements/advancements. */
-function isPublicFast(hd: HDate): boolean {
+/** Which public fast (Aneinu is said) falls on `hd`, with Shabbat postponements/advancements. */
+function publicFast(hd: HDate): SiddurFlags['fastDay'] {
   const d = hd.getDate();
   const m = hd.getMonth();
   const sat = isShabbat(hd);
   const sun = hd.getDay() === 0;
-  if (m === TISHREI) return (d === 3 && !sat) || (d === 4 && sun); // Tzom Gedaliah
-  if (m === TEVET) return d === 10; // Asara B'Tevet (never on Shabbat)
+  if (m === TISHREI) return (d === 3 && !sat) || (d === 4 && sun) ? 'gedaliah' : null;
+  if (m === TEVET) return d === 10 ? 'tevet' : null; // never on Shabbat
   if (m === lastAdar(hd.getFullYear()))
-    return (d === 13 && !sat) || (d === 11 && hd.getDay() === 4); // Taanit Esther
-  if (m === TAMUZ) return (d === 17 && !sat) || (d === 18 && sun);
-  return isTishaBav(hd);
+    return (d === 13 && !sat) || (d === 11 && hd.getDay() === 4) ? 'esther' : null;
+  if (m === TAMUZ) return (d === 17 && !sat) || (d === 18 && sun) ? 'tammuz' : null;
+  return isTishaBav(hd) ? 'av' : null;
+}
+
+function isPublicFast(hd: HDate): boolean {
+  return publicFast(hd) !== null;
 }
 
 function omerDay(hd: HDate): number | null {
@@ -298,5 +309,9 @@ export function getSiddurFlags(
     aneinu: aneinu(hd, tradition, service),
     omerDay: omerDay(hd),
     isRestDay: isShabbat(hd) || yomTov,
+    roshChodesh: isRoshChodesh(hd),
+    cholHamoed: isCholHamoed(hd, israel),
+    ledavid: m === ELUL || (m === TISHREI && d <= 21),
+    fastDay: publicFast(hd),
   };
 }

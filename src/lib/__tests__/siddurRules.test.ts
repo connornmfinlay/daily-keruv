@@ -18,6 +18,10 @@ const summer: SiddurFlags = {
   aneinu: false,
   omerDay: null,
   isRestDay: false,
+  roshChodesh: false,
+  cholHamoed: false,
+  ledavid: false,
+  fastDay: null,
 };
 const winter: SiddurFlags = {
   ...summer,
@@ -72,6 +76,8 @@ describe('Ashkenaz Amidah rules on real Sefaria segments', () => {
       'Amidah, Temple Service': [2, 3, 4],
       'Amidah, Thanksgiving': [5, 6, 7, 8, 10, 11],
       'Amidah, Peace': [2, 3],
+      // A Tuesday: only the intro note (1) and Tuesday's psalm (8-10) stay.
+      'Concluding Prayers, Song of the Day': [2, 3, 4, 5, 6, 7, 11, 12, 13, 14, 15, 16, 17, 18, 19],
     });
     expect(hidden('ashkenaz', 'mincha', summer)).toEqual({
       'Amida, Patriarchs': [5, 6],
@@ -139,7 +145,12 @@ describe('Ashkenaz Amidah rules on real Sefaria segments', () => {
 
 describe('Edot Amidah rules on real Sefaria segments', () => {
   it('hides the fast-day, winter, Rosh Chodesh, Al HaNissim and Avinu Malkeinu inserts on an ordinary summer day', () => {
-    const all = (service: ServiceId) => Object.values(hidden('edot', service, summer)).flat();
+    const AMIDA: Partial<Record<ServiceId, string>> = {
+      shacharit: 'Weekday Shacharit, Amida',
+      mincha: 'Weekday Mincha, Amida',
+      maariv: 'Weekday Arvit, Amidah',
+    };
+    const all = (service: ServiceId) => hidden('edot', service, summer)[AMIDA[service]!];
     const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
     expect(all('shacharit')).toEqual([
       15,
@@ -192,5 +203,41 @@ describe('Edot Amidah rules on real Sefaria segments', () => {
     expect(inSummer).not.toEqual(expect.arrayContaining([19, 20]));
     expect(inWinter).toEqual(expect.arrayContaining([19, 20]));
     expect(inWinter).not.toEqual(expect.arrayContaining([21, 22]));
+  });
+});
+
+describe('Song of the Day shows only today\'s psalm', () => {
+  /** Kept segment numbers of a section on `weekday`. */
+  function kept(nusach: Nusach, ref: string, id: string, f: SiddurFlags, weekday: number): number[] {
+    const r = resolveService(nusach, 'shacharit', f, weekday).find((x) => x.section.id === id)!;
+    return SAMPLES[ref].map((h, i) => (r.segmentFilter!(i + 1, h) ? i + 1 : 0)).filter(Boolean);
+  }
+  const ASH = 'Siddur Ashkenaz, Weekday, Shacharit, Concluding Prayers, Song of the Day';
+  const EDOT = 'Siddur Edot HaMizrach, Weekday Shacharit, Song of the Day';
+  const EDOT_RC = 'Siddur Edot HaMizrach, Rosh Hodesh, Song of the Day';
+
+  it('Ashkenaz: Monday and Thursday', () => {
+    expect(kept('ashkenaz', ASH, 'songOfTheDay', summer, 1)).toEqual([1, 5, 6, 7]);
+    expect(kept('ashkenaz', ASH, 'songOfTheDay', summer, 4)).toEqual([1, 14, 15, 16]);
+  });
+
+  it('Edot: Monday and Thursday, with the special-day psalms only on their own day', () => {
+    const tail = [27, 28, 29, 30]; // closing verse and Kaddish
+    expect(kept('edot', EDOT, 'songOfTheDay', summer, 1)).toEqual([1, 2, 5, 6, ...tail]);
+    expect(kept('edot', EDOT, 'songOfTheDay', summer, 4)).toEqual([1, 2, 11, 12, ...tail]);
+    const chanukah = { ...summer, alHanissim: 'chanukah' as const };
+    expect(kept('edot', EDOT, 'songOfTheDay', chanukah, 4)).toEqual([1, 2, 11, 12, 19, 20, ...tail]);
+    // Each fast shows only its own psalm, even though Aneinu is said on all of them.
+    const fast = (fastDay: SiddurFlags['fastDay']) => ({ ...summer, aneinu: true, fastDay });
+    expect(kept('edot', EDOT, 'songOfTheDay', fast('tevet'), 0)).toEqual([1, 2, 3, 4, 15, 16, ...tail]);
+    expect(kept('edot', EDOT, 'songOfTheDay', fast('esther'), 1)).toEqual([1, 2, 5, 6, 21, 22, ...tail]);
+    expect(kept('edot', EDOT, 'songOfTheDay', fast('tammuz'), 4)).toEqual([1, 2, 11, 12, 23, 24, ...tail]);
+    expect(kept('edot', EDOT, 'songOfTheDay', fast('av'), 4)).toEqual([1, 2, 11, 12, ...tail]);
+  });
+
+  it('Edot Rosh Chodesh node: Monday and Friday', () => {
+    const rc = { ...summer, roshChodesh: true, yaalehVeyavo: true, tachanun: false };
+    expect(kept('edot', EDOT_RC, 'songOfTheDayRoshChodesh', rc, 1)).toEqual([1, 4, 5, 15, 16, 17, 18, 19]);
+    expect(kept('edot', EDOT_RC, 'songOfTheDayRoshChodesh', rc, 5)).toEqual([1, 12, 13, 15, 16, 17, 18, 19]);
   });
 });

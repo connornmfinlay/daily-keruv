@@ -37,7 +37,21 @@ export const SERVICE_IDS: readonly ServiceId[] = [
  */
 export type SiddurSectionId =
   // Preparatory prayers
+  | 'modehAni'
+  | 'netilatYadayim'
   | 'tzitzit'
+  | 'torahStudy'
+  | 'tallit'
+  | 'tefillin'
+  | 'maTovu'
+  | 'adonOlam'
+  | 'yigdal'
+  | 'akedah'
+  | 'sovereigntyOfHeaven'
+  | 'petichatEliyahu'
+  | 'hannahsPrayer'
+  | 'morningPrayer'
+  | 'ketoret'
   | 'asherYatzar'
   | 'torahBlessings'
   | 'elokaiNeshama'
@@ -68,6 +82,7 @@ export type SiddurSectionId =
   | 'amidahResponseToPrayer'
   | 'amidahTempleService'
   | 'amidahThanksgiving'
+  | 'amidahBirkatKohanim'
   | 'amidahPeace'
   | 'amidahConcluding'
   // After the Amidah
@@ -82,9 +97,26 @@ export type SiddurSectionId =
   | 'halfKaddish'
   | 'torahReading'
   | 'ashrei'
+  | 'lamenatzeach'
   | 'uvaLetzion'
+  | 'beitYaakov'
+  | 'musafRoshChodesh'
+  | 'kaddishShalem'
+  | 'songOfTheDay'
+  | 'barchiNafshi'
+  | 'kaveh'
   | 'sefiratHaomer'
   | 'aleinu'
+  | 'mournersKaddish'
+  | 'ledavid'
+  | 'sixRemembrances'
+  | 'thirteenPrinciples'
+  // Edot Rosh Chodesh versions of the closing prayers (the `Rosh Hodesh` node)
+  | 'uvaLetzionRoshChodesh'
+  | 'songOfTheDayRoshChodesh'
+  | 'kavehRoshChodesh'
+  | 'ketoretRoshChodesh'
+  | 'aleinuRoshChodesh'
   // Other services
   | 'kriatShemaAlHamita'
   | 'birkatHamazon'
@@ -107,6 +139,11 @@ export type Condition = {
   rainRequest?: SiddurFlags['rainRequest'];
   aseretYemeiTeshuva?: boolean;
   aneinu?: boolean;
+  roshChodesh?: boolean;
+  cholHamoed?: boolean;
+  ledavid?: boolean;
+  /** `true` = any public fast; a name = that fast only. */
+  fastDay?: boolean | NonNullable<SiddurFlags['fastDay']>;
   /** omerDay != null */
   omer?: boolean;
   /** 0 = Sunday … 6 = Saturday */
@@ -199,6 +236,10 @@ export function evalCondition(c: Condition | undefined, f: SiddurFlags, weekday:
     (c.rainRequest === undefined || c.rainRequest === f.rainRequest) &&
     boolMatches(c.aseretYemeiTeshuva, f.aseretYemeiTeshuva) &&
     boolMatches(c.aneinu, f.aneinu) &&
+    boolMatches(c.roshChodesh, f.roshChodesh) &&
+    boolMatches(c.cholHamoed, f.cholHamoed) &&
+    boolMatches(c.ledavid, f.ledavid) &&
+    nullableMatches(c.fastDay, f.fastDay) &&
     (c.omer === undefined || (f.omerDay !== null) === c.omer) &&
     (c.weekdays === undefined || c.weekdays.includes(weekday)) &&
     (c.any === undefined || c.any.some((a) => evalCondition(a, f, weekday)))

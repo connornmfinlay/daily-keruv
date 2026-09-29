@@ -23,8 +23,12 @@ export function flagsService(id: ServiceId): Service {
   }
 }
 
-/** The everyday weekday routine (Tachanun, Monday/Thursday), as opposed to a special day. */
-const ROUTINE_KEYS = new Set(['tachanun', 'weekdays', 'any']);
+/**
+ * The everyday weekday routine (Tachanun, Monday/Thursday), as opposed to a special day.
+ * LeDavid counts as routine: it is a seven-week seasonal custom, and marking it "special" every
+ * day from Elul to Hoshana Rabba would dilute the marker. Rosh Chodesh and Chol HaMoed are special.
+ */
+const ROUTINE_KEYS = new Set(['tachanun', 'weekdays', 'ledavid', 'any']);
 
 /**
  * True when `c` holds today because of a special day (Rosh Chodesh, Hallel, the Ten Days of

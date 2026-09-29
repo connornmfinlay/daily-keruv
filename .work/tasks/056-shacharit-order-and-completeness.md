@@ -1,5 +1,5 @@
 # Shacharit: correct order, missing sections, Tefillin and Tallit
-Status: todo
+Status: done
 
 ## Goal
 User request (2026-09-29): "shacharit order needs fixed", "add prayer for tefillin", "make sure the siddur has everything in it". Make the weekday Shacharit of both nusachim follow the source siddur's order and include every weekday section the source has. Keep the rule: the order follows the Sefaria index of each siddur (Metsudah for Ashkenaz, Shaliehsaboo for Edot).
@@ -19,3 +19,15 @@ User request (2026-09-29): "shacharit order needs fixed", "add prayer for tefill
 
 ## Out of scope
 - Mincha, Maariv and other services (task 060/061). Bowing notes (057). UI changes.
+
+- NOTE: Ashkenaz: Sefaria index puts Vidui before Avinu Malkenu; kept the task's order (Avinu Malkeinu then Vidui). Post Service 'Ten Commandments' not added (task omits it; Metsudah has no text, only 'Tanach with Nikkud').
+
+- NOTE: Pinned-version check (live 2026-09-29): all new Ashkenaz Weekday refs return Metsudah he+en. Fallbacks: 'Kaddish, Half Kaddish' and all 9 'Musaf Amidah for Rosh Chodesh' leaves exist only in Daat Hebrew (no English) -> DAAT_HE + hebrewOnly. Edot: Hanna's Prayer, Morning Prayer, Beit Yaakov, Song of the Day and every Rosh Hodesh leaf have no English -> hebrewOnly. No 404s.
+
+- NOTE: Edot Incense Offering (from seg 19) and Kaveh (from seg 13) have English out of line with the Hebrew; marked hebrewOnly. A per-segment English cutoff would recover the aligned part.
+
+- NOTE: specialToday: roshChodesh/cholHamoed count as special; ledavid added to ROUTINE_KEYS (seven-week seasonal custom, would dilute the marker). Edot Beit Yaakov stays on Rosh Chodesh (not in the Rosh Hodesh node). Edot Song of the Day special psalms: fasts via aneinu, Chanukah, Purim/Taanit Esther; day-after-Yom-Kippur and house-of-mourning psalms stay visible (no flag). Edot RC-variant ids (aleinuRoshChodesh etc.) don't carry the 'aleinu' kavanah links.
+
+- NOTE: cholHamoed flag is added and tested but not yet used by any Condition in Shacharit.
+
+- NOTE: Review fix: new SiddurFlags.fastDay ('gedaliah'|'tevet'|'esther'|'tammuz'|'av'|null) and Condition.fastDay pick each Edot fast-day psalm. Psalm 85 (day after Yom Kippur) and Psalm 49 (house of mourning) are now always hidden (no flag); an 11 Tishrei flag could bring back Psalm 85.

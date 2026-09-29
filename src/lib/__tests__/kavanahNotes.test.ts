@@ -1,5 +1,5 @@
 import { foundationsPath } from '../kavanah';
-import { isAmidahStart, KAVANAH_NOTES, kavanahNoteFor, lessonsForSection } from '../kavanahNotes';
+import { isAmidahStart, KAVANAH_NOTES, kavanahNoteFor, lessonsForSection, noteId } from '../kavanahNotes';
 import { siddurContent, type Nusach, type SiddurSectionId } from '../siddur';
 
 const REQUIRED: SiddurSectionId[] = [
@@ -60,3 +60,15 @@ describe('kavanah notes', () => {
     expect(isAmidahStart('shema')).toBe(false);
   });
 });
+
+describe('Edot Rosh Chodesh variants', () => {
+  it('share the ordinary prayer\'s note and lessons', () => {
+    expect(kavanahNoteFor('aleinu')).not.toBeNull();
+    expect(kavanahNoteFor('aleinuRoshChodesh')).toEqual(kavanahNoteFor('aleinu'));
+    expect(noteId('uvaLetzionRoshChodesh')).toBe('uvaLetzion');
+    expect(lessonsForSection(foundationsPath, 'aleinuRoshChodesh')).toEqual(
+      lessonsForSection(foundationsPath, 'aleinu'),
+    );
+  });
+});
+

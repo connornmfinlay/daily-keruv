@@ -87,7 +87,50 @@ const amidah = (ref: string, extra: SegmentRule[] = []) =>
 
 const TACHANUN = { tachanun: true } as const;
 
+const W = 'Weekday Shacharit, ';
+const RC = 'Rosh Hodesh, ';
+const ON_RC = { roshChodesh: true } as const;
+const NOT_RC = { roshChodesh: false } as const;
+
+/**
+ * Only today's psalm of the Levites: each day is a `מזמור ליום …` heading segment followed by
+ * the psalm, which opens with its first word and the Tehillim citation.
+ */
+const DAYS: [string, string][] = [
+  ['ראשון', 'לדוד (תהילים כ״ד'],
+  ['שני', 'שיר (תהילים מ״ח'],
+  ['שלישי', 'מזמור (תהילים פ״ב'],
+  ['רביעי', 'אל נקמות (תהילים צ״ד'],
+  ['חמישי', 'למנצח (תהילים פ״א'],
+  ['ששי', '(תהילים צ״ג'],
+];
+/** An empty `any` never holds: for inserts the calendar cannot tell. */
+const NEVER = { any: [] };
+const SONG_OF_THE_DAY_RULES: SegmentRule[] = [
+  ...DAYS.map(([day, psalm], i): SegmentRule => ({
+    matchHe: [`מזמור ליום ${day}`, psalm],
+    when: { weekdays: [i] },
+  })),
+  // Extra psalms for special days, each a heading segment plus the psalm.
+  { segment: 15, to: 16, when: { any: [{ fastDay: 'gedaliah' }, { fastDay: 'tevet' }] } },
+  // Psalm 85, the day after Yom Kippur (11 Tishrei): no flag for it, so hidden.
+  { segment: 17, to: 18, when: NEVER },
+  { segment: 19, to: 20, when: { alHanissim: 'chanukah' } },
+  { segment: 21, to: 22, when: { any: [{ alHanissim: 'purim' }, { fastDay: 'esther' }] } },
+  { segment: 23, to: 24, when: { fastDay: 'tammuz' } },
+  // Psalm 49, in a house of mourning: not a calendar matter, so hidden.
+  { segment: 25, to: 26, when: NEVER },
+];
+const RC_SONG_OF_THE_DAY_RULES: SegmentRule[] = [
+  ...DAYS.map(([day, psalm], i): SegmentRule => ({
+    matchHe: [`מזמור ליום ${day}`, psalm],
+    when: { weekdays: [i] },
+  })),
+  { segment: 14, when: { alHanissim: 'chanukah' } },
+];
+
 const shacharit: SiddurSection[] = [
+  s('modehAni', 'Modeh Ani', 'מודה אני', 'Preparatory Prayers, Modeh Ani'),
   s(
     'morningBlessings',
     'Morning Blessings',
@@ -95,36 +138,78 @@ const shacharit: SiddurSection[] = [
     'Preparatory Prayers, Morning Blessings',
   ),
   s('torahBlessings', 'Torah Blessings', 'ברכות התורה', 'Preparatory Prayers, Torah Blessings'),
-  s('hodu', 'Hodu', 'הודו', 'Weekday Shacharit, Hodu', { hebrewOnly: true }),
-  s('pesukeiDezimra', "Pesukei D'Zimra", 'פסוקי דזמרה', "Weekday Shacharit, Pesukei D'Zimra"),
-  s('shema', 'Shema and its Blessings', 'קריאת שמע וברכותיה', 'Weekday Shacharit, The Shema'),
+  s('petichatEliyahu', 'Petichat Eliyahu', 'פתיחת אליהו', W + 'Petichat Eliyahu'),
+  s('tallit', 'Putting on the Tallit', 'סדר עטיפת ציצית', W + 'Order of Talit'),
+  s('tefillin', 'Putting on Tefillin', 'סדר הנחת תפילין', W + 'Order of Tefillin'),
+  s('hannahsPrayer', "Hannah's Prayer", 'ותתפלל חנה', W + "Hanna's Prayer", { hebrewOnly: true }),
+  s('morningPrayer', 'Morning Prayer', 'תפילת שחרית', W + 'Morning Prayer', { hebrewOnly: true }),
+  // The English drifts out of line with the Hebrew from segment 19, so Hebrew only.
+  s('ketoret', 'Incense Offering', 'פטום הקטורת', W + 'Incense Offering', { hebrewOnly: true }),
+  s('hodu', 'Hodu', 'הודו', W + 'Hodu', { hebrewOnly: true }),
+  s('pesukeiDezimra', "Pesukei D'Zimra", 'פסוקי דזמרה', W + "Pesukei D'Zimra"),
+  s('shema', 'Shema and its Blessings', 'קריאת שמע וברכותיה', W + 'The Shema'),
   // Avinu Malkeinu is inside the Shacharit Amida node (segments 74-106).
-  amidah('Weekday Shacharit, Amida', [
+  amidah(W + 'Amida', [
     {
       segment: 74,
       to: 106,
       when: { aseretYemeiTeshuva: true, tachanun: true },
     },
   ]),
-  s('hallel', 'Hallel', 'הלל', 'Rosh Hodesh, Hallel', {
+  s('hallel', 'Hallel', 'הלל', RC + 'Hallel', {
     hebrewOnly: true,
     when: { hallel: true },
   }),
-  s('vidui', 'Vidui and Tachanun', 'וידוי ונפילת אפים', 'Weekday Shacharit, Vidui', {
+  s('vidui', 'Vidui and Tachanun', 'וידוי ונפילת אפים', W + 'Vidui', {
     when: TACHANUN,
   }),
-  s('torahReading', 'Torah Reading', 'קריאת התורה', 'Weekday Shacharit, Torah Reading', {
+  s('torahReading', 'Torah Reading', 'קריאת התורה', W + 'Torah Reading', {
     hebrewOnly: true,
     // Mon/Thu, Rosh Chodesh and Chol HaMoed, Chanukah and Purim.
     when: {
       any: [{ weekdays: [1, 4] }, { yaalehVeyavo: true }, { alHanissim: true }],
     },
   }),
-  s('ashrei', 'Ashrei', 'אשרי', 'Weekday Shacharit, Ashrei'),
-  s('uvaLetzion', "U'va LeTzion", 'ובא לציון', 'Weekday Shacharit, Uva LeSion', {
+  s('ashrei', 'Ashrei', 'אשרי', W + 'Ashrei'),
+  // On Rosh Chodesh the `Rosh Hodesh` node's closing prayers replace the ordinary ones, in
+  // that node's order: Uva LeSion, Song of the Day, Mussaf, Barchi Nafshi, Kaveh, Incense, Alenu.
+  s('uvaLetzion', "U'va LeTzion", 'ובא לציון', W + 'Uva LeSion', {
     hebrewOnly: true,
+    when: NOT_RC,
   }),
-  s('aleinu', 'Aleinu', 'עלינו', 'Weekday Shacharit, Alenu'),
+  s('uvaLetzionRoshChodesh', "U'va LeTzion", 'ובא לציון', RC + 'Uva LeSion', {
+    hebrewOnly: true,
+    when: ON_RC,
+  }),
+  // Not in the Rosh Hodesh node, so said on Rosh Chodesh too.
+  s('beitYaakov', 'Beit Yaakov', 'בית יעקב', W + 'Beit Yaakov', { hebrewOnly: true }),
+  s('songOfTheDay', 'Song of the Day', 'שיר של יום', W + 'Song of the Day', {
+    hebrewOnly: true,
+    when: NOT_RC,
+    segmentRules: SONG_OF_THE_DAY_RULES,
+  }),
+  s('songOfTheDayRoshChodesh', 'Song of the Day', 'שיר של יום', RC + 'Song of the Day', {
+    hebrewOnly: true,
+    when: ON_RC,
+    segmentRules: RC_SONG_OF_THE_DAY_RULES,
+  }),
+  s('musafRoshChodesh', 'Musaf for Rosh Chodesh', 'מוסף לראש חודש', RC + 'Mussaf', {
+    hebrewOnly: true,
+    when: ON_RC,
+  }),
+  s('barchiNafshi', 'Barchi Nafshi (Psalm 104)', 'ברכי נפשי', RC + 'Barchi Nafshi', {
+    hebrewOnly: true,
+    when: ON_RC,
+  }),
+  // The English drifts out of line with the Hebrew from segment 13, so Hebrew only.
+  s('kaveh', 'Kaveh', 'קוה', W + 'Kaveh', { hebrewOnly: true, when: NOT_RC }),
+  s('kavehRoshChodesh', 'Kaveh', 'קוה', RC + 'Kaveh', { hebrewOnly: true, when: ON_RC }),
+  s('ketoretRoshChodesh', 'Incense Offering', 'פטום הקטורת', RC + 'Incense Offering', {
+    hebrewOnly: true,
+    when: ON_RC,
+  }),
+  s('aleinu', 'Aleinu', 'עלינו', W + 'Alenu', { when: NOT_RC }),
+  s('aleinuRoshChodesh', 'Aleinu', 'עלינו', RC + 'Alenu', { hebrewOnly: true, when: ON_RC }),
 ];
 
 const mincha: SiddurSection[] = [

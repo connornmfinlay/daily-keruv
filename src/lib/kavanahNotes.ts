@@ -11,13 +11,26 @@ export type KavanahNote = Bilingual & { source?: Bilingual };
 
 export const KAVANAH_NOTES = notesJson as Partial<Record<SiddurSectionId, KavanahNote>>;
 
+/** Edot Rosh Chodesh versions of a prayer share the ordinary prayer's notes and lessons. */
+const NOTE_ALIASES: Partial<Record<SiddurSectionId, SiddurSectionId>> = {
+  uvaLetzionRoshChodesh: 'uvaLetzion',
+  songOfTheDayRoshChodesh: 'songOfTheDay',
+  kavehRoshChodesh: 'kaveh',
+  ketoretRoshChodesh: 'ketoret',
+  aleinuRoshChodesh: 'aleinu',
+};
+
+/** The section id whose notes and lessons apply to `id`. */
+export const noteId = (id: SiddurSectionId): SiddurSectionId => NOTE_ALIASES[id] ?? id;
+
 export function kavanahNoteFor(id: SiddurSectionId): KavanahNote | null {
-  return KAVANAH_NOTES[id] ?? null;
+  return KAVANAH_NOTES[noteId(id)] ?? null;
 }
 
 /** Lessons of `path` whose `relatedPrayer` is this section, in curriculum order. */
 export function lessonsForSection(path: Path, id: SiddurSectionId): Lesson[] {
-  return pathLessons(path).filter((l) => l.relatedPrayer === id);
+  const base = noteId(id);
+  return pathLessons(path).filter((l) => l.relatedPrayer === base);
 }
 
 /** Where the Amidah starts: the section that offers the Jerusalem compass. */
