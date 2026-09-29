@@ -38,10 +38,22 @@ export function Card({ title, children, testID }: Props) {
 }
 
 /** Body text in the card's theme. */
-export function CardText({ children, muted, strong }: { children: ReactNode; muted?: boolean; strong?: boolean }) {
+export function CardText({
+  children,
+  muted,
+  strong,
+  lines,
+}: {
+  children: ReactNode;
+  muted?: boolean;
+  strong?: boolean;
+  /** Cut the text off with an ellipsis after this many lines. */
+  lines?: number;
+}) {
   const { theme } = useTheme();
   return (
     <Text
+      numberOfLines={lines}
       style={{
         color: muted ? theme.colors.textMuted : theme.colors.text,
         fontSize: strong ? theme.font.lg : muted ? theme.font.sm : theme.font.md,

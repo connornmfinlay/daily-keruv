@@ -72,4 +72,26 @@ describe('Parsha screen', () => {
     expect(screen.getByTestId('parsha-card-link')).toBeTruthy();
     expect(screen.getByText('Read the recap ›')).toBeTruthy();
   });
+
+  it('home card summarises an ordinary parsha', async () => {
+    await render(<ParshaCard date={new Date(2026, 9, 12, 12)} israel={false} lang="en" />);
+    expect(screen.getByText(noach.recapEn)).toBeTruthy();
+  });
+
+  it('home card summarises what a holiday reading is about', async () => {
+    await render(<ParshaCard date={new Date(2026, 8, 26, 12)} israel={false} lang="en" />);
+    expect(screen.getByText(/Torah's calendar of the appointed times/)).toBeTruthy();
+  });
+
+  it('home card summarises a holiday reading in Hebrew', async () => {
+    await setLanguage('he');
+    await render(<ParshaCard date={new Date(2026, 8, 26, 12)} israel={false} lang="he" />);
+    expect(screen.getByText(/לוח המועדים של התורה/)).toBeTruthy();
+  });
+
+  it('holiday week screen explains the reading', async () => {
+    // The Shabbat after 28 Sep 2026 is Shmini Atzeret (Diaspora): Deuteronomy 14:22-16:17.
+    await render(<ParshaView date={new Date(2026, 8, 28, 12)} israel={false} lang="en" />);
+    expect(screen.getByTestId('parsha-holiday-summary')).toHaveTextContent(/tithes.*pilgrimage festivals/);
+  });
 });

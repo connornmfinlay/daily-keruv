@@ -10,6 +10,7 @@ import {
   formatRef,
   formatWeekRange,
   getParshaWeek,
+  holidayReadingSummary,
   loadParsha,
   type ParshaContent,
 } from '../lib/parsha';
@@ -86,6 +87,7 @@ export function ParshaView({ date, israel, lang, ids }: Props) {
     </View>
   );
 
+  const holidaySummary = week.reading ? holidayReadingSummary(week.reading, lang) : null;
   const shown = ids ?? week.ids;
   const parts = shown.map((id) => loadParsha(id));
 
@@ -108,6 +110,14 @@ export function ParshaView({ date, israel, lang, ids }: Props) {
             </Text>
             {week.reading.refs.length > 0 ? (
               <Text style={body}>{t('home.parsha.reading', { ref: formatReadingRefs(week.reading, lang) })}</Text>
+            ) : null}
+            {holidaySummary ? (
+              <>
+                <Text style={label}>{t('parsha.holidayAbout')}</Text>
+                <Text testID="parsha-holiday-summary" style={body}>
+                  {holidaySummary}
+                </Text>
+              </>
             ) : null}
           </View>
         ) : (

@@ -1,6 +1,6 @@
 import { HebrewCalendar } from '@hebcal/core';
 
-import { formatReadingRefs, getParshaWeek } from '../lib/parsha';
+import { formatReadingRefs, getParshaWeek, holidayReadingSummary } from '../lib/parsha';
 
 // Tishrei 5787: Rosh Hashana is Sat 12 Sep 2026, Sukkot starts Sat 26 Sep, and Shmini Atzeret is Sat 3 Oct.
 const day = (m: number, d: number) => new Date(2026, m - 1, d, 12);
@@ -59,5 +59,33 @@ describe('holiday reading on a Shabbat that replaces the parsha', () => {
       }
     }
     expect(checked).toBeGreaterThan(30);
+  });
+
+  it('has its own summary, in both languages, for every chag Shabbat reading from 5780 to 5800', () => {
+    let checked = 0;
+    for (const il of [false, true]) {
+      for (let year = 5780; year <= 5800; year++) {
+        const sedra = HebrewCalendar.getSedra(year, il);
+        for (const event of HebrewCalendar.getHolidaysForYearArray(year, il)) {
+          const hd = event.getDate();
+          if (hd.getDay() !== 6 || !sedra.lookup(hd).chag) continue;
+          const reading = getParshaWeek(hd.greg(), il).reading!;
+          for (const lang of ['en', 'he'] as const) {
+            const text = holidayReadingSummary(reading, lang);
+            expect(text?.length).toBeGreaterThan(200);
+          }
+          // A passage-specific summary, not the holiday's general blurb.
+          expect(holidayReadingSummary(reading, 'en')).not.toMatch(/^The Jewish new year, on 1 and 2/);
+          checked++;
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(30);
+  });
+
+  it('falls back to the holiday blurb for a passage with no summary', () => {
+    const text = holidayReadingSummary({ holidayId: 'shavuot', refs: ['Ruth 1:1-4:22'] }, 'en');
+    expect(text).toMatch(/Festival of Weeks/);
+    expect(holidayReadingSummary({ holidayId: 'nope', refs: [] }, 'en')).toBeNull();
   });
 });

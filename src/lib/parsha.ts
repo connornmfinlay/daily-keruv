@@ -2,8 +2,10 @@
 import { HDate, HebrewCalendar, parshiot } from '@hebcal/core';
 import { getLeyningOnDate, type Leyning } from '@hebcal/leyning';
 
+import holidayReadingsJson from '@/content/holidayReadings.json';
+
 import { getHebrewDate, type Lang } from './calendar';
-import { holidayIdFor } from './holidays';
+import { getHoliday, holidayIdFor } from './holidays';
 
 export type ParshaTheme = { en: string; he: string };
 
@@ -150,6 +152,23 @@ export function getParshaWeek(date: Date, israel: boolean): ParshaWeek {
     start: shabbat.subtract(6, 'd').greg(),
     end: shabbat.greg(),
   };
+}
+
+type HolidayReadingSummary = { ref: string; summaryEn: string; summaryHe: string; source: string };
+
+const readingSummaries = holidayReadingsJson as HolidayReadingSummary[];
+
+/**
+ * What a holiday's Torah reading is about, in `lang`. Matched on the first passage read.
+ * Falls back to the holiday's own blurb when the passage has no summary, and to null when
+ * the holiday is not in the guide either.
+ */
+export function holidayReadingSummary(reading: HolidayReading, lang: Lang): string | null {
+  const hit = readingSummaries.find((s) => s.ref === reading.refs[0]);
+  if (hit) return lang === 'he' ? hit.summaryHe : hit.summaryEn;
+  const holiday = getHoliday(reading.holidayId, 'ashkenazi');
+  if (!holiday) return null;
+  return lang === 'he' ? holiday.blurbHe : holiday.blurbEn;
 }
 
 /** A holiday reading's refs for display, e.g. "Exodus 12:21–51 · Numbers 28:16–25". */
