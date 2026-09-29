@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react-native';
 
 import { ServiceList } from '../components/siddur/ServiceList';
 import { SiddurReader } from '../components/siddur/SiddurReader';
@@ -130,6 +130,19 @@ describe('Siddur', () => {
     expect(!!en).toBe(layout !== 'he');
     expect(!!screen.queryByTestId('amidahTempleService-5-columns')).toBe(layout === 'sideBySide');
     if (layout === 'koren') expect(he).toHaveTextContent('וְתֶחֱזֶינָה עֵינֵינוּ');
+  });
+
+  it('switches to English instructions while keeping only Hebrew prayers', async () => {
+    await renderReader();
+    await act(() => useTextStyle.getState().setLayout('heEnInstructions'));
+    expect(screen.queryByTestId('amidah-1-en')).toBeNull();
+    expect(screen.getByTestId('amidah-1-he')).toBeTruthy();
+    expect(screen.getByTestId('amidah-2-en')).toHaveTextContent('During the Ten Days of Penitence add:');
+    expect(screen.getByTestId('amidah-2-en')).not.toHaveTextContent('Remember us');
+    expect(screen.getByTestId('amidah-2-en')).toHaveStyle({ writingDirection: 'ltr', textAlign: 'left' });
+    expect(screen.queryByTestId('amidah-note-avot-he')).toBeNull();
+    expect(screen.getByTestId('amidah-note-avot-en')).toHaveTextContent(/bend your knees/);
+    expect(screen.queryByText('May our eyes behold')).toBeNull();
   });
 
   it('normalises the Name by default', async () => {

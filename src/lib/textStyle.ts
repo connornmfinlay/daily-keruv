@@ -7,7 +7,7 @@ import type { Theme } from '../theme/tokens';
 export type HebrewFontId = 'frankRuhl' | 'davidLibre' | 'notoSerifHebrew' | 'notoSansHebrew';
 export type EnglishFont = 'serif' | 'sans';
 export type LineSpacing = 'compact' | 'normal' | 'airy';
-export type TextLayout = 'he' | 'en' | 'sideBySide' | 'interlinear' | 'koren';
+export type TextLayout = 'he' | 'heEnInstructions' | 'en' | 'sideBySide' | 'interlinear' | 'koren';
 
 export type TextStylePrefs = {
   hebrewFont: HebrewFontId;

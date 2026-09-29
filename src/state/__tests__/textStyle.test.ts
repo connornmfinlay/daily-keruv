@@ -51,11 +51,11 @@ describe('text style store', () => {
     expect(useTextStyle.getState().fontScale).toBe(1.1);
   });
 
-  it('persists only the preferences', async () => {
-    useTextStyle.getState().setLayout('sideBySide');
+  it.each(['sideBySide', 'heEnInstructions'] as const)('persists the %s layout', async (layout) => {
+    useTextStyle.getState().setLayout(layout);
     await new Promise((r) => setTimeout(r, 0));
     const saved = JSON.parse((await AsyncStorage.getItem(TEXT_STYLE_STORAGE_KEY)) ?? '{}').state;
-    expect(saved).toEqual({ ...DEFAULT_TEXT_STYLE, layout: 'sideBySide' });
+    expect(saved).toEqual({ ...DEFAULT_TEXT_STYLE, layout });
   });
 
   it('rehydrates from AsyncStorage', async () => {

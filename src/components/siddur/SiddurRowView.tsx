@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View, type TextStyle } from 'react-native';
 
-import type { SiddurRow } from '../../lib/siddurReader';
+import { englishInstructionBlocks, type SiddurRow } from '../../lib/siddurReader';
 import { toPhraseLines, type Run, type Segment } from '../../lib/siddurText';
 import type { ResolvedTextStyle, TextLayout } from '../../lib/textStyle';
 import { useTheme } from '../../theme/ThemeProvider';
@@ -114,7 +114,9 @@ type RowProps = { row: SiddurRow; layout: TextLayout; styles: ResolvedTextStyle;
 function NoteRowView({ row, layout, styles }: Omit<RowProps, 'wide'>) {
   const { theme } = useTheme();
   const { spacing, colors } = theme;
-  const langs: Lang[] = layout === 'he' ? ['he'] : layout === 'en' ? ['en'] : ['he', 'en'];
+  const langs: Lang[] = layout === 'heEnInstructions'
+    ? englishInstructionBlocks(row).map((block) => block.lang)
+    : layout === 'he' ? ['he'] : layout === 'en' ? ['en'] : ['he', 'en'];
   const source = (row.en ?? row.he)?.footnotes[0];
   return (
     <View
@@ -155,7 +157,7 @@ export function SiddurRowView({ row, layout, styles, wide }: RowProps) {
   const { theme } = useTheme();
   const { t } = useTranslation();
   const { spacing, colors } = theme;
-  const koren = layout === 'koren';
+  const koren = layout === 'koren' || layout === 'heEnInstructions';
   if (row.note) return <NoteRowView row={row} layout={layout} styles={styles} />;
   const he = row.he ? (
     <SegmentView seg={row.he} lang="he" styles={styles} koren={koren} testID={`${row.key}-he`} />
@@ -165,7 +167,14 @@ export function SiddurRowView({ row, layout, styles, wide }: RowProps) {
   ) : null;
 
   let body;
-  if (layout === 'he') body = he ?? en;
+  if (layout === 'heEnInstructions') body = (
+    <View style={{ gap: spacing.md }}>
+      {englishInstructionBlocks(row).map(({ lang, seg }, i) => (
+        <SegmentView key={i} seg={seg} lang={lang} styles={styles} koren testID={`${row.key}-${lang}`} />
+      ))}
+    </View>
+  );
+  else if (layout === 'he') body = he ?? en;
   else if (layout === 'en') body = en ?? he;
   else if (layout === 'sideBySide' && wide && he && en) {
     // Hebrew on the right, facing the English.

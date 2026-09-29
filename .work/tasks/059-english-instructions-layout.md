@@ -1,5 +1,5 @@
 # Text style: Hebrew prayers with English instructions
-Status: todo
+Status: done
 Blocked by: 057 (note rows must follow the choice too)
 
 ## Goal
@@ -22,3 +22,5 @@ User request (2026-09-29): "add an English instructions option in the text setti
 
 ## Out of scope
 - The book reader (Learn tab) layouts.
+
+- NOTE (review): the Learn book reader treats heEnInstructions like both languages (src/components/learn/ReadingText.tsx showEn); follow-up task 063.

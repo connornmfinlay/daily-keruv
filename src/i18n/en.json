@@ -346,6 +346,7 @@
       "label": "Layout",
       "koren": "Short lines",
       "he": "Hebrew only",
+      "heEnInstructions": "Hebrew, instructions in English",
       "en": "English only",
       "sideBySide": "Side by side",
       "interlinear": "Line by line"

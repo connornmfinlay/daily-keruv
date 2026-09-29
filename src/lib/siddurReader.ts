@@ -71,6 +71,35 @@ function transformHe(seg: Segment, { nikud, kabbalisticName }: RowOptions): Segm
 
 const hasText = (s: Segment | null) => !!s && s.runs.some((r) => r.text.trim() !== '');
 
+/** Hebrew prayers with English instructions, each in a separate directional block. */
+export function englishInstructionBlocks(row: SiddurRow): { lang: 'he' | 'en'; seg: Segment }[] {
+  const { he, en } = row;
+  const allInstruction = he && (he.kind === 'instruction' || he.kind === 'note' ||
+    he.runs.filter((r) => r.text.trim()).every((r) => r.style === 'instruction'));
+  if (row.note || allInstruction) {
+    const lang = hasText(en) ? 'en' : 'he';
+    const seg = row[lang];
+    return seg ? [{ lang, seg: { ...seg, kind: 'instruction' } }] : [];
+  }
+  if (!he) return [];
+  const leadingCount = (seg: Segment) => {
+    const end = seg.runs.findIndex((r) => r.text.trim() && r.style !== 'instruction');
+    return end < 0 ? seg.runs.length : end;
+  };
+  const count = leadingCount(he);
+  if (!count) return [{ lang: 'he', seg: he }];
+  const enCount = en ? leadingCount(en) : 0;
+  const translated = !!en && enCount > 0;
+  const instructionRuns = translated ? en.runs.slice(0, enCount) : he.runs.slice(0, count);
+  // Metsudah opens a parenthesis in the instruction and closes it after the translation.
+  const rawText = instructionRuns.map((r) => r.text).join('').trim();
+  const text = translated ? rawText.replace(/^\(\s*/, '') : rawText;
+  return [
+    { lang: translated ? 'en' : 'he', seg: { kind: 'instruction', runs: [{ text, style: 'instruction' }], footnotes: [] } },
+    { lang: 'he', seg: { ...he, runs: he.runs.slice(count) } },
+  ];
+}
+
 /** Today's rows for a section: inserts that do not apply are dropped, those that do are marked. */
 export function buildRows(
   text: { he: unknown; en: unknown },

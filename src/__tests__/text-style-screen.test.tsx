@@ -54,6 +54,18 @@ describe('TextStyleScreen', () => {
     });
   });
 
+  it('switches to Hebrew prayers with English instructions in the Hebrew UI', async () => {
+    await setLanguage('he');
+    await render(<TextStyleScreen />);
+    await fireEvent.press(screen.getByTestId('layout-heEnInstructions'));
+    expect(useTextStyle.getState().layout).toBe('heEnInstructions');
+    const preview = screen.getByTestId('text-style-preview');
+    expect(preview).toHaveTextContent(/מוֹדֶה אֲנִי לְפָנֶיךָ/);
+    expect(preview).toHaveTextContent(/On waking/);
+    expect(preview).not.toHaveTextContent('great is Your faithfulness');
+    expect(screen.getByText('On waking')).toHaveStyle({ writingDirection: 'ltr', textAlign: 'left' });
+  });
+
   it('downloads a chosen font and falls back to Frank Ruhl if it fails', async () => {
     await render(<TextStyleScreen />);
     await fireEvent.press(screen.getByTestId('hebrew-font-notoSansHebrew'));

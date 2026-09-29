@@ -54,6 +54,9 @@ function Preview({ reading: { prefs, styles } }: { reading: ReadingStyle }) {
     case 'he':
       body = <Text style={styles.he}>{he.join(' ')}</Text>;
       break;
+    case 'heEnInstructions':
+      body = <View>{heLines(he)}</View>;
+      break;
     case 'en':
       body = <Text style={styles.en}>{SAMPLE_EN.join(' ')}</Text>;
       break;
@@ -102,7 +105,7 @@ function Preview({ reading: { prefs, styles } }: { reading: ReadingStyle }) {
       }}
     >
       <Text style={[styles.heading, { textAlign: 'center' }]}>{t('textStyle.sampleCaption')}</Text>
-      <Text style={styles.instruction}>{t('textStyle.sampleInstruction')}</Text>
+      <Text style={[styles.instruction, prefs.layout === 'heEnInstructions' && { writingDirection: 'ltr', textAlign: 'left' }]}>{t('textStyle.sampleInstruction', prefs.layout === 'heEnInstructions' ? { lng: 'en' } : {})}</Text>
       {body}
     </View>
   );
@@ -194,7 +197,7 @@ export default function TextStyleScreen() {
     label: t(`textStyle.lineSpacing.${v}`),
   }));
   const layouts: Option<TextLayout>[] = (
-    ['koren', 'he', 'en', 'sideBySide', 'interlinear'] as const
+    ['koren', 'he', 'heEnInstructions', 'en', 'sideBySide', 'interlinear'] as const
   ).map((v) => ({ value: v, label: t(`textStyle.layout.${v}`) }));
   const muted = { color: theme.colors.textMuted, fontSize: theme.font.sm };
 
