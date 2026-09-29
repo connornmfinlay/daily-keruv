@@ -32,6 +32,11 @@ describe('flagsService', () => {
     expect(flagsService('kriatShemaAlHamita')).toBe('maariv');
     expect(flagsService('meeinShalosh')).toBe('birkatHamazon');
     expect(flagsService('asherYatzar')).toBe('shacharit');
+    expect(flagsService('boreiNefashot')).toBe('birkatHamazon');
+    expect(flagsService('brachotSights')).toBe('shacharit');
+    expect(flagsService('havdalah')).toBe('maariv');
+    expect(flagsService('birkatHalevana')).toBe('maariv');
+    expect(flagsService('chanukahLights')).toBe('maariv');
   });
 });
 

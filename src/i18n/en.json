@@ -641,7 +641,12 @@
       "meeinShalosh": "Me'ein Shalosh",
       "asherYatzar": "Asher Yatzar",
       "brachotFood": "Brachot on food",
-      "tefilatHaderech": "Tefilat HaDerech"
+      "tefilatHaderech": "Tefilat HaDerech",
+      "boreiNefashot": "Borei Nefashot",
+      "brachotSights": "Blessings on sights, sounds and smells",
+      "havdalah": "Havdalah",
+      "birkatHalevana": "Kiddush Levana",
+      "chanukahLights": "Chanukah candle lighting"
     },
     "now": "Now",
     "next": "Next",
@@ -682,7 +687,8 @@
       "mark": "I davened {{service}} ✓",
       "done": "{{service}} davened ✓",
       "xp": "+{{xp}} XP"
-    }
+    },
+    "havdalahNote": "For after Shabbat has ended."
   },
   "learn": {
     "today": "Today's reading",

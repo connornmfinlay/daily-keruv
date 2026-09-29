@@ -306,6 +306,31 @@ export const EDOT: SiddurContent = {
     brachotFood: [
       s('brachot', 'Blessings on Food', 'ברכות הנהנין', 'Blessings on Enjoyments', { enSegments: 13 }),
     ],
+    // Live checked 2026-09-29 in the pinned CC0 editions above.
+    boreiNefashot: [
+      s('boreiNefashot', 'Borei Nefashot', 'בורא נפשות', 'Blessings on Enjoyments 12-13'),
+    ],
+    brachotSights: [
+      s('brachotSights', 'Rainbow', 'קשת', 'Assorted Blessings and Prayers, Rainbow', {
+        hebrewOnly: true,
+      }),
+      s(
+        'brachot',
+        'Lightning and Thunder',
+        'ברקים ורעמים',
+        'Assorted Blessings and Prayers, Blessings on Lighting and Thunder',
+      ),
+    ],
+    havdalah: [s('havdalah', 'Havdalah', 'הבדלה', 'Havdalah, Havdala')],
+    birkatHalevana: [s('birkatHalevana', 'Kiddush Levana', 'ברכת הלבנה', 'Blessing of the Moon')],
+    chanukahLights: [
+      s(
+        'chanukahLights',
+        'Chanukah Candle Lighting',
+        'הדלקת נרות חנוכה',
+        'Hanukkah, Menorah Lighting',
+      ),
+    ],
     tefilatHaderech: [
       s(
         'tefilatHaderech',

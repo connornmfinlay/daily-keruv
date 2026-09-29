@@ -1,5 +1,5 @@
 # Siddur: after-blessings, Havdalah, Kiddush Levana, Chanukah lights, blessings on sights
-Status: todo
+Status: done
 Blocked by: 060
 
 ## Goal

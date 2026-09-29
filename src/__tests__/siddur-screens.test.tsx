@@ -1,3 +1,4 @@
+import { HDate, months } from '@hebcal/core';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react-native';
 
 import { ServiceList } from '../components/siddur/ServiceList';
@@ -80,6 +81,21 @@ describe('Siddur', () => {
     expect(within(mincha).getByTestId('service-highlight')).toHaveTextContent('Now');
     expect(within(screen.getByTestId('service-shacharit')).queryByTestId('service-highlight')).toBeNull();
     expect(screen.getByTestId('siddur-printed-note')).toHaveTextContent(/printed siddur/);
+  });
+
+  it.each([5784, 5786])('shows Chanukah lights only in season in %s', async (year) => {
+    const start = new HDate(25, months.KISLEV, year).abs();
+    for (const offset of [-2, -1, 0, 7, 8]) {
+      const now = new HDate(start + offset).greg();
+      now.setHours(12);
+      const view = await render(<ServiceList now={now} />);
+      expect(!!screen.queryByTestId('service-chanukahLights')).toBe(offset >= -1 && offset <= 7);
+      for (const id of ['boreiNefashot', 'brachotSights', 'havdalah', 'birkatHalevana']) {
+        expect(screen.getByTestId('service-' + id)).toBeTruthy();
+      }
+      expect(within(screen.getByTestId('service-havdalah')).getByText('For after Shabbat has ended.')).toBeTruthy();
+      await view.unmount();
+    }
   });
 
   it('offers the download while the siddur is not downloaded', async () => {

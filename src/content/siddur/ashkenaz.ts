@@ -475,6 +475,66 @@ export const ASHKENAZ: SiddurContent = {
         { versions: DAAT_HE_CC0_EN, enSegments: 2 },
       ),
     ],
+    // Live checked 2026-09-29: Daat is Public Domain; Community Translation is CC0.
+    boreiNefashot: [
+      s(
+        'boreiNefashot',
+        'Borei Nefashot',
+        'בורא נפשות',
+        'Berachot, Birkat Hanehenin, Eating, Brachot Achronot, Borei Nefashot',
+        { hebrewOnly: true, versions: { he: 'Daat Siddur Ashkenaz' } },
+      ),
+    ],
+    brachotSights: [
+      s(
+        'brachotSights',
+        'Blessings on Sights, Sounds and Smells',
+        'ברכות הראייה, השמיעה והריח',
+        'Berachot, Birkat Hanehenin, Blessings on Sights Sounds and Smells',
+        { hebrewOnly: true, versions: { he: 'Daat Siddur Ashkenaz' } },
+      ),
+    ],
+    havdalah: [
+      s('havdalah', 'Havdalah', 'הבדלה', 'Shabbat, Havdalah', {
+        versions: {
+          he: 'Daat Siddur Ashkenaz',
+          en: 'Sefaria Community Translation',
+        },
+      }),
+    ],
+    birkatHalevana: [
+      s('birkatHalevana', 'Kiddush Levana', 'קידוש לבנה', 'Weekday, Maariv, Birkat HaLevana'),
+    ],
+    chanukahLights: [
+      s(
+        'chanukahLights',
+        'Blessings on Chanukah Candles',
+        'ברכות נרות חנוכה',
+        'Festivals, Chanukah, Service for Lighting Chanukah Candles, Blessings on Chanukah Candles',
+        {
+          versions: {
+            he: 'Daat Siddur Ashkenaz',
+            en: 'Sefaria Community Translation',
+          },
+        },
+      ),
+      s(
+        'brachot',
+        'Hanerot Hallalu and Maoz Tzur',
+        'הנרות הללו ומעוז צור',
+        'Festivals, Chanukah, Service for Lighting Chanukah Candles',
+        {
+          refs: leaves('Festivals, Chanukah, Service for Lighting Chanukah Candles', [
+            'Hanerot Hallalu',
+            'Maoz Tzur',
+          ]),
+          versions: {
+            he: 'Daat Siddur Ashkenaz',
+            en: 'The Standard Prayer Book, tr. by Simeon Singer, [1915]',
+          },
+        },
+      ),
+    ],
     tefilatHaderech: [
       s('tefilatHaderech', 'Tefilat HaDerech', 'תפילת הדרך', 'Berachot, Tefillat HaDerech', {
         versions: DAAT_HE_CC0_EN,

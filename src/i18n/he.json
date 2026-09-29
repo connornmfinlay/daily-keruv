@@ -641,7 +641,12 @@
       "meeinShalosh": "ברכה מעין שלוש",
       "asherYatzar": "אשר יצר",
       "brachotFood": "ברכות הנהנין",
-      "tefilatHaderech": "תפילת הדרך"
+      "tefilatHaderech": "תפילת הדרך",
+      "boreiNefashot": "בורא נפשות",
+      "brachotSights": "ברכות הראייה, השמיעה והריח",
+      "havdalah": "הבדלה",
+      "birkatHalevana": "קידוש לבנה",
+      "chanukahLights": "הדלקת נרות חנוכה"
     },
     "now": "עכשיו",
     "next": "הבאה",
@@ -682,7 +687,8 @@
       "mark": "התפללתי {{service}} ✓",
       "done": "{{service}}: התפללתי ✓",
       "xp": "+{{xp}} XP"
-    }
+    },
+    "havdalahNote": "לאחר צאת השבת."
   },
   "learn": {
     "today": "הלימוד של היום",

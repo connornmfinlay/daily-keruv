@@ -1,6 +1,8 @@
 // Weekday siddur structure: which Sefaria refs make up each service, and which sections and
 // inline inserts apply today. Pure TypeScript, no React. Data lives in src/content/siddur/.
 // Spec: .work/research/sefaria.md §B (versions, licences) and §C (refs, insert positions).
+import { HDate, months } from '@hebcal/core';
+import { dayIn, getZmanim, type Loc } from './calendar';
 import { ASHKENAZ } from '@/content/siddur/ashkenaz';
 import { EDOT } from '@/content/siddur/edot';
 import type { SiddurFlags } from './siddurFlags';
@@ -16,7 +18,12 @@ export type ServiceId =
   | 'meeinShalosh'
   | 'asherYatzar'
   | 'brachotFood'
-  | 'tefilatHaderech';
+  | 'tefilatHaderech'
+  | 'boreiNefashot'
+  | 'brachotSights'
+  | 'havdalah'
+  | 'birkatHalevana'
+  | 'chanukahLights';
 
 export const SERVICE_IDS: readonly ServiceId[] = [
   'shacharit',
@@ -25,10 +32,28 @@ export const SERVICE_IDS: readonly ServiceId[] = [
   'kriatShemaAlHamita',
   'birkatHamazon',
   'meeinShalosh',
+  'boreiNefashot',
   'asherYatzar',
   'brachotFood',
   'tefilatHaderech',
+  'brachotSights',
+  'havdalah',
+  'birkatHalevana',
+  'chanukahLights',
 ];
+
+/**
+ * Keep candle lighting available from 24 Kislev through the eighth day of Chanukah.
+ * Absolute-day arithmetic also handles years with a short Kislev.
+ */
+export function visibleServices(now: Date, location: Loc | null): readonly ServiceId[] {
+  let day = new HDate(location ? dayIn(now, location.timeZone) : now);
+  const sunset = location ? getZmanim(now, location).sunset : null;
+  if (sunset && now >= sunset) day = day.next();
+  const start = new HDate(25, months.KISLEV, day.getFullYear()).abs();
+  const inSeason = day.abs() >= start - 1 && day.abs() <= start + 7;
+  return SERVICE_IDS.filter((id) => id !== 'chanukahLights' || inSeason);
+}
 
 /**
  * A section of a service. Ids are unique within a service; the same id is reused across
@@ -124,7 +149,12 @@ export type SiddurSectionId =
   | 'birkatHamazon'
   | 'meeinShalosh'
   | 'brachot'
-  | 'tefilatHaderech';
+  | 'tefilatHaderech'
+  | 'boreiNefashot'
+  | 'brachotSights'
+  | 'havdalah'
+  | 'birkatHalevana'
+  | 'chanukahLights';
 
 /**
  * Declarative predicate over SiddurFlags and the weekday. Every key given must hold (AND);

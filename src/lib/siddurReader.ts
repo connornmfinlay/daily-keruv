@@ -16,8 +16,12 @@ export function flagsService(id: ServiceId): Service {
     case 'maariv':
     case 'birkatHamazon':
       return id;
+    case 'havdalah':
+    case 'birkatHalevana':
+    case 'chanukahLights':
     case 'kriatShemaAlHamita':
       return 'maariv';
+    case 'boreiNefashot':
     case 'meeinShalosh':
       return 'birkatHamazon';
     default:
