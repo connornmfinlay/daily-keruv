@@ -1,5 +1,5 @@
 # Siddur text validation suite (live Sefaria, opt-in)
-Status: todo
+Status: done
 
 ## Goal
 User request (2026-09-29): "run extra validation on the text". Add an opt-in live test suite that fetches every siddur ref for both nusachim from Sefaria and checks the structure and inserts against the real text, plus an always-on offline structure test. It REPORTS problems; it does not fix content (other tasks do that).
@@ -24,3 +24,15 @@ User request (2026-09-29): "run extra validation on the text". Add an opt-in liv
 
 ## Out of scope
 - Fixing siddur content or rules (report only).
+
+- NOTE: Live run 2026-09-29: checks 1-3, 6, 7 pass for both nusachim (report: .work/research/siddur-validation.md). Warnings below.
+
+- NOTE: Check 4 (order): Ashkenaz Shacharit asherYatzar and elokaiNeshama are out of Sefaria index order (index puts them before Tzitzit / Torah Blessings); relevant to task 056 (Shacharit order).
+
+- NOTE: Check 6 false positives: Edot Shacharit Ya'aleh V'Yavo rule also hides seg 73 (note 'on Rosh Chodesh say Hallel here'); Edot Mincha Aneinu rule also matches seg 27 (Nachem, Tisha B'Av only) and seg 52 (Mincha Ketana note); Edot Arvit Aneinu rule matches segs 27-28 (Tisha B'Av 'yesh omrim' Aneinu).
+
+- NOTE: Check 8: Ashkenaz brachot and tefilatHaderech (Daat he + CC0 en) contain <em> tags and he/en segment counts differ (7/2, 6/1); Edot he/en counts differ in 11 sections (pesukeiDezimra, all 3 Amidot, vidui, ashrei, aleinu, brachot, tefilatHaderech).
+
+- NOTE: Hallel (Ashkenaz, versions he='') is served in mixed versions: Daat for the opening berakhah, Metsudah (full title 'The Metsudah siddur: a new linear siddur...', CC-BY) for the psalms and closing berakhah. Edot Amidah ending is 'shover oyvim umachnia minim' (allowed as a variant).
+
+- NOTE: jest-expo replaces global fetch with Expo's native-backed fetch (no status under Jest), so the live suite fetches via Node's own fetch in a child process.
