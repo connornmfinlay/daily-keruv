@@ -146,3 +146,16 @@ Each item was merged after inline review only. For each one, run `scripts/review
 - 050 Family facts in the Home rotation (2026-09-28): Shabbat, Kashrut and Family now take turns (each section advances once per turn). Six new facts (`pursue-peace`, `shabbat-two-loaves`, `shabbat-kiddush-wine`, `chanukah-household`, `sukkah-dwelling`, `names-avraham-sarah`) need Hebrew and citation spot-checks; the `blessing-sephardi` source cites only shared verses (the "wording differs by community" claim is unsourced).
 - 051 Purity date converter, 052 journal titles, 053 long-lead reminder horizon (31 days, capped fairly): done, device-check the converter's after-dark wording and the notification counts.
 - 054 Flaky tests: cause was CPU oversubscription (jest ran ~15 workers on 16 cores while other jobs loaded the machine), not test bugs. Fixed in the jest config: `testTimeout` 30000 and `maxWorkers` 50%. `check.sh` then passed 5 of 5 under load.
+
+## Siddur improvements (2026-09-29, tasks 055–064): done and merged to `main`
+Dev: Claude `dev` agents (055–058, 062, 064) and Codex via `scripts/dev.sh` (059, 060, 061, 063). Every task was reviewed by Claude through `scripts/review.sh` (claude-all) and approved before it was merged. `review.sh` works from the local machine.
+- **Validation:** `SIDDUR_LIVE=1 npx jest src/__tests__/siddurLive.test.ts` fetches every siddur ref from Sefaria and checks 9 things: fetch, versions, licences, order, rule headings, Edot rule matches, the 19 Amidah endings, markup, and English alignment. The report is in `.work/research/siddur-validation.md`, and the final run passes 6/6. Re-run it after any siddur content change.
+- **Double-check batch (new):**
+  - 057: bowing note sources and Hebrew wording (NOTE lines in the task file).
+  - 058: the Edot refuah insert wording, checked against a printed Edot siddur.
+  - 064: whether to skip Viyehi Noam on Motza'ei Shabbat of Chol HaMoed.
+  - Device check: the refuah names screen with Hebrew input, the English-instructions layout, and the bowing notes in RTL.
+- **Open:**
+  - Veyiten Lekha is left out. Sefaria has it only under an unknown licence, so it needs a freely licensed source.
+  - Edot Psalm 85 (the day after Yom Kippur) is hidden and needs an 11 Tishrei flag to show.
+  - Check 5 warns on the Edot Mincha Vidui heading. This is harmless.
