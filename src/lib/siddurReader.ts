@@ -115,7 +115,8 @@ export function buildRows(
   opts: RowOptions,
 ): SiddurRow[] {
   const he = flattenText(text.he);
-  const en = resolved.section.hebrewOnly ? [] : flattenText(text.en);
+  const { hebrewOnly, enSegments } = resolved.section;
+  const en = hebrewOnly ? [] : flattenText(text.en).slice(0, enSegments);
   const rows: SiddurRow[] = [];
   for (let i = 0; i < Math.max(he.length, en.length); i++) {
     const n = i + 1;

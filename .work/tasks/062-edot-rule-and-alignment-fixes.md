@@ -1,5 +1,5 @@
 # Siddur: fix the insert-rule false positives and the misaligned English that validation found
-Status: todo
+Status: done
 Blocked by: 056 (same content files)
 
 ## Goal
@@ -21,3 +21,8 @@ Task 055's live validation (`.work/research/siddur-validation.md`) found real di
 
 ## Out of scope
 - New sections (060/061).
+
+- NOTE: The 4 check-4 order warnings from 056's new sections were resolved by adding documented ORDER_EXCEPTIONS (Ashkenaz RC Musaf, Mincha Half Kaddish, Edot Rosh Hodesh closing sections), at the orchestrator's request.
+
+- NOTE: Also fixed: the chazan's Aneinu ending (Edot Shacharit 17, Mincha 16, 'ברוך אתה יהוה העונה לעמו ישראל') showed every day, since the old matchHe missed 'לעמו ישראל'.
+- NOTE: Check 5 warns on Edot mincha/vidui rule 1-10 (segment 1 is the plain heading "וידוי", not an instruction). Harmless; follow-up if the check is tightened.

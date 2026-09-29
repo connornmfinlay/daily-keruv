@@ -2,7 +2,7 @@
 //   SIDDUR_LIVE=1 npx jest src/__tests__/siddurLive.test.ts
 // Responses are cached under node_modules/.cache/siddur-live/ (delete it to refetch). Writes a
 // report to .work/research/siddur-validation.md. It REPORTS problems; it does not fix content.
-// Fails only on checks 1-3, 6 (a rule with no match) and 7; the rest are warnings in the report.
+// Fails only on checks 1-3, 6 (a rule with no match), 7 and 9; the rest are warnings in the report.
 import { execFile } from 'child_process';
 import crypto from 'crypto';
 import fs from 'fs';
@@ -32,7 +32,8 @@ const NUSACHIM: Nusach[] = ['ashkenaz', 'edot'];
 const TITLE: Record<Nusach, string> = { ashkenaz: 'Siddur Ashkenaz', edot: 'Siddur Edot HaMizrach' };
 const AMIDAH_SERVICES: ServiceId[] = ['shacharit', 'mincha', 'maariv'];
 const ALLOWED_LICENSES = ['CC0', 'CC-BY', 'CC-BY-SA', 'Public Domain'];
-const ALLOWED_TAGS = new Set(['b', 'i', 'small', 'big', 'br', 'sup', 'span']);
+// `em` is parsed like `i` (Daat Ashkenaz brachot and Tefilat HaDerech use it).
+const ALLOWED_TAGS = new Set(['b', 'i', 'em', 'small', 'big', 'br', 'sup', 'span']);
 
 /**
  * Check 4 exceptions: sections deliberately out of the Sefaria index order (skipped in the order
@@ -68,6 +69,60 @@ const ORDER_EXCEPTIONS: { nusach: Nusach; service: ServiceId; id: string; why: s
     service: 'shacharit',
     id: 'amidahKedushah',
     why: 'Kedushah (chazan\'s repetition) is placed before Holiness of God, where it is said.',
+  },
+  {
+    nusach: 'ashkenaz',
+    service: 'shacharit',
+    id: 'musafRoshChodesh',
+    why: 'Rosh Chodesh Musaf (with its Half Kaddish) lives under "Festivals" in the index but is said after U\'va LeTzion, before Kaddish Shalem and Aleinu.',
+  },
+  {
+    nusach: 'ashkenaz',
+    service: 'mincha',
+    id: 'halfKaddish',
+    why: 'The Half Kaddish before the Amidah is the shared "Kaddish" node, which the index lists before the weekday services.',
+  },
+  {
+    nusach: 'edot',
+    service: 'shacharit',
+    id: 'uvaLetzionRoshChodesh',
+    why: 'On Rosh Chodesh the Rosh Hodesh node\'s closing prayers replace the ordinary ones; that node comes later in the index, but its sections sit beside the ordinary ones they replace (only one of each pair is shown on a given day).',
+  },
+  {
+    nusach: 'edot',
+    service: 'shacharit',
+    id: 'songOfTheDayRoshChodesh',
+    why: 'On Rosh Chodesh the Rosh Hodesh node\'s closing prayers replace the ordinary ones; that node comes later in the index, but its sections sit beside the ordinary ones they replace (only one of each pair is shown on a given day).',
+  },
+  {
+    nusach: 'edot',
+    service: 'shacharit',
+    id: 'musafRoshChodesh',
+    why: 'On Rosh Chodesh the Rosh Hodesh node\'s closing prayers replace the ordinary ones; that node comes later in the index, but its sections sit beside the ordinary ones they replace (only one of each pair is shown on a given day).',
+  },
+  {
+    nusach: 'edot',
+    service: 'shacharit',
+    id: 'barchiNafshi',
+    why: 'On Rosh Chodesh the Rosh Hodesh node\'s closing prayers replace the ordinary ones; that node comes later in the index, but its sections sit beside the ordinary ones they replace (only one of each pair is shown on a given day).',
+  },
+  {
+    nusach: 'edot',
+    service: 'shacharit',
+    id: 'kavehRoshChodesh',
+    why: 'On Rosh Chodesh the Rosh Hodesh node\'s closing prayers replace the ordinary ones; that node comes later in the index, but its sections sit beside the ordinary ones they replace (only one of each pair is shown on a given day).',
+  },
+  {
+    nusach: 'edot',
+    service: 'shacharit',
+    id: 'ketoretRoshChodesh',
+    why: 'On Rosh Chodesh the Rosh Hodesh node\'s closing prayers replace the ordinary ones; that node comes later in the index, but its sections sit beside the ordinary ones they replace (only one of each pair is shown on a given day).',
+  },
+  {
+    nusach: 'edot',
+    service: 'shacharit',
+    id: 'aleinuRoshChodesh',
+    why: 'On Rosh Chodesh the Rosh Hodesh node\'s closing prayers replace the ordinary ones; that node comes later in the index, but its sections sit beside the ordinary ones they replace (only one of each pair is shown on a given day).',
   },
   {
     nusach: 'ashkenaz',
@@ -383,7 +438,18 @@ function conditionKey(when: object): string {
           }
           if (tags.size) add(8, nusach, where, `unexpected tags: ${[...tags].join(', ')}`);
           if (entities.size) add(8, nusach, where, `undecoded entities: ${[...entities].join(' ')}`);
-          if (en.length && he.length !== en.length) add(8, nusach, where, `segment counts differ: he ${he.length}, en ${en.length}`);
+
+          // 9: English lines up with the Hebrew. Hebrew-only sections show no English. Otherwise a
+          // count difference must be the checked `enSegments` (English index-aligned, ending early).
+          if (!sec.hebrewOnly && en.length) {
+            if (sec.enSegments !== undefined) {
+              if (en.length !== sec.enSegments)
+                add(9, nusach, where, `enSegments ${sec.enSegments}, but Sefaria has he ${he.length}, en ${en.length}: recheck the alignment`);
+              else info.push(`- ${nusach} ${where}: English aligned for segments 1-${en.length} of ${he.length} (enSegments)`);
+            } else if (he.length !== en.length) {
+              add(9, nusach, where, `segment counts differ: he ${he.length}, en ${en.length} (set enSegments or hebrewOnly)`);
+            }
+          }
         }
       }
 
@@ -413,6 +479,7 @@ function conditionKey(when: object): string {
   it('3: every served version is freely licensed', () => expect(failing(3)).toEqual([]));
   it('6: every Edot text rule matches in each Amidah', () => expect(failing(6)).toEqual([]));
   it('7: each weekday Amidah has the 19 blessing endings in order', () => expect(failing(7)).toEqual([]));
+  it('9: English counts are reconciled (enSegments) or the section is hebrewOnly', () => expect(failing(9)).toEqual([]));
 });
 
 const CHECKS: Record<number, [string, 'fail' | 'warn']> = {
@@ -423,7 +490,8 @@ const CHECKS: Record<number, [string, 'fail' | 'warn']> = {
   5: ['Ashkenaz numbered rules start at an insert heading', 'warn'],
   6: ['Edot text rules match in each Amidah', 'fail'],
   7: ['19 Amidah blessing endings in order', 'fail'],
-  8: ['Markup: tags, entities, he/en segment counts', 'warn'],
+  8: ['Markup: tags and entities', 'warn'],
+  9: ['English aligned: he/en counts equal, or enSegments / hebrewOnly', 'fail'],
 };
 
 function writeReport(issues: Issue[], info: string[]) {

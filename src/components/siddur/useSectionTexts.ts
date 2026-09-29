@@ -17,9 +17,9 @@ export async function loadSection(
   nusach: Nusach,
   section: SiddurSection,
 ): Promise<SectionText | null> {
-  const versions = sectionVersions(nusach, section);
   const pick = (t: SefariaText) => ({ he: flattenText(t.he), en: flattenText(t.en) });
   const loadRef = async (ref: string): Promise<SectionText | null> => {
+    const versions = sectionVersions(nusach, section, ref);
     if (await store.has({ ref, versions })) return pick(await store.get(ref, versions));
     const range = segmentRange(ref);
     if (!range) return null;

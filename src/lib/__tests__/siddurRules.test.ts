@@ -156,6 +156,7 @@ describe('Edot Amidah rules on real Sefaria segments', () => {
     expect(all('shacharit')).toEqual([
       15,
       16,
+      17,
       21,
       22,
       30,
@@ -171,7 +172,7 @@ describe('Edot Amidah rules on real Sefaria segments', () => {
       73,
       ...range(74, 106),
     ]);
-    expect(all('mincha')).toEqual([14, 15, 20, 21, 27, 32, 33, 36, 37, 38, 39, 40, 47, 48, 49, 52, ...range(73, 107)]);
+    expect(all('mincha')).toEqual([14, 15, 16, 20, 21, 27, 28, 32, 33, 36, 37, 38, 39, 40, 47, 48, 49, ...range(73, 107)]);
     expect(all('maariv')).toEqual([18, 19, 27, 28, 31, 32, 33, 34, 35, 41, 42, 43, ...range(53, 61)]);
   });
 
@@ -199,6 +200,46 @@ describe('Edot Amidah rules on real Sefaria segments', () => {
       expect(ordinary).toContain(n);
       expect(onRc).not.toContain(n);
     }
+  });
+
+  it('shows the "Hallel here" note (Shacharit 73) whenever Hallel is said, whatever Ya\'aleh V\'Yavo does', () => {
+    const shown = (f: SiddurFlags) => !(hidden('edot', 'shacharit', f)['Weekday Shacharit, Amida'] ?? []).includes(73);
+    expect(SAMPLES['Siddur Edot HaMizrach, Weekday Shacharit, Amida'][72]).toContain('הלל');
+    expect(shown(summer)).toBe(false);
+    expect(shown({ ...summer, yaalehVeyavo: true, roshChodesh: true, hallel: 'partial' })).toBe(true);
+    expect(shown({ ...summer, alHanissim: 'chanukah', hallel: 'full' })).toBe(true);
+    // Ya'aleh V'Yavo without Hallel (not a real day) no longer drags the note in with it.
+    expect(shown({ ...summer, yaalehVeyavo: true })).toBe(false);
+  });
+
+  it("Mincha: Aneinu on fast days, Nachem and its ending only on Tisha B'Av, the late-Mincha note always", () => {
+    const mincha = (f: SiddurFlags) => hidden('edot', 'mincha', f)['Weekday Mincha, Amida'] ?? [];
+    const he = SAMPLES['Siddur Edot HaMizrach, Weekday Mincha, Amida'];
+    expect(normaliseHe(he[26])).toContain('נחם');
+    expect(normaliseHe(he[27])).toContain('מנחם ציון');
+    expect(normaliseHe(he[28])).toContain('בונה ירושלים');
+    expect(normaliseHe(he[51])).toContain('מנחה קטנה');
+    const fast = { ...summer, aneinu: true, fastDay: 'tammuz' as const };
+    const av = { ...fast, fastDay: 'av' as const };
+    for (const f of [summer, fast, av]) expect(mincha(f)).not.toContain(52);
+    expect(mincha(summer)).toEqual(expect.arrayContaining([14, 15, 16, 27, 28, 32, 33]));
+    expect(mincha(summer)).not.toContain(29);
+    expect(mincha(fast)).toEqual(expect.arrayContaining([27, 28]));
+    for (const n of [14, 15, 16, 29, 32, 33]) expect(mincha(fast)).not.toContain(n);
+    expect(mincha(av)).toContain(29);
+    for (const n of [14, 15, 16, 27, 28, 32, 33]) expect(mincha(av)).not.toContain(n);
+    const r = resolveService('edot', 'mincha', av, 2).find((x) => x.section.id === 'amidah')!;
+    expect(r.isInsert!(52, he[51])).toBe(false);
+    expect(r.isInsert!(27, he[26])).toBe(true);
+  });
+
+  it("Arvit: the \"some say\" Aneinu (27-28) only on Tisha B'Av night", () => {
+    const maariv = (f: SiddurFlags) => hidden('edot', 'maariv', f)['Weekday Arvit, Amidah'] ?? [];
+    expect(normaliseHe(SAMPLES['Siddur Edot HaMizrach, Weekday Arvit, Amidah'][26])).toContain('בתשעה באב יש אומרים');
+    expect(maariv(summer)).toEqual(expect.arrayContaining([27, 28]));
+    expect(maariv({ ...summer, fastDay: 'tammuz' })).toEqual(expect.arrayContaining([27, 28]));
+    expect(maariv({ ...summer, fastDay: 'av' })).not.toEqual(expect.arrayContaining([27]));
+    expect(maariv({ ...summer, fastDay: 'av' })).not.toEqual(expect.arrayContaining([28]));
   });
 
   it('shows the summer or winter blessing, not both', () => {

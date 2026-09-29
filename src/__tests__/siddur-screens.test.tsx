@@ -220,4 +220,18 @@ describe('loadSection', () => {
     expect(joined?.he.slice(0, 4)).toEqual(['a1', 'a2', 'b1', 'x']);
     expect(joined?.en.slice(0, 4)).toEqual(['A1', '', 'B1', 'X']);
   });
+
+  it("looks each leaf up in its own pinned versions (Hallel's opening blessing in Daat)", async () => {
+    const hallel = siddurContent('ashkenaz').services.shacharit.find((x) => x.id === 'hallel')!;
+    const reqs = allRequests('ashkenaz');
+    const store = {
+      has: jest.fn(async (r: { ref: string; versions: unknown }) =>
+        reqs.some((q) => q.ref === r.ref && JSON.stringify(q.versions) === JSON.stringify(r.versions)),
+      ),
+      get: jest.fn(async (ref: string) => ({ ref, he: ['x'], en: [] })),
+    };
+    expect(await loadSection(store as never, 'ashkenaz', hallel)).not.toBeNull();
+    const before = store.has.mock.calls.find(([r]) => r.ref.endsWith('Berakhah before the Hallel'))![0];
+    expect(before.versions).toMatchObject({ he: 'Daat Siddur Ashkenaz' });
+  });
 });

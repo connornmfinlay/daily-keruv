@@ -186,6 +186,17 @@ export type SiddurSection = {
    * the Hebrew only in another version). An empty string means Sefaria's default version.
    */
   versions?: Partial<SiddurVersions>;
+  /**
+   * Per-leaf version overrides, keyed by full ref (one of `refs`), on top of `versions`: pins each
+   * leaf to one source where Sefaria's default would mix versions.
+   */
+  refVersions?: Record<string, Partial<SiddurVersions>>;
+  /**
+   * Checked alignment where Sefaria's English has fewer segments than the Hebrew: the English is
+   * index-aligned (blank where untranslated) but stops after this many segments, so the rest is
+   * Hebrew only. The reader shows no English past it; the live suite checks the count.
+   */
+  enSegments?: number;
   when?: Condition;
   segmentRules?: SegmentRule[];
   kavanahLessonIds?: string[];
@@ -327,9 +338,13 @@ export function allRefs(nusach: Nusach): string[] {
   });
 }
 
-/** Version titles to fetch a section in: the nusach's versions with the section's overrides. */
-export function sectionVersions(nusach: Nusach, section: SiddurSection): SiddurRequestVersions {
-  return { ...CONTENT[nusach].versions, ...section.versions, raw: true };
+/**
+ * Version titles to fetch a section (or one of its leaf `ref`s) in: the nusach's versions with the
+ * section's overrides, then the leaf's.
+ */
+export function sectionVersions(nusach: Nusach, section: SiddurSection, ref?: string): SiddurRequestVersions {
+  const leaf = ref === undefined ? undefined : section.refVersions?.[ref];
+  return { ...CONTENT[nusach].versions, ...section.versions, ...leaf, raw: true };
 }
 
 /** Siddur text is stored as Sefaria's raw HTML: its headings and instructions drive the inserts. */
@@ -343,7 +358,7 @@ export function allRequests(nusach: Nusach): SiddurRequest[] {
     const section = sections.find((x) => sectionRefs(x).includes(ref));
     return {
       ref,
-      versions: section ? sectionVersions(nusach, section) : { ...CONTENT[nusach].versions, raw: true },
+      versions: section ? sectionVersions(nusach, section, ref) : { ...CONTENT[nusach].versions, raw: true },
     };
   });
 }

@@ -57,6 +57,15 @@ describe('parseSegment', () => {
     expect(seg.footnotes[0]).toMatch(/^We ask God for life/);
   });
 
+  it('handles <em> like <i> in both languages (Ashkenaz Daat brachot, Tefilat HaDerech)', () => {
+    const he = '<small><em>על היין מברך:</em></small><br>בָּרוּךְ';
+    expect(parseSegment(he, 'he')).toEqual(parseSegment(he.replace(/em>/g, 'i>'), 'he'));
+    expect(parseSegment(he, 'he').runs[0]).toEqual({ text: 'על היין מברך:', style: 'instruction' });
+    const en = 'Blessed <em>(on wine)</em> are You';
+    expect(parseSegment(en, 'en')).toEqual(parseSegment(en.replace(/em>/g, 'i>'), 'en'));
+    expect(parseSegment(en, 'en').runs.find((r) => r.text.includes('wine'))!.style).toBe('instruction');
+  });
+
   it('handles nested <small><small> and strips all markup', () => {
     const seg = parseSegment(edotHe[1], 'he');
     expect(seg.kind).toBe('text');

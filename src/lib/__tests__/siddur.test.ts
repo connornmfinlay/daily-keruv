@@ -289,11 +289,38 @@ describe('allRequests', () => {
     expect(amidah.versions).toEqual({ ...siddurContent(n).versions, raw: true });
   });
 
+  // Sections whose Sefaria English has fewer segments than the Hebrew (live validation, task 062):
+  // each must have its checked alignment (enSegments) or be Hebrew only. The live suite checks counts.
+  it.each([
+    ['ashkenaz', 'brachotFood', 'brachot'],
+    ['ashkenaz', 'tefilatHaderech', 'tefilatHaderech'],
+    ['edot', 'shacharit', 'pesukeiDezimra'],
+    ['edot', 'shacharit', 'amidah'],
+    ['edot', 'shacharit', 'vidui'],
+    ['edot', 'shacharit', 'ashrei'],
+    ['edot', 'shacharit', 'aleinu'],
+    ['edot', 'mincha', 'vidui'],
+    ['edot', 'mincha', 'aleinu'],
+    ['edot', 'maariv', 'amidah'],
+    ['edot', 'maariv', 'aleinu'],
+    ['edot', 'brachotFood', 'brachot'],
+    ['edot', 'tefilatHaderech', 'tefilatHaderech'],
+  ] as [Nusach, ServiceId, SiddurSectionId][])('%s %s/%s: English reconciled or Hebrew only', (n, service, id) => {
+    const sec = siddurContent(n).services[service].find((x) => x.id === id)!;
+    expect(sec.hebrewOnly === true || (sec.enSegments ?? 0) > 0).toBe(true);
+  });
+
   it('applies the Ashkenaz Daat overrides (Hebrew only outside Metsudah)', () => {
     const reqs = allRequests('ashkenaz');
     const v = (suffix: string) => reqs.find((r) => r.ref.endsWith(suffix))!.versions;
     const metsudahEn = siddurContent('ashkenaz').versions.en;
-    expect(v('Rosh Chodesh, Hallel, Psalm 113')).toEqual({ he: '', en: metsudahEn, raw: true });
+    // Hallel: one pinned Hebrew source per leaf (Metsudah's psalms, Daat's opening blessing).
+    expect(v('Rosh Chodesh, Hallel, Psalm 113')).toEqual({
+      he: 'The Metsudah siddur: a new linear siddur with English translation by Avrohom Davis, 1981',
+      en: metsudahEn,
+      raw: true,
+    });
+    expect(v('Hallel, Berakhah before the Hallel')).toEqual({ he: 'Daat Siddur Ashkenaz', en: metsudahEn, raw: true });
     expect(v('Al Hamichyah')).toEqual({ he: '', en: metsudahEn, raw: true });
     const cc0 = { he: '', en: 'Sefaria Community Translation', raw: true };
     expect(v('Barachot Rishonot')).toEqual(cc0);

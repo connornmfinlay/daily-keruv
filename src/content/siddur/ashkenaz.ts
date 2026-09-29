@@ -25,6 +25,12 @@ const DAAT_HE = { he: '' } as const;
 /** Daat Hebrew with the Sefaria Community Translation (CC0) English (research §C). */
 const DAAT_HE_CC0_EN = { he: '', en: 'Sefaria Community Translation' } as const;
 
+/** Sefaria's title of the Daat Hebrew (Public Domain). */
+const DAAT_TITLE = 'Daat Siddur Ashkenaz';
+/** Metsudah's Hebrew for the Hallel psalms is filed under this longer title (CC-BY). */
+const METSUDAH_HALLEL_HE =
+  'The Metsudah siddur: a new linear siddur with English translation by Avrohom Davis, 1981';
+
 const ASY = { aseretYemeiTeshuva: true } as const;
 
 /** Full refs of the leaves `names` under the parent node `base` (Sefaria serves only leaves). */
@@ -230,7 +236,11 @@ const shacharit: SiddurSection[] = [
       'Berakhah after the Hallel',
     ]),
     hebrewOnly: true,
-    versions: DAAT_HE,
+    // One pinned Hebrew source per leaf: Metsudah (CC-BY, credited by METSUDAH_ATTRIBUTION) under
+    // its full Sefaria title here, and Daat (Public Domain) for the opening blessing, which
+    // Metsudah lacks (checked on Sefaria 2026-09-29).
+    versions: { he: METSUDAH_HALLEL_HE },
+    refVersions: { [`${P}Festivals, Rosh Chodesh, Hallel, Berakhah before the Hallel`]: { he: DAAT_TITLE } },
     when: { hallel: true },
   }),
   s('avinuMalkeinu', 'Avinu Malkeinu', 'אבינו מלכנו', 'Weekday, Shacharit, Post Amidah, Avinu Malkenu', {
@@ -461,12 +471,15 @@ export const ASHKENAZ: SiddurContent = {
         'Blessings on Food',
         'ברכות הנהנין',
         'Berachot, Birkat Hanehenin, Eating, Barachot Rishonot',
-        { versions: DAAT_HE_CC0_EN },
+        // English only for hand-washing and HaMotzi (segments 1-2), aligned; the rest Hebrew only.
+        { versions: DAAT_HE_CC0_EN, enSegments: 2 },
       ),
     ],
     tefilatHaderech: [
       s('tefilatHaderech', 'Tefilat HaDerech', 'תפילת הדרך', 'Berachot, Tefillat HaDerech', {
         versions: DAAT_HE_CC0_EN,
+        // English only for the prayer itself (segment 1); the verses after it are Hebrew only.
+        enSegments: 1,
       }),
     ],
   },

@@ -72,11 +72,12 @@ describe('downloadSiddur', () => {
     expect(t.maxActive()).toBeGreaterThan(1);
     expect(t.index().pins[pinSetId('ashkenaz')].sort()).toEqual(keys('ashkenaz').sort());
     expect(progress).toHaveBeenLastCalledWith(total, total);
-    // Section overrides reach the network: Hallel asks for Sefaria's default Hebrew.
-    const hallelUrl = t.fetch.mock.calls
-      .map((c) => c[0] as string)
-      .find((u) => refOf(u).endsWith('Rosh Chodesh, Hallel, Psalm 113'))!;
-    expect(hallelUrl).toContain('version=hebrew&');
+    // Section and per-leaf overrides reach the network: Hallel's psalms ask for Metsudah under its
+    // full title, its opening blessing for Daat.
+    const urlOf = (leaf: string) =>
+      t.fetch.mock.calls.map((c) => c[0] as string).find((u) => refOf(u).endsWith(`Rosh Chodesh, Hallel, ${leaf}`))!;
+    expect(decodeURIComponent(urlOf('Psalm 113'))).toContain('version=hebrew|The Metsudah siddur: a new linear siddur');
+    expect(decodeURIComponent(urlOf('Berakhah before the Hallel'))).toContain('version=hebrew|Daat Siddur Ashkenaz&');
     expect(await siddurStatus('ashkenaz', t.store)).toEqual({
       status: 'complete',
       bytes: expect.any(Number),

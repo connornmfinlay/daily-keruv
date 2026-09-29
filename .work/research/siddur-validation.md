@@ -8,36 +8,18 @@ Report only: fixes belong to other tasks. "fail" checks fail the suite; "warn" c
 | 1 | Fetch: 200, non-empty Hebrew/English | fail | OK | OK |
 | 2 | Served version = requested version | fail | OK | OK |
 | 3 | Licence is CC0/CC-BY/CC-BY-SA/PD | fail | OK | OK |
-| 4 | Section order matches the Sefaria index | warn | 2 | OK |
-| 5 | Ashkenaz numbered rules start at an insert heading | warn | OK | OK |
+| 4 | Section order matches the Sefaria index | warn | OK | OK |
+| 5 | Ashkenaz numbered rules start at an insert heading | warn | OK | 1 |
 | 6 | Edot text rules match in each Amidah | fail | OK | OK |
 | 7 | 19 Amidah blessing endings in order | fail | OK | OK |
-| 8 | Markup: tags, entities, he/en segment counts | warn | 4 | 11 |
+| 8 | Markup: tags and entities | warn | OK | OK |
+| 9 | English aligned: he/en counts equal, or enSegments / hebrewOnly | fail | OK | OK |
 
 ## Issues
 
-### Check 4: Section order matches the Sefaria index (warn)
+### Check 5: Ashkenaz numbered rules start at an insert heading (warn)
 
-- ashkenaz `shacharit/asherYatzar`: comes after tzitzit but is earlier in the index
-- ashkenaz `shacharit/elokaiNeshama`: comes after torahBlessings but is earlier in the index
-
-### Check 8: Markup: tags, entities, he/en segment counts (warn)
-
-- ashkenaz `brachotFood/brachot`: unexpected tags: em
-- ashkenaz `brachotFood/brachot`: segment counts differ: he 7, en 2
-- ashkenaz `tefilatHaderech/tefilatHaderech`: unexpected tags: em
-- ashkenaz `tefilatHaderech/tefilatHaderech`: segment counts differ: he 6, en 1
-- edot `shacharit/pesukeiDezimra`: segment counts differ: he 26, en 19
-- edot `shacharit/amidah`: segment counts differ: he 108, en 106
-- edot `shacharit/vidui`: segment counts differ: he 34, en 10
-- edot `shacharit/ashrei`: segment counts differ: he 6, en 4
-- edot `shacharit/aleinu`: segment counts differ: he 6, en 3
-- edot `mincha/vidui`: segment counts differ: he 24, en 19
-- edot `mincha/aleinu`: segment counts differ: he 4, en 3
-- edot `maariv/amidah`: segment counts differ: he 73, en 67
-- edot `maariv/aleinu`: segment counts differ: he 4, en 3
-- edot `brachotFood/brachot`: segment counts differ: he 21, en 13
-- edot `tefilatHaderech/tefilatHaderech`: segment counts differ: he 9, en 3
+- edot `mincha/vidui`: rule 1-10 (tachanun): first segment is not a heading/insert: "וידוי"
 
 ## Order exceptions (check 4)
 
@@ -46,20 +28,31 @@ Report only: fixes belong to other tasks. "fail" checks fail the suite; "warn" c
 - edot maariv/sefiratHaomer: Counting of the Omer is a top-level node in the index but is said after the Arvit Amidah.
 - ashkenaz shacharit/avinuMalkeinu: Avinu Malkeinu is said before Vidui/Tachanun, whatever the index order.
 - ashkenaz shacharit/amidahKedushah: Kedushah (chazan's repetition) is placed before Holiness of God, where it is said.
+- ashkenaz shacharit/musafRoshChodesh: Rosh Chodesh Musaf (with its Half Kaddish) lives under "Festivals" in the index but is said after U'va LeTzion, before Kaddish Shalem and Aleinu.
+- ashkenaz mincha/halfKaddish: The Half Kaddish before the Amidah is the shared "Kaddish" node, which the index lists before the weekday services.
+- edot shacharit/uvaLetzionRoshChodesh: On Rosh Chodesh the Rosh Hodesh node's closing prayers replace the ordinary ones; that node comes later in the index, but its sections sit beside the ordinary ones they replace (only one of each pair is shown on a given day).
+- edot shacharit/songOfTheDayRoshChodesh: On Rosh Chodesh the Rosh Hodesh node's closing prayers replace the ordinary ones; that node comes later in the index, but its sections sit beside the ordinary ones they replace (only one of each pair is shown on a given day).
+- edot shacharit/musafRoshChodesh: On Rosh Chodesh the Rosh Hodesh node's closing prayers replace the ordinary ones; that node comes later in the index, but its sections sit beside the ordinary ones they replace (only one of each pair is shown on a given day).
+- edot shacharit/barchiNafshi: On Rosh Chodesh the Rosh Hodesh node's closing prayers replace the ordinary ones; that node comes later in the index, but its sections sit beside the ordinary ones they replace (only one of each pair is shown on a given day).
+- edot shacharit/kavehRoshChodesh: On Rosh Chodesh the Rosh Hodesh node's closing prayers replace the ordinary ones; that node comes later in the index, but its sections sit beside the ordinary ones they replace (only one of each pair is shown on a given day).
+- edot shacharit/ketoretRoshChodesh: On Rosh Chodesh the Rosh Hodesh node's closing prayers replace the ordinary ones; that node comes later in the index, but its sections sit beside the ordinary ones they replace (only one of each pair is shown on a given day).
+- edot shacharit/aleinuRoshChodesh: On Rosh Chodesh the Rosh Hodesh node's closing prayers replace the ordinary ones; that node comes later in the index, but its sections sit beside the ordinary ones they replace (only one of each pair is shown on a given day).
 - ashkenaz mincha/amidahKedushah: Kedushah (chazan's repetition) is placed before Holiness of God, where it is said.
 
 ## Details
 
 ### ashkenaz: served versions
 
-- Siddur Ashkenaz, Festivals, Rosh Chodesh, Hallel, Berakhah before the Hallel: default requested; served he "Daat Siddur Ashkenaz" (Public Domain), en "-" (-)
-- Siddur Ashkenaz, Festivals, Rosh Chodesh, Hallel, Psalm 113: default requested; served he "The Metsudah siddur: a new linear siddur with English translation by Avrohom Davis, 1981" (CC-BY), en "-" (-)
-- Siddur Ashkenaz, Festivals, Rosh Chodesh, Hallel, Psalm 114: default requested; served he "The Metsudah siddur: a new linear siddur with English translation by Avrohom Davis, 1981" (CC-BY), en "-" (-)
-- Siddur Ashkenaz, Festivals, Rosh Chodesh, Hallel, Psalm 115: default requested; served he "The Metsudah siddur: a new linear siddur with English translation by Avrohom Davis, 1981" (CC-BY), en "-" (-)
-- Siddur Ashkenaz, Festivals, Rosh Chodesh, Hallel, Psalm 116: default requested; served he "The Metsudah siddur: a new linear siddur with English translation by Avrohom Davis, 1981" (CC-BY), en "-" (-)
-- Siddur Ashkenaz, Festivals, Rosh Chodesh, Hallel, Psalm 117: default requested; served he "The Metsudah siddur: a new linear siddur with English translation by Avrohom Davis, 1981" (CC-BY), en "-" (-)
-- Siddur Ashkenaz, Festivals, Rosh Chodesh, Hallel, Psalm 118: default requested; served he "The Metsudah siddur: a new linear siddur with English translation by Avrohom Davis, 1981" (CC-BY), en "-" (-)
-- Siddur Ashkenaz, Festivals, Rosh Chodesh, Hallel, Berakhah after the Hallel: default requested; served he "The Metsudah siddur: a new linear siddur with English translation by Avrohom Davis, 1981" (CC-BY), en "-" (-)
+- Siddur Ashkenaz, Kaddish, Half Kaddish: default requested; served he "Daat Siddur Ashkenaz" (Public Domain), en "-" (-)
+- Siddur Ashkenaz, Festivals, Rosh Chodesh, Musaf Amidah for Rosh Chodesh, Avot: default requested; served he "Daat Siddur Ashkenaz" (Public Domain), en "-" (-)
+- Siddur Ashkenaz, Festivals, Rosh Chodesh, Musaf Amidah for Rosh Chodesh, Gevurot: default requested; served he "Daat Siddur Ashkenaz" (Public Domain), en "-" (-)
+- Siddur Ashkenaz, Festivals, Rosh Chodesh, Musaf Amidah for Rosh Chodesh, Kedushah, Kedushat HaShem: default requested; served he "Daat Siddur Ashkenaz" (Public Domain), en "-" (-)
+- Siddur Ashkenaz, Festivals, Rosh Chodesh, Musaf Amidah for Rosh Chodesh, Sanctity of the Day: default requested; served he "Daat Siddur Ashkenaz" (Public Domain), en "-" (-)
+- Siddur Ashkenaz, Festivals, Rosh Chodesh, Musaf Amidah for Rosh Chodesh, Avodah: default requested; served he "Daat Siddur Ashkenaz" (Public Domain), en "-" (-)
+- Siddur Ashkenaz, Festivals, Rosh Chodesh, Musaf Amidah for Rosh Chodesh, Hodayah: default requested; served he "Daat Siddur Ashkenaz" (Public Domain), en "-" (-)
+- Siddur Ashkenaz, Festivals, Rosh Chodesh, Musaf Amidah for Rosh Chodesh, Birkat Kohanim: default requested; served he "Daat Siddur Ashkenaz" (Public Domain), en "-" (-)
+- Siddur Ashkenaz, Festivals, Rosh Chodesh, Musaf Amidah for Rosh Chodesh, Peace: default requested; served he "Daat Siddur Ashkenaz" (Public Domain), en "-" (-)
+- Siddur Ashkenaz, Festivals, Rosh Chodesh, Musaf Amidah for Rosh Chodesh, Passages Ending Amidah: default requested; served he "Daat Siddur Ashkenaz" (Public Domain), en "-" (-)
 - Siddur Ashkenaz, Berachot, Birkat Hanehenin, Eating, Brachot Achronot, Al Hamichyah: default requested; served he "Daat Siddur Ashkenaz" (Public Domain), en "-" (-)
 - Siddur Ashkenaz, Berachot, Birkat Hanehenin, Eating, Barachot Rishonot: default requested; served he "Daat Siddur Ashkenaz" (Public Domain), en "Sefaria Community Translation" (CC0)
 - Siddur Ashkenaz, Berachot, Tefillat HaDerech: default requested; served he "Daat Siddur Ashkenaz" (Public Domain), en "Sefaria Community Translation" (CC0)
@@ -77,6 +70,12 @@ Report only: fixes belong to other tasks. "fail" checks fail the suite; "warn" c
 - ashkenaz Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving [8-8] alHanissim: 8: בפורים: בימי מרדכי ואסתר בשושן הבירה כשע
 - ashkenaz Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving [10-11] aseretYemeiTeshuva: 10: בעשי"ת: וכתוב לחיים טובים כל בני בריתך: | 11: אם שכח לומר וכתוב אם נזכר קודם שאמר השם 
 - ashkenaz Siddur Ashkenaz, Weekday, Shacharit, Amidah, Peace [2-3] aseretYemeiTeshuva: 2: בעשי"ת: בספר חיים ברכה ושלום ופרנסה טובה | 3: אם לא אמר בספר חיים כיון שסיים הברכה או 
+- ashkenaz Siddur Ashkenaz, Weekday, Shacharit, Concluding Prayers, Song of the Day [2-4] weekdays: 2: בראשון בשבת: | 3: היום יום ראשון בשבת שבו היו הלוים אומרים | 4: לדוד מזמור ליהוה הארץ ומלואה תבל וישבי ב
+- ashkenaz Siddur Ashkenaz, Weekday, Shacharit, Concluding Prayers, Song of the Day [5-7] weekdays: 5: בשני בשבת: | 6: היום יום שני בשבת שבו היו הלוים אומרים ב | 7: שיר מזמור לבני קרח: גדול יהוה ומהלל מאד 
+- ashkenaz Siddur Ashkenaz, Weekday, Shacharit, Concluding Prayers, Song of the Day [8-10] weekdays: 8: בשלישי בשבת: | 9: היום יום שלישי בשבת שבו היו הלוים אומרים | 10: מזמור לאסף אלהים נצב בעדת אל בקרב אלהים 
+- ashkenaz Siddur Ashkenaz, Weekday, Shacharit, Concluding Prayers, Song of the Day [11-13] weekdays: 11: ברביעי בשבת: | 12: היום יום רביעי בשבת שבו היו הלוים אומרים | 13: אל נקמות יהוה אל נקמות הופיע: הנשא שפט ה
+- ashkenaz Siddur Ashkenaz, Weekday, Shacharit, Concluding Prayers, Song of the Day [14-16] weekdays: 14: בחמישי בשבת: | 15: היום יום חמישי בשבת שבו היו הלוים אומרים | 16: למנצח על הגתית לאסף: הרנינו לאלהים עזנו 
+- ashkenaz Siddur Ashkenaz, Weekday, Shacharit, Concluding Prayers, Song of the Day [17-19] weekdays: 17: בשישי בשבת: | 18: היום יום ששי בשבת שבו היו הלוים אומרים ב | 19: יהוה מלך גאות לבש לבש יהוה עז התאזר אף ת
 - ashkenaz Siddur Ashkenaz, Weekday, Minchah, Amida, Patriarchs [5-6] aseretYemeiTeshuva: 5: בעשי"ת: זכרנו לחיים מלך חפץ בחיים וכתבנו | 6: אם לא אמר זכרנו ונזכר לאחר שכבר אמר בא"י
 - ashkenaz Siddur Ashkenaz, Weekday, Minchah, Amida, Divine Might [2-3] rainPhrase: 2: בקיץ: | 3: מוריד הטל
 - ashkenaz Siddur Ashkenaz, Weekday, Minchah, Amida, Divine Might [4-6] rainPhrase: 4: בחורף: | 5: משיב הרוח ומוריד הגשם: | 6: טעה ולא אמר בחורף משיב הרוח ומוריד הגשם 
@@ -108,28 +107,60 @@ Report only: fixes belong to other tasks. "fail" checks fail the suite; "warn" c
 - ashkenaz Siddur Ashkenaz, Weekday, Maariv, Amidah, Thanksgiving [6-6] alHanissim: 6: בפורים: בימי מרדכי ואסתר בשושן הבירה כשע
 - ashkenaz Siddur Ashkenaz, Weekday, Maariv, Amidah, Thanksgiving [8-9] aseretYemeiTeshuva: 8: בעשי"ת: וכתוב לחיים טובים כל בני בריתך: | 9: אם שכח לומר וכתוב אם נזכר קודם שאמר השם 
 - ashkenaz Siddur Ashkenaz, Weekday, Maariv, Amidah, Peace [2-3] aseretYemeiTeshuva: 2: בעשי"ת: בספר חיים ברכה ושלום ופרנסה טובה | 3: ואם לא אמר בספר חיים כיון שסיים הברכה או
+- ashkenaz brachotFood/brachot: English aligned for segments 1-2 of 7 (enSegments)
+- ashkenaz tefilatHaderech/tefilatHaderech: English aligned for segments 1-1 of 6 (enSegments)
 
 ### edot: served versions
 
+- edot shacharit/petichatEliyahu: English aligned for segments 1-4 of 11 (enSegments)
+- edot shacharit/tefillin: English aligned for segments 1-3 of 6 (enSegments)
+- edot shacharit/pesukeiDezimra: English aligned for segments 1-19 of 26 (enSegments)
 - edot Siddur Edot HaMizrach, Weekday Shacharit, Amida [74-106] aseretYemeiTeshuva: 74: בעשרת ימי תשובה אומרים: | 75: אבינו מלכנו חטאנו לפניך רחם עלינו: | 76: אבינו מלכנו אין לנו מלך אלא אתה: | 77: אבינו מלכנו עשה עמנו למען שמך: | 78: אבינו מלכנו חדש עלינו שנה טובה: | 79: אבינו מלכנו בטל מעלינו כל גזרות קשות ורע | 80: אבינו מלכנו בטל מחשבות שנאינו: | 81: אבינו מלכנו הפר עצת אויבינו: | 82: אבינו מלכנו כלה כל צר ומשטין מעלינו: | 83: אבינו מלכנו כלה דבר וחרב ורעה ורעב ושבי  | 84: אבינו מלכנו שלח רפואה שלמה לכל חולי עמך: | 85: אבינו מלכנו מנע מגפה מנחלתך: | 86: אבינו מלכנו זכור כי עפר אנחנו: | 87: אבינו מלכנו מחול וסלח לכל עונותינו: | 88: אבינו מלכנו קרע רוע גזר דיננו: (יכוין בש | 89: אבינו מלכנו מחוק ברחמיך הרבים כל שטרי חו | 90: אבינו מלכנו מחה והעבר פשעינו מנגד עיניך: | 91: אבינו מלכנו כתבנו בספר חיים טובים: | 92: אבינו מלכנו כתבנו בספר צדיקים וחסידים: | 93: אבינו מלכנו כתבנו בספר ישרים ותמימים: | 94: אבינו מלכנו כתבנו בספר פרנסה וכלכלה טובה | 95: אבינו מלכנו כתבנו בספר מחילה וסליחה וכפר | 96: אבינו מלכנו כתבנו בספר גאלה וישועה: | 97: אבינו מלכנו זכרנו בזכרון טוב מלפניך: | 98: אבינו מלכנו הצמח לנו ישועה בקרוב: | 99: אבינו מלכנו הרם קרן ישראל עמך: | 100: אבינו מלכנו והרם קרן משיחך: | 101: אבינו מלכנו חננו ועננו: | 102: אבינו מלכנו החזירנו בתשובה שלמה לפניך: | 103: אבינו מלכנו שמע קולנו חוס ורחם עלינו: | 104: אבינו מלכנו עשה למענך אם לא למעננו: | 105: אבינו מלכנו קבל ברחמים וברצון את תפלתנו: | 106: אבינו מלכנו אל תשיבנו ריקם מלפניך:
 - edot shacharit rule 0 (בקיץ): 19: בקיץ: | 20: ברכנו יהוה אלהינו בכל מעשי ידינו, וברך ש
 - edot shacharit rule 1 (בחורף): 21: בחורף: | 22: ברך עלינו יהוה אלהינו את השנה הזאת ואת כ
-- edot shacharit rule 2 (בתענית): 15: בתענית ציבור השליח ציבור אומר בחזרה | 16: עננו אבינו עננו ביום צום התענית הזה, כי  | 30: בתענית אומר היחיד עננו, וכן שליח ציבור ש | 31: נוסח עננו בג׳ צומות (סנסן ליעיר ג:ט) עננ
-- edot shacharit rule 3 (אלהינו ואלהי אבותינו יעלה): 34: בראש חודש ובחול המועד אומרים: | 35: אלהינו ואלהי אבותינו, יעלה ויבא, ויגיע ו | 36: בראש חדש: ראש חדש הזה, | 37: בחוה"מ פסח: חג המצות הזה, ביום מקרא קדש  | 38: בחוה"מ סוכות: חג הסכות הזה, ביום מקרא קד | 73: בראש חודש אומרים כאן הלל
-- edot shacharit rule 4 (על הנסים): 47: על הנסים ועל הפרקן ועל הגבורות ועל התשוע
-- edot shacharit rule 5 (בחנוכה): 48: בחנוכה אומרים: בימי מתתיה בן יוחנן כהן ג
-- edot shacharit rule 6 (בפורים): 49: בפורים אומרים בימי מרדכי ואסתר בשושן הבי
+- edot shacharit rule 2 (אלהינו ואלהי אבותינו יעלה): 34: בראש חודש ובחול המועד אומרים: | 35: אלהינו ואלהי אבותינו, יעלה ויבא, ויגיע ו | 36: בראש חדש: ראש חדש הזה, | 37: בחוה"מ פסח: חג המצות הזה, ביום מקרא קדש  | 38: בחוה"מ סוכות: חג הסכות הזה, ביום מקרא קד
+- edot shacharit rule 3 (על הנסים): 47: על הנסים ועל הפרקן ועל הגבורות ועל התשוע
+- edot shacharit rule 4 (בחנוכה): 48: בחנוכה אומרים: בימי מתתיה בן יוחנן כהן ג
+- edot shacharit rule 5 (בפורים): 49: בפורים אומרים בימי מרדכי ואסתר בשושן הבי
+- edot shacharit rule 6 (בתענית): 15: בתענית ציבור השליח ציבור אומר בחזרה | 16: עננו אבינו עננו ביום צום התענית הזה, כי  | 17: ברוך אתה יהוה העונה לעמו ישראל בעת צרה: | 30: בתענית אומר היחיד עננו, וכן שליח ציבור ש | 31: נוסח עננו בג׳ צומות (סנסן ליעיר ג:ט) עננ
+- edot shacharit rule 7 (בראש חודש אומרים כאן הלל): 73: בראש חודש אומרים כאן הלל
+- edot shacharit/amidah: English aligned for segments 1-106 of 108 (enSegments)
+- edot shacharit/vidui: English aligned for segments 1-10 of 34 (enSegments)
+- edot shacharit/ashrei: English aligned for segments 1-4 of 6 (enSegments)
+- edot Siddur Edot HaMizrach, Weekday Shacharit, Song of the Day [15-16] any: 15: בצום גדליה ובעשרה בטבת אומרים | 16: שיר (תהילים פ״ג:א׳-ג׳) מזמור לאסף אלהים 
+- edot Siddur Edot HaMizrach, Weekday Shacharit, Song of the Day [17-18] any: 17: למחרת יום הכיפורים אומרים | 18: למנצח (תהילים פ״ה:א׳-ג׳) לבני קרח מזמור 
+- edot Siddur Edot HaMizrach, Weekday Shacharit, Song of the Day [19-20] alHanissim: 19: בחנוכה אומרים | 20: מזמור (תהילים ל׳:א׳-ב׳) שיר חנכת הבית לד
+- edot Siddur Edot HaMizrach, Weekday Shacharit, Song of the Day [21-22] any: 21: בתענית אסתר ובפורים אומרים | 22: למנצח (תהילים כ״ב:א׳-ב׳) על אילת השחר מז
+- edot Siddur Edot HaMizrach, Weekday Shacharit, Song of the Day [23-24] fastDay: 23: בשבעה עשר בתמוז אומרים | 24: מזמור (תהילים ע״ט:א׳) לאסף אלהים באו גוי
+- edot Siddur Edot HaMizrach, Weekday Shacharit, Song of the Day [25-26] any: 25: בבית האבל אומרים | 26: למנצח (תהילים מ״ט:א׳-ג׳) לבני קרח מזמור 
+- edot Siddur Edot HaMizrach, Rosh Hodesh, Song of the Day [14-14] alHanissim: 14: בחנוכה אומרים מזמור (תהילים ל׳:א׳-ב׳) שי
+- edot shacharit/aleinu: English aligned for segments 1-3 of 6 (enSegments)
+- edot Siddur Edot HaMizrach, Weekday Mincha, Amida [73-105] aseretYemeiTeshuva: 73: בעשרת ימי תשובה אומרים: | 74: אבינו מלכנו חטאנו לפניך רחם עלינו: | 75: אבינו מלכנו אין לנו מלך אלא אתה: | 76: אבינו מלכנו עשה עמנו למען שמך: | 77: אבינו מלכנו חדש עלינו שנה טובה: | 78: אבינו מלכנו בטל מעלינו כל גזרות קשות ורע | 79: אבינו מלכנו בטל מחשבות שנאינו: | 80: אבינו מלכנו הפר עצת אויבינו: | 81: אבינו מלכנו כלה כל צר ומשטין מעלינו: | 82: אבינו מלכנו כלה דבר וחרב ורעה ורעב ושבי  | 83: אבינו מלכנו שלח רפואה שלמה לכל חולי עמך: | 84: אבינו מלכנו מנע מגפה מנחלתך: | 85: אבינו מלכנו זכור כי עפר אנחנו: | 86: אבינו מלכנו מחול וסלח לכל עונותינו: | 87: אבינו מלכנו קרע רוע גזר דיננו: (יכוין בש | 88: אבינו מלכנו מחוק ברחמיך הרבים כל שטרי חו | 89: אבינו מלכנו מחה והעבר פשעינו מנגד עיניך: | 90: אבינו מלכנו כתבנו בספר חיים טובים: | 91: אבינו מלכנו כתבנו בספר צדיקים וחסידים: | 92: אבינו מלכנו כתבנו בספר ישרים ותמימים: | 93: אבינו מלכנו כתבנו בספר פרנסה וכלכלה טובה | 94: אבינו מלכנו כתבנו בספר מחילה וסליחה וכפר | 95: אבינו מלכנו כתבנו בספר גאלה וישועה: | 96: אבינו מלכנו זכרנו בזכרון טוב מלפניך: | 97: אבינו מלכנו הצמח לנו ישועה בקרוב: | 98: אבינו מלכנו הרם קרן ישראל עמך: | 99: אבינו מלכנו והרם קרן משיחך: | 100: אבינו מלכנו חננו ועננו: | 101: אבינו מלכנו החזירנו בתשובה שלמה לפניך: | 102: אבינו מלכנו שמע קולנו חוס ורחם עלינו: | 103: אבינו מלכנו עשה למענך אם לא למעננו: | 104: אבינו מלכנו קבל ברחמים וברצון את תפלתנו: | 105: אבינו מלכנו אל תשיבנו ריקם מלפניך:
+- edot Siddur Edot HaMizrach, Weekday Mincha, Amida [106-107] tachanun: 106: בימים שאין בהם תחנון אומרים | 107: יהי שם יהוה מברך מעתה ועד עולם ממזרח שמש
 - edot mincha rule 0 (בקיץ): 18: בקיץ: | 19: ברכנו יהוה אלהינו בכל מעשי ידינו, וברך ש
 - edot mincha rule 1 (בחורף): 20: בחורף: | 21: ברך עלינו יהוה אלהינו את השנה הזאת ואת כ
-- edot mincha rule 2 (בתענית): 14: בתענית ציבור השליח ציבור אומר בחזרה | 15: עננו אבינו עננו ביום צום התענית הזה, כי  | 27: בתשעה באב אומרים: נחם יהוה אלהינו את אבל | 32: בתענית אומר היחיד עננו, וכן שליח ציבור ש | 33: נוסח עננו בג׳ צומות (סנסן ליעיר ג:ט) עננ | 52: בתענית ציבור כשמתפללים מנחה קטנה תוך חצי
-- edot mincha rule 3 (אלהינו ואלהי אבותינו יעלה): 36: בראש חודש ובחול המועד אומרים: | 37: אלהינו ואלהי אבותינו, יעלה ויבא, ויגיע ו | 38: בראש חדש: ראש חדש הזה, | 39: בחוה"מ פסח: חג המצות הזה, ביום מקרא קדש  | 40: בחוה"מ סוכות: חג הסכות הזה, ביום מקרא קד
-- edot mincha rule 4 (על הנסים): 47: על הנסים ועל הפרקן ועל הגבורות ועל התשוע
-- edot mincha rule 5 (בחנוכה): 48: בחנוכה אומרים: בימי מתתיה בן יוחנן כהן ג
-- edot mincha rule 6 (בפורים): 49: בפורים אומרים בימי מרדכי ואסתר בשושן הבי
+- edot mincha rule 2 (אלהינו ואלהי אבותינו יעלה): 36: בראש חודש ובחול המועד אומרים: | 37: אלהינו ואלהי אבותינו, יעלה ויבא, ויגיע ו | 38: בראש חדש: ראש חדש הזה, | 39: בחוה"מ פסח: חג המצות הזה, ביום מקרא קדש  | 40: בחוה"מ סוכות: חג הסכות הזה, ביום מקרא קד
+- edot mincha rule 3 (על הנסים): 47: על הנסים ועל הפרקן ועל הגבורות ועל התשוע
+- edot mincha rule 4 (בחנוכה): 48: בחנוכה אומרים: בימי מתתיה בן יוחנן כהן ג
+- edot mincha rule 5 (בפורים): 49: בפורים אומרים בימי מרדכי ואסתר בשושן הבי
+- edot mincha rule 6 (בתענית): 14: בתענית ציבור השליח ציבור אומר בחזרה | 15: עננו אבינו עננו ביום צום התענית הזה, כי  | 16: ברוך אתה יהוה העונה לעמו ישראל בעת צרה: | 32: בתענית אומר היחיד עננו, וכן שליח ציבור ש | 33: נוסח עננו בג׳ צומות (סנסן ליעיר ג:ט) עננ
+- edot mincha rule 7 (בתשעה באב): 27: בתשעה באב אומרים: נחם יהוה אלהינו את אבל | 28: ברוך אתה יהוה, מנחם ציון בבנין ירושלים: 
+- edot mincha rule 8 (ברוך אתה יהוה, בונה ירושלים): 29: ברוך אתה יהוה, בונה ירושלים:
+- edot Siddur Edot HaMizrach, Weekday Mincha, Vidui [1-10] tachanun: 1: וידוי | 2: אנא יהוה אלהינו ואלהי אבותינו. תבא לפניך | 3: אל ארך אפים אתה ובעל הרחמים. גדלת רחמיך  | 4: ויעבר יהוה על פניו ויקרא יהוה יהוה אל רח | 5: רחום וחנון חטאנו לפניך רחם עלינו והושיענ | 6: יאמר בישיבה | 7: לדוד (תהלים כה) אליך יהוה נפשי אשא אלהי  | 8: יהוה אלהי ישראל, שוב מחרון אפך והנחם על  | 9: אבינו מלכנו, אבינו אתה. אבינו מלכנו אין  | 10: זכר רחמיך יהוה וחסדיך כי מעולם המה: יהי 
+- edot Siddur Edot HaMizrach, Weekday Mincha, Vidui [16-17] weekdays: 16: בערב שבת אין אומרים "למנצח" ובחול המועד  | 17: (תהלים סז) למנצח בנגינת מזמור שיר אלהים 
+- edot Siddur Edot HaMizrach, Weekday Mincha, Vidui [18-19] weekdays: 18: בערב שבת אומרים מזמור ''יהוה מלך'' במקום | 19: (תהלים צג) יהוה מלך גאות לבש לבש יהוה עז
+- edot Siddur Edot HaMizrach, Weekday Mincha, Vidui [20-21] fastDay: 20: בתענית ציבור אומרים | 21: (תהילים ק״ב:א׳-ב׳) תפלה לעני כי יעטף ולפ
+- edot mincha/vidui: English aligned for segments 1-19 of 24 (enSegments)
+- edot mincha/aleinu: English aligned for segments 1-3 of 4 (enSegments)
+- edot Siddur Edot HaMizrach, Weekday Arvit, Amidah [53-61] motzaeiShabbat: 53: בכל לילות החול מלבד מוצאי שבת מדלגים לקד | 54: יתגדל ויתקדש שמה רבא. [אמן] בעלמא די ברא | 55: במוצאי שבת אומרים | 56: לפני "שובה" יש נוהגים לומר בקשה זו: | 57: הריני מכין עצמי לקבל אור תוספת קדשת שבת  | 58: שובה יהוה עד מתי והנחם על עבדיך שבענו בב | 59: ישב (תהלים צא) בסתר עליון בצל שדי יתלונן | 60: ואתה קדוש יושב תהלות ישראל וקרא זה אל זה | 61: ברוך אלהינו שבראנו לכבודו, והבדילנו מן ה
 - edot maariv rule 0 (בקיץ): 16: בקיץ: | 17: ברכנו יהוה אלהינו בכל מעשי ידינו, וברך ש
 - edot maariv rule 1 (בחורף): 18: בחורף: | 19: ברך עלינו יהוה אלהינו את השנה הזאת ואת כ
-- edot maariv rule 2 (בתענית): 27: בתשעה באב יש אומרים עננו אבינו עננו ביום | 28: נוסח עננו בג׳ צומות (סנסן ליעיר ג:ט) עננ
-- edot maariv rule 3 (אלהינו ואלהי אבותינו יעלה): 31: בראש חודש ובחול המועד אומרים: | 32: אלהינו ואלהי אבותינו, יעלה ויבא, ויגיע ו | 33: בראש חדש: ראש חדש הזה, | 34: בחוה"מ פסח: חג המצות הזה, ביום מקרא קדש  | 35: בחוה"מ סוכות: חג הסכות הזה, ביום מקרא קד
-- edot maariv rule 4 (על הנסים): 41: על הנסים ועל הפרקן ועל הגבורות ועל התשוע
-- edot maariv rule 5 (בחנוכה): 42: בחנוכה אומרים: בימי מתתיה בן יוחנן כהן ג
-- edot maariv rule 6 (בפורים): 43: בפורים אומרים בימי מרדכי ואסתר בשושן הבי
+- edot maariv rule 2 (אלהינו ואלהי אבותינו יעלה): 31: בראש חודש ובחול המועד אומרים: | 32: אלהינו ואלהי אבותינו, יעלה ויבא, ויגיע ו | 33: בראש חדש: ראש חדש הזה, | 34: בחוה"מ פסח: חג המצות הזה, ביום מקרא קדש  | 35: בחוה"מ סוכות: חג הסכות הזה, ביום מקרא קד
+- edot maariv rule 3 (על הנסים): 41: על הנסים ועל הפרקן ועל הגבורות ועל התשוע
+- edot maariv rule 4 (בחנוכה): 42: בחנוכה אומרים: בימי מתתיה בן יוחנן כהן ג
+- edot maariv rule 5 (בפורים): 43: בפורים אומרים בימי מרדכי ואסתר בשושן הבי
+- edot maariv rule 6 (בתשעה באב): 27: בתשעה באב יש אומרים עננו אבינו עננו ביום | 28: נוסח עננו בג׳ צומות (סנסן ליעיר ג:ט) עננ
+- edot maariv/amidah: English aligned for segments 1-67 of 73 (enSegments)
+- edot maariv/aleinu: English aligned for segments 1-3 of 4 (enSegments)
+- edot brachotFood/brachot: English aligned for segments 1-13 of 21 (enSegments)
+- edot tefilatHaderech/tefilatHaderech: English aligned for segments 1-3 of 9 (enSegments)

@@ -86,6 +86,18 @@ describe('buildRows', () => {
     const heOnly = { ...r, section: { ...r.section, hebrewOnly: true } };
     expect(buildRows(text, heOnly, opts).every((x) => x.en === null)).toBe(true);
   });
+
+  it('shows no English past a section\'s checked English segments (enSegments)', () => {
+    const r = temple({ ...plain, yaalehVeyavo: true });
+    const short = { ...r, section: { ...r.section, enSegments: 2 } };
+    expect(buildRows(text, short, opts).map((x) => [x.index, x.en !== null])).toEqual([
+      [1, true],
+      [2, true],
+      [3, false],
+      [4, false],
+      [5, false],
+    ]);
+  });
 });
 
 describe('helpers', () => {

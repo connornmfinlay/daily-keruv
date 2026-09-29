@@ -4,7 +4,7 @@
 // headings / opening words (tags and nikud ignored) rather than segment numbers.
 // Inline inserts inside a segment (Zachreinu, Morid HaTal / Mashiv HaRuach, HaMelech
 // HaKadosh, HaMelech HaMishpat, Uchtov, B'Sefer Chaim) are left to the reader's markup.
-import type { SegmentRule, SiddurContent, SiddurSection, SiddurSectionId } from '@/lib/siddur';
+import type { Condition, SegmentRule, SiddurContent, SiddurSection, SiddurSectionId } from '@/lib/siddur';
 
 export const EDOT_VERSIONS = {
   // The leading space is part of Sefaria's version title.
@@ -13,6 +13,10 @@ export const EDOT_VERSIONS = {
 } as const;
 
 const P = 'Siddur Edot HaMizrach, ';
+
+// `enSegments` (checked against Sefaria 2026-09-29, task 062): in these sections the English is
+// index-aligned with the Hebrew, blank where a segment is untranslated, and simply ends early;
+// the trailing Hebrew-only segments are closing notes, Kaddish or psalms without a translation.
 
 function s(
   id: SiddurSectionId,
@@ -38,13 +42,6 @@ const AMIDAH_RULES: SegmentRule[] = [
     notHe: 'בקיץ',
     when: { rainRequest: 'tenTalUmatar' },
   },
-  // Aneinu: chazan's (Shacharit 15-17) and individual's in Shema Koleinu (30-31). Anchored on
-  // the fast-day wording so that Avinu Malkeinu's "חננו ועננו", the Arvit Kedushah and the
-  // Mincha notes on accepting a private fast ("הרוצה להתענות", "ביום תענית") do not match.
-  {
-    matchHe: ['בתענית', 'בתשעה באב', 'עננו אבינו עננו', 'נוסח עננו', 'ברוך אתה יהוה העונה בעת צרה'],
-    when: { aneinu: true },
-  },
   // Ya'aleh V'Yavo with its Rosh Chodesh / Pesach / Sukkot variants (Shacharit 34-39).
   {
     matchHe: [
@@ -61,6 +58,8 @@ const AMIDAH_RULES: SegmentRule[] = [
       'בסוכות',
       'בחול המועד',
     ],
+    // Not Shacharit 73, "בראש חודש אומרים כאן הלל": that note goes with Hallel (SHACHARIT_RULES).
+    notHe: 'כאן הלל',
     when: { yaalehVeyavo: true },
   },
   // Al HaNissim (Shacharit 46-47), Chanukah (48), Purim (49).
@@ -80,8 +79,27 @@ const AMIDAH_RULES: SegmentRule[] = [
   },
 ];
 
-const amidah = (ref: string, extra: SegmentRule[] = []) =>
+/** A public fast other than Tisha B'Av (or none): Condition has no negation, so list them. */
+const NOT_TISHA_BAV = {
+  any: [{ fastDay: false }, { fastDay: 'gedaliah' }, { fastDay: 'tevet' }, { fastDay: 'esther' }, { fastDay: 'tammuz' }],
+} as const satisfies Condition;
+
+/**
+ * Aneinu in Shacharit and Mincha: the chazan's (Shacharit 15-17, Mincha 14-16) and the
+ * individual's in Shema Koleinu (Shacharit 30-31, Mincha 32-33). Anchored on the fast-day
+ * wording so that Avinu Malkeinu's "חננו ועננו", the Arvit Kedushah and the Mincha notes on
+ * accepting a private fast ("הרוצה להתענות", "ביום תענית") do not match. Not the Mincha note
+ * that on a fast day Birkat Kohanim is said at a late Mincha (Mincha 52): that is not an insert.
+ */
+const ANEINU: SegmentRule = {
+  matchHe: ['בתענית', 'עננו אבינו עננו', 'נוסח עננו', 'ברוך אתה יהוה העונה'],
+  notHe: 'מנחה קטנה',
+  when: { aneinu: true },
+};
+
+const amidah = (ref: string, enSegments: number | undefined, extra: SegmentRule[] = []) =>
   s('amidah', 'Amidah', 'עמידה', ref, {
+    enSegments,
     segmentRules: [...AMIDAH_RULES, ...extra],
   });
 
@@ -138,18 +156,21 @@ const shacharit: SiddurSection[] = [
     'Preparatory Prayers, Morning Blessings',
   ),
   s('torahBlessings', 'Torah Blessings', 'ברכות התורה', 'Preparatory Prayers, Torah Blessings'),
-  s('petichatEliyahu', 'Petichat Eliyahu', 'פתיחת אליהו', W + 'Petichat Eliyahu'),
+  s('petichatEliyahu', 'Petichat Eliyahu', 'פתיחת אליהו', W + 'Petichat Eliyahu', { enSegments: 4 }),
   s('tallit', 'Putting on the Tallit', 'סדר עטיפת ציצית', W + 'Order of Talit'),
-  s('tefillin', 'Putting on Tefillin', 'סדר הנחת תפילין', W + 'Order of Tefillin'),
+  s('tefillin', 'Putting on Tefillin', 'סדר הנחת תפילין', W + 'Order of Tefillin', { enSegments: 3 }),
   s('hannahsPrayer', "Hannah's Prayer", 'ותתפלל חנה', W + "Hanna's Prayer", { hebrewOnly: true }),
   s('morningPrayer', 'Morning Prayer', 'תפילת שחרית', W + 'Morning Prayer', { hebrewOnly: true }),
   // The English drifts out of line with the Hebrew from segment 19, so Hebrew only.
   s('ketoret', 'Incense Offering', 'פטום הקטורת', W + 'Incense Offering', { hebrewOnly: true }),
   s('hodu', 'Hodu', 'הודו', W + 'Hodu', { hebrewOnly: true }),
-  s('pesukeiDezimra', "Pesukei D'Zimra", 'פסוקי דזמרה', W + "Pesukei D'Zimra"),
+  s('pesukeiDezimra', "Pesukei D'Zimra", 'פסוקי דזמרה', W + "Pesukei D'Zimra", { enSegments: 19 }),
   s('shema', 'Shema and its Blessings', 'קריאת שמע וברכותיה', W + 'The Shema'),
   // Avinu Malkeinu is inside the Shacharit Amida node (segments 74-106).
-  amidah(W + 'Amida', [
+  amidah(W + 'Amida', 106, [
+    ANEINU,
+    // Segment 73, "on Rosh Chodesh say Hallel here": shown whenever Hallel is said.
+    { matchHe: 'בראש חודש אומרים כאן הלל', when: { hallel: true } },
     {
       segment: 74,
       to: 106,
@@ -161,6 +182,7 @@ const shacharit: SiddurSection[] = [
     when: { hallel: true },
   }),
   s('vidui', 'Vidui and Tachanun', 'וידוי ונפילת אפים', W + 'Vidui', {
+    enSegments: 10,
     when: TACHANUN,
   }),
   s('torahReading', 'Torah Reading', 'קריאת התורה', W + 'Torah Reading', {
@@ -170,7 +192,7 @@ const shacharit: SiddurSection[] = [
       any: [{ weekdays: [1, 4] }, { yaalehVeyavo: true }, { alHanissim: true }],
     },
   }),
-  s('ashrei', 'Ashrei', 'אשרי', W + 'Ashrei'),
+  s('ashrei', 'Ashrei', 'אשרי', W + 'Ashrei', { enSegments: 4 }),
   // On Rosh Chodesh the `Rosh Hodesh` node's closing prayers replace the ordinary ones, in
   // that node's order: Uva LeSion, Song of the Day, Mussaf, Barchi Nafshi, Kaveh, Incense, Alenu.
   s('uvaLetzion', "U'va LeTzion", 'ובא לציון', W + 'Uva LeSion', {
@@ -208,7 +230,7 @@ const shacharit: SiddurSection[] = [
     hebrewOnly: true,
     when: ON_RC,
   }),
-  s('aleinu', 'Aleinu', 'עלינו', W + 'Alenu', { when: NOT_RC }),
+  s('aleinu', 'Aleinu', 'עלינו', W + 'Alenu', { enSegments: 3, when: NOT_RC }),
   s('aleinuRoshChodesh', 'Aleinu', 'עלינו', RC + 'Alenu', { hebrewOnly: true, when: ON_RC }),
 ];
 
@@ -216,7 +238,12 @@ const mincha: SiddurSection[] = [
   s('offerings', 'Offerings and Ashrei', 'קרבנות ואשרי', 'Weekday Mincha, Offerings'),
   // Live source check 2026-09-29: Offerings includes Ashrei and Half Kaddish;
   // Amida ends with Avinu Malkeinu and the no-Tachanun verses.
-  amidah('Weekday Mincha, Amida', [
+  amidah('Weekday Mincha, Amida', undefined, [
+    ANEINU,
+    // Nachem (27) and its ending "מנחם ציון" (28) replace the ending "בונה ירושלים" (29) on
+    // Tisha B'Av only.
+    { matchHe: ['בתשעה באב', 'ברוך אתה יהוה, מנחם ציון'], when: { fastDay: 'av' } },
+    { matchHe: 'ברוך אתה יהוה, בונה ירושלים', when: NOT_TISHA_BAV },
     {
       segment: 73,
       to: 105,
@@ -225,6 +252,7 @@ const mincha: SiddurSection[] = [
     { segment: 106, to: 107, when: { tachanun: false } },
   ]),
   s('vidui', 'Vidui and Tachanun', 'וידוי ונפילת אפים', 'Weekday Mincha, Vidui', {
+    enSegments: 19,
     // Keep the concluding Kaddishes even when the confession is omitted.
     segmentRules: [
       { segment: 1, to: 10, when: TACHANUN },
@@ -233,7 +261,7 @@ const mincha: SiddurSection[] = [
       { segment: 20, to: 21, when: { fastDay: true } },
     ],
   }),
-  s('aleinu', 'Aleinu', 'עלינו', 'Weekday Mincha, Alenu'),
+  s('aleinu', 'Aleinu', 'עלינו', 'Weekday Mincha, Alenu', { enSegments: 3 }),
 ];
 
 const maariv: SiddurSection[] = [
@@ -242,11 +270,18 @@ const maariv: SiddurSection[] = [
   // "Amidah" in Arvit, "Amida" in Shacharit and Mincha.
   // The node includes Motza'ei Shabbat passages, Full Kaddish, Psalm 121,
   // Mourner's Kaddish and Barchu. Count the Omer here, before Alenu.
-  amidah('Weekday Arvit, Amidah', [{ segment: 53, to: 61, when: { motzaeiShabbat: true } }]),
+  // Aneinu at Arvit (27, "בתשעה באב יש אומרים", with the three-fasts version 28) is printed for
+  // Tisha B'Av night only, as a custom some keep: shown then as an insert, with the source's
+  // "some say" heading left for the reader to decide. The `aneinu` flag is for the individual's
+  // Aneinu by day, so it is never set at Maariv.
+  amidah('Weekday Arvit, Amidah', 67, [
+    { matchHe: ['בתשעה באב', 'נוסח עננו'], when: { fastDay: 'av' } },
+    { segment: 53, to: 61, when: { motzaeiShabbat: true } },
+  ]),
   s('sefiratHaomer', 'Counting the Omer', 'ספירת העומר', 'Counting of the Omer', {
     when: { omer: true },
   }),
-  s('aleinu', 'Aleinu', 'עלינו', 'Weekday Arvit, Alenu'),
+  s('aleinu', 'Aleinu', 'עלינו', 'Weekday Arvit, Alenu', { enSegments: 3 }),
 ];
 
 export const EDOT: SiddurContent = {
@@ -268,13 +303,16 @@ export const EDOT: SiddurContent = {
     asherYatzar: [
       s('asherYatzar', 'Asher Yatzar', 'אשר יצר', 'Preparatory Prayers, Morning Blessings 5'),
     ],
-    brachotFood: [s('brachot', 'Blessings on Food', 'ברכות הנהנין', 'Blessings on Enjoyments')],
+    brachotFood: [
+      s('brachot', 'Blessings on Food', 'ברכות הנהנין', 'Blessings on Enjoyments', { enSegments: 13 }),
+    ],
     tefilatHaderech: [
       s(
         'tefilatHaderech',
         'Tefilat HaDerech',
         'תפילת הדרך',
         "Assorted Blessings and Prayers, Traveler's Prayer",
+        { enSegments: 3 },
       ),
     ],
   },
