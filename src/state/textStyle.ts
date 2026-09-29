@@ -7,6 +7,7 @@ import {
   type EnglishFont,
   type HebrewFontId,
   type LineSpacing,
+  type ReaderContext,
   type TextLayout,
   type TextStylePrefs,
 } from '../lib/textStyle';
@@ -17,7 +18,8 @@ export type TextStyleState = TextStylePrefs & {
   /** Clamped to 0.8–1.8 and rounded to 0.1 steps. */
   setFontScale: (fontScale: number) => void;
   setLineSpacing: (lineSpacing: LineSpacing) => void;
-  setLayout: (layout: TextLayout) => void;
+  /** Sets one reader's layout. */
+  setLayout: (context: ReaderContext, layout: TextLayout) => void;
   setNikud: (nikud: boolean) => void;
   setKabbalisticName: (kabbalisticName: boolean) => void;
 };
@@ -29,10 +31,19 @@ export const DEFAULT_TEXT_STYLE: TextStylePrefs = {
   englishFont: 'serif',
   fontScale: 1,
   lineSpacing: 'normal',
-  layout: 'koren',
+  layouts: { siddur: 'koren', tanakh: 'koren', books: 'koren' },
   nikud: true,
   kabbalisticName: false,
 };
+
+/** v0 stored one `layout` for everything: every reader starts from it. */
+export function migrateTextStyle(stored: unknown, version: number): TextStylePrefs {
+  const old = (stored ?? {}) as Partial<TextStylePrefs> & { layout?: TextLayout };
+  if (version >= 1 && old.layouts) return old as TextStylePrefs;
+  const { layout, ...rest } = old;
+  const l = layout ?? DEFAULT_TEXT_STYLE.layouts.siddur;
+  return { ...DEFAULT_TEXT_STYLE, ...rest, layouts: { siddur: l, tanakh: l, books: l } };
+}
 
 export const useTextStyle = create<TextStyleState>()(
   persist(
@@ -42,19 +53,21 @@ export const useTextStyle = create<TextStyleState>()(
       setEnglishFont: (englishFont) => set({ englishFont }),
       setFontScale: (fontScale) => set({ fontScale: clampFontScale(fontScale) }),
       setLineSpacing: (lineSpacing) => set({ lineSpacing }),
-      setLayout: (layout) => set({ layout }),
+      setLayout: (context, layout) => set((s) => ({ layouts: { ...s.layouts, [context]: layout } })),
       setNikud: (nikud) => set({ nikud }),
       setKabbalisticName: (kabbalisticName) => set({ kabbalisticName }),
     }),
     {
       name: TEXT_STYLE_STORAGE_KEY,
+      version: 1,
+      migrate: migrateTextStyle,
       storage: createJSONStorage(() => AsyncStorage),
       partialize: ({
         hebrewFont,
         englishFont,
         fontScale,
         lineSpacing,
-        layout,
+        layouts,
         nikud,
         kabbalisticName,
       }): TextStylePrefs => ({
@@ -62,7 +75,7 @@ export const useTextStyle = create<TextStyleState>()(
         englishFont,
         fontScale,
         lineSpacing,
-        layout,
+        layouts,
         nikud,
         kabbalisticName,
       }),

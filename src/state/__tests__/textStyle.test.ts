@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import { DEFAULT_TEXT_STYLE, TEXT_STYLE_STORAGE_KEY, useTextStyle } from '../textStyle';
+import { DEFAULT_TEXT_STYLE, migrateTextStyle, TEXT_STYLE_STORAGE_KEY, useTextStyle } from '../textStyle';
 
 const initial = useTextStyle.getState();
 
@@ -16,7 +16,7 @@ describe('text style store', () => {
     expect(s.englishFont).toBe('serif');
     expect(s.fontScale).toBe(1);
     expect(s.lineSpacing).toBe('normal');
-    expect(s.layout).toBe('koren');
+    expect(s.layouts).toEqual({ siddur: 'koren', tanakh: 'koren', books: 'koren' });
     expect(s.nikud).toBe(true);
     expect(s.kabbalisticName).toBe(false);
   });
@@ -27,7 +27,7 @@ describe('text style store', () => {
     s.setEnglishFont('sans');
     s.setFontScale(1.3);
     s.setLineSpacing('airy');
-    s.setLayout('interlinear');
+    s.setLayout('tanakh', 'interlinear');
     s.setNikud(false);
     s.setKabbalisticName(true);
     const next = useTextStyle.getState();
@@ -36,7 +36,7 @@ describe('text style store', () => {
       englishFont: 'sans',
       fontScale: 1.3,
       lineSpacing: 'airy',
-      layout: 'interlinear',
+      layouts: { siddur: 'koren', tanakh: 'interlinear', books: 'koren' },
       nikud: false,
       kabbalisticName: true,
     });
@@ -52,10 +52,10 @@ describe('text style store', () => {
   });
 
   it.each(['sideBySide', 'heEnInstructions'] as const)('persists the %s layout', async (layout) => {
-    useTextStyle.getState().setLayout(layout);
+    useTextStyle.getState().setLayout('siddur', layout);
     await new Promise((r) => setTimeout(r, 0));
     const saved = JSON.parse((await AsyncStorage.getItem(TEXT_STYLE_STORAGE_KEY)) ?? '{}').state;
-    expect(saved).toEqual({ ...DEFAULT_TEXT_STYLE, layout });
+    expect(saved).toEqual({ ...DEFAULT_TEXT_STYLE, layouts: { ...DEFAULT_TEXT_STYLE.layouts, siddur: layout } });
   });
 
   it('rehydrates from AsyncStorage', async () => {
@@ -66,6 +66,23 @@ describe('text style store', () => {
     await useTextStyle.persist.rehydrate();
     expect(useTextStyle.getState().hebrewFont).toBe('davidLibre');
     expect(useTextStyle.getState().nikud).toBe(false);
-    expect(useTextStyle.getState().layout).toBe('koren');
+    expect(useTextStyle.getState().layouts.siddur).toBe('koren');
+  });
+
+  it('migrates the old single layout into every reader', async () => {
+    await AsyncStorage.setItem(
+      TEXT_STYLE_STORAGE_KEY,
+      JSON.stringify({ state: { layout: 'sideBySide', nikud: false, fontScale: 1.2 }, version: 0 }),
+    );
+    await useTextStyle.persist.rehydrate();
+    const s = useTextStyle.getState();
+    expect(s.layouts).toEqual({ siddur: 'sideBySide', tanakh: 'sideBySide', books: 'sideBySide' });
+    expect(s).toMatchObject({ nikud: false, fontScale: 1.2 });
+    expect('layout' in s).toBe(false);
+  });
+
+  it('keeps stored per-reader layouts as they are', () => {
+    const layouts = { siddur: 'he', tanakh: 'sideBySide', books: 'en' };
+    expect(migrateTextStyle({ layouts }, 1).layouts).toEqual(layouts);
   });
 });

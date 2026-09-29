@@ -138,7 +138,7 @@ describe('Siddur', () => {
   });
 
   it.each(['he', 'en', 'sideBySide', 'interlinear', 'koren'] as const)('renders the %s layout', async (layout) => {
-    useTextStyle.setState({ layout });
+    useTextStyle.setState({ layouts: { siddur: layout, tanakh: layout, books: layout } });
     await renderReader();
     const he = screen.queryByTestId('amidahTempleService-5-he');
     const en = screen.queryByTestId('amidahTempleService-5-en');
@@ -150,7 +150,7 @@ describe('Siddur', () => {
 
   it('switches to English instructions while keeping only Hebrew prayers', async () => {
     await renderReader();
-    await act(() => useTextStyle.getState().setLayout('heEnInstructions'));
+    await act(() => useTextStyle.getState().setLayout('siddur', 'heEnInstructions'));
     expect(screen.queryByTestId('amidah-1-en')).toBeNull();
     expect(screen.getByTestId('amidah-1-he')).toBeTruthy();
     expect(screen.getByTestId('amidah-2-en')).toHaveTextContent('During the Ten Days of Penitence add:');
@@ -193,7 +193,7 @@ describe('Siddur', () => {
   });
 
   it.each(['he', 'en'] as const)('shows the bowing note in the %s layout only in that language', async (layout) => {
-    useTextStyle.setState({ layout });
+    useTextStyle.setState({ layouts: { siddur: layout, tanakh: layout, books: layout } });
     await renderReader();
     expect(!!screen.queryByTestId('amidah-note-avot-he')).toBe(layout === 'he');
     expect(!!screen.queryByTestId('amidah-note-avot-en')).toBe(layout === 'en');

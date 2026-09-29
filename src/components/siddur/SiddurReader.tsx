@@ -61,7 +61,7 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
   const loc = location ?? FALLBACK_LOC;
   const nusach = nusachFor(tradition);
   const download = useSiddurDownload();
-  const { prefs, styles } = useReadingStyle();
+  const { prefs, layout, styles } = useReadingStyle('siddur');
   const wide = useWindowDimensions().width >= WIDE_DP;
   const listRef = useRef<SectionList<Item, ReaderSection>>(null);
   const router = useRouter();
@@ -81,7 +81,7 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
     `${download.status}:${download.progress.done}`,
   );
 
-  const { nikud, kabbalisticName, layout } = prefs;
+  const { nikud, kabbalisticName } = prefs;
   const refuahEntries = useRefuahNames((s) => s.entries);
   const refuahNames = useMemo(() => formatRefuahNames(refuahEntries), [refuahEntries]);
   const sections: ReaderSection[] = useMemo(() => {

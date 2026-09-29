@@ -361,7 +361,12 @@
       "heEnInstructions": "Hebrew, instructions in English",
       "en": "English only",
       "sideBySide": "Side by side",
-      "interlinear": "Line by line"
+      "interlinear": "Line by line",
+      "for": {
+        "siddur": "Siddur",
+        "tanakh": "Tanakh",
+        "books": "Other books"
+      }
     },
     "hebrewText": "Hebrew text",
     "nikud": "Show nikud (vowels)",
@@ -1079,6 +1084,20 @@
       "rest": "Friends are paused on Shabbat and Yom Tov.",
       "disabled": "Friends aren’t set up in this build.",
       "error": "Couldn’t reach the server. Check your connection and try again."
+      }
+    },
+  "quickText": {
+    "open": "Text settings",
+    "close": "Close",
+    "title": "Text for this reader",
+    "more": "More text settings",
+    "preview": {
+      "koren": "Short lines, Hebrew then English",
+      "he": "Hebrew alone",
+      "heEnInstructions": "Hebrew, with instructions in English",
+      "en": "English alone",
+      "sideBySide": "Hebrew and English in two columns",
+      "interlinear": "Each Hebrew line, then its English"
     }
   }
 }

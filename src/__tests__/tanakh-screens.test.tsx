@@ -19,7 +19,9 @@ import { useTanakh } from '../state/tanakh';
 jest.mock('expo-router', () => ({
   ...jest.requireActual('expo-router'),
   useLocalSearchParams: jest.fn(() => ({})),
-  Stack: { Screen: () => null },
+  usePathname: () => '/tanakh',
+  // Renders the header the screen asks for, as the stack would.
+  Stack: { Screen: ({ options }: { options?: { headerRight?: () => React.ReactNode } }) => <>{options?.headerRight?.()}</> },
 }));
 jest.mock('../services/fonts', () => ({ ensureFont: jest.fn(async () => 'ready') }));
 
@@ -119,6 +121,12 @@ describe('Tanakh chapter reader', () => {
   beforeEach(() => {
     texts.set('Genesis 50', { he: ['פסוק ראשון', 'פסוק שני'], en: ['First verse', 'Second verse'] } as SefariaText);
     params.mockReturnValue({ book: 'Genesis', chapter: '50' });
+  });
+
+  it('shows the Aa button and the settings cog in the chapter header', async () => {
+    await render(<TanakhChapterScreen />);
+    expect(screen.getByTestId('aa-button')).toBeTruthy();
+    expect(screen.getByTestId('settings-button')).toBeTruthy();
   });
 
   it('renders the chapter with verse numbers and prefetches the next chapter', async () => {

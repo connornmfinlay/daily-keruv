@@ -40,8 +40,8 @@ describe('TextStyleScreen', () => {
     expect(useTextStyle.getState().nikud).toBe(false);
     expect(screen.getByText('מודה אני לפניך')).toBeTruthy();
 
-    await fireEvent.press(screen.getByTestId('layout-en'));
-    expect(useTextStyle.getState().layout).toBe('en');
+    await fireEvent.press(screen.getByTestId('layout-siddur-en'));
+    expect(useTextStyle.getState().layouts).toEqual({ siddur: 'en', tanakh: 'koren', books: 'koren' });
     expect(screen.getByTestId('text-style-preview')).not.toHaveTextContent(/מודה אני לפניך/);
 
     await fireEvent.press(screen.getByTestId('english-font-sans'));
@@ -57,8 +57,9 @@ describe('TextStyleScreen', () => {
   it('switches to Hebrew prayers with English instructions in the Hebrew UI', async () => {
     await setLanguage('he');
     await render(<TextStyleScreen />);
-    await fireEvent.press(screen.getByTestId('layout-heEnInstructions'));
-    expect(useTextStyle.getState().layout).toBe('heEnInstructions');
+    await fireEvent.press(screen.getByTestId('layout-siddur-heEnInstructions'));
+    expect(useTextStyle.getState().layouts.siddur).toBe('heEnInstructions');
+    expect(screen.queryByTestId('layout-tanakh-heEnInstructions')).toBeNull();
     const preview = screen.getByTestId('text-style-preview');
     expect(preview).toHaveTextContent(/מוֹדֶה אֲנִי לְפָנֶיךָ/);
     expect(preview).toHaveTextContent(/On waking/);

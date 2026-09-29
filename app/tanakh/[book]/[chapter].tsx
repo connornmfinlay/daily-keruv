@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 
+import { ReaderHeaderRight } from '../../../src/components/ReaderHeaderRight';
 import { ReadingText } from '../../../src/components/learn/ReadingText';
 import { useFocusScroll } from '../../../src/components/learn/useFocusScroll';
 import { TANAKH_VERSIONS } from '../../../src/content/tanakh';
@@ -150,6 +151,7 @@ export default function TanakhChapterScreen() {
           he={text.he}
           en={text.en}
           tradition={tradition}
+          context="tanakh"
           labels={Array.from({ length: count }, (_, i) => numberLabel(i + 1, he))}
           anchorBase={{ ref, segmentOffset: 0, bookId: tanakhHighlightBookId(pos.book) }}
           focus={focus}
@@ -182,7 +184,9 @@ export default function TanakhChapterScreen() {
       style={{ flex: 1, backgroundColor: colors.background }}
       contentContainerStyle={{ padding: spacing.md, gap: spacing.md }}
     >
-      <Stack.Screen options={{ title: he ? book.he : book.title }} />
+      <Stack.Screen
+        options={{ title: he ? book.he : book.title, headerRight: () => <ReaderHeaderRight context="tanakh" /> }}
+      />
       <Text accessibilityRole="header" style={[{ color: colors.text, fontSize: font.xl, fontWeight: '700' }, dir]}>
         {label(pos)}
       </Text>

@@ -1,0 +1,75 @@
+import { fireEvent, render, screen } from '@testing-library/react-native';
+import { router } from 'expo-router';
+
+import BookScreen from '../../app/learn/[bookId]';
+import SiddurServiceScreen from '../../app/siddur/[service]';
+import { QuickTextSheet } from '../components/QuickTextSheet';
+import { ReaderHeaderRight } from '../components/ReaderHeaderRight';
+import { setLanguage } from '../i18n';
+import { useTextStyle } from '../state/textStyle';
+
+jest.mock('../services/fonts', () => ({ ensureFont: jest.fn(async () => 'ready') }));
+jest.mock('../components/siddur/SiddurReader', () => ({ SiddurReader: () => null }));
+jest.mock('../components/learn/BookReader', () => ({ BookReader: () => null }));
+
+let mockParams: Record<string, string> = {};
+jest.mock('expo-router', () => {
+  const { View } = jest.requireActual('react-native');
+  return {
+    ...jest.requireActual('expo-router'),
+    router: { push: jest.fn() },
+    useRouter: () => ({ push: jest.requireMock('expo-router').router.push }),
+    usePathname: () => '/somewhere',
+    useLocalSearchParams: () => mockParams,
+    // Renders the header the screen asks for, as the stack would.
+    Stack: { Screen: ({ options }: { options?: { headerRight?: () => unknown } }) => <View>{options?.headerRight?.() as never}</View> },
+  };
+});
+
+const initial = useTextStyle.getState();
+
+describe('quick text menu', () => {
+  beforeEach(async () => {
+    useTextStyle.setState(initial, true);
+    mockParams = {};
+    await setLanguage('en');
+  });
+
+  it('changes the siddur layout without touching Tanakh', async () => {
+    await render(<ReaderHeaderRight context="siddur" />);
+    await fireEvent.press(screen.getByTestId('aa-button'));
+    await fireEvent.press(screen.getByTestId('quick-layout-heEnInstructions'));
+    expect(useTextStyle.getState().layouts).toEqual({ siddur: 'heEnInstructions', tanakh: 'koren', books: 'koren' });
+  });
+
+  it('offers Hebrew with English instructions only in the siddur', async () => {
+    await render(<QuickTextSheet context="tanakh" onClose={() => {}} />);
+    expect(screen.getByTestId('quick-layout-sideBySide')).toBeTruthy();
+    expect(screen.queryByTestId('quick-layout-heEnInstructions')).toBeNull();
+  });
+
+  it('changes nikud and text size live, and links to the full settings', async () => {
+    const onClose = jest.fn();
+    await render(<QuickTextSheet context="books" onClose={onClose} />);
+    await fireEvent(screen.getByTestId('quick-nikud'), 'valueChange', false);
+    await fireEvent.press(screen.getByTestId('quick-font-larger'));
+    expect(useTextStyle.getState()).toMatchObject({ nikud: false, fontScale: 1.1 });
+    await fireEvent.press(screen.getByTestId('quick-more'));
+    expect(onClose).toHaveBeenCalled();
+    expect(router.push).toHaveBeenCalledWith('/text-style');
+  });
+
+  it('shows the Aa button and the settings cog in the siddur header', async () => {
+    mockParams = { service: 'shacharit' };
+    await render(<SiddurServiceScreen />);
+    expect(screen.getByTestId('aa-button')).toBeTruthy();
+    expect(screen.getByTestId('settings-button')).toBeTruthy();
+  });
+
+  it('shows the Aa button and the settings cog in the book header', async () => {
+    mockParams = { bookId: 'tanakh' };
+    await render(<BookScreen />);
+    expect(screen.getByTestId('aa-button')).toBeTruthy();
+    expect(screen.getByTestId('settings-button')).toBeTruthy();
+  });
+});

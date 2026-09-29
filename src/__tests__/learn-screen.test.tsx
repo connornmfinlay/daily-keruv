@@ -78,7 +78,7 @@ describe('Learn tab', () => {
 
 describe('BookReader', () => {
   it.each(['he', 'heEnInstructions'] as const)('shows Hebrew only with %s layout', async (layout) => {
-    useTextStyle.setState({ layout });
+    useTextStyle.setState({ layouts: { siddur: layout, tanakh: layout, books: layout } });
     const { book, units } = parshaBook('Exodus 18:1-20:23');
     texts.set(units[0].ref, { ref: 'x', he: ['וַיִּשְׁמַע יִתְרוֹ'], en: ['Jethro heard'] });
     await render(<BookReader book={book} units={units} />);
@@ -87,7 +87,7 @@ describe('BookReader', () => {
   });
 
   it.each(['he', 'heEnInstructions'] as const)('falls back to English with %s layout when Hebrew is absent', async (layout) => {
-    useTextStyle.setState({ layout });
+    useTextStyle.setState({ layouts: { siddur: layout, tanakh: layout, books: layout } });
     const { book, units } = parshaBook('Exodus 18:1-20:23');
     texts.set(units[0].ref, { ref: 'x', he: [], en: ['Jethro heard'] });
     await render(<BookReader book={book} units={units} />);

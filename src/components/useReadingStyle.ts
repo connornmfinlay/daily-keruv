@@ -1,26 +1,28 @@
 import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 
-import { resolveTextStyle, type ResolvedTextStyle, type TextStylePrefs } from '../lib/textStyle';
+import { layoutFor, resolveTextStyle, type ReaderContext, type TextLayout, type ResolvedTextStyle, type TextStylePrefs } from '../lib/textStyle';
 import { ensureFont, type FontStatus } from '../services/fonts';
 import { useTextStyle } from '../state/textStyle';
 import { useTheme } from '../theme/ThemeProvider';
 
 export type ReadingStyle = {
   prefs: TextStylePrefs;
+  /** The layout of this reader (see `layoutFor`). */
+  layout: TextLayout;
   styles: ResolvedTextStyle;
   /** Status of the chosen Hebrew font; until 'ready' the bundled Frank Ruhl Libre is used. */
   fontStatus: FontStatus | 'loading';
 };
 
 /** The user's reading text styles, making sure the chosen Hebrew font is downloaded and loaded. */
-export function useReadingStyle(): ReadingStyle {
+export function useReadingStyle(context: ReaderContext = 'books'): ReadingStyle {
   const { theme } = useTheme();
   const hebrewFont = useTextStyle((s) => s.hebrewFont);
   const englishFont = useTextStyle((s) => s.englishFont);
   const fontScale = useTextStyle((s) => s.fontScale);
   const lineSpacing = useTextStyle((s) => s.lineSpacing);
-  const layout = useTextStyle((s) => s.layout);
+  const layouts = useTextStyle((s) => s.layouts);
   const nikud = useTextStyle((s) => s.nikud);
   const kabbalisticName = useTextStyle((s) => s.kabbalisticName);
   const prefs: TextStylePrefs = {
@@ -28,7 +30,7 @@ export function useReadingStyle(): ReadingStyle {
     englishFont,
     fontScale,
     lineSpacing,
-    layout,
+    layouts,
     nikud,
     kabbalisticName,
   };
@@ -49,5 +51,5 @@ export function useReadingStyle(): ReadingStyle {
     hebrewFontReady: fontStatus === 'ready',
     platform: Platform.OS,
   });
-  return { prefs, styles, fontStatus };
+  return { prefs, layout: layoutFor(prefs, context), styles, fontStatus };
 }

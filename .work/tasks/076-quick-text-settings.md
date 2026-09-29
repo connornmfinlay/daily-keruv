@@ -1,5 +1,5 @@
 # Easier text-language settings: per-reader layout and a quick "Aa" menu
-Status: todo
+Status: done
 
 ## Goal
 User request (2026-09-29): changing the text language is too buried. Their own use: the siddur in Hebrew with English instructions, and Torah/Tanakh in Hebrew and English together — but everyone should be able to choose their own. Make each reader remember its own layout and make it quick to change from inside the reader.

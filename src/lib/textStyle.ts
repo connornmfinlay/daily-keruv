@@ -9,16 +9,37 @@ export type EnglishFont = 'serif' | 'sans';
 export type LineSpacing = 'compact' | 'normal' | 'airy';
 export type TextLayout = 'he' | 'heEnInstructions' | 'en' | 'sideBySide' | 'interlinear' | 'koren';
 
+/** Which reader: the siddur, Tanakh (chapters, the parsha text, the daily Tanakh), or the other Learn books. */
+export type ReaderContext = 'siddur' | 'tanakh' | 'books';
+export const READER_CONTEXTS: readonly ReaderContext[] = ['siddur', 'tanakh', 'books'];
+
 export type TextStylePrefs = {
   hebrewFont: HebrewFontId;
   englishFont: EnglishFont;
   /** Multiplier on the base sizes, 0.8–1.8 in steps of 0.1. */
   fontScale: number;
   lineSpacing: LineSpacing;
-  layout: TextLayout;
+  /** Each reader remembers its own layout. */
+  layouts: Record<ReaderContext, TextLayout>;
   nikud: boolean;
   kabbalisticName: boolean;
 };
+
+/** Layouts in the order they are offered. */
+export const LAYOUT_CHOICES: readonly TextLayout[] = [
+  'koren',
+  'he',
+  'heEnInstructions',
+  'en',
+  'sideBySide',
+  'interlinear',
+];
+
+/** The layout for a reader; `heEnInstructions` is siddur-only and reads as `he` elsewhere. */
+export function layoutFor(prefs: Pick<TextStylePrefs, 'layouts'>, context: ReaderContext): TextLayout {
+  const layout = prefs.layouts[context];
+  return layout === 'heEnInstructions' && context !== 'siddur' ? 'he' : layout;
+}
 
 export const HEBREW_FONTS: readonly HebrewFontId[] = [
   'frankRuhl',

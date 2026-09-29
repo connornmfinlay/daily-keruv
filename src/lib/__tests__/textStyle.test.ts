@@ -2,6 +2,7 @@ import {
   clampFontScale,
   englishFamily,
   FRANK_RUHL_BOLD_FAMILY,
+  layoutFor,
   resolveTextStyle,
   type TextStylePrefs,
 } from '../textStyle';
@@ -12,7 +13,7 @@ const prefs: TextStylePrefs = {
   englishFont: 'serif',
   fontScale: 1,
   lineSpacing: 'normal',
-  layout: 'koren',
+  layouts: { siddur: 'koren', tanakh: 'koren', books: 'koren' },
   nikud: true,
   kabbalisticName: false,
 };
@@ -91,5 +92,16 @@ describe('resolveTextStyle', () => {
       backgroundColor: darkTheme.colors.surfaceAlt,
       color: darkTheme.colors.text,
     });
+  });
+});
+
+describe('layoutFor', () => {
+  const layouts = { siddur: 'heEnInstructions', tanakh: 'sideBySide', books: 'heEnInstructions' } as const;
+  it('gives each reader its own layout', () => {
+    expect(layoutFor({ layouts }, 'siddur')).toBe('heEnInstructions');
+    expect(layoutFor({ layouts }, 'tanakh')).toBe('sideBySide');
+  });
+  it('offers Hebrew with English instructions only in the siddur', () => {
+    expect(layoutFor({ layouts }, 'books')).toBe('he');
   });
 });

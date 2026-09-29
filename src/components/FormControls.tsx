@@ -1,6 +1,6 @@
 import { Link, type Href } from 'expo-router';
 import type { ReactNode } from 'react';
-import { Pressable, Text, TextInput, View } from 'react-native';
+import { Pressable, Switch, Text, TextInput, View } from 'react-native';
 
 import { useTheme } from '../theme/ThemeProvider';
 
@@ -171,5 +171,71 @@ export function SettingsLink({ href, label, testID }: { href: Href; label: strin
         <Text style={{ color: theme.colors.textMuted, fontSize: theme.font.md }}>›</Text>
       </Pressable>
     </Link>
+  );
+}
+
+export function ToggleRow({
+  label,
+  testID,
+  value,
+  onValueChange,
+}: {
+  label: string;
+  testID: string;
+  value: boolean;
+  onValueChange: (value: boolean) => void;
+}) {
+  const { theme } = useTheme();
+  return (
+    <View
+      style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: theme.spacing.md,
+      }}
+    >
+      <Text style={{ color: theme.colors.text, fontSize: theme.font.md, flex: 1 }}>{label}</Text>
+      <Switch testID={testID} accessibilityLabel={label} value={value} onValueChange={onValueChange} />
+    </View>
+  );
+}
+
+export function StepButton({
+  label,
+  symbol,
+  testID,
+  disabled,
+  onPress,
+}: {
+  label: string;
+  symbol: string;
+  testID: string;
+  disabled: boolean;
+  onPress: () => void;
+}) {
+  const { theme } = useTheme();
+  return (
+    <Pressable
+      testID={testID}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      style={{
+        width: 44,
+        height: 44,
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderRadius: theme.radius.pill,
+        borderWidth: 1,
+        borderColor: theme.colors.border,
+        backgroundColor: theme.colors.surface,
+        opacity: disabled ? 0.4 : 1,
+      }}
+    >
+      <Text style={{ color: theme.colors.text, fontSize: theme.font.lg }}>{symbol}</Text>
+    </Pressable>
   );
 }

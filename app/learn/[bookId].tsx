@@ -3,8 +3,9 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 
+import { ReaderHeaderRight } from '../../src/components/ReaderHeaderRight';
 import { BookReader } from '../../src/components/learn/BookReader';
-import { bookUnits, findBook, PARSHA_BOOK_ID, parshaBook } from '../../src/content/books';
+import { bookUnits, findBook, PARSHA_BOOK_ID, parshaBook, TANAKH_BOOK_ID } from '../../src/content/books';
 import { useSettings } from '../../src/state/settings';
 import { useTheme } from '../../src/theme/ThemeProvider';
 
@@ -39,7 +40,14 @@ export default function BookScreen() {
   const title = parshaRef ? t('learn.parshaTitle') : he ? target.book.titleHe : target.book.titleEn;
   return (
     <>
-      <Stack.Screen options={{ title }} />
+      <Stack.Screen
+        options={{
+          title,
+          headerRight: () => (
+            <ReaderHeaderRight context={target.book.id === TANAKH_BOOK_ID || parshaRef ? 'tanakh' : 'books'} />
+          ),
+        }}
+      />
       <BookReader
         book={target.book}
         units={target.units}

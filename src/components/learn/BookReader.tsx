@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 
-import type { Book, BookUnit } from '../../content/books';
+import { PARSHA_BOOK_ID, TANAKH_BOOK_ID, type Book, type BookUnit } from '../../content/books';
 import {
   chunkSegments,
   dafYomiFor,
@@ -184,6 +184,7 @@ export function BookReader({ book, units, progressId = book.id, focus }: Props) 
             en={slice.en}
             remaGlosses={book.remaGlosses}
             tradition={tradition}
+            context={book.id === TANAKH_BOOK_ID || book.id === PARSHA_BOOK_ID ? 'tanakh' : 'books'}
             anchorBase={{ ref: units[unitIndex].ref, segmentOffset: chunk.start, bookId: book.id }}
             focus={focusIndex >= 0 ? { segment: focus!.segment, highlightId: focus!.highlightId } : undefined}
             onFocusLayout={focusIndex >= 0 ? onFocusLayout : undefined}

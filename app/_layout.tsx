@@ -15,6 +15,7 @@ import { startSharedNotes } from '../src/state/sharedNotes';
 import { useAppLifecycle } from '../src/state/useAppLifecycle';
 import { useReminderScheduler } from '../src/state/useReminderScheduler';
 import { useSettings } from '../src/state/settings';
+import { HeaderSettingsCog } from '../src/components/ReaderHeaderRight';
 import { ThemeProvider, useTheme } from '../src/theme/ThemeProvider';
 
 // Queue this device's streak events for the partner from the start (a no-op without config).
@@ -53,6 +54,8 @@ function ThemedStack() {
         screenOptions={{
           headerStyle: { backgroundColor: theme.colors.surface },
           headerTintColor: theme.colors.text,
+          // The settings cog on every stack header; readers add their own Aa button next to it.
+          headerRight: () => <HeaderSettingsCog />,
           // Screens opened from the tabs would otherwise be labelled with the route name "(tabs)".
           headerBackTitle: t('nav.back'),
           contentStyle: { backgroundColor: theme.colors.background },

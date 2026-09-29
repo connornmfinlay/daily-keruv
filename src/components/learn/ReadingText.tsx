@@ -44,6 +44,8 @@ type Props = {
   /** Mark (Ashkenazi) or hide (Sephardi) the Rema's glosses. */
   remaGlosses?: boolean;
   tradition: Tradition;
+  /** Whose layout to use: Tanakh text or the other books (default). */
+  context?: 'tanakh' | 'books';
   /** Optional label shown before each segment (e.g. verse numbers). */
   labels?: readonly string[];
   /** Turns on word-level highlighting and notes. */
@@ -265,17 +267,17 @@ const WordSegment = memo(function WordSegment({
  * the layout preference (Hebrew only / English only / both, segment by segment). With an
  * `anchorBase`, words can be highlighted (long-press a word, tap the last) and noted.
  */
-export function ReadingText({ he, en, remaGlosses, tradition, labels, anchorBase, focus, onFocusLayout }: Props) {
+export function ReadingText({ he, en, remaGlosses, tradition, context = 'books', labels, anchorBase, focus, onFocusLayout }: Props) {
   const { theme, scheme } = useTheme();
   const { t } = useTranslation();
-  const { prefs, styles: rawStyles } = useReadingStyle();
+  const { prefs, layout, styles: rawStyles } = useReadingStyle(context);
   const stylesKey = JSON.stringify(rawStyles);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const styles = useMemo(() => rawStyles, [stylesKey]);
   const hasHe = he.some((s) => s.trim());
   const hasEn = en.some((s) => s.trim());
-  const hebrewOnly = prefs.layout === 'he' || prefs.layout === 'heEnInstructions';
-  const showHe = prefs.layout !== 'en' || !hasEn;
+  const hebrewOnly = layout === 'he' || layout === 'heEnInstructions';
+  const showHe = layout !== 'en' || !hasEn;
   const showEn = hasEn && (!hebrewOnly || !hasHe);
   const heText = (s: string) => (prefs.nikud ? stripCantillation(s) : stripNikud(s));
 
