@@ -1,5 +1,5 @@
 # Highlights and notes: data model, anchoring and store (pure)
-Status: todo
+Status: done
 
 ## Goal
 User request (2026-09-29): make notes on what you have read, by highlighting words or phrases, in every Learn book and the Tanakh study section. This task is the pure core; the UI is task 068.
