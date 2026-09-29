@@ -1,5 +1,5 @@
 # Friends: add by invite code, list, remove
-Status: todo
+Status: done
 Blocked by: 071
 
 ## Goal

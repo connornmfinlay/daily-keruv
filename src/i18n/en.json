@@ -251,6 +251,9 @@
     "partner": {
       "label": "Partner",
       "open": "Partner"
+    },
+    "friends": {
+      "open": "Friends"
     }
   },
   "rest": {
@@ -379,7 +382,10 @@
     "save": "Save",
     "skip": "Skip",
     "saved": "Saved to your private journal.",
-    "kind": { "mitzvah": "Mitzvah", "kavanah": "Kavanah lesson" },
+    "kind": {
+      "mitzvah": "Mitzvah",
+      "kavanah": "Kavanah lesson"
+    },
     "privacy": "Stays on this device only. It is never shared with your partner or sent anywhere.",
     "empty": "Nothing here yet. After a mitzvah or a Kavanah lesson you can leave a line if you like.",
     "monthAgo": "This day last month",
@@ -1039,6 +1045,40 @@
       "yahrzeitToday": "Yahrzeit of {{name}} today",
       "birthdayToday": "Hebrew birthday of {{name}} today",
       "anniversaryToday": "Keruv anniversary today: {{name}}"
+    }
+  },
+  "friends": {
+    "title": "Friends",
+    "intro": "Add friends with a code. Friends can see the notes you choose to share with them, your streak and level (if you allow it in Settings), and you can send each other gentle nudges. Nothing else is shared.",
+    "nameFirst": "First, set your name so your friends know who you are.",
+    "notConfigured": "Friends need sync, which isn’t set up in this build. (For developers: set EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY in a local .env.)",
+    "empty": "No friends yet. Share your code or enter a friend’s code.",
+    "unnamed": "A friend (no name yet)",
+    "showCode": "Show my code",
+    "codeHint": "Give this code to your friend. It works once, for 7 days.",
+    "share": "Share code",
+    "shareMessage": "Be my friend on Daily Keruv: open Settings → Friends and enter the code {{code}}",
+    "haveCode": "I have a friend’s code",
+    "codeLabel": "Friend’s code",
+    "join": "Add friend",
+    "added": "You’re now friends.",
+    "addTitle": "Add a friend",
+    "listTitle": "Your friends",
+    "remove": "Remove",
+    "removeTitle": "Remove this friend?",
+    "removeBody": "{{name}} will no longer see what you share with friends. You can add each other again with a new code.",
+    "removeConfirm": "Remove",
+    "cancel": "Cancel",
+    "refresh": "Refresh",
+    "errors": {
+      "invalid": "That code isn’t valid or has expired. Ask for a new one.",
+      "used": "That code has already been used. Ask for a new one.",
+      "self": "That’s your own code. Share it with a friend instead.",
+      "alreadyFriends": "You’re already friends.",
+      "rateLimited": "You’ve made a lot of codes today. Please try again tomorrow.",
+      "rest": "Friends are paused on Shabbat and Yom Tov.",
+      "disabled": "Friends aren’t set up in this build.",
+      "error": "Couldn’t reach the server. Check your connection and try again."
     }
   }
 }

@@ -97,6 +97,7 @@ export default function SettingsScreen() {
       <Section title={t('settings.partner.label')}>
         <DisplayNameField />
         <SettingsLink href="/partner" label={t('settings.partner.open')} testID="open-partner" />
+        <SettingsLink href="/friends" label={t('settings.friends.open')} testID="open-friends" />
       </Section>
       <Section title={t('settings.reminders.label')}>
         <Text style={{ color: theme.colors.textMuted, fontSize: theme.font.sm }}>
