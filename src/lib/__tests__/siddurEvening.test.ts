@@ -54,6 +54,23 @@ it.each([jerusalem, newYork])(
   },
 );
 
+it('Ashkenaz skips Viyehi Noam when Yom Tov falls in the coming week; Edot keeps it', () => {
+  // Saturday nights, ~22:00 local in Jerusalem.
+  for (const [ymd, expected] of [
+    ['2027-04-17', false], // Pesach begins Thursday
+    ['2027-06-05', false], // Shavuot on Friday
+    ['2026-11-07', true],
+  ] as const) {
+    const at = new Date(ymd + 'T19:00:00Z');
+    expect(resolve(at, 'maariv').find((r) => r.section.id === 'viyehiNoam')!.include).toBe(
+      expected,
+    );
+    // The Edot source gives no such instruction for its Saturday-night passages.
+    const edot = resolve(at, 'maariv', jerusalem, 'edot').find((r) => r.section.id === 'amidah')!;
+    expect(edot.segmentFilter!(58, '')).toBe(true);
+  }
+});
+
 it('Mincha Avinu Malkeinu on a fast and during the Ten Days, but not Friday', () => {
   for (const [date, expected, kohanim] of [
     ['2026-12-20', true, true], // 10 Tevet, Sunday

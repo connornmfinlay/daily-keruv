@@ -23,6 +23,7 @@ const summer: SiddurFlags = {
   ledavid: false,
   fastDay: null,
   motzaeiShabbat: false,
+  yomTovThisWeek: false,
 };
 const winter: SiddurFlags = {
   ...summer,

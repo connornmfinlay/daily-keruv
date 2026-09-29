@@ -172,6 +172,7 @@ export type Condition = {
   aseretYemeiTeshuva?: boolean;
   aneinu?: boolean;
   motzaeiShabbat?: boolean;
+  yomTovThisWeek?: boolean;
   roshChodesh?: boolean;
   cholHamoed?: boolean;
   ledavid?: boolean;
@@ -281,6 +282,7 @@ export function evalCondition(c: Condition | undefined, f: SiddurFlags, weekday:
     boolMatches(c.aseretYemeiTeshuva, f.aseretYemeiTeshuva) &&
     boolMatches(c.aneinu, f.aneinu) &&
     boolMatches(c.motzaeiShabbat, f.motzaeiShabbat) &&
+    boolMatches(c.yomTovThisWeek, f.yomTovThisWeek) &&
     boolMatches(c.roshChodesh, f.roshChodesh) &&
     boolMatches(c.cholHamoed, f.cholHamoed) &&
     boolMatches(c.ledavid, f.ledavid) &&

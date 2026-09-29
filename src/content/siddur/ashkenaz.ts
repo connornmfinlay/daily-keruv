@@ -417,7 +417,8 @@ const maariv: SiddurSection[] = [
     'ויהי נעם',
     "Weekday, Maariv, Additions for Motza'ei Shabbat, Viyehi Noam",
     {
-      when: { motzaeiShabbat: true },
+      // Skipped when Yom Tov falls in the coming week (Rema OC 295:1).
+      when: { motzaeiShabbat: true, yomTovThisWeek: false },
     },
   ),
   // Veyiten Lekha only has an unknown-license version on Sefaria (2026-09-29).

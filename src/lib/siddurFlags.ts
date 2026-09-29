@@ -32,6 +32,11 @@ export type SiddurFlags = {
   aneinu: boolean;
   /** Saturday after nightfall, including Sunday before dawn, for Maariv only. */
   motzaeiShabbat: boolean;
+  /**
+   * Motza'ei Shabbat when a Yom Tov day (Israel or diaspora per location) falls between
+   * Sunday and Friday of the coming week: Ashkenazim then skip Viyehi Noam (Rema OC 295:1).
+   */
+  yomTovThisWeek: boolean;
   /** The Omer day counted on the night that began this Hebrew day (Maariv: tonight's count). */
   omerDay: number | null;
   isRestDay: boolean;
@@ -302,6 +307,14 @@ function motzaeiShabbat(date: Date, loc: Loc, service: Service): boolean {
   );
 }
 
+/** A Yom Tov day on any of the six days from `sunday` (the Hebrew day after Shabbat). */
+function yomTovInWeek(sunday: HDate, israel: boolean): boolean {
+  for (let k = 0; k < 6; k++) {
+    if (isYomTov(new HDate(sunday.abs() + k), israel)) return true;
+  }
+  return false;
+}
+
 export function getSiddurFlags(
   date: Date,
   loc: Loc,
@@ -314,6 +327,7 @@ export function getSiddurFlags(
   const m = hd.getMonth();
   const yomTov = isYomTov(hd, israel);
   const hallelKind = hallel(hd, israel, tradition, service);
+  const motzaei = motzaeiShabbat(date, loc, service);
   return {
     yaalehVeyavo: isRoshChodesh(hd) || isCholHamoed(hd, israel) || yomTov,
     alHanissim: chanukahDay(hd) !== null ? 'chanukah' : isPurim(hd) ? 'purim' : null,
@@ -324,7 +338,9 @@ export function getSiddurFlags(
     rainRequest: rainRequest(hd, israel),
     aseretYemeiTeshuva: m === TISHREI && d <= 10,
     aneinu: aneinu(hd, tradition, service),
-    motzaeiShabbat: motzaeiShabbat(date, loc, service),
+    motzaeiShabbat: motzaei,
+    // On Motza'ei Shabbat the service's Hebrew day is already Sunday.
+    yomTovThisWeek: motzaei && yomTovInWeek(hd, israel),
     omerDay: omerDay(hd),
     isRestDay: isShabbat(hd) || yomTov,
     roshChodesh: isRoshChodesh(hd),

@@ -54,6 +54,7 @@ describe('getSiddurFlags', () => {
       ledavid: false,
       fastDay: null,
       motzaeiShabbat: false,
+      yomTovThisWeek: false,
     });
     expect(flags('2026-11-03', 'mincha').tachanun).toBe(true);
     expect(flags('2026-11-03', 'maariv').tachanun).toBe(false);
@@ -215,5 +216,25 @@ describe('getSiddurFlags', () => {
     expect(flags('2026-09-16', 'shacharit').ledavid).toBe(true);
     expect(flags('2026-10-02', 'shacharit').ledavid).toBe(true); // 21 Tishrei
     expect(flags('2026-10-04', 'shacharit').ledavid).toBe(false); // 23 Tishrei
+  });
+});
+
+describe("yomTovThisWeek (Motza'ei Shabbat before a weekday Yom Tov, Rema OC 295:1)", () => {
+  it.each([
+    ['2027-04-17', true, true], // Pesach 5787 starts Thu 22 Apr
+    ['2027-06-05', true, true], // Shavuot 5787 on Fri 11 Jun
+    ['2026-11-07', false, false], // ordinary week
+    ['2029-03-24', false, false], // Pesach 5789 starts on Shabbat: not in Sun-Fri
+    ['2026-09-12', true, true], // 2 Tishrei 5787 on Sunday
+    ['2026-09-26', false, true], // 16 Tishrei: Yom Tov in the diaspora only
+    ['2026-10-03', false, true], // 23 Tishrei (Simchat Torah) in the diaspora only
+  ])('%s: Israel %s, diaspora %s', (ymd, israel, diaspora) => {
+    expect(flags(ymd, 'maariv', JERUSALEM).yomTovThisWeek).toBe(israel);
+    expect(flags(ymd, 'maariv', NEW_YORK).yomTovThisWeek).toBe(diaspora);
+  });
+
+  it("is false outside Motza'ei Shabbat", () => {
+    expect(flags('2027-04-18', 'maariv').yomTovThisWeek).toBe(false); // Sunday night
+    expect(flags('2027-04-17', 'mincha').yomTovThisWeek).toBe(false);
   });
 });
