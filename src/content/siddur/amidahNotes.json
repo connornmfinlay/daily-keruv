@@ -1,0 +1,58 @@
+[
+  {
+    "id": "steps",
+    "nusach": "both",
+    "beforeHe": "אדני שפתי תפתח",
+    "en": "Before the Amidah: take three steps forward, stand with your feet together and face Jerusalem.",
+    "he": "לפני העמידה: פוסעים שלוש פסיעות קדימה, עומדים ברגליים צמודות ופונים לירושלים.",
+    "source": "Shulchan Aruch OC 94:1, 95:1; Rema OC 95:1; Mishnah Berurah 95:3"
+  },
+  {
+    "id": "avot",
+    "nusach": "ashkenaz",
+    "beforeHe": "ברוך אתה יהוה אלהינו ואלהי אבותינו",
+    "en": "At “Baruch” bend your knees, at “Atah” bow, and straighten up at God's Name. Bow the same way at “Baruch atah… Magen Avraham” at the end of this blessing. Apart from here and Modim, do not bow at the start or end of other blessings. Customs vary; ask your rabbi.",
+    "he": "ב״ברוך״ כורעים בברכיים, ב״אתה״ שוחים, ובשם זוקפים. כך כורעים גם ב״ברוך אתה… מגן אברהם״ בסוף הברכה. מלבד כאן ובמודים, אין שוחים בתחילת ברכה או בסופה. המנהגים שונים; שאלו את הרב.",
+    "source": "Shulchan Aruch OC 113:1, 113:7; Mishnah Berurah 113:12"
+  },
+  {
+    "id": "avot",
+    "nusach": "edot",
+    "beforeHe": "ברוך אתה יהוה אלהינו ואלהי אבותינו",
+    "en": "Bow at “Baruch” and straighten up before God's Name. Bow the same way at “Baruch atah… Magen Avraham” at the end of this blessing. Apart from here and Modim, do not bow at the start or end of other blessings. Customs vary; ask your rabbi.",
+    "he": "שוחים ב״ברוך״ וזוקפים לפני השם. כך שוחים גם ב״ברוך אתה… מגן אברהם״ בסוף הברכה. מלבד כאן ובמודים, אין שוחים בתחילת ברכה או בסופה. המנהגים שונים; שאלו את הרב.",
+    "source": "Shulchan Aruch OC 113:1, 113:7"
+  },
+  {
+    "id": "kedushah",
+    "nusach": "ashkenaz",
+    "beforeHe": "נקדש את שמך",
+    "en": "Kedushah: stand with your feet together. Many rise on their toes at “Kadosh, kadosh, kadosh”, “Baruch” and “Yimloch”.",
+    "he": "בקדושה עומדים ברגליים צמודות. רבים נוהגים להתרומם על קצות האצבעות ב״קדוש קדוש קדוש״, ב״ברוך״ וב״ימלוך״.",
+    "source": "Tur and Beit Yosef OC 125 (a widespread custom)"
+  },
+  {
+    "id": "kedushah",
+    "nusach": "edot",
+    "beforeHe": "נקדישך ונעריצך",
+    "en": "Kedushah: stand with your feet together. Many rise on their toes at “Kadosh, kadosh, kadosh”, “Baruch” and “Yimloch”.",
+    "he": "בקדושה עומדים ברגליים צמודות. רבים נוהגים להתרומם על קצות האצבעות ב״קדוש קדוש קדוש״, ב״ברוך״ וב״ימלוך״.",
+    "source": "Tur and Beit Yosef OC 125 (a widespread custom)"
+  },
+  {
+    "id": "modim",
+    "nusach": "both",
+    "beforeHe": "מודים אנחנו לך",
+    "en": "Bow at “Modim” and straighten up before God's Name. Bow again at “Baruch atah… hatov shimcha” at the end. In the repetition, the congregation says Modim deRabbanan while bowing.",
+    "he": "שוחים ב״מודים״ וזוקפים לפני השם, ושוחים שוב ב״ברוך אתה… הטוב שמך״ בסוף הברכה. בחזרת הש״ץ הקהל אומר ״מודים דרבנן״ בשחייה.",
+    "source": "Shulchan Aruch OC 113:1, 113:5, 127:1"
+  },
+  {
+    "id": "osehShalom",
+    "nusach": "both",
+    "beforeHe": "עשה שלום",
+    "en": "Bow and take three steps back. At “Oseh shalom bimromav” bow to the left, at “hu ya'aseh shalom aleinu” to the right, and at “v'al kol Yisrael” bow forward. Stand a moment before stepping forward again.",
+    "he": "שוחים ופוסעים שלוש פסיעות לאחור. ב״עושה שלום במרומיו״ פונים לשמאל, ב״הוא יעשה שלום עלינו״ לימין, וב״ועל כל ישראל״ שוחים לפנים. עומדים רגע ואחר כך חוזרים קדימה.",
+    "source": "Shulchan Aruch OC 123:1–2"
+  }
+]

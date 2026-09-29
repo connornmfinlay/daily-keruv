@@ -148,6 +148,28 @@ describe('Siddur', () => {
     await renderReader();
     expect(screen.getByTestId('amidahTempleService-5-he')).toHaveTextContent('ותחזינה עינינו');
   });
+
+  it('shows the bowing note before the Amidah opens, with its source', async () => {
+    await renderReader();
+    const note = screen.getByTestId('amidah-note-avot-note');
+    expect(within(note).getByTestId('amidah-note-avot-en')).toHaveTextContent(/bend your knees/);
+    expect(within(note).getByTestId('amidah-note-avot-he')).toHaveTextContent(/כורעים/);
+    // The source shows once, after both languages, left to right.
+    expect(within(note).getAllByText(/113:7/)).toHaveLength(1);
+    const source = within(note).getByTestId('amidah-note-avot-source');
+    expect(source).toHaveStyle({ writingDirection: 'ltr' });
+    expect(note.children.at(-1)).toBe(source);
+    // Shown once per service, though every Amidah section here holds the same fixture text.
+    expect(screen.getAllByTestId(/-note-avot-note$/)).toHaveLength(1);
+  });
+
+  it.each(['he', 'en'] as const)('shows the bowing note in the %s layout only in that language', async (layout) => {
+    useTextStyle.setState({ layout });
+    await renderReader();
+    expect(!!screen.queryByTestId('amidah-note-avot-he')).toBe(layout === 'he');
+    expect(!!screen.queryByTestId('amidah-note-avot-en')).toBe(layout === 'en');
+    expect(within(screen.getByTestId('amidah-note-avot-note')).getAllByText(/113:7/)).toHaveLength(1);
+  });
 });
 
 describe('loadSection', () => {

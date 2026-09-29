@@ -1,5 +1,5 @@
 # Amidah: bundled bowing and stepping instructions
-Status: todo
+Status: done
 
 ## Goal
 User request (2026-09-29): "add instructions to the Amidah for when to do the bowing". Add short, sourced, bilingual instruction rows at the right places in every weekday Amidah (Shacharit, Mincha, Maariv; both nusachim), tradition-aware.
@@ -24,3 +24,5 @@ User request (2026-09-29): "add instructions to the Amidah for when to do the bo
 
 ## Out of scope
 - Section order/content (056), the healing names (058), English-instructions layout (059).
+
+- NOTE: verify Amidah notes sources (src/content/siddur/amidahNotes.json): steps: SA OC 94:1, 95:1, Rema OC 95:1, MB 95:3; avot (Ashkenaz): SA OC 113:1, 113:7, MB 113:12; avot (Edot): SA OC 113:1, 113:7; kedushah: Tur/Beit Yosef OC 125 (custom); modim: SA OC 113:1, 113:5, 127:1; oseh shalom: SA OC 123:1-2. Also verify the Hebrew wording.

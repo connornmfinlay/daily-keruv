@@ -7,7 +7,7 @@ import { TEMPLE_MOUNT } from '../../lib/jerusalem';
 import type { Service } from '../../lib/progress';
 import { resolveService, type ResolvedSection, type ServiceId, type SiddurSectionId } from '../../lib/siddur';
 import { getSiddurFlags } from '../../lib/siddurFlags';
-import { buildRows, flagsService, specialToday, type SiddurRow } from '../../lib/siddurReader';
+import { buildRows, flagsService, specialToday, withAmidahNotes, type SiddurRow } from '../../lib/siddurReader';
 import { useSettings } from '../../state/settings';
 import { nusachFor, useSiddurDownload } from '../../state/siddur';
 import { useTheme } from '../../theme/ThemeProvider';
@@ -71,27 +71,33 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
   );
 
   const { nikud, kabbalisticName, layout } = prefs;
-  const sections: ReaderSection[] = useMemo(
-    () =>
+  const sections: ReaderSection[] = useMemo(() => {
+    // Rows per section, with the Amidah's bowing and stepping notes placed across the service.
+    const rows = withAmidahNotes(
       resolved.map((r) => {
         const text = texts[r.section.ref];
-        const intro: Item[] = hasSectionKavanah(r.section.id)
-          ? [{ key: `${r.section.id}-kavanah`, intro: r.section.id }]
-          : [];
-        return {
-          key: r.section.id,
-          resolved: r,
-          special: specialToday(r.section.when, flags, weekday),
-          data: [
-            ...intro,
-            ...(text
-              ? buildRows(text, r, { nikud, kabbalisticName })
-              : [{ key: `${r.section.id}-pending`, pending: true as const }]),
-          ],
-        };
+        return { id: r.section.id, rows: text ? buildRows(text, r, { nikud, kabbalisticName }) : [] };
       }),
-    [resolved, texts, flags, weekday, nikud, kabbalisticName],
-  );
+      nusach,
+      service,
+    );
+    return resolved.map((r, i) => {
+      const intro: Item[] = hasSectionKavanah(r.section.id)
+        ? [{ key: `${r.section.id}-kavanah`, intro: r.section.id }]
+        : [];
+      return {
+        key: r.section.id,
+        resolved: r,
+        special: specialToday(r.section.when, flags, weekday),
+        data: [
+          ...intro,
+          ...(texts[r.section.ref]
+            ? rows[i]
+            : [{ key: `${r.section.id}-pending`, pending: true as const }]),
+        ],
+      };
+    });
+  }, [resolved, texts, flags, weekday, nikud, kabbalisticName, nusach, service]);
 
   // The section a jump is heading for, retried once if its rows are not laid out yet.
   const jump = useRef<{ sectionIndex: number; retried: boolean } | null>(null);

@@ -110,12 +110,53 @@ export function SegmentView({ seg, lang, styles, koren, testID }: SegmentProps) 
 
 type RowProps = { row: SiddurRow; layout: TextLayout; styles: ResolvedTextStyle; wide: boolean };
 
+/** A bundled instruction (e.g. when to bow): small and muted, with a thin marker and its source. */
+function NoteRowView({ row, layout, styles }: Omit<RowProps, 'wide'>) {
+  const { theme } = useTheme();
+  const { spacing, colors } = theme;
+  const langs: Lang[] = layout === 'he' ? ['he'] : layout === 'en' ? ['en'] : ['he', 'en'];
+  const source = (row.en ?? row.he)?.footnotes[0];
+  return (
+    <View
+      testID={`${row.key}-note`}
+      style={{
+        marginHorizontal: spacing.md,
+        marginVertical: spacing.xs,
+        paddingHorizontal: spacing.sm,
+        paddingVertical: spacing.xs,
+        gap: spacing.xs,
+        borderStartWidth: 2,
+        borderColor: colors.textMuted,
+      }}
+    >
+      {langs.map((lang) => {
+        const seg = row[lang];
+        return seg ? (
+          <Text key={lang} testID={`${row.key}-${lang}`} style={[styles.instruction, direction(lang)]}>
+            {plainText(seg)}
+          </Text>
+        ) : null;
+      })}
+      {/* The source (in English) once, after the last language shown. */}
+      {source ? (
+        <Text
+          testID={`${row.key}-source`}
+          style={[styles.instruction, direction('en'), { fontStyle: 'italic', opacity: 0.8 }]}
+        >
+          {source}
+        </Text>
+      ) : null}
+    </View>
+  );
+}
+
 /** A segment's Hebrew and/or English in the chosen layout; today's inserts get a gold marker. */
 export function SiddurRowView({ row, layout, styles, wide }: RowProps) {
   const { theme } = useTheme();
   const { t } = useTranslation();
   const { spacing, colors } = theme;
   const koren = layout === 'koren';
+  if (row.note) return <NoteRowView row={row} layout={layout} styles={styles} />;
   const he = row.he ? (
     <SegmentView seg={row.he} lang="he" styles={styles} koren={koren} testID={`${row.key}-he`} />
   ) : null;
