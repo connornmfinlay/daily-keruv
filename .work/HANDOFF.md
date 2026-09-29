@@ -160,3 +160,16 @@ Dev: Claude `dev` agents (055–058, 062, 064) and Codex via `scripts/dev.sh` (0
   - Veyiten Lekha: added (Ashkenaz Maariv, every Motza'ei Shabbat) from Siddur Veshinantam, Hebrew only, licence unknown. This was the user's decision (2026-09-29); it is credited in About and is a documented licence exception in the live suite.
   - Edot Psalm 85 (the day after Yom Kippur) is hidden and needs an 11 Tishrei flag to show.
   - Check 5 warns on the Edot Mincha Vidui heading. This is harmless.
+
+## Tanakh study, highlights and notes (2026-09-29, tasks 065–069): done and merged to `main`
+All devs were Claude `dev` agents; the user stopped Codex mid-way. 067's Codex draft was finished by a Claude dev. Every task was reviewed by Claude (`scripts/review.sh`) and approved.
+- **065 Tanakh study:** Learn → Tanakh → Torah / Nevi'im / Ketuvim → book → chapter. Chapter counts are verified by `node scripts/verify-tanakh.mjs`. **066:** Tanakh is also a daily bite-sized book (929 chapters); finished chapters mark the study view.
+- **067/068 Highlights and notes:** long-press a word, tap the end word, choose gold/blue/green and add a note. Works in every Learn book and in Tanakh. There's a "My notes" list in Learn. Data is on-device (`daily-keruv/highlights`).
+- **069 Sharing:** a per-note "Share with partner" switch. Migration `0004_shared_notes.sql` was **applied on 2026-09-29** at the user's request: RLS on, 4 policies, anon revoked, touch trigger (verified).
+- **Follow-ups:**
+  - Opening a note goes to its chunk or chapter but doesn't scroll to the verse.
+  - The partner is labelled "your partner" because no name is stored.
+- **Device checks:**
+  - Long-press selection feel on iOS/Android, especially Psalms 119 performance.
+  - Highlight colours in dark mode.
+  - Sharing end to end on two phones.
