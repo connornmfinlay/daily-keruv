@@ -3,6 +3,7 @@ import { Pressable, ScrollView, Switch, Text, TextInput, View } from 'react-nati
 
 import SettingsScreen from '../../app/settings';
 import { setLanguage } from '../i18n';
+import { setProfileClientForTests, useProfile } from '../state/profile';
 import { useSettings } from '../state/settings';
 
 // RN exports components as lazy getters, so the first render pays their cold-cache
@@ -16,6 +17,19 @@ describe('SettingsScreen', () => {
   beforeEach(async () => {
     useSettings.setState(initial, true);
     await setLanguage('en');
+  });
+
+  it('saves “Your name” on this device, typed right to left in Hebrew', async () => {
+    setProfileClientForTests(null);
+    useProfile.setState({ name: '' });
+    await render(<SettingsScreen />);
+    await fireEvent.changeText(screen.getByTestId('display-name-input'), ' Avi ');
+    await fireEvent.press(screen.getByTestId('display-name-save'));
+    expect(useProfile.getState().name).toBe('Avi');
+    await setLanguage('he');
+    await render(<SettingsScreen />);
+    expect(screen.getByTestId('display-name-input').props.style).toMatchObject({ writingDirection: 'rtl' });
+    setProfileClientForTests(undefined);
   });
 
   it('updates theme and tradition in the store', async () => {

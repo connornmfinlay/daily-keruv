@@ -4,6 +4,7 @@ import { KeyboardAvoidingView, Modal, Platform, Pressable, Switch, Text, TextInp
 
 import type { HighlightColor } from '../../lib/highlights';
 import { useSettings } from '../../state/settings';
+import { usePartnerName, withPartnerName } from '../partnerName';
 import { HIGHLIGHT_COLORS, highlightSwatch } from '../../theme/highlightColors';
 import { useTheme } from '../../theme/ThemeProvider';
 
@@ -155,6 +156,7 @@ export function PartnerNoteSheet({ quote, note, onClose }: { quote: string; note
   const { theme } = useTheme();
   const { colors, spacing, font, radius } = theme;
   const { t } = useTranslation();
+  const partnerName = usePartnerName();
   const he = useSettings((s) => s.language) === 'he';
   const dir = { writingDirection: he ? 'rtl' : 'ltr', textAlign: he ? 'right' : 'left' } as const;
   return (
@@ -172,7 +174,7 @@ export function PartnerNoteSheet({ quote, note, onClose }: { quote: string; note
           }}
         >
           <Text accessibilityRole="header" style={[{ color: colors.text, fontSize: font.lg, fontWeight: '700' }, dir]}>
-            {t('highlights.partnerNote')}
+            {withPartnerName(t, 'highlights.partnerNote', partnerName)}
           </Text>
           <Text numberOfLines={3} style={{ color: colors.textMuted, fontSize: font.md, textAlign: 'auto' }}>
             {quote}

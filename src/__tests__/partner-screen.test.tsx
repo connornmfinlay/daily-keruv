@@ -5,6 +5,7 @@ import PartnerScreen from '../../app/partner';
 import { setLanguage } from '../i18n';
 import type { PartnerSync } from '../services/partnerSync';
 import { setPartnerSyncForTests, usePartner } from '../state/partner';
+import { setProfileClientForTests, useProfile } from '../state/profile';
 
 // Touch lazily-exported RN components at file load, outside the per-test timeout.
 void [Pressable, ScrollView, Text, TextInput, View];
@@ -34,11 +35,13 @@ function mockSync(overrides: Partial<PartnerSync> = {}) {
 describe('PartnerScreen', () => {
   beforeEach(async () => {
     usePartner.setState(initialPartner, true);
+    useProfile.setState({ name: 'Avi' });
     await setLanguage('en');
   });
 
   afterEach(() => {
     setPartnerSyncForTests(undefined);
+    setProfileClientForTests(undefined);
     jest.restoreAllMocks();
   });
 
@@ -116,6 +119,31 @@ describe('PartnerScreen', () => {
     await fireEvent(toggle, 'valueChange', false);
     expect(usePartner.getState().nudgesEnabled).toBe(false);
     expect(usePartner.getState().nudge).toBeNull();
+  });
+
+  it('asks for this user’s name before pairing, then shows the invite options', async () => {
+    setProfileClientForTests(null);
+    useProfile.setState({ name: '' });
+    mockSync();
+    await render(<PartnerScreen />);
+    expect(screen.getByTestId('partner-name-first')).toBeTruthy();
+    expect(screen.queryByTestId('partner-invite')).toBeNull();
+    expect(screen.getByTestId('display-name-save')).toBeDisabled();
+    await fireEvent.changeText(screen.getByTestId('display-name-input'), '  Avi ');
+    await fireEvent.press(screen.getByTestId('display-name-save'));
+    expect(useProfile.getState().name).toBe('Avi');
+    expect(screen.getByTestId('partner-invite')).toBeTruthy();
+  });
+
+  it('names the partner when linked, and falls back to “your partner”', async () => {
+    mockSync();
+    usePartner.getState().applyInfo({ paired: true });
+    const { unmount } = await render(<PartnerScreen />);
+    expect(screen.getByTestId('partner-linked')).toHaveTextContent(/linked with your partner/);
+    await unmount();
+    usePartner.getState().applyInfo({ partnerName: 'Dana' });
+    await render(<PartnerScreen />);
+    expect(screen.getByTestId('partner-linked')).toHaveTextContent(/linked with Dana\./);
   });
 
   it('renders in Hebrew', async () => {

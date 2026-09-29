@@ -4,6 +4,7 @@ import { Animated, Pressable, Text, View } from 'react-native';
 
 import { NUDGE_KINDS, type NudgeKind } from '../lib/nudges';
 import { completedToday, getPartnerSync, usePartner } from '../state/partner';
+import { usePartnerName, withPartnerName } from './partnerName';
 import { isRestNow } from '../state/restGuard';
 import { useProgress } from '../state/progress';
 import { useStreak } from '../state/streak';
@@ -28,6 +29,7 @@ export function StreakCard({ today }: Props) {
   const nudge = usePartner((s) => s.nudge);
   const lastNudgeDay = usePartner((s) => s.lastNudgeDay);
   const nudgesEnabled = usePartner((s) => s.nudgesEnabled);
+  const partnerName = usePartnerName();
   const together = completedToday({ myLastDay, partnerLastDay }, today);
   // Together, the joint day may already count (the partner did it); still let me mark mine.
   const done = paired ? together.me : lastCountedDay !== null && lastCountedDay >= today;
@@ -90,7 +92,9 @@ export function StreakCard({ today }: Props) {
     return (
       <View
         testID={`streak-avatar-${who}`}
-        accessibilityLabel={t(`home.streak.together.${who}Name`)}
+        accessibilityLabel={
+          who === 'partner' && partnerName ? partnerName : t(`home.streak.together.${who}Name`)
+        }
         accessibilityState={{ checked: on }}
         style={{
           width: 36,
@@ -109,7 +113,9 @@ export function StreakCard({ today }: Props) {
             fontWeight: '700',
           }}
         >
-          {t(`home.streak.together.${who}`)}
+          {who === 'partner' && partnerName
+            ? Array.from(partnerName)[0].toUpperCase()
+            : t(`home.streak.together.${who}`)}
         </Text>
       </View>
     );
@@ -141,7 +147,9 @@ export function StreakCard({ today }: Props) {
               testID="streak-together-status"
               style={{ color: theme.colors.text, fontSize: theme.font.md }}
             >
-              {t(`home.streak.together.${togetherStatus}`)}
+              {togetherStatus === 'mine' || togetherStatus === 'theirs'
+                ? withPartnerName(t, `home.streak.together.${togetherStatus}`, partnerName)
+                : t(`home.streak.together.${togetherStatus}`)}
             </Text>
           </View>
         </View>
@@ -158,7 +166,7 @@ export function StreakCard({ today }: Props) {
             gap: theme.spacing.xs,
           }}
         >
-          <CardText muted>{t('partner.nudge.received')}</CardText>
+          <CardText muted>{withPartnerName(t, 'partner.nudge.received', partnerName)}</CardText>
           <Text testID="streak-nudge-message" style={{ color: theme.colors.text, fontSize: theme.font.md }}>
             {t(`partner.nudge.kinds.${incoming.kind}`)}
           </Text>

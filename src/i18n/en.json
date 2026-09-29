@@ -166,7 +166,9 @@
         "partnerName": "Partner",
         "none": "Not done yet today",
         "mine": "You’re done; waiting for your partner",
+        "mineNamed": "You’re done; waiting for {{name}}",
         "theirs": "Your partner is done; your turn!",
+        "theirsNamed": "{{name}} is done; your turn!",
         "both": "You both did it today!"
       }
     },
@@ -238,6 +240,13 @@
       "label": "Reminders",
       "hint": "Choose which reminders you get, and when.",
       "open": "Customise reminders"
+    },
+    "name": {
+      "label": "Your name",
+      "placeholder": "First name",
+      "hint": "Shown to your partner. Up to 40 characters.",
+      "save": "Save name",
+      "saved": "Saved ✓"
     },
     "partner": {
       "label": "Partner",
@@ -716,6 +725,7 @@
     "share": "Share with partner",
     "shareHint": "Only this note, the words you highlighted and their place in the book are shared with your partner. Everything else stays on this device.",
     "partnerNote": "Your partner’s note",
+    "partnerNoteNamed": "{{name}}’s note",
     "close": "Close",
     "shareTooLong": "This passage is too long to share. Highlight a shorter part to share it with your partner.",
     "openPartnerNote": "Open your partner’s note"
@@ -732,7 +742,9 @@
     "open": "Open: {{quote}}",
     "textChanged": "Text changed: this passage no longer matches",
     "fromPartner": "From your partner",
-    "shared": "Shared with your partner"
+    "fromPartnerNamed": "From {{name}}",
+    "shared": "Shared with your partner",
+    "sharedNamed": "Shared with {{name}}"
   },
   "tanakh": {
     "title": "Tanakh",
@@ -850,6 +862,8 @@
     "join": "Join",
     "joined": "You’re linked! Your streak is now shared.",
     "linked": "You’re linked with your partner. You share one streak.",
+    "linkedNamed": "You’re linked with {{name}}. You share one streak.",
+    "nameFirst": "Before you link up, add your name so your partner knows it’s you.",
     "lastSynced": "Last synced: {{time}}",
     "neverSynced": "Not synced yet",
     "syncNow": "Sync now",
@@ -865,6 +879,7 @@
       "send": "Send a nudge",
       "sent": "Nudge sent 💛",
       "received": "A note from your partner",
+      "receivedNamed": "{{name}} is cheering you on",
       "dismiss": "Thanks",
       "kinds": {
         "cheer": "You’ve got this today 💙",

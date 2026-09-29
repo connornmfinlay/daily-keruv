@@ -5,6 +5,7 @@ import { create } from 'zustand';
 import { eventsForAppOpen } from '../lib/lifecycle';
 import type { RestWindow } from '../lib/shabbat';
 import { startSyncInterval, syncPartnerNow } from './partner';
+import { syncProfileNow } from './profile';
 import { syncSharedNotesNow } from './sharedNotes';
 import { useSettings } from './settings';
 import { streakValues, useStreak } from './streak';
@@ -51,6 +52,7 @@ export function useAppLifecycle(): RestWindow | null {
       setRestWindow(null);
       void syncPartnerNow();
       void syncSharedNotesNow();
+      void syncProfileNow();
       return;
     }
     const now = new Date();
@@ -69,6 +71,7 @@ export function useAppLifecycle(): RestWindow | null {
     if (!current) {
       void syncPartnerNow();
       void syncSharedNotesNow();
+      void syncProfileNow();
     }
   }, [location, candleLightingMinutes, havdalahMinutes]);
 

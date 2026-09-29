@@ -55,6 +55,14 @@ describe('StreakCard together state', () => {
     expect(screen.getByTestId('streak-together-status')).toHaveTextContent(/waiting for your partner/);
     expect(screen.queryByTestId('streak-mark-done')).toBeNull();
   });
+
+  it('uses the partner’s name once it is known', async () => {
+    usePartner.setState({ paired: true, myLastDay: '2026-10-13', partnerLastDay: DAY, partnerName: 'dana' });
+    await render(<StreakCard today={DAY} />);
+    expect(screen.getByTestId('streak-together-status')).toHaveTextContent('dana is done; your turn!');
+    expect(screen.getByTestId('streak-avatar-partner')).toHaveTextContent('D');
+    expect(screen.getByTestId('streak-avatar-partner').props.accessibilityLabel).toBe('dana');
+  });
 });
 
 describe('StreakCard nudges', () => {
@@ -109,9 +117,17 @@ describe('StreakCard nudges', () => {
     usePartner.setState({ paired: true, nudge: { id: 'n1', kind: 'together', day: DAY } });
     await render(<StreakCard today={DAY} />);
     expect(screen.getByTestId('streak-nudge-message')).toHaveTextContent('Let’s do today’s mitzvah together');
+    expect(screen.getByText('A note from your partner')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('streak-nudge-dismiss'));
     expect(s.dismissNudge).toHaveBeenCalledWith('n1');
     expect(screen.queryByTestId('streak-nudge-received')).toBeNull();
+  });
+
+  it('names the partner on a received nudge', async () => {
+    setPartnerSyncForTests(sync());
+    usePartner.setState({ paired: true, partnerName: 'Dana', nudge: { id: 'n1', kind: 'cheer', day: DAY } });
+    await render(<StreakCard today={DAY} />);
+    expect(screen.getByText('Dana is cheering you on')).toBeTruthy();
   });
 
   it('hides a received nudge and the buttons during Shabbat', async () => {

@@ -27,6 +27,7 @@ import {
 } from '../lib/streakSync';
 import { civilDay } from '../lib/time';
 import { setStreakEventListener, useStreak } from '../state/streak';
+import { pullDisplayNames } from './profiles';
 
 export const SYNC_STORAGE_KEY = 'daily-keruv/partner-sync';
 // Re-read a little before the cursor so rows committed late with an earlier created_at
@@ -48,6 +49,8 @@ export type SyncInfo = {
   nudge: IncomingNudge | null;
   /** The civil day this device last sent a nudge (the one-a-day limit), or null. */
   lastNudgeDay: string | null;
+  /** The partner's display name (from their profile), or null when unknown. */
+  partnerName: string | null;
 };
 
 export type IncomingNudge = { id: string; kind: NudgeKind; day: string };
@@ -232,7 +235,7 @@ export function createPartnerSync(deps: PartnerSyncDeps): PartnerSync {
     if (!coupleId || rows.length < 2) {
       // Unlinked (by either partner): forget the old couple's log so it never mixes with a new one.
       if (!coupleId) await forgetCouple();
-      deps.onInfo?.({ paired: false, partnerLastDay: null, nudge: null });
+      deps.onInfo?.({ paired: false, partnerLastDay: null, nudge: null, partnerName: null });
       return 'unpaired';
     }
 
@@ -274,7 +277,11 @@ export function createPartnerSync(deps: PartnerSyncDeps): PartnerSync {
     const cal = from ? deps.calendar(from) : null;
     if (cal) deps.apply(rebuildStreak(all, uid, cal));
     const nudge = await pullNudge(client, coupleId, uid, state);
+    // Pulled with the members list; a failure keeps the cached name.
+    const partnerId = rows.find((m) => m.user_id !== uid)?.user_id;
+    const names = partnerId ? await pullDisplayNames(client, [partnerId]) : null;
     deps.onInfo?.({
+      ...(names && partnerId ? { partnerName: names[partnerId] ?? null } : {}),
       paired: true,
       ...lastDays(state.log, state.outbox, uid),
       syncedAt: now().toISOString(),
@@ -431,7 +438,7 @@ export function createPartnerSync(deps: PartnerSyncDeps): PartnerSync {
         const { error } = await client.rpc('leave_couple');
         if (error) return { ok: false, error: pairError(error.message) };
         await forgetCouple();
-        deps.onInfo?.({ paired: false, partnerLastDay: null, nudge: null });
+        deps.onInfo?.({ paired: false, partnerLastDay: null, nudge: null, partnerName: null });
         return { ok: true, value: null };
       }),
   };

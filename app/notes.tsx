@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 
 import { Card, CardText } from '../src/components/Card';
+import { usePartnerName, withPartnerName } from '../src/components/partnerName';
 import { bookUnits, findBook, PARSHA_BOOK_ID, TORAH_VERSIONS } from '../src/content/books';
 import { TANAKH_VERSIONS } from '../src/content/tanakh';
 import {
@@ -49,6 +50,7 @@ export default function NotesScreen() {
   const he = useSettings((s) => s.language) === 'he';
   const highlights = useHighlights((s) => s.highlights);
   const paired = usePartner((s) => s.paired);
+  const partnerName = usePartnerName();
   const partnerNotes = usePartnerNotes((s) => s.notes);
   const [query, setQuery] = useState('');
   const [orphans, setOrphans] = useState<ReadonlySet<string>>(new Set());
@@ -169,7 +171,7 @@ export default function NotesScreen() {
                     <Text style={[{ color: colors.textMuted, fontSize: font.sm }, dir]}>{h.anchor.ref}</Text>
                     {paired && h.shared ? (
                       <Text testID={`notes-shared-${h.id}`} style={[{ color: colors.textMuted, fontSize: font.sm }, dir]}>
-                        {t('notes.shared')}
+                        {withPartnerName(t, 'notes.shared', partnerName)}
                       </Text>
                     ) : null}
                     {orphans.has(h.id) ? (
@@ -183,7 +185,7 @@ export default function NotesScreen() {
             </Card>
           ))}
           {fromPartner.length > 0 ? (
-            <Card title={t('notes.fromPartner')} testID="notes-from-partner">
+            <Card title={withPartnerName(t, 'notes.fromPartner', partnerName)} testID="notes-from-partner">
               {fromPartner.map((h) => (
                 <Pressable
                   key={h.id}

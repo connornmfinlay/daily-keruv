@@ -149,4 +149,14 @@ describe("the partner's shared notes", () => {
     await fireEvent.press(screen.getByTestId(`notes-partner-item-${theirs.id}`));
     expect(push).toHaveBeenCalled();
   });
+
+  it('are labelled with the partner’s name once it is known', async () => {
+    usePartner.setState({ paired: true, partnerName: 'Dana' });
+    usePartnerNotes.setState({ notes: [theirs] });
+    await render(<NotesScreen />);
+    expect(screen.getByText('From Dana')).toBeTruthy();
+    await render(<ReadingText he={HE} en={EN} tradition="ashkenazi" anchorBase={base} />);
+    await fireEvent.press(screen.getByTestId('word-0-en-4'));
+    expect(screen.getByText('Dana’s note')).toBeTruthy();
+  });
 });

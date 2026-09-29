@@ -29,7 +29,14 @@ type Row = {
 
 /** In-memory stand-in for the Supabase client: just the calls partnerSync makes. */
 function fakeSupabase(
-  opts: { members?: string[]; pushError?: boolean; session?: boolean; rpcError?: string } = {},
+  opts: {
+    members?: string[];
+    pushError?: boolean;
+    session?: boolean;
+    rpcError?: string;
+    names?: Record<string, string>;
+    namesError?: boolean;
+  } = {},
 ) {
   const rows: Row[] = [];
   const nudgeRows: Record<string, unknown>[] = [];
@@ -50,6 +57,11 @@ function fakeSupabase(
     const filters: ((r: Row) => boolean)[] = [];
     const b = {
       select: () => b,
+      in: async (_col: string, ids: string[]) => {
+        if (opts.namesError) return { data: null, error: { message: 'offline' } };
+        const names = opts.names ?? {};
+        return { data: ids.filter((id) => names[id]).map((user_id) => ({ user_id, display_name: names[user_id] })), error: null };
+      },
       eq: (col: keyof Row, v: string) => (filters.push((r) => r[col] === v), b),
       gte: (col: keyof Row, v: string) => {
         if (table === 'streak_events') gteCalls.push(v);
@@ -234,14 +246,30 @@ describe('partnerSync info and pairing', () => {
       syncedAt: '2026-10-14T09:00:00.000Z',
       nudge: null,
       lastNudgeDay: null,
+      partnerName: null,
     });
+  });
+
+  it('pulls the partner’s display name with the members list', async () => {
+    const info = jest.fn();
+    const { sync, fake } = setup({ fake: fakeSupabase({ names: { [PARTNER]: 'Dana', [ME]: 'Avi' } }), onInfo: info });
+    await sync.syncNow();
+    expect(info).toHaveBeenLastCalledWith(expect.objectContaining({ paired: true, partnerName: 'Dana' }));
+    expect(fake.from).toHaveBeenCalledWith('profiles');
+  });
+
+  it('keeps the cached name when pulling names fails', async () => {
+    const info = jest.fn();
+    const { sync } = setup({ fake: fakeSupabase({ namesError: true }), onInfo: info });
+    await sync.syncNow();
+    expect(info.mock.lastCall?.[0]).not.toHaveProperty('partnerName');
   });
 
   it('reports unpaired while waiting for the partner', async () => {
     const info = jest.fn();
     const { sync } = setup({ fake: fakeSupabase({ members: [ME] }), onInfo: info });
     await sync.syncNow();
-    expect(info).toHaveBeenLastCalledWith({ paired: false, partnerLastDay: null, nudge: null });
+    expect(info).toHaveBeenLastCalledWith({ paired: false, partnerLastDay: null, nudge: null, partnerName: null });
   });
 
   it('creates an invite code', async () => {
@@ -284,7 +312,7 @@ describe('partnerSync info and pairing', () => {
     await sync.record({ type: 'dayCompleted', day: '2026-10-14', by: 'me' });
     expect(await sync.unlink()).toEqual({ ok: true, value: null });
     expect(fake.rpc).toHaveBeenCalledWith('leave_couple');
-    expect(info).toHaveBeenLastCalledWith({ paired: false, partnerLastDay: null, nudge: null });
+    expect(info).toHaveBeenLastCalledWith({ paired: false, partnerLastDay: null, nudge: null, partnerName: null });
     const stored = JSON.parse((await AsyncStorage.getItem(SYNC_STORAGE_KEY)) ?? '{}');
     expect(stored).toMatchObject({ log: [], cursor: null });
     expect(stored.outbox).toHaveLength(1);

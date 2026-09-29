@@ -31,6 +31,7 @@ const initialInfo: SyncInfo = {
   syncedAt: null,
   nudge: null,
   lastNudgeDay: null,
+  partnerName: null,
 };
 
 export const usePartner = create<PartnerStore>()(
@@ -51,6 +52,7 @@ export const usePartner = create<PartnerStore>()(
         syncedAt: s.syncedAt,
         nudge: s.nudge,
         lastNudgeDay: s.lastNudgeDay,
+        partnerName: s.partnerName,
         nudgesEnabled: s.nudgesEnabled,
       }),
     },

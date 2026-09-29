@@ -4,9 +4,12 @@ import { Alert, Share, Switch, Text, View } from 'react-native';
 
 import type { PairError, PairResult } from '../services/partnerSync';
 import { getPartnerSync, usePartner } from '../state/partner';
+import { useProfile } from '../state/profile';
 import { useSettings } from '../state/settings';
 import { useTheme } from '../theme/ThemeProvider';
+import { DisplayNameField } from './DisplayNameField';
 import { Button, Field } from './FormControls';
+import { usePartnerName, withPartnerName } from './partnerName';
 
 /**
  * Pairing with the partner: invite (code + share sheet) or join with a code; when linked,
@@ -21,6 +24,8 @@ export function PartnerPanel() {
   const language = useSettings((s) => s.language);
   const nudgesEnabled = usePartner((s) => s.nudgesEnabled);
   const setNudgesEnabled = usePartner((s) => s.setNudgesEnabled);
+  const partnerName = usePartnerName();
+  const myName = useProfile((s) => s.name);
   const [code, setCode] = useState<string | null>(null);
   const [entering, setEntering] = useState(false);
   const [entry, setEntry] = useState('');
@@ -116,7 +121,7 @@ export function PartnerPanel() {
       : null;
     return (
       <View style={{ gap: theme.spacing.sm }} testID="partner-linked">
-        <Text style={body}>{joined ? t('partner.joined') : t('partner.linked')}</Text>
+        <Text style={body}>{joined ? t('partner.joined') : withPartnerName(t, 'partner.linked', partnerName)}</Text>
         <Text testID="partner-last-synced" style={muted}>
           {time ? t('partner.lastSynced', { time }) : t('partner.neverSynced')}
         </Text>
@@ -135,6 +140,17 @@ export function PartnerPanel() {
         <Button label={t('partner.syncNow')} testID="partner-sync" onPress={refresh} disabled={busy} />
         <Button label={t('partner.unlink')} testID="partner-unlink" onPress={confirmUnlink} disabled={busy} />
         {errorText}
+      </View>
+    );
+  }
+
+  // Before linking, ask for this user's name so the partner sees who they are linked with.
+  if (!myName) {
+    return (
+      <View style={{ gap: theme.spacing.sm }} testID="partner-name-first">
+        <Text style={body}>{t('partner.intro')}</Text>
+        <Text style={muted}>{t('partner.nameFirst')}</Text>
+        <DisplayNameField />
       </View>
     );
   }

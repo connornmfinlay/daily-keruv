@@ -2,6 +2,7 @@ import { Link } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Alert, ScrollView, Switch, Text, View } from 'react-native';
 
+import { DisplayNameField } from '../src/components/DisplayNameField';
 import { confirmDeleteAll } from '../src/components/family/parts';
 import { Button, Section, Segmented, SettingsLink, type Option } from '../src/components/FormControls';
 import { LocationForm } from '../src/components/LocationForm';
@@ -94,6 +95,7 @@ export default function SettingsScreen() {
         <Segmented testID="tradition" options={traditions} value={tradition} onChange={setTradition} />
       </Section>
       <Section title={t('settings.partner.label')}>
+        <DisplayNameField />
         <SettingsLink href="/partner" label={t('settings.partner.open')} testID="open-partner" />
       </Section>
       <Section title={t('settings.reminders.label')}>
