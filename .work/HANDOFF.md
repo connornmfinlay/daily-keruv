@@ -57,6 +57,14 @@ The full report is in **`.work/research/sefaria.md`**. Raw samples are in `.work
 - Tests that aren't routes go in `src/__tests__/`, because anything under `app/` becomes a route.
 
 ## Known follow-ups noted by devs (not bugs yet)
+- 077–081 (siddur port, 2026-09-30):
+  - The new Basic-mode cue sources in `amidahNotes.json` (SA OC 61:5, 61:13, 131:1 + Rema) were cited from memory; verify them.
+  - Edot Arvit shows the source's "בלחש:" label next to the Baruch Shem cue.
+  - The `en` layout doesn't split Ya'aleh V'Yavo into occasion lines.
+  - Ashkenaz Me'ein Shalosh occasion lines aren't split.
+  - Not device-tested: the Aa sheet inset, Basic mode, occasion highlighting.
+  - Network scripts, run by hand: `scripts/check-siddur-refs.mjs`, `scripts/scan-siddur-small.mjs --compare`.
+  - The superseded branch `siddur-minimal-english-instructions` (632c4be) is kept for reference; its task numbers 055–060 clash with main's.
 - The streak store passes an empty `restDays` set, so Shabbat currently counts as a missed day. Task 010 must pass the real rest days.
 - `getHebrewDate` uses the civil day and doesn't roll over at sunset.
 - `src/lib/shabbat.ts` `anchor()` is only valid for UTC−11..+11, so New Zealand and Tonga could be off by a day.
