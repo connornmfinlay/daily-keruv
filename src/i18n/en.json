@@ -1084,6 +1084,13 @@
       "rest": "Friends are paused on Shabbat and Yom Tov.",
       "disabled": "Friends aren’t set up in this build.",
       "error": "Couldn’t reach the server. Check your connection and try again."
+    },
+    "progress": "🔥 {{streak}} · Level {{level}}",
+    "sharing": {
+      "title": "Sharing your progress",
+      "label": "Show my progress to friends",
+      "help": "Friends can see only your streak, level, XP and Shabbatot kept. Turn this off and it is deleted from the server.",
+      "first": "Now that you have a friend: they can see your streak and level, and you can see theirs. You can turn this off any time."
       }
     },
   "quickText": {

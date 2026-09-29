@@ -6,6 +6,8 @@ import { eventsForAppOpen } from '../lib/lifecycle';
 import type { RestWindow } from '../lib/shabbat';
 import { startSyncInterval, syncPartnerNow } from './partner';
 import { syncProfileNow } from './profile';
+import { refreshFriends } from './friends';
+import { startProgressPush, syncProgressNow } from './progressShare';
 import { syncSharedNotesNow } from './sharedNotes';
 import { useSettings } from './settings';
 import { streakValues, useStreak } from './streak';
@@ -53,6 +55,8 @@ export function useAppLifecycle(): RestWindow | null {
       void syncPartnerNow();
       void syncSharedNotesNow();
       void syncProfileNow();
+      void syncProgressNow();
+      void refreshFriends();
       return;
     }
     const now = new Date();
@@ -72,6 +76,8 @@ export function useAppLifecycle(): RestWindow | null {
       void syncPartnerNow();
       void syncSharedNotesNow();
       void syncProfileNow();
+      void syncProgressNow();
+      void refreshFriends();
     }
   }, [location, candleLightingMinutes, havdalahMinutes]);
 
@@ -83,6 +89,12 @@ export function useAppLifecycle(): RestWindow | null {
     });
     return () => sub.remove();
   }, [hydrated, onOpen]);
+
+  // Push streak / XP changes to friends (debounced); the service itself skips rest windows.
+  useEffect(() => {
+    if (!hydrated) return;
+    return startProgressPush();
+  }, [hydrated]);
 
   // A light periodic sync while open, paused during a rest window.
   useEffect(() => {

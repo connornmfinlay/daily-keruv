@@ -5,13 +5,15 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { createFriendsService, type Friend, type FriendResult, type FriendsService } from '../services/friends';
 import { appSupabase } from '../services/partnerSync';
+import type { FriendProgress } from '../services/progressShare';
+import { pullFriendProgress } from './progressShare';
 import { isRestNow } from './restGuard';
 
 export const FRIENDS_STORAGE_KEY = 'daily-keruv/friends';
 
 /** The friends list, cached on-device so it shows offline and during a rest window. */
-export const useFriends = create<{ friends: Friend[] }>()(
-  persist(() => ({ friends: [] as Friend[] }), {
+export const useFriends = create<{ friends: Friend[]; progress: Record<string, FriendProgress> }>()(
+  persist(() => ({ friends: [] as Friend[], progress: {} as Record<string, FriendProgress> }), {
     name: FRIENDS_STORAGE_KEY,
     storage: createJSONStorage(() => AsyncStorage),
   }),
@@ -34,7 +36,12 @@ export async function refreshFriends(): Promise<FriendResult<Friend[]>> {
   const s = getFriendsService();
   if (!s) return { ok: false, error: 'disabled' };
   const result = await s.list();
-  if (result.ok) useFriends.setState({ friends: result.value });
+  if (result.ok) {
+    useFriends.setState({ friends: result.value });
+    // Friends' progress is pulled with the list; the cache is kept if this fails.
+    const progress = await pullFriendProgress(result.value.map((f) => f.id));
+    if (progress) useFriends.setState({ progress });
+  }
   return result;
 }
 

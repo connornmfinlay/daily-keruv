@@ -5,6 +5,7 @@ import { Alert, ScrollView, Switch, Text, View } from 'react-native';
 import { DisplayNameField } from '../src/components/DisplayNameField';
 import { confirmDeleteAll } from '../src/components/family/parts';
 import { Button, Section, Segmented, SettingsLink, type Option } from '../src/components/FormControls';
+import { ShareProgressSwitch } from '../src/components/ShareProgressSwitch';
 import { LocationForm } from '../src/components/LocationForm';
 import { setLanguage, type Language } from '../src/i18n';
 import type { BearingMode } from '../src/lib/jerusalem';
@@ -98,6 +99,7 @@ export default function SettingsScreen() {
         <DisplayNameField />
         <SettingsLink href="/partner" label={t('settings.partner.open')} testID="open-partner" />
         <SettingsLink href="/friends" label={t('settings.friends.open')} testID="open-friends" />
+        <ShareProgressSwitch testID="settings-share-progress" />
       </Section>
       <Section title={t('settings.reminders.label')}>
         <Text style={{ color: theme.colors.textMuted, fontSize: theme.font.sm }}>

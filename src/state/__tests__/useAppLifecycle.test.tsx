@@ -2,6 +2,8 @@ import { act, renderHook, waitFor } from '@testing-library/react-native';
 import { AppState, type AppStateStatus } from 'react-native';
 
 import { startSyncInterval, syncPartnerNow } from '../partner';
+import { refreshFriends } from '../friends';
+import { syncProgressNow } from '../progressShare';
 import { useSettings, type Location } from '../settings';
 import { useStreak } from '../streak';
 import { useAppLifecycle } from '../useAppLifecycle';
@@ -10,6 +12,11 @@ const mockStopInterval = jest.fn();
 jest.mock('../partner', () => ({
   syncPartnerNow: jest.fn(async () => 'synced'),
   startSyncInterval: jest.fn(() => mockStopInterval),
+}));
+jest.mock('../friends', () => ({ refreshFriends: jest.fn(async () => ({ ok: true, value: [] })) }));
+jest.mock('../progressShare', () => ({
+  syncProgressNow: jest.fn(async () => 'ok'),
+  startProgressPush: jest.fn(() => () => {}),
 }));
 
 const jerusalem: Location = {
@@ -50,6 +57,19 @@ describe('useAppLifecycle partner sync triggers', () => {
     expect(startSyncInterval).toHaveBeenCalled();
     await act(async () => onChange?.('active'));
     expect(syncPartnerNow).toHaveBeenCalledTimes(2);
+  });
+
+  it('pushes my progress and pulls friends’ progress on open, not during a rest window', async () => {
+    jest.useFakeTimers({ now: new Date('2026-11-04T09:00:00Z'), doNotFake: ['setImmediate', 'nextTick'] });
+    await renderHook(() => useAppLifecycle());
+    await waitFor(() => expect(syncProgressNow).toHaveBeenCalledTimes(1));
+    expect(refreshFriends).toHaveBeenCalledTimes(1);
+    jest.useFakeTimers({ now: new Date('2026-11-07T09:00:00Z'), doNotFake: ['setImmediate', 'nextTick'] });
+    jest.mocked(syncProgressNow).mockClear();
+    jest.mocked(refreshFriends).mockClear();
+    await renderHook(() => useAppLifecycle());
+    expect(syncProgressNow).not.toHaveBeenCalled();
+    expect(refreshFriends).not.toHaveBeenCalled();
   });
 
   it('never syncs during a rest window', async () => {

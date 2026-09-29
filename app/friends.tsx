@@ -2,6 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, ScrollView, Share, Text, View } from 'react-native';
 
+import { ProgressRing } from '../src/components/kavanah/ProgressRing';
+import { ShareProgressSwitch } from '../src/components/ShareProgressSwitch';
+import { progressToNext } from '../src/lib/progress';
+
 import { DisplayNameField } from '../src/components/DisplayNameField';
 import { Button, Field, Section } from '../src/components/FormControls';
 import type { Friend, FriendError, FriendResult } from '../src/services/friends';
@@ -18,6 +22,7 @@ export default function FriendsScreen() {
   const { t } = useTranslation();
   const [service] = useState(getFriendsService);
   const friends = useFriends((s) => s.friends);
+  const progress = useFriends((s) => s.progress);
   const myName = useProfile((s) => s.name);
   const [code, setCode] = useState<string | null>(null);
   const [entering, setEntering] = useState(false);
@@ -119,7 +124,26 @@ export default function FriendsScreen() {
                 testID={`friend-${f.id}`}
                 style={{ flexDirection: 'row', alignItems: 'center', gap: theme.spacing.sm }}
               >
-                <Text style={[body, { flex: 1 }]}>{f.name ?? t('friends.unnamed')}</Text>
+                <View style={{ flex: 1, gap: 2 }}>
+                  <Text style={body}>{f.name ?? t('friends.unnamed')}</Text>
+                  {progress[f.id] ? (
+                    <Text testID={`friend-progress-${f.id}`} style={muted}>
+                      {t('friends.progress', { streak: progress[f.id].streak, level: progress[f.id].level })}
+                    </Text>
+                  ) : null}
+                </View>
+                {progress[f.id] ? (
+                  <ProgressRing
+                    fraction={progressToNext(progress[f.id].xp)}
+                    size={40}
+                    stroke={5}
+                    testID={`friend-ring-${f.id}`}
+                  >
+                    <Text style={{ color: theme.colors.accent, fontSize: theme.font.sm, fontWeight: '800' }}>
+                      {progress[f.id].level}
+                    </Text>
+                  </ProgressRing>
+                ) : null}
                 <Button
                   label={t('friends.remove')}
                   testID={`friend-remove-${f.id}`}
@@ -130,6 +154,14 @@ export default function FriendsScreen() {
             ))
           )}
           <Button label={t('friends.refresh')} testID="friends-refresh" onPress={refresh} disabled={busy} />
+        </Section>
+        <Section title={t('friends.sharing.title')}>
+          {added && friends.length === 1 ? (
+            <Text testID="friends-share-first" style={body}>
+              {t('friends.sharing.first')}
+            </Text>
+          ) : null}
+          <ShareProgressSwitch />
         </Section>
         <Section title={t('friends.addTitle')}>
           {code ? (

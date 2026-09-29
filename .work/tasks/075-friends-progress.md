@@ -1,5 +1,5 @@
 # Friends see each other's streak and level
-Status: todo
+Status: done
 Blocked by: 072
 
 ## Goal

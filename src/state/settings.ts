@@ -32,6 +32,8 @@ export type SettingsValues = {
   onboarded: boolean;
   /** "We are married": turns on the private family purity helper. Off by default; per device, never synced. */
   familyPurityEnabled: boolean;
+  /** Show my streak and level to friends. On by default; turning it off deletes the shared row. */
+  shareProgress: boolean;
 };
 
 export type SettingsState = SettingsValues & {
@@ -44,6 +46,7 @@ export type SettingsState = SettingsValues & {
   setCompassMode: (compassMode: BearingMode) => void;
   setOnboarded: (onboarded: boolean) => void;
   setFamilyPurityEnabled: (enabled: boolean) => void;
+  setShareProgress: (on: boolean) => void;
 };
 
 export const SETTINGS_STORAGE_KEY = 'daily-keruv/settings';
@@ -60,6 +63,7 @@ export function mergePersistedSettings<T extends SettingsValues>(persisted: unkn
     ...stored,
     onboarded: stored.onboarded ?? (stored.location != null),
     familyPurityEnabled: stored.familyPurityEnabled === true,
+    shareProgress: stored.shareProgress !== false,
   };
 }
 
@@ -75,6 +79,7 @@ export const useSettings = create<SettingsState>()(
       compassMode: 'greatCircle',
       onboarded: false,
       familyPurityEnabled: false,
+      shareProgress: true,
       setLanguage: (language) => set({ language }),
       setThemePref: (themePref) => set({ themePref }),
       setTradition: (tradition) => set({ tradition }),
@@ -84,6 +89,7 @@ export const useSettings = create<SettingsState>()(
       setCompassMode: (compassMode) => set({ compassMode }),
       setOnboarded: (onboarded) => set({ onboarded }),
       setFamilyPurityEnabled: (familyPurityEnabled) => set({ familyPurityEnabled }),
+      setShareProgress: (shareProgress) => set({ shareProgress }),
     }),
     {
       name: SETTINGS_STORAGE_KEY,
@@ -98,6 +104,7 @@ export const useSettings = create<SettingsState>()(
         compassMode,
         onboarded,
         familyPurityEnabled,
+        shareProgress,
       }): SettingsValues => ({
         language,
         themePref,
@@ -108,6 +115,7 @@ export const useSettings = create<SettingsState>()(
         compassMode,
         onboarded,
         familyPurityEnabled,
+        shareProgress,
       }),
       merge: mergePersistedSettings,
     },
