@@ -8,6 +8,14 @@ import type { Condition, Nusach, ResolvedSection, ServiceId, SiddurSectionId } f
 import { evalCondition, normaliseHe } from './siddur';
 import type { Service, SiddurFlags } from './siddurFlags';
 import { asPrayerText, normalizeDivineName, parseSegment, stripNikud, withoutCommentary, type Segment } from './siddurText';
+import {
+  hasVariants,
+  unwrapVariantHtml,
+  variantLines,
+  yaalehAsPrayer,
+  type VariantLine,
+  type YaalehOccasion,
+} from './siddurVariants';
 
 /** The service whose calendar flags apply to a siddur service. */
 export function flagsService(id: ServiceId): Service {
@@ -59,6 +67,8 @@ export type SiddurRow = {
   insertLabel?: string;
   /** A bundled instruction (e.g. when to bow in the Amidah), not part of the source text. */
   note?: boolean;
+  /** The Hebrew split into Ya'aleh V'Yavo's occasion lines (see `withVariants`). */
+  variants?: VariantLine[];
 };
 
 export type RowOptions = { nikud: boolean; kabbalisticName: boolean };
@@ -121,12 +131,14 @@ export function buildRows(
   const he = flattenText(text.he);
   const { hebrewOnly, enSegments } = resolved.section;
   const en = hebrewOnly ? [] : flattenText(text.en).slice(0, enSegments);
+  const variants = hasVariants(resolved.section.id);
   const rows: SiddurRow[] = [];
   for (let i = 0; i < Math.max(he.length, en.length); i++) {
     const n = i + 1;
     const heHtml = he[i] ?? '';
     if (resolved.segmentFilter && !resolved.segmentFilter(n, heHtml)) continue;
-    const heSeg = heHtml ? transformHe(parseSegment(heHtml, 'he'), opts) : null;
+    const heParsed = heHtml ? parseSegment(variants ? unwrapVariantHtml(heHtml) : heHtml, 'he') : null;
+    const heSeg = heParsed ? transformHe(heParsed, opts) : null;
     const enSeg = en[i] ? parseSegment(en[i], 'en') : null;
     if (!hasText(heSeg) && !hasText(enSeg)) continue;
     rows.push({
@@ -137,7 +149,26 @@ export function buildRows(
       insert: resolved.isInsert?.(n, heHtml) ?? false,
     });
   }
-  return rows;
+  return variants ? yaalehAsPrayer(rows) : rows;
+}
+
+/**
+ * Rows whose Hebrew holds Ya'aleh V'Yavo's occasion lines get them as `variants`, today's
+ * occasion (null: none known, all alike) highlighted. Apply after `basicRow`.
+ */
+export function withVariants(
+  rows: SiddurRow[],
+  sectionId: string,
+  today: YaalehOccasion | null,
+): SiddurRow[] {
+  if (!hasVariants(sectionId)) return rows;
+  // Edot prints each occasion as its own segment, so today's is looked for across the section.
+  const lines = (row: SiddurRow, named?: boolean) => (row.note ? null : variantLines(row.he, today, named));
+  const named = rows.some((row) => lines(row)?.some((l) => l.state === 'today'));
+  return rows.map((row) => {
+    const variants = lines(row, named);
+    return variants ? { ...row, variants } : row;
+  });
 }
 
 const plainText = (seg: Segment) => seg.runs.map((r) => r.text).join('').trim();

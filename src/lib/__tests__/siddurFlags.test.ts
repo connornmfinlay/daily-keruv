@@ -39,6 +39,7 @@ describe('getSiddurFlags', () => {
   it('plain weekday (Tue 23 Cheshvan 5787)', () => {
     expect(flags('2026-11-03', 'shacharit')).toEqual({
       yaalehVeyavo: false,
+      yaalehOccasion: null,
       alHanissim: null,
       hallel: null,
       hallelBracha: false,
@@ -65,6 +66,7 @@ describe('getSiddurFlags', () => {
     const a = flags('2026-10-12', 'shacharit');
     expect(a).toMatchObject({
       yaalehVeyavo: true,
+      yaalehOccasion: 'roshChodesh',
       hallel: 'partial',
       hallelBracha: true,
       tachanun: false,
@@ -78,6 +80,14 @@ describe('getSiddurFlags', () => {
     expect(flags('2026-10-12', 'birkatHamazon').yaalehVeyavo).toBe(true);
     // Maariv on the evening of 1 Cheshvan belongs to 2 Cheshvan.
     expect(flags('2026-10-12', 'maariv').yaalehVeyavo).toBe(false);
+  });
+
+  it("names Ya'aleh V'Yavo's occasion on Sukkot and Shemini Atzeret 5787", () => {
+    // 17 Tishrei (Mon 28 Sep 2026): Chol HaMoed Sukkot.
+    expect(flags('2026-09-28', 'shacharit').yaalehOccasion).toBe('sukkot');
+    // 23 Tishrei (Sun 4 Oct 2026): Simchat Torah abroad, an ordinary day in Israel.
+    expect(flags('2026-10-04', 'shacharit', NEW_YORK).yaalehOccasion).toBe('sheminiAtzeret');
+    expect(flags('2026-10-04', 'shacharit').yaalehOccasion).toBeNull();
   });
 
   it('Chanukah 5787 (25 Kislev = Sat 5 Dec 2026)', () => {
@@ -114,6 +124,7 @@ describe('getSiddurFlags', () => {
   it('Chol HaMoed Pesach 5786 (18 Nisan = Sun 5 Apr 2026)', () => {
     expect(flags('2026-04-05', 'shacharit')).toMatchObject({
       yaalehVeyavo: true,
+      yaalehOccasion: 'pesach',
       hallel: 'partial',
       tachanun: false,
       isRestDay: false,

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View, type TextStyle } from 'react-native';
 
 import { englishInstructionBlocks, type SiddurRow } from '../../lib/siddurReader';
+import type { VariantLine } from '../../lib/siddurVariants';
 import { toPhraseLines, type Run, type Segment } from '../../lib/siddurText';
 import type { ResolvedTextStyle, TextLayout } from '../../lib/textStyle';
 import { useTheme } from '../../theme/ThemeProvider';
@@ -108,6 +109,50 @@ export function SegmentView({ seg, lang, styles, koren, testID }: SegmentProps) 
   );
 }
 
+type VariantProps = { lines: VariantLine[]; styles: ResolvedTextStyle; koren: boolean; testID: string };
+
+/**
+ * Hebrew split into Ya'aleh V'Yavo's occasion lines: each on its own line under a small label in
+ * the UI language; today's highlighted with the insert accent, the others dimmed.
+ */
+export function VariantLinesView({ lines, styles, koren, testID }: VariantProps) {
+  const { theme } = useTheme();
+  const { t } = useTranslation();
+  const { colors, spacing, font } = theme;
+  return (
+    <View testID={testID} style={{ gap: spacing.xs }}>
+      {lines.map((line, i) => {
+        const id = `${testID}-${i}`;
+        if (!line.occasion) {
+          return <SegmentView key={i} seg={line.seg} lang="he" styles={styles} koren={koren} testID={id} />;
+        }
+        const today = line.state === 'today';
+        const name = t(`siddur.occasion.${line.occasion}`);
+        return (
+          <View
+            key={i}
+            testID={`${id}-${line.state}`}
+            style={{
+              opacity: line.state === 'other' ? 0.45 : 1,
+              borderStartWidth: today ? 3 : 1,
+              borderColor: today ? colors.accent : colors.border,
+              paddingStart: spacing.sm,
+            }}
+          >
+            <Text
+              testID={`${id}-label`}
+              style={{ color: today ? colors.accent : colors.textMuted, fontSize: font.sm, textAlign: 'right' }}
+            >
+              {today ? t('siddur.occasionToday', { occasion: name }) : name}
+            </Text>
+            <SegmentView seg={line.seg} lang="he" styles={styles} koren={koren} testID={`${id}-text`} />
+          </View>
+        );
+      })}
+    </View>
+  );
+}
+
 type RowProps = { row: SiddurRow; layout: TextLayout; styles: ResolvedTextStyle; wide: boolean };
 
 /** A bundled instruction (e.g. when to bow): small and muted, with a thin marker and its source. */
@@ -159,7 +204,9 @@ export function SiddurRowView({ row, layout, styles, wide }: RowProps) {
   const { spacing, colors } = theme;
   const koren = layout === 'koren' || layout === 'heEnInstructions';
   if (row.note) return <NoteRowView row={row} layout={layout} styles={styles} />;
-  const he = row.he ? (
+  const he = row.variants ? (
+    <VariantLinesView lines={row.variants} styles={styles} koren={koren} testID={`${row.key}-he`} />
+  ) : row.he ? (
     <SegmentView seg={row.he} lang="he" styles={styles} koren={koren} testID={`${row.key}-he`} />
   ) : null;
   const en = row.en ? (
@@ -167,7 +214,9 @@ export function SiddurRowView({ row, layout, styles, wide }: RowProps) {
   ) : null;
 
   let body;
-  if (layout === 'heEnInstructions') body = (
+  // Occasion lines carry their own label in the UI language, so no separate instruction block.
+  if (layout === 'heEnInstructions' && row.variants) body = he;
+  else if (layout === 'heEnInstructions') body = (
     <View style={{ gap: spacing.md }}>
       {englishInstructionBlocks(row).map(({ lang, seg }, i) => (
         <SegmentView key={i} seg={seg} lang={lang} styles={styles} koren testID={`${row.key}-${lang}`} />

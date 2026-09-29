@@ -17,6 +17,7 @@ import {
   specialToday,
   withAmidahNotes,
   withRefuahNames,
+  withVariants,
   type ReaderRow,
   type SiddurRow,
 } from '../../lib/siddurReader';
@@ -90,13 +91,16 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
   const refuahEntries = useRefuahNames((s) => s.entries);
   const refuahNames = useMemo(() => formatRefuahNames(refuahEntries), [refuahEntries]);
   const sections: ReaderSection[] = useMemo(() => {
-    // Rows per section (without the source's commentary in basic mode), with the bundled bowing
+    // Rows per section (without the source's commentary in basic mode, Ya'aleh V'Yavo's occasion
+    // lines split out), with the bundled bowing
     // and stepping notes placed across the service, and the user's names in the Healing blessing.
     const noted = withAmidahNotes(
       resolved.map((r) => {
         const text = texts[r.section.ref];
         const all = text ? buildRows(text, r, { nikud, kabbalisticName }) : [];
-        const rows = basic ? all.map(basicRow).filter((x): x is SiddurRow => x !== null) : all;
+        const shown = basic ? all.map(basicRow).filter((x): x is SiddurRow => x !== null) : all;
+        // Ya'aleh V'Yavo's occasion lines, today's highlighted.
+        const rows = withVariants(shown, r.section.id, flags.yaalehOccasion);
         return { id: r.section.id, rows };
       }),
       nusach,

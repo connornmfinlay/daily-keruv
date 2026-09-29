@@ -22,6 +22,7 @@ const THU = 4;
 /** An ordinary summer weekday. */
 const plain: SiddurFlags = {
   yaalehVeyavo: false,
+  yaalehOccasion: null,
   alHanissim: null,
   hallel: null,
   hallelBracha: false,

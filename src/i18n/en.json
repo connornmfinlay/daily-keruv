@@ -699,6 +699,16 @@
     },
     "noLocation": "Set your location in Settings so today's inserts match where you are.",
     "addedToday": "Added today",
+    "occasion": {
+      "roshChodesh": "Rosh Chodesh",
+      "pesach": "Pesach",
+      "shavuot": "Shavuot",
+      "sukkot": "Sukkot",
+      "sheminiAtzeret": "Shemini Atzeret",
+      "roshHashana": "Rosh Hashanah",
+      "yomKippur": "Yom Kippur"
+    },
+    "occasionToday": "{{occasion}} (say today)",
     "noEnglish": "No English translation available",
     "showNote": "Show note",
     "hideNote": "Hide note",

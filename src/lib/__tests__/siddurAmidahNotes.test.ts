@@ -4,6 +4,7 @@ import { AMIDAH_NOTES, amidahMatchText, buildRows, withAmidahNotes, type SiddurR
 
 const plain: SiddurFlags = {
   yaalehVeyavo: false,
+  yaalehOccasion: null,
   alHanissim: null,
   hallel: null,
   hallelBracha: false,

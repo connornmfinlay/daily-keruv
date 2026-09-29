@@ -699,6 +699,16 @@
     },
     "noLocation": "כדאי לבחור מיקום בהגדרות, כדי שהתוספות של היום יתאימו למקום שלך.",
     "addedToday": "נוסף היום",
+    "occasion": {
+      "roshChodesh": "ראש חודש",
+      "pesach": "פסח",
+      "shavuot": "שבועות",
+      "sukkot": "סוכות",
+      "sheminiAtzeret": "שמיני עצרת",
+      "roshHashana": "ראש השנה",
+      "yomKippur": "יום כיפור"
+    },
+    "occasionToday": "{{occasion}} (אומרים היום)",
     "noEnglish": "אין תרגום לאנגלית",
     "showNote": "הצגת הערה",
     "hideNote": "הסתרת הערה",

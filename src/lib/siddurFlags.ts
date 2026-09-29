@@ -11,9 +11,21 @@ import { dayIn, getZmanim, Loc } from './calendar';
 export type Tradition = 'ashkenazi' | 'sephardi';
 export type Service = 'shacharit' | 'mincha' | 'maariv' | 'birkatHamazon';
 
+/** The day Ya'aleh V'Yavo names ("this Rosh Chodesh", "this Festival of Matzot"…). */
+export type YaalehOccasion =
+  | 'roshChodesh'
+  | 'pesach'
+  | 'shavuot'
+  | 'sukkot'
+  | 'sheminiAtzeret'
+  | 'roshHashana'
+  | 'yomKippur';
+
 export type SiddurFlags = {
   /** Yaaleh Veyavo: Rosh Chodesh, Chol HaMoed and Yom Tov. */
   yaalehVeyavo: boolean;
+  /** Which day Ya'aleh V'Yavo names today; null when it is not said. */
+  yaalehOccasion: YaalehOccasion | null;
   alHanissim: 'chanukah' | 'purim' | null;
   hallel: 'full' | 'partial' | null;
   /**
@@ -134,6 +146,25 @@ function isCholHamoed(hd: HDate, israel: boolean): boolean {
   if (hd.getMonth() === NISAN) return d >= first && d <= 20;
   if (hd.getMonth() === TISHREI) return d >= first && d <= 21;
   return false;
+}
+
+/** The occasion Ya'aleh V'Yavo names on a day it is said. */
+function yaalehOccasion(hd: HDate): YaalehOccasion | null {
+  if (isRoshChodesh(hd)) return 'roshChodesh';
+  const d = hd.getDate();
+  switch (hd.getMonth()) {
+    case NISAN:
+      return d >= 15 && d <= 22 ? 'pesach' : null;
+    case SIVAN:
+      return d === 6 || d === 7 ? 'shavuot' : null;
+    case TISHREI:
+      if (d === 1 || d === 2) return 'roshHashana';
+      if (d === 10) return 'yomKippur';
+      if (d >= 15 && d <= 21) return 'sukkot';
+      return d === 22 || d === 23 ? 'sheminiAtzeret' : null;
+    default:
+      return null;
+  }
 }
 
 /** Day of Chanukah (1–8) or null. */
@@ -328,8 +359,10 @@ export function getSiddurFlags(
   const yomTov = isYomTov(hd, israel);
   const hallelKind = hallel(hd, israel, tradition, service);
   const motzaei = motzaeiShabbat(date, loc, service);
+  const yaaleh = isRoshChodesh(hd) || isCholHamoed(hd, israel) || yomTov;
   return {
-    yaalehVeyavo: isRoshChodesh(hd) || isCholHamoed(hd, israel) || yomTov,
+    yaalehVeyavo: yaaleh,
+    yaalehOccasion: yaaleh ? yaalehOccasion(hd) : null,
     alHanissim: chanukahDay(hd) !== null ? 'chanukah' : isPurim(hd) ? 'purim' : null,
     hallel: hallelKind,
     hallelBracha: hallelKind === 'full' || (hallelKind === 'partial' && tradition === 'ashkenazi'),

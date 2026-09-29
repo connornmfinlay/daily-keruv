@@ -5,6 +5,7 @@ import type { Segment } from '../siddurText';
 
 const plain: SiddurFlags = {
   yaalehVeyavo: false,
+  yaalehOccasion: null,
   alHanissim: null,
   hallel: null,
   hallelBracha: false,

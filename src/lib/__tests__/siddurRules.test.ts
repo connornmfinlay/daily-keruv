@@ -8,6 +8,7 @@ const SAMPLES = samples as unknown as Record<string, string[]>;
 
 const summer: SiddurFlags = {
   yaalehVeyavo: false,
+  yaalehOccasion: null,
   alHanissim: null,
   hallel: null,
   hallelBracha: false,
