@@ -14,6 +14,10 @@ const plain: SiddurFlags = {
   aneinu: false,
   omerDay: null,
   isRestDay: false,
+  roshChodesh: false,
+  cholHamoed: false,
+  ledavid: false,
+  fastDay: null,
 };
 const TUE = 2;
 const opts = { nikud: true, kabbalisticName: false };
