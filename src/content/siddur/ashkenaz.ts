@@ -31,6 +31,9 @@ const DAAT_TITLE = 'Daat Siddur Ashkenaz';
 const METSUDAH_HALLEL_HE =
   'The Metsudah siddur: a new linear siddur with English translation by Avrohom Davis, 1981';
 
+/** The only version of Veyiten Lekha on Sefaria (the trailing space is part of the title). */
+const VESHINANTAM_HE = 'Siddur Veshinantam ';
+
 const ASY = { aseretYemeiTeshuva: true } as const;
 
 /** Full refs of the leaves `names` under the parent node `base` (Sefaria serves only leaves). */
@@ -421,8 +424,19 @@ const maariv: SiddurSection[] = [
       when: { motzaeiShabbat: true, yomTovThisWeek: false },
     },
   ),
-  // Veyiten Lekha only has an unknown-license version on Sefaria (2026-09-29).
-  // Omit until a freely licensed text is available, per docs/PRODUCT.md.
+  s(
+    'veyitenLekha',
+    'Veyiten Lekha',
+    'ויתן לך',
+    "Weekday, Maariv, Additions for Motza'ei Shabbat, Veyiten Lekha",
+    {
+      // Said even when Viyehi Noam is skipped (Rema OC 295:1). Sefaria's only version is
+      // Hebrew, licence unknown: the user chose to use it anyway (docs/PRODUCT.md, 2026-09-29).
+      when: { motzaeiShabbat: true },
+      hebrewOnly: true,
+      versions: { he: VESHINANTAM_HE },
+    },
+  ),
   s('sefiratHaomer', 'Counting the Omer', 'ספירת העומר', 'Weekday, Maariv, Sefirat HaOmer', {
     when: { omer: true },
   }),

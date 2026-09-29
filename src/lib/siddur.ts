@@ -87,6 +87,7 @@ export type SiddurSectionId =
   // Shema
   | 'vehuRachum'
   | 'viyehiNoam'
+  | 'veyitenLekha'
   | 'barchu'
   | 'shema'
   // Amidah (`amidah` is its first blessing, or the whole Amidah where Sefaria has one node)

@@ -186,6 +186,8 @@ Kavanah, Guide).
     - A text layout that shows the prayers in Hebrew with the instructions in English.
     - Every weekday section the source has (Kaddishes, Song of the Day, Rosh Chodesh Musaf, etc.), plus Borei Nefashot, Havdalah, Kiddush Levana and Chanukah lights.
     - A live validation suite that checks the siddur text against Sefaria.
+  - **Veyiten Lekha (decided 2026-09-29):** use Sefaria's only version (Siddur Veshinantam, Hebrew, licence
+    unknown) despite the free-licence rule. It is credited in About; replace it if a freely licensed text appears.
   - **Kabbalistic Name vocalisations (decided 2026-09-28):** the Edot HaMizrach source spells
     God's Name with a different Kabbalistic vocalisation in each blessing (e.g. יֹהֵוָהֵ,
     יַהַוַהַ). Add a text-style menu option, "Kabbalistic vocalisation of the Name".

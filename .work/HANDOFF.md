@@ -157,6 +157,6 @@ Dev: Claude `dev` agents (055–058, 062, 064) and Codex via `scripts/dev.sh` (0
   - 064: whether to skip Viyehi Noam on Motza'ei Shabbat of Chol HaMoed.
   - Device check: the refuah names screen with Hebrew input, the English-instructions layout, and the bowing notes in RTL.
 - **Open:**
-  - Veyiten Lekha is left out. Sefaria has it only under an unknown licence, so it needs a freely licensed source.
+  - Veyiten Lekha: added (Ashkenaz Maariv, every Motza'ei Shabbat) from Siddur Veshinantam, Hebrew only, licence unknown. This was the user's decision (2026-09-29); it is credited in About and is a documented licence exception in the live suite.
   - Edot Psalm 85 (the day after Yom Kippur) is hidden and needs an 11 Tishrei flag to show.
   - Check 5 warns on the Edot Mincha Vidui heading. This is harmless.

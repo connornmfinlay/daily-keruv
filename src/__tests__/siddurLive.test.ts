@@ -32,6 +32,8 @@ const NUSACHIM: Nusach[] = ['ashkenaz', 'edot'];
 const TITLE: Record<Nusach, string> = { ashkenaz: 'Siddur Ashkenaz', edot: 'Siddur Edot HaMizrach' };
 const AMIDAH_SERVICES: ServiceId[] = ['shacharit', 'mincha', 'maariv'];
 const ALLOWED_LICENSES = ['CC0', 'CC-BY', 'CC-BY-SA', 'Public Domain'];
+/** Versions used despite their licence, by the user's decision (docs/PRODUCT.md, 2026-09-29). */
+const LICENSE_EXCEPTIONS = ['Siddur Veshinantam ']; // Veyiten Lekha: licence unknown on Sefaria
 // `em` is parsed like `i` (Daat Ashkenaz brachot and Tefilat HaDerech use it).
 const ALLOWED_TAGS = new Set(['b', 'i', 'em', 'small', 'big', 'br', 'sup', 'span']);
 
@@ -362,7 +364,7 @@ function conditionKey(when: object): string {
           ['he', f.heVersion, f.heLicense],
           ['en', f.enVersion, f.enLicense],
         ] as const) {
-          if (v && !ALLOWED_LICENSES.includes(lic ?? ''))
+          if (v && !ALLOWED_LICENSES.includes(lic ?? '') && !LICENSE_EXCEPTIONS.includes(v))
             add(3, nusach, ref, `${lang} "${v}" licence "${lic ?? '(none)'}"`);
         }
       }

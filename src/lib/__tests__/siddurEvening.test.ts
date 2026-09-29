@@ -65,6 +65,8 @@ it('Ashkenaz skips Viyehi Noam when Yom Tov falls in the coming week; Edot keeps
     expect(resolve(at, 'maariv').find((r) => r.section.id === 'viyehiNoam')!.include).toBe(
       expected,
     );
+    // Veyiten Lekha is said every Motza'ei Shabbat (Rema OC 295:1).
+    expect(resolve(at, 'maariv').find((r) => r.section.id === 'veyitenLekha')!.include).toBe(true);
     // The Edot source gives no such instruction for its Saturday-night passages.
     const edot = resolve(at, 'maariv', jerusalem, 'edot').find((r) => r.section.id === 'amidah')!;
     expect(edot.segmentFilter!(58, '')).toBe(true);
@@ -110,9 +112,10 @@ it('keeps the requested Ashkenaz sequence and Omer before Alenu in both nusachim
   ]);
   const maariv = ids('ashkenaz', 'maariv');
   expect(maariv.slice(0, 3)).toEqual(['vehuRachum', 'barchu', 'shema']);
-  expect(maariv.slice(-6)).toEqual([
+  expect(maariv.slice(-7)).toEqual([
     'kaddishShalem',
     'viyehiNoam',
+    'veyitenLekha',
     'sefiratHaomer',
     'aleinu',
     'mournersKaddish',
