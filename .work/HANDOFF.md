@@ -173,3 +173,20 @@ All devs were Claude `dev` agents; the user stopped Codex mid-way. 067's Codex d
   - Long-press selection feel on iOS/Android, especially Psalms 119 performance.
   - Highlight colours in dark mode.
   - Sharing end to end on two phones.
+
+## Names, friends, quick text settings (2026-09-29, tasks 070–076): done and merged to `main`
+Devs: Claude `dev` agents; Sonnet from 072 on, at the user's request. Every task was reviewed by Claude and approved. 073 needed 4 review rounds; the user approved going past 3.
+- 070: opening a note scrolls to its verse and glows the highlight.
+- 071: display names (Settings → Your name).
+- 072: friends by invite code.
+- 073: share a note with partner / all friends / chosen friends.
+- 074: friend nudges.
+- 075: friends' streak and level (Settings switch, on by default).
+- 076: per-reader text layout (siddur / Tanakh / books), an "Aa" quick menu in every reader, and the settings cog on every header.
+- **Supabase:** migrations 0005–0009 are **applied** (2026-09-29, user-authorised per migration after approval). Each was verified: RLS on, policies present, anon revoked.
+  - 0007 first failed on the live DB: a function parameter named `note` resolved to the `shared_notes.note` column. It was fixed by renaming the parameter and reapplied. The rolled-back attempt left nothing behind.
+  - Lesson: service tests mock Supabase, so SQL errors only show when a migration is applied. Consider a local `supabase db reset` dry run before applying.
+- **Follow-ups:**
+  - Received friend nudges show only on the Friends screen (not Home), and Refresh doesn't re-pull them.
+  - The `family-purity` inner stack's header cog is unchecked.
+- **Device checks:** two phones plus a third friend account. Test pairing, then friends, sharing notes to each audience, nudges, progress, unfriending and unpairing.
