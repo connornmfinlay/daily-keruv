@@ -132,17 +132,21 @@ export const tanakhTitleOf = (bookId: string): string | null =>
   bookId.startsWith(TANAKH_PREFIX) ? bookId.slice(TANAKH_PREFIX.length) : null;
 
 export type HighlightTarget =
-  | { pathname: '/tanakh/[book]/[chapter]'; params: { book: string; chapter: string } }
-  | { pathname: '/learn/[bookId]'; params: { bookId: string; at: string; seg: string; ref?: string } };
+  | { pathname: '/tanakh/[book]/[chapter]'; params: { book: string; chapter: string; seg: string; hl: string } }
+  | { pathname: '/learn/[bookId]'; params: { bookId: string; at: string; seg: string; hl: string; ref?: string } };
 
-/** Where a highlight lives: the Tanakh chapter route, or the book reader at its unit. */
+/**
+ * Where a highlight lives: the Tanakh chapter route, or the book reader at its unit.
+ * `seg` and `hl` let the reader scroll to the segment and pulse the highlight.
+ */
 export function highlightTarget(h: Highlight): HighlightTarget {
   const title = tanakhTitleOf(h.bookId);
+  const seg = String(h.anchor.segment);
   if (title !== null) {
     const chapter = h.anchor.ref.slice(h.anchor.ref.lastIndexOf(' ') + 1);
-    return { pathname: '/tanakh/[book]/[chapter]', params: { book: title, chapter } };
+    return { pathname: '/tanakh/[book]/[chapter]', params: { book: title, chapter, seg, hl: h.id } };
   }
-  const params = { bookId: h.bookId, at: h.anchor.ref, seg: String(h.anchor.segment) };
+  const params = { bookId: h.bookId, at: h.anchor.ref, seg, hl: h.id };
   return { pathname: '/learn/[bookId]', params: h.bookId === PARSHA_ID ? { ...params, ref: h.anchor.ref } : params };
 }
 

@@ -19,14 +19,18 @@ import { syncTrackChapter } from '../../state/tanakh';
 import { getTextStore } from '../../state/textStore';
 import { useTheme } from '../../theme/ThemeProvider';
 import { ReadingText } from './ReadingText';
+import { useFocusScroll } from './useFocusScroll';
 
 type Props = {
   book: Book;
   units: readonly BookUnit[];
   /** Key for progress and chunk ids; defaults to the book id. */
   progressId?: string;
-  /** Open at this place (e.g. from a note) instead of the saved position; progress is not moved. */
-  focus?: { ref: string; segment: number };
+  /**
+   * Open at this place (e.g. from a note) instead of the saved position; progress is not moved.
+   * The reader scrolls to the segment and pulses the highlight, if given.
+   */
+  focus?: { ref: string; segment: number; highlightId?: string };
 };
 
 type Loaded = { unitIndex: number; he: string[]; en: string[] };
@@ -73,6 +77,7 @@ export function BookReader({ book, units, progressId = book.id, focus }: Props) 
   const unit = units[unitIndex] as BookUnit | undefined;
   const loadKey = unit ? `${unit.ref}#${attempt}` : null;
   const error = loadKey !== null && failedKey === loadKey;
+  const { scrollRef, onBodyLayout, onFocusLayout, onScrollBeginDrag } = useFocusScroll(focusIndex >= 0);
 
   useEffect(() => {
     if (progressId === book.id) openBook(book.id);
@@ -168,7 +173,7 @@ export function BookReader({ book, units, progressId = book.id, focus }: Props) 
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
     };
     body = (
-      <View style={{ gap: theme.spacing.md }}>
+      <View testID="reader-body" onLayout={onBodyLayout} style={{ gap: theme.spacing.md }}>
         <Text testID="reader-chunk" style={[{ color: colors.textMuted, fontSize: theme.font.sm }, dir]}>
           {t('learn.chunk', { n: pos.chunkIndex + 1, total: chunks.length })}
         </Text>
@@ -180,6 +185,8 @@ export function BookReader({ book, units, progressId = book.id, focus }: Props) 
             remaGlosses={book.remaGlosses}
             tradition={tradition}
             anchorBase={{ ref: units[unitIndex].ref, segmentOffset: chunk.start, bookId: book.id }}
+            focus={focusIndex >= 0 ? { segment: focus!.segment, highlightId: focus!.highlightId } : undefined}
+            onFocusLayout={focusIndex >= 0 ? onFocusLayout : undefined}
           />
         ) : null}
         <Pressable
@@ -202,6 +209,8 @@ export function BookReader({ book, units, progressId = book.id, focus }: Props) 
   return (
     <ScrollView
       testID="book-reader"
+      ref={scrollRef}
+      onScrollBeginDrag={onScrollBeginDrag}
       style={{ flex: 1, backgroundColor: colors.background }}
       contentContainerStyle={{ padding: theme.spacing.md, gap: theme.spacing.md }}
     >

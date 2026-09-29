@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics';
-import { memo, useCallback, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Text, View } from 'react-native';
+import { AccessibilityInfo, Text, View, type LayoutChangeEvent } from 'react-native';
 
 import type { Tradition } from '../../lib/daily';
 import {
@@ -48,7 +48,15 @@ type Props = {
   labels?: readonly string[];
   /** Turns on word-level highlighting and notes. */
   anchorBase?: AnchorBase;
+  /** A segment (unit index) to report the layout of, and a highlight in it to pulse briefly. */
+  focus?: { segment: number; highlightId?: string };
+  /** The focused segment's y inside this component's parent, reported on every layout change. */
+  onFocusLayout?: (y: number) => void;
 };
+
+/** Glow on/off steps (ms) for a focused highlight: a few pulses, or one steady glow with reduce-motion. */
+const PULSE_STEPS: readonly [number, boolean][] = [[400, false], [550, true], [950, false], [1100, true], [1500, false]];
+const STEADY_STEPS: readonly [number, boolean][] = [[1500, false]];
 
 function runStyle(style: RunStyle, base: ReadingTextStyle, styles: ResolvedTextStyle): ReadingTextStyle {
   switch (style) {
@@ -130,6 +138,8 @@ type WordSegmentProps = {
   /** The partner's shared notes here: outlined, read-only. */
   partnerSpans: HighlightSpan[];
   selection: Range | null;
+  /** A highlight (own or partner) glowing right now, if it is in this segment. */
+  pulseId: string | null;
   onPress: WordHandler;
   onLongPress: WordHandler;
   onNote: (id: string) => void;
@@ -139,7 +149,7 @@ type WordSegmentProps = {
 /** One segment in one language, word by word, with highlights painted and a pending selection marked. */
 const WordSegment = memo(function WordSegment({
   html, lang, segment, remaGlosses, tradition, nikud, styles, scheme, underline, spans, partnerSpans, selection,
-  onPress, onLongPress, onNote, onPartnerNote,
+  pulseId, onPress, onLongPress, onNote, onPartnerNote,
 }: WordSegmentProps) {
   const { t } = useTranslation();
   // Tokenise once per segment text, not on every render.
@@ -179,6 +189,15 @@ const WordSegment = memo(function WordSegment({
                 textDecorationColor: highlightSwatch(partner.highlight.color, scheme),
               } as const)
             : null;
+          const glowing = [span, partner].find((s) => s && s.highlight.id === pulseId);
+          const glow = glowing
+            ? ({
+                backgroundColor: highlightTint(glowing.highlight.color, scheme),
+                textShadowColor: highlightSwatch(glowing.highlight.color, scheme),
+                textShadowRadius: 8,
+                textShadowOffset: { width: 0, height: 0 },
+              } as const)
+            : null;
           const mark = selected(i)
             ? ({ textDecorationLine: 'underline', textDecorationStyle: 'solid', textDecorationColor: underline } as const)
             : outline;
@@ -191,7 +210,7 @@ const WordSegment = memo(function WordSegment({
               testID={`word-${segment}-${lang}-${i}`}
               onPress={() => onPress(segment, lang, i, model.texts)}
               onLongPress={() => onLongPress(segment, lang, i, model.texts)}
-              style={[tint, mark]}
+              style={[tint, glow, mark]}
             >
               {w.pieces.map((piece, k) => (
                 <Text key={k} style={runStyle(piece.style, base, styles)}>
@@ -246,7 +265,7 @@ const WordSegment = memo(function WordSegment({
  * the layout preference (Hebrew only / English only / both, segment by segment). With an
  * `anchorBase`, words can be highlighted (long-press a word, tap the last) and noted.
  */
-export function ReadingText({ he, en, remaGlosses, tradition, labels, anchorBase }: Props) {
+export function ReadingText({ he, en, remaGlosses, tradition, labels, anchorBase, focus, onFocusLayout }: Props) {
   const { theme, scheme } = useTheme();
   const { t } = useTranslation();
   const { prefs, styles: rawStyles } = useReadingStyle();
@@ -283,6 +302,39 @@ export function ReadingText({ he, en, remaGlosses, tradition, labels, anchorBase
     () => spansFor(partnerHighlights, ref, offset, he, en),
     [partnerHighlights, ref, offset, he, en],
   );
+
+  // Report the focused segment's y (its own y plus ours) whenever either layout changes.
+  const rootY = useRef<number | null>(null);
+  const focusY = useRef<number | null>(null);
+  const report = () => {
+    if (rootY.current !== null && focusY.current !== null) onFocusLayout?.(rootY.current + focusY.current);
+  };
+  const onRootLayout = (e: LayoutChangeEvent) => {
+    rootY.current = e.nativeEvent.layout.y;
+    report();
+  };
+  const onSegmentLayout = (e: LayoutChangeEvent) => {
+    focusY.current = e.nativeEvent.layout.y;
+    report();
+  };
+
+  // A focused highlight glows for about 1.5 s: pulsing, or steady with reduce-motion.
+  const pulseTarget = focus?.highlightId ?? null;
+  const [pulsing, setPulsing] = useState(pulseTarget !== null);
+  useEffect(() => {
+    if (!pulseTarget) return;
+    let live = true;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const run = (reduce: boolean) => {
+      if (!live) return;
+      for (const [ms, on] of reduce ? STEADY_STEPS : PULSE_STEPS) timers.push(setTimeout(() => setPulsing(on), ms));
+    };
+    AccessibilityInfo.isReduceMotionEnabled().then(run, () => run(false));
+    return () => {
+      live = false;
+      timers.forEach(clearTimeout);
+    };
+  }, [pulseTarget]);
 
   // Latest values for the stable word handlers below (stable so segments stay memoised).
   const selectionRef = useRef(selection);
@@ -385,6 +437,7 @@ export function ReadingText({ he, en, remaGlosses, tradition, labels, anchorBase
         spans={spansByKey.get(`${segment}:${lang}`) ?? NO_SPANS}
         partnerSpans={partnerSpansByKey.get(`${segment}:${lang}`) ?? NO_SPANS}
         selection={sel ? { start: sel.start, end: sel.end ?? sel.start } : null}
+        pulseId={pulsing && focus?.segment === segment ? pulseTarget : null}
         onPress={onPress}
         onLongPress={onLongPress}
         onNote={onNote}
@@ -397,9 +450,14 @@ export function ReadingText({ he, en, remaGlosses, tradition, labels, anchorBase
   const theirs = sheet?.kind === 'partner' ? partnerHighlights.find((h) => h.id === sheet.id) : undefined;
   const count = Math.max(he.length, en.length);
   return (
-    <View testID="reading-text" style={{ gap: theme.spacing.md }}>
+    <View testID="reading-text" onLayout={onFocusLayout ? onRootLayout : undefined} style={{ gap: theme.spacing.md }}>
       {Array.from({ length: count }, (_, i) => (
-        <View key={i} style={{ gap: theme.spacing.xs }}>
+        <View
+          key={i}
+          testID={focus?.segment === offset + i ? 'reading-focus' : undefined}
+          onLayout={onFocusLayout && focus?.segment === offset + i ? onSegmentLayout : undefined}
+          style={{ gap: theme.spacing.xs }}
+        >
           {labels?.[i] ? (
             <Text testID="reading-label" style={{ color: theme.colors.textMuted, fontSize: theme.font.sm, fontWeight: '600' }}>
               {labels[i]}

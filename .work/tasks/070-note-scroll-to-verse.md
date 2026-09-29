@@ -1,5 +1,5 @@
 # Opening a note scrolls to its verse
-Status: todo
+Status: done
 
 ## Goal
 User request (2026-09-29): opening a note from "My notes" should scroll to the highlighted words, not just open the chunk/chapter (068 follow-up).

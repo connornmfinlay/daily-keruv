@@ -1,6 +1,6 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { router } from 'expo-router';
-import { StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
 
 import LearnScreen from '../../app/(tabs)/learn';
 import NotesScreen from '../../app/notes';
@@ -163,6 +163,34 @@ it('opens the book reader at a note\'s place without moving progress', async () 
   expect(screen.getByTestId('word-1-he-0')).toBeTruthy();
 });
 
+it('scrolls the book reader to a note\'s segment and pulses it', async () => {
+  const scrollTo = (ScrollView.prototype as unknown as { scrollTo: jest.Mock }).scrollTo;
+  scrollTo.mockClear();
+  const mb = findBook('mishnah-berurah')!;
+  const units = bookUnits(mb);
+  const seg = (w: string) => Array.from({ length: 130 }, () => w).join(' ');
+  texts.set(units[2].ref, { ref: 'x', he: [seg('אלף'), seg('בית'), seg('גימל')], en: [] });
+  useHighlights.setState({
+    highlights: [saved({
+      id: 'h9', bookId: mb.id, color: 'green',
+      anchor: { ref: units[2].ref, segment: 1, lang: 'he', start: 0, end: 1, quote: 'בית בית' },
+    })],
+  });
+  await render(<BookReader book={mb} units={units} focus={{ ref: units[2].ref, segment: 1, highlightId: 'h9' }} />);
+  await screen.findByTestId('reader-chunk');
+  const layout = (id: string, y: number) =>
+    fireEvent(screen.getByTestId(id), 'layout', { nativeEvent: { layout: { x: 0, y, width: 300, height: 50 } } });
+  await layout('reader-body', 60);
+  await layout('reading-text', 30);
+  await layout('reading-focus', 0);
+  expect(scrollTo).toHaveBeenLastCalledWith({ y: 60 + 30 + 0 - 16, animated: true });
+  expect(StyleSheet.flatten(screen.getByTestId('word-1-he-0').props.style)).toMatchObject({ textShadowRadius: 8 });
+  // The glow ends after about 1.5 s.
+  await act(() => new Promise((r) => setTimeout(r, 1600)));
+  expect(StyleSheet.flatten(screen.getByTestId('word-1-he-0').props.style)?.textShadowRadius).toBeUndefined();
+  expect(StyleSheet.flatten(screen.getByTestId('word-1-he-2').props.style)?.textShadowRadius).toBeUndefined();
+});
+
 describe('notes screen', () => {
   it('is linked from the Learn tab', async () => {
     useHighlights.setState({ highlights: [saved()] });
@@ -201,7 +229,7 @@ describe('notes screen', () => {
     await fireEvent.changeText(screen.getByTestId('notes-search'), 'first');
     expect(screen.queryByTestId('notes-item-h2')).toBeNull();
     await fireEvent.press(screen.getByTestId('notes-item-h1'));
-    expect(push).toHaveBeenCalledWith({ pathname: '/tanakh/[book]/[chapter]', params: { book: 'Genesis', chapter: '1' } });
+    expect(push).toHaveBeenCalledWith({ pathname: '/tanakh/[book]/[chapter]', params: { book: 'Genesis', chapter: '1', seg: '0', hl: 'h1' } });
 
     await fireEvent.changeText(screen.getByTestId('notes-search'), 'nothing like this');
     expect(screen.getByTestId('notes-no-match')).toBeTruthy();
@@ -209,7 +237,7 @@ describe('notes screen', () => {
     await fireEvent.press(screen.getByTestId('notes-item-h2'));
     expect(push).toHaveBeenLastCalledWith({
       pathname: '/learn/[bookId]',
-      params: { bookId: 'talmud', at: talmud.ref, seg: '2' },
+      params: { bookId: 'talmud', at: talmud.ref, seg: '2', hl: 'h2' },
     });
   });
 });

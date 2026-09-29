@@ -96,11 +96,11 @@ describe('notes list helpers', () => {
     expect(tanakhTitleOf(tanakhHighlightBookId('I Samuel'))).toBe('I Samuel');
     expect(tanakhTitleOf('talmud')).toBeNull();
     expect(highlightTarget(at('a', tanakhHighlightBookId('I Samuel'), 'I Samuel 17', 1)))
-      .toEqual({ pathname: '/tanakh/[book]/[chapter]', params: { book: 'I Samuel', chapter: '17' } });
+      .toEqual({ pathname: '/tanakh/[book]/[chapter]', params: { book: 'I Samuel', chapter: '17', seg: '4', hl: 'a' } });
     expect(highlightTarget(at('b', 'talmud', 'Berakhot 2a', 1)))
-      .toEqual({ pathname: '/learn/[bookId]', params: { bookId: 'talmud', at: 'Berakhot 2a', seg: '4' } });
+      .toEqual({ pathname: '/learn/[bookId]', params: { bookId: 'talmud', at: 'Berakhot 2a', seg: '4', hl: 'b' } });
     expect(highlightTarget(at('c', 'parsha', 'Genesis 1:1-6:8', 1)).params)
-      .toEqual({ bookId: 'parsha', at: 'Genesis 1:1-6:8', seg: '4', ref: 'Genesis 1:1-6:8' });
+      .toEqual({ bookId: 'parsha', at: 'Genesis 1:1-6:8', seg: '4', hl: 'c', ref: 'Genesis 1:1-6:8' });
   });
 
   it('groups by book, newest first', () => {

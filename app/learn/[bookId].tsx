@@ -10,10 +10,13 @@ import { useTheme } from '../../src/theme/ThemeProvider';
 
 /**
  * `/learn/<bookId>` reads a catalogue book; `/learn/parsha?ref=<Sefaria ref>` reads a Torah portion.
- * `at=<unit ref>&seg=<segment>` opens at a place (e.g. from a note) without moving progress.
+ * `at=<unit ref>&seg=<segment>` opens at a place (e.g. from a note) without moving progress;
+ * `hl=<highlight id>` pulses that highlight once scrolled to.
  */
 export default function BookScreen() {
-  const { bookId, ref, at, seg } = useLocalSearchParams<{ bookId: string; ref?: string; at?: string; seg?: string }>();
+  const { bookId, ref, at, seg, hl } = useLocalSearchParams<{
+    bookId: string; ref?: string; at?: string; seg?: string; hl?: string;
+  }>();
   const { t } = useTranslation();
   const { theme } = useTheme();
   const he = useSettings((s) => s.language) === 'he';
@@ -41,7 +44,7 @@ export default function BookScreen() {
         book={target.book}
         units={target.units}
         progressId={target.progressId}
-        focus={at ? { ref: String(at), segment: Number(seg) || 0 } : undefined}
+        focus={at ? { ref: String(at), segment: Number(seg) || 0, highlightId: hl ? String(hl) : undefined } : undefined}
       />
     </>
   );

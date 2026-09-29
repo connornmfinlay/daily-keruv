@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 
 import { ReadingText } from '../../../src/components/learn/ReadingText';
+import { useFocusScroll } from '../../../src/components/learn/useFocusScroll';
 import { TANAKH_VERSIONS } from '../../../src/content/tanakh';
 import { tanakhHighlightBookId } from '../../../src/lib/highlights';
 import {
@@ -26,9 +27,12 @@ type Loaded = { ref: string; he: string[]; en: string[] };
 
 const versions = { ...TANAKH_VERSIONS };
 
-/** `/tanakh/<title>/<n>`: one chapter with verse numbers, "Mark as read" and prev/next. */
+/**
+ * `/tanakh/<title>/<n>`: one chapter with verse numbers, "Mark as read" and prev/next.
+ * `seg=<verse index>&hl=<highlight id>` (from a note) scrolls to that verse and pulses the highlight.
+ */
 export default function TanakhChapterScreen() {
-  const params = useLocalSearchParams<{ book: string; chapter: string }>();
+  const params = useLocalSearchParams<{ book: string; chapter: string; seg?: string; hl?: string }>();
   const { theme } = useTheme();
   const { colors, spacing, font, radius } = theme;
   const { t } = useTranslation();
@@ -50,6 +54,12 @@ export default function TanakhChapterScreen() {
   }, [params.book, params.chapter]);
   const ref = pos ? chapterRef(pos) : null;
   const book = pos ? findTanakhBook(pos.book) : undefined;
+  const focusSegment = params.seg !== undefined && Number(params.seg) >= 0 ? Math.floor(Number(params.seg)) : null;
+  const focus = useMemo(
+    () => (focusSegment === null ? undefined : { segment: focusSegment, highlightId: params.hl ? String(params.hl) : undefined }),
+    [focusSegment, params.hl],
+  );
+  const { scrollRef, onBodyLayout, onFocusLayout, onScrollBeginDrag } = useFocusScroll(focus !== undefined);
 
   useEffect(() => {
     if (pos) openChapter(pos);
@@ -134,7 +144,7 @@ export default function TanakhChapterScreen() {
   } else {
     const count = Math.max(text.he.length, text.en.length);
     body = (
-      <View style={{ gap: spacing.md }}>
+      <View testID="tanakh-body" onLayout={onBodyLayout} style={{ gap: spacing.md }}>
         {!text.en.some((s) => s.trim()) ? message(t('learn.hebrewOnly')) : null}
         <ReadingText
           he={text.he}
@@ -142,6 +152,8 @@ export default function TanakhChapterScreen() {
           tradition={tradition}
           labels={Array.from({ length: count }, (_, i) => numberLabel(i + 1, he))}
           anchorBase={{ ref, segmentOffset: 0, bookId: tanakhHighlightBookId(pos.book) }}
+          focus={focus}
+          onFocusLayout={focus ? onFocusLayout : undefined}
         />
         <Pressable
           testID="tanakh-mark-read"
@@ -165,6 +177,8 @@ export default function TanakhChapterScreen() {
   return (
     <ScrollView
       testID="tanakh-chapter-screen"
+      ref={scrollRef}
+      onScrollBeginDrag={onScrollBeginDrag}
       style={{ flex: 1, backgroundColor: colors.background }}
       contentContainerStyle={{ padding: spacing.md, gap: spacing.md }}
     >

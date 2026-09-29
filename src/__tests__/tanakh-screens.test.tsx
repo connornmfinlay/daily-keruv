@@ -1,5 +1,6 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { router, useLocalSearchParams } from 'expo-router';
+import { ScrollView, StyleSheet } from 'react-native';
 
 import LearnScreen from '../../app/(tabs)/learn';
 import TanakhBookScreen from '../../app/tanakh/[book]';
@@ -9,6 +10,7 @@ import { TANAKH_VERSIONS } from '../content/tanakh';
 import { setLanguage } from '../i18n';
 import { XP_RULES } from '../lib/progress';
 import type { SefariaText } from '../services/sefaria';
+import { useHighlights } from '../state/highlights';
 import { useProgress } from '../state/progress';
 import { useSettings } from '../state/settings';
 import { useStreak } from '../state/streak';
@@ -48,6 +50,7 @@ beforeEach(async () => {
   useTanakh.setState(initial.tanakh, true);
   useProgress.setState(initial.progress, true);
   useStreak.setState(initial.streak, true);
+  useHighlights.setState({ highlights: [] });
   texts.clear();
   mockStore.get.mockClear();
   mockStore.prefetch.mockClear();
@@ -158,6 +161,35 @@ describe('Tanakh chapter reader', () => {
     texts.set('Genesis 1', { he: ['בראשית'], en: ['In the beginning'] } as SefariaText);
     await fireEvent.press(screen.getByTestId('tanakh-retry'));
     expect(await screen.findByText('In the beginning')).toBeTruthy();
+  });
+
+  it('scrolls to a note\'s verse and pulses its highlight', async () => {
+    const scrollTo = (ScrollView.prototype as unknown as { scrollTo: jest.Mock }).scrollTo;
+    scrollTo.mockClear();
+    useHighlights.setState({
+      highlights: [{
+        id: 'h1', bookId: 'tanakh:Genesis', color: 'gold', createdAt: 1, updatedAt: 1, shared: false,
+        anchor: { ref: 'Genesis 1', segment: 2, lang: 'en', start: 0, end: 1, quote: 'And God' },
+      }],
+    });
+    texts.set('Genesis 1', { he: ['א', 'ב', 'ג'], en: ['In the beginning', 'Now the earth', 'And God said'] } as SefariaText);
+    params.mockReturnValue({ book: 'Genesis', chapter: '1', seg: '2', hl: 'h1' });
+    await render(<TanakhChapterScreen />);
+    await screen.findByText('In the beginning');
+    const layout = (id: string, y: number) =>
+      fireEvent(screen.getByTestId(id), 'layout', { nativeEvent: { layout: { x: 0, y, width: 300, height: 50 } } });
+    await layout('tanakh-body', 80);
+    await layout('reading-text', 20);
+    expect(scrollTo).not.toHaveBeenCalled();
+    await layout('reading-focus', 400);
+    expect(scrollTo).toHaveBeenLastCalledWith({ y: 80 + 20 + 400 - 16, animated: true });
+    // Text loading late moves the verse: it scrolls again.
+    await layout('reading-focus', 450);
+    expect(scrollTo).toHaveBeenLastCalledWith({ y: 80 + 20 + 450 - 16, animated: true });
+    expect(StyleSheet.flatten(screen.getByTestId('word-2-en-0').props.style)).toMatchObject({ textShadowRadius: 8 });
+    // The glow ends after about 1.5 s.
+    await act(() => new Promise((r) => setTimeout(r, 1600)));
+    expect(StyleSheet.flatten(screen.getByTestId('word-2-en-0').props.style)?.textShadowRadius).toBeUndefined();
   });
 
   it('shows not found for an invalid chapter', async () => {
