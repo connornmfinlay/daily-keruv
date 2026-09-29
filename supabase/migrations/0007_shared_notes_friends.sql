@@ -32,18 +32,19 @@ create index shared_note_recipients_user_idx on public.shared_note_recipients (u
 
 -- ---------------------------------------------------------------- helpers
 -- Security definer so the two tables' policies can refer to each other without recursing.
+-- The parameter is not called `note`: that is also a column of shared_notes and would shadow it.
 
-create function public.is_note_author(note uuid)
+create function public.is_note_author(target uuid)
 returns boolean
 language sql
 stable
 security definer
 set search_path = public
 as $$
-  select exists (select 1 from public.shared_notes where id = note and author_id = auth.uid())
+  select exists (select 1 from public.shared_notes where id = target and author_id = auth.uid())
 $$;
 
-create function public.is_note_recipient(note uuid)
+create function public.is_note_recipient(target uuid)
 returns boolean
 language sql
 stable
@@ -51,7 +52,7 @@ security definer
 set search_path = public
 as $$
   select exists (
-    select 1 from public.shared_note_recipients where note_id = note and user_id = auth.uid()
+    select 1 from public.shared_note_recipients where note_id = target and user_id = auth.uid()
   )
 $$;
 
