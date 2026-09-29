@@ -60,3 +60,25 @@ describe('englishInstructionBlocks', () => {
     expect(englishInstructionBlocks(rows[0])[0].lang).toBe('he');
   });
 });
+
+// Hebrew printed small that is prayer text (task 078): real segments from Sefaria, 2026-09-29.
+describe('englishInstructionBlocks with small-print prayer', () => {
+  it('keeps Ashkenaz Baruch Shem as Hebrew prayer, not its English', () => {
+    const original = row(
+      '<small>בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד:</small>',
+      'Blessed [is His] Name, Whose glorious kingdom is forever and ever.<sup class="footnote-marker">2</sup><i class="footnote">Jacob wished to reveal to his sons the ‘end of the days.’</i>',
+    );
+    expect(englishInstructionBlocks(original)).toEqual([{ lang: 'he', seg: original.he }]);
+    expect(original.he!.runs.every((r) => r.style === 'normal')).toBe(true);
+  });
+
+  it('keeps the Edot Kaddish whole in Hebrew and mutes only the Edot "בלחש:" label', () => {
+    const kaddish = row('<small><b>יִתְגַּדַּל</b> וְיִתְקַדַּשׁ שְׁמֵהּ רַבָּא. <small>[אָמֵן]</small></small>', '');
+    expect(englishInstructionBlocks(kaddish)).toEqual([{ lang: 'he', seg: kaddish.he }]);
+    const baruchShem = row('<small><small>בלחש:</small> בָּרוּךְ, שֵׁם כְּבוֹד מַלְכוּתוֹ, לְעוֹלָם וָעֶד:</small> ', '');
+    const blocks = englishInstructionBlocks(baruchShem);
+    expect(blocks.map((b) => [b.lang, b.seg.kind])).toEqual([['he', 'instruction'], ['he', 'text']]);
+    expect(text(blocks[0].seg)).toBe('בלחש:');
+    expect(text(blocks[1].seg)).toBe('בָּרוּךְ, שֵׁם כְּבוֹד מַלְכוּתוֹ, לְעוֹלָם וָעֶד:');
+  });
+});

@@ -80,7 +80,8 @@ describe('parseSegment', () => {
     expect(seg.kind).toBe('text');
     expect(nfc(seg.runs[0].text)).toBe(nfc('נַקְדִּישָׁךְ וְנַעֲרִיצָךְ'));
     expect(seg.runs[0].style).toBe('bold');
-    expect(seg.runs.some((r) => r.style === 'instruction')).toBe(true);
+    // The <small> around the whole Kedushah is the source's print size, not an instruction.
+    expect(seg.runs.some((r) => r.style === 'instruction')).toBe(false);
     expect(plain(seg).endsWith(' ')).toBe(false);
   });
 
@@ -115,6 +116,128 @@ describe('parseSegment', () => {
   it('tolerates stray and unclosed tags', () => {
     expect(plain(parseSegment('a</b> b <b>c', 'en'))).toBe('a b c');
     expect(plain(parseSegment('1 < 2', 'en'))).toBe('1 < 2');
+  });
+});
+
+// Real segments from Sefaria (Edot HaMizrach: Shaliehsaboo Edition; Ashkenaz: Metsudah).
+const EDOT_KADDISH =
+  '<small><b>יִתְגַּדַּל</b> וְיִתְקַדַּשׁ שְׁמֵהּ רַבָּא. <small>[אָמֵן]</small> בְּעָלְמָא דִּי בְרָא, כִּרְעוּתֵה, וְיַמְלִיךְ מַלְכוּתֵה, וְיַצְמַח פֻּרְקָנֵה, וִיקָרֵב מְשִׁיחֵהּ. <small>[אָמֵן]</small> בְּחַיֵּיכוֹן וּבְיוֹמֵיכוֹן וּבְחַיֵּי דְכָל בֵּית יִשְׂרָאֵל, בַּעֲגָלָא וּבִזְמַן קָרִיב, וְאִמְרוּ אָמֵן. <small>[אָמֵן]</small> יְהֵא שְׁמֵיהּ רַבָּא מְבָרַךְ לְעָלַם וּלְעָלְמֵי עָלְמַיָּא יִתְבָּרַךְ. וְיִשְׁתַּבַּח. וְיִתְפָּאַר. וְיִתְרוֹמַם. וְיִתְנַשֵּׂא. וְיִתְהַדָּר. וְיִתְעַלֶּה. וְיִתְהַלָּל שְׁמֵהּ דְּקֻדְשָׁא, בְּרִיךְ הוּא. <small>[אָמֵן]</small> לְעֵלָּא מִן כָּל בִּרְכָתָא שִׁירָתָא, תֻּשְׁבְּחָתָא וְנֶחֱמָתָא, דַּאֲמִירָן בְּעָלְמָא, וְאִמְרוּ אָמֵן. <small>[אָמֵן]</small></small>';
+const EDOT_OSEH_SHALOM =
+  '<small>יפסע שלש פסיעות לאחור<br><b>עוֹשֶׂה</b> שָׁלוֹם בִּמְרוֹמָיו. הוּא בְּרַחֲמָיו יַעֲשֶׂה שָׁלוֹם עָלֵינוּ וְעַל כָּל עַמּוֹ יִשְׂרָאֵל. וְאִמְרוּ אָמֵן. <small>[אָמֵן]</small></small>   ';
+const EDOT_HALLEL_LO_LANU =
+  '<b><small>לֹ֤א</small></b><small> <small>(תהילים קט״ו:א׳-ב׳)</small> לָ֥נוּ יְהֹוָ֗ה לֹ֫א לָ֥נוּ כִּֽי־לְ֭שִׁמְךָ תֵּ֣ן כָּב֑וֹד עַל־חַ֝סְדְּךָ֗ עַל־אֲמִתֶּֽךָ׃ </small>';
+const EDOT_NACHEM =
+  '<small><b>בתשעה באב</b> אומרים: <b>נַחֵם</b> יְהֹוָה אֱלֹהֵֽינוּ אֶת אֲבֵלֵי צִיּוֹן וְאֶת אֲבֵלֵי יְרוּשָׁלַיִם,</small>';
+const EDOT_VEAHAVTA =
+  '<b>וְאָ֣הַבְתָּ֔</b> <small>(דברים ו ה)</small> אֵ֖ת יְהֹוָ֣ה אֱלֹהֶ֑יךָ בְּכׇל־לְבָבְךָ֥ וּבְכׇל־נַפְשְׁךָ֖ וּבְכׇל־מְאֹדֶֽךָ׃ וּקְשַׁרְתָּ֥ם לְא֖וֹת עַל־יָדֶ֑ךָ <small>ימשמש בתפלין של יד <small>(בא"ח וארא הכ"א)</small></small> וְהָי֥וּ לְטֹטָפֹ֖ת';
+const EDOT_INSTRUCTION =
+  '<small>קדושת יוצר צריך לאמרה מיושב ואם היה עומד צריך שישב <small>(בא"ח שמות ה"ב)</small></small> ';
+const EDOT_BARUCH_SHEM = '<small><small>בלחש:</small> בָּרוּךְ, שֵׁם כְּבוֹד מַלְכוּתוֹ, לְעוֹלָם וָעֶד:</small> ';
+const ASHKENAZ_BARUCH_SHEM = '<small>בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד:</small>';
+
+const instructionText = (seg: Segment) =>
+  seg.runs
+    .filter((r) => r.style === 'instruction')
+    .map((r) => r.text.trim())
+    .filter(Boolean);
+
+describe('parseSegment: prayer text printed small', () => {
+  it('shows the Edot Kaddish (an unclosed-style whole-segment <small>) as prayer, with small [אמן]s', () => {
+    const seg = parseSegment(EDOT_KADDISH, 'he');
+    expect(seg.kind).toBe('text');
+    expect(seg.runs[0]).toEqual({ text: 'יִתְגַּדַּל', style: 'bold' });
+    expect(nfc(seg.runs[1].text)).toContain(nfc('וְיִתְקַדַּשׁ שְׁמֵהּ רַבָּא'));
+    expect(seg.runs[1].style).toBe('normal');
+    expect(instructionText(seg)).toEqual(Array(5).fill('[אָמֵן]'));
+    // Without the closing tag (as some segments leave it) the result is the same.
+    expect(parseSegment(EDOT_KADDISH.replace(/<\/small>$/, ''), 'he').runs).toEqual(seg.runs);
+  });
+
+  it('keeps a small first line muted when a bold prayer line follows it', () => {
+    const seg = parseSegment(EDOT_OSEH_SHALOM, 'he');
+    expect(seg.runs[0]).toEqual({ text: 'יפסע שלש פסיעות לאחור\n', style: 'instruction' });
+    expect(seg.runs[1]).toEqual({ text: 'עוֹשֶׂה', style: 'bold' });
+    expect(seg.runs[2].style).toBe('normal');
+    expect(instructionText(seg)).toEqual(['יפסע שלש פסיעות לאחור', '[אָמֵן]']);
+  });
+
+  it('treats the <small> after a small bold opener as prayer, keeping the verse reference small', () => {
+    const seg = parseSegment(EDOT_HALLEL_LO_LANU, 'he');
+    expect(seg.kind).toBe('text');
+    expect(seg.runs[0]).toEqual({ text: 'לֹ֤א', style: 'bold' });
+    expect(instructionText(seg)).toEqual(['(תהילים קט״ו:א׳-ב׳)']);
+  });
+
+  it('keeps a short label before the bold prayer word muted', () => {
+    const seg = parseSegment(EDOT_NACHEM, 'he');
+    expect(seg.runs.map((r) => r.style)).toEqual(['bold', 'instruction', 'bold', 'normal']);
+    expect(seg.runs[1].text).toBe(' אומרים: ');
+  });
+
+  it('leaves small print after an ordinary bold opener muted', () => {
+    const seg = parseSegment(EDOT_VEAHAVTA, 'he');
+    expect(instructionText(seg)).toEqual(['(דברים ו ה)', 'ימשמש בתפלין של יד (בא"ח וארא הכ"א)']);
+  });
+
+  it('keeps a genuine small-print instruction a note', () => {
+    const seg = parseSegment(EDOT_INSTRUCTION, 'he');
+    expect(seg.kind).toBe('note');
+  });
+
+  it('shows Baruch Shem as prayer text, keeping only its "בלחש:" label muted', () => {
+    const edotSeg = parseSegment(EDOT_BARUCH_SHEM, 'he');
+    expect(edotSeg).toEqual({
+      kind: 'text',
+      runs: [
+        { text: 'בלחש: ', style: 'instruction' },
+        { text: 'בָּרוּךְ, שֵׁם כְּבוֹד מַלְכוּתוֹ, לְעוֹלָם וָעֶד:', style: 'normal' },
+      ],
+      footnotes: [],
+    });
+    const ashSeg = parseSegment(ASHKENAZ_BARUCH_SHEM, 'he');
+    expect(ashSeg.kind).toBe('text');
+    expect(ashSeg.runs).toEqual([{ text: 'בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד:', style: 'normal' }]);
+  });
+
+  it.each([
+    // Edot Arvit, The Shema 6: the label is unmarked inside the same <small>.
+    ['Edot Arvit', '<small>בלחש: בָּרוּךְ, שֵּׁם כְּבוֹד מַלְכוּתוֹ, לְעוֹלָם וָעֶד:</small> ', 'בָּרוּךְ, שֵּׁם כְּבוֹד מַלְכוּתוֹ, לְעוֹלָם וָעֶד:'],
+    // Edot Bedtime Shema 10: a double space after the label and a dagesh on the shin of שם.
+    ['Edot Bedtime Shema', '<small><small>בלחש:</small>  בָּרוּךְ שֵּׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד:</small> ', 'בָּרוּךְ שֵּׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד:'],
+  ])('shows Baruch Shem as prayer text in the %s form', (_, html, prayer) => {
+    const seg = parseSegment(html, 'he');
+    expect(seg.kind).toBe('text');
+    expect(seg.runs).toEqual([
+      { text: 'בלחש: ', style: 'instruction' },
+      { text: prayer, style: 'normal' },
+    ]);
+  });
+
+  it('only applies to Hebrew', () => {
+    expect(parseSegment('<small><b>Yitgadal</b> veyitkadash</small>', 'en').runs[1].style).toBe('instruction');
+  });
+
+  it('keeps unmarked repetition counts and short unvocalised lines inside prayer small print muted', () => {
+    // Edot Arvit, Barchu 4 (end) and Counting of the Omer 2 (excerpt).
+    const barchu = parseSegment(
+      '<small><b>לְשֵׁם</b> יִחוּד קֻדְשָׁא בְּרִיךְ הוּא, וּמַעֲשֵׂ֥ה יָ֝דֵ֗ינוּ כּוֹנְנֵֽהוּ׃ שתי פעמים</small> ',
+      'he',
+    );
+    expect(instructionText(barchu)).toEqual(['שתי פעמים']);
+    const omer = parseSegment(
+      "<small><b>לְשֵׁם</b> יִחוּד קֻדְשָׁא, וּֽמַעֲשֵׂ֥ה יָ֝דֵ֗ינוּ כּוֹנְנֵֽהוּ: (ב' פעמים)<br>רִבּוֹן עָֽלְמָא, טִיבוּ סַגִּי<br><br>יש אומרים נוסך קצרה<br>לְשֵׁם יִחוּד קֻדְשָׁא בְּרִיךְ הוּא</small>",
+      'he',
+    );
+    expect(instructionText(omer)).toEqual(["(ב' פעמים)", 'יש אומרים נוסך קצרה']);
+    // Vocalised prayer text is never touched.
+    expect(nfc(plain(parseSegment('<small><b>פַּעֲמַיִם</b> בְּאַהֲבָה</small>', 'he')))).toBe(nfc('פַּעֲמַיִם בְּאַהֲבָה'));
+    expect(instructionText(parseSegment('<small><b>פַּעֲמַיִם</b> בְּאַהֲבָה</small>', 'he'))).toEqual([]);
+  });
+
+  it('keeps a lone bold small label (Edot Omer date) as a note', () => {
+    const seg = parseSegment('<b><small>ט"ז ניסן</small></b>   ', 'he');
+    expect(seg.kind).toBe('note');
+    expect(seg.runs).toEqual([{ text: 'ט"ז ניסן', style: 'instruction' }]);
   });
 });
 

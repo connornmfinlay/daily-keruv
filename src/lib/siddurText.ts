@@ -7,7 +7,8 @@ export type SegmentKind = 'heading' | 'instruction' | 'note' | 'text';
 export type Segment = { kind: SegmentKind; runs: Run[]; footnotes: string[] };
 export type NameMode = 'standard' | 'source';
 
-type Frame = { name: string; cls: string };
+/** `prayer`: a `<small>` that wraps prayer text (see `parseSegment`), so it does not style it. */
+type Frame = { name: string; cls: string; prayer?: boolean; opener?: boolean; smallOpener?: boolean };
 
 const VOID_TAGS = new Set(['br', 'hr', 'img', 'wbr']);
 const NAMED_ENTITIES: Record<string, string> = {
@@ -38,7 +39,7 @@ function styleOf(stack: Frame[], lang: 'he' | 'en'): RunStyle {
   for (let i = stack.length - 1; i >= 0; i--) {
     const n = stack[i].name;
     if (n === 'b' || n === 'strong') return 'bold';
-    if (n === 'small') return 'instruction';
+    if (n === 'small' && !stack[i].prayer) return 'instruction';
     if (lang === 'en' && (n === 'i' || n === 'em')) return 'instruction';
   }
   return 'normal';
@@ -47,16 +48,39 @@ function styleOf(stack: Frame[], lang: 'he' | 'en'): RunStyle {
 const isFootnoteBody = (f: Frame) => f.name === 'i' && /\bfootnote\b/.test(f.cls);
 const isFootnoteMarker = (f: Frame) => /\bfootnote-marker\b/.test(f.cls);
 
+/** Text right after a bold opener that makes it a label ("בתשעה באב</b> אומרים:"), not prayer. */
+const LABEL_AFTER_BOLD_RE = /^[^<]*<\/b>([^<:]{0,20}:)\s*(?:<|$)/i;
+
 /**
  * Parse one Sefaria siddur segment into styled runs. A small tolerant tokenizer:
  * nested tags, stray closers and unclosed tags are all handled; unknown tags are
  * dropped but their text kept. Footnotes are moved out of the runs.
+ *
+ * Hebrew prayer text often starts with a bold opening word, and some sources (Edot HaMizrach's
+ * Kaddish, Modim DeRabbanan, inserts) wrap the whole prayer in a `<small>`, often left open:
+ * `<small><b>יִתְגַּדַּל</b> …`. So a bold word that starts a line (or follows a short label
+ * ending in ":") marks the `<small>`s around and inside it as prayer text, and, when the opener
+ * itself is small (`<b><small>לֹא</small></b><small> …`), the `<small>` right after it too. Small print opened later (e.g. "[אמן]") and plain small instructions stay muted.
  */
 export function parseSegment(html: string, lang: 'he' | 'en'): Segment {
+  const seg = parse(html, lang, lang === 'he');
+  // A bold small label with no prayer after it (Edot Omer dates, `<b><small>ט"ז ניסן</small></b>`)
+  // is not an opener: keep the source's small print.
+  if (lang === 'he' && seg.runs.every((r) => r.style === 'bold' || !/\S/.test(r.text))) {
+    return parse(html, lang, false);
+  }
+  return seg;
+}
+
+function parse(html: string, lang: 'he' | 'en', prayerRule: boolean): Segment {
   const stack: Frame[] = [];
-  const pieces: Run[] = [];
+  const pieces: Piece[] = [];
   const footnotes: string[] = [];
   let footnote: string | null = null;
+  // No visible text yet on this line (segment start, after <br> or after a "…:" label).
+  let lineStart = true;
+  // A bold opener printed small (`<b><small>לֹא</small></b>`) just closed, no text since.
+  let afterOpener = false;
 
   const closeFootnoteIfPopped = () => {
     if (footnote !== null && !stack.some(isFootnoteBody)) {
@@ -73,7 +97,14 @@ export function parseSegment(html: string, lang: 'he' | 'en'): Segment {
       footnote += raw;
       return;
     }
-    pieces.push({ text: cleanText(decodeEntities(raw)), style: styleOf(stack, lang) });
+    const text = cleanText(decodeEntities(raw));
+    const style = styleOf(stack, lang);
+    const small = style === 'normal' && stack.some((f) => f.name === 'small' && f.prayer);
+    pieces.push(small ? { text, style, small } : { text, style });
+    if (/\S/.test(text)) {
+      afterOpener = false;
+      lineStart = style === 'instruction' && /:\s*$/.test(text);
+    }
   };
 
   let i = 0;
@@ -97,14 +128,30 @@ export function parseSegment(html: string, lang: 'he' | 'en'): Segment {
     const name = rawName.toLowerCase();
     if (closing) {
       const at = stack.map((f) => f.name).lastIndexOf(name);
-      if (at >= 0) stack.length = at;
+      if (at >= 0) {
+        afterOpener = !!stack[at].smallOpener;
+        stack.length = at;
+      }
       closeFootnoteIfPopped();
     } else if (name === 'br') {
+      lineStart = true;
+      afterOpener = false;
       if (footnote !== null) footnote += ' ';
       else if (!stack.some(isFootnoteMarker)) pieces.push({ text: '\n', style: styleOf(stack, lang) });
     } else if (!VOID_TAGS.has(name) && !/\/\s*$/.test(attrs)) {
       const cls = /\bclass\s*=\s*["']([^"']*)["']/i.exec(attrs)?.[1] ?? '';
-      const frame = { name, cls };
+      const frame: Frame = { name, cls };
+      if (prayerRule && footnote === null) {
+        if ((name === 'b' || name === 'strong') && lineStart && !LABEL_AFTER_BOLD_RE.test(html.slice(i))) {
+          frame.opener = true;
+          for (const f of stack) if (f.name === 'small') f.prayer = true;
+        } else if (name === 'small') {
+          const opener = stack.find((f) => f.opener);
+          if (opener) opener.smallOpener = true;
+          frame.prayer = afterOpener || !!opener;
+        }
+      }
+      afterOpener = false;
       if (footnote === null && isFootnoteBody(frame)) footnote = '';
       stack.push(frame);
     }
@@ -112,8 +159,55 @@ export function parseSegment(html: string, lang: 'he' | 'en'): Segment {
   stack.length = 0;
   closeFootnoteIfPopped();
 
-  const runs = joinRuns(pieces);
-  return { kind: classify(runs), runs, footnotes };
+  const runs = joinRuns(markInlineInstructions(pieces));
+  const kind = classify(runs);
+  if (lang === 'he' && kind === 'note') {
+    const quiet = quietLine(runs);
+    if (quiet) return { kind: 'text', runs: quiet, footnotes };
+  }
+  return { kind, runs, footnotes };
+}
+
+/** A parsed piece; `small`: prayer text inside a `<small>` the prayer rule treated as prayer. */
+type Piece = Run & { small?: boolean };
+
+/** A repetition count the source leaves unmarked after a line: "(ב' פעמים)", "שתי פעמים". */
+const REPEAT_RE = new RegExp(`\\(?(?:[בג]['\u05F3]|שתי|שני|שלש|שלוש)\\s+פעמים\\)?`, 'g');
+const HAS_NIKUD_RE = /[\u05B0-\u05BC\u05C1\u05C2\u05C7]/;
+const INLINE_LINE_MAX_CHARS = 30;
+
+/**
+ * Inside small print treated as prayer text, the sources leave some instructions unmarked:
+ * repetition counts and short unvocalised lines between vocalised prayer ("יש אומרים נוסח
+ * קצרה"). Those go back to instruction style.
+ */
+function markInlineInstructions(pieces: Piece[]): Run[] {
+  const out: Run[] = [];
+  const visible = (i: number, step: number) => {
+    for (let j = i + step; j >= 0 && j < pieces.length; j += step) if (pieces[j].text.trim() || pieces[j].text.includes('\n')) return pieces[j];
+    return null;
+  };
+  pieces.forEach((p, i) => {
+    if (!p.small) return out.push({ text: p.text, style: p.style });
+    const before = visible(i, -1);
+    const after = visible(i, 1);
+    const trimmed = p.text.trim();
+    const wholeLine =
+      (!before || /\n\s*$/.test(before.text) || /^\s*\n/.test(p.text)) &&
+      (!after || /^\s*\n/.test(after.text) || /\n\s*$/.test(p.text));
+    if (wholeLine && !HAS_NIKUD_RE.test(trimmed) && /[\u05D0-\u05EA]/.test(trimmed) &&
+      visibleLength(trimmed) <= INLINE_LINE_MAX_CHARS) {
+      return out.push({ text: p.text, style: 'instruction' });
+    }
+    let last = 0;
+    for (const m of p.text.matchAll(REPEAT_RE)) {
+      if (m.index > last) out.push({ text: p.text.slice(last, m.index), style: p.style });
+      out.push({ text: m[0], style: 'instruction' });
+      last = m.index + m[0].length;
+    }
+    if (last < p.text.length) out.push({ text: p.text.slice(last), style: p.style });
+  });
+  return out;
 }
 
 /** Merge same-style pieces and collapse whitespace across piece boundaries. */
@@ -152,6 +246,9 @@ function classify(runs: Run[]): SegmentKind {
   return 'text';
 }
 
+/** Longest short label ("בלחש:") allowed before a quietly said line (see `quietLine`). */
+const LABEL_MAX_CHARS = 40;
+
 // --- Hebrew marks ----------------------------------------------------------
 
 const CANTILLATION_RE = /[\u0591-\u05AF]/g;
@@ -175,6 +272,31 @@ export function stripNikud(text: string): string {
 /** Length as displayed: combining Hebrew marks do not count. */
 export function visibleLength(text: string): number {
   return text.replace(MARK_RE, '').length;
+}
+
+// --- Lines said quietly --------------------------------------------------------
+
+/** A Hebrew word matched with any nikud/te'amim between its letters. */
+const looseWord = (w: string) => [...w].map((c) => `${c}[${MARK}]*`).join('');
+
+/**
+ * Prayer lines the sources print small because they are said quietly, not because they are
+ * instructions: Baruch Shem after Shema Yisrael, optionally after a short label ("בלחש:").
+ */
+const QUIET_LINE_RE = new RegExp(
+  `^([^:]{0,${LABEL_MAX_CHARS}}:\\s*)?(${['ברוך', 'שם', 'כבוד', 'מלכותו', 'לעולם', 'ועד']
+    .map(looseWord)
+    .join('[\\s,]+')}[:.\u05C3]?)$`,
+);
+
+/** Runs for a small-print segment that is a quietly said prayer line; else null. */
+function quietLine(runs: Run[]): Run[] | null {
+  const m = QUIET_LINE_RE.exec(runs.map((r) => r.text).join('').trim());
+  if (!m) return null;
+  return [
+    ...(m[1] ? [{ text: `${m[1].trimEnd()} `, style: 'instruction' as const }] : []),
+    { text: m[2], style: 'normal' as const },
+  ];
 }
 
 // --- Divine Name -------------------------------------------------------------
