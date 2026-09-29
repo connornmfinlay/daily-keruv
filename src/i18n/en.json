@@ -425,7 +425,7 @@
     "rabbi": "This app is a learning companion, not a halachic authority. Where practice varies, ask a rabbi.",
     "books": {
       "name": "Books for daily reading",
-      "body": "Via Sefaria, with the licence of each version: Talmud Bavli Hebrew from Wikisource (CC BY-SA); Berakhot English translated by A. Cohen (1921, public domain). Shulchan Aruch, Orach Chaim: Maginei Eretz, Lemberg 1893 (public domain); Sefaria Community Translation (CC0). Mishnah Berurah simanim 187–697: On Your Way (public domain). Torah portions: Miqra according to the Masorah (CC BY-SA) and JPS 1917 (public domain). Texts are split into short parts for daily reading."
+      "body": "Via Sefaria, with the licence of each version: Talmud Bavli Hebrew from Wikisource (CC BY-SA); Berakhot English translated by A. Cohen (1921, public domain). Shulchan Aruch, Orach Chaim: Maginei Eretz, Lemberg 1893 (public domain); Sefaria Community Translation (CC0). Mishnah Berurah simanim 187–697: On Your Way (public domain). Torah portions and Tanakh study: Miqra according to the Masorah (CC BY-SA) and JPS 1917 (public domain). Texts are split into short parts for daily reading."
     }
   },
   "notifications": {
@@ -694,6 +694,25 @@
       "xp": "+{{xp}} XP"
     },
     "havdalahNote": "For after Shabbat has ended."
+  },
+  "tanakh": {
+    "title": "Tanakh",
+    "card": "Study the Torah, Prophets and Writings chapter by chapter.",
+    "continue": "Continue: {{label}}",
+    "browse": "Browse the Tanakh",
+    "sections": {
+      "torah": "Torah",
+      "neviim": "Nevi'im",
+      "ketuvim": "Ketuvim"
+    },
+    "chaptersRead": "{{read}} of {{total}} chapters read",
+    "chapterLabel": "{{book}} {{n}}",
+    "chapterA11y": "Chapter {{n}}",
+    "readA11y": "Chapter {{n}}, read",
+    "markRead": "Mark as read",
+    "read": "Read ✓",
+    "prev": "Previous",
+    "next": "Next"
   },
   "learn": {
     "today": "Today's reading",

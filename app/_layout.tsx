@@ -74,6 +74,9 @@ function ThemedStack() {
           <Stack.Screen name="home-checklist" options={{ title: t('homeChecklist.title') }} />
           <Stack.Screen name="search" options={{ title: t('search.title') }} />
           <Stack.Screen name="recap" options={{ title: t('recap.title') }} />
+          <Stack.Screen name="tanakh/index" options={{ title: t('tanakh.title') }} />
+          <Stack.Screen name="tanakh/[book]" />
+          <Stack.Screen name="tanakh/[book]/[chapter]" />
           <Stack.Screen name="mitzvah/[id]" />
           <Stack.Screen name="family-purity" options={{ headerShown: false }} />
           <Stack.Screen name="kavanah/[lessonId]" />

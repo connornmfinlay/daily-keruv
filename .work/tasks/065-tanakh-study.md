@@ -1,5 +1,5 @@
 # Learn: Tanakh study — browse Torah, Nevi'im, Ketuvim by chapter
-Status: todo
+Status: done
 
 ## Goal
 User request (2026-09-29): a Tanakh study section in the Learn tab where you can study the Torah, Nevi'im and Ketuvim. Decided with the user: chapter by chapter (this task) plus an optional daily bite-sized track (task 066).
@@ -19,3 +19,5 @@ User request (2026-09-29): a Tanakh study section in the Learn tab where you can
 
 ## Out of scope
 - The daily bite-sized Tanakh track (066). Highlights and notes (067/068). Commentaries.
+
+- NOTE: Chapter counts verified live 2026-09-29 against Sefaria raw index: 39 books, 0 mismatches (node scripts/verify-tanakh.mjs). Joel 4 / Malachi 3 follow Hebrew numbering; JPS 1917 on Sefaria uses the same (Joel 4 fetched with both versions, 21 verses).

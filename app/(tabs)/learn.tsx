@@ -6,9 +6,11 @@ import { Card, CardText } from '../../src/components/Card';
 import { ProgressRing } from '../../src/components/kavanah/ProgressRing';
 import { bookUnits, booksFor, findBook, type Book } from '../../src/content/books';
 import { bookFraction, dafYomiFor } from '../../src/lib/reading';
+import { findTanakhBook, numberLabel } from '../../src/lib/tanakh';
 import { civilDay } from '../../src/lib/time';
 import { START, useReading } from '../../src/state/reading';
 import { useSettings } from '../../src/state/settings';
+import { useTanakh } from '../../src/state/tanakh';
 import { useTheme } from '../../src/theme/ThemeProvider';
 
 const open = (id: string) => router.push({ pathname: '/learn/[bookId]', params: { bookId: id } });
@@ -25,6 +27,7 @@ export default function LearnScreen() {
   const dafYomi = useReading((s) => s.dafYomi);
   const setDafYomi = useReading((s) => s.setDafYomi);
   const lastBookId = useReading((s) => s.lastBookId);
+  const lastChapter = useTanakh((s) => s.last);
   const dir = { writingDirection: he ? 'rtl' : 'ltr', textAlign: 'auto' } as const;
 
   const books = booksFor(tradition);
@@ -45,6 +48,13 @@ export default function LearnScreen() {
 
   const todayBook = books.find((b) => b.id === lastBookId);
   const title = (b: Book) => (he ? b.titleHe : b.titleEn);
+  const lastTanakhBook = lastChapter ? findTanakhBook(lastChapter.book) : undefined;
+  const pillStyle = {
+    alignSelf: 'flex-start',
+    paddingVertical: theme.spacing.sm,
+    paddingHorizontal: theme.spacing.md,
+    borderRadius: theme.radius.pill,
+  } as const;
 
   return (
     <ScrollView
@@ -90,6 +100,42 @@ export default function LearnScreen() {
           />
         </View>
         {dafYomi ? <CardText muted>{t('learn.dafYomiToday', { label: dafLabel })}</CardText> : null}
+      </Card>
+
+      <Card title={t('tanakh.title')} testID="learn-tanakh">
+        <CardText muted>{t('tanakh.card')}</CardText>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: theme.spacing.sm }}>
+          {lastChapter && lastTanakhBook ? (
+            <Pressable
+              testID="learn-tanakh-continue"
+              accessibilityRole="button"
+              onPress={() =>
+                router.push({
+                  pathname: '/tanakh/[book]/[chapter]',
+                  params: { book: lastChapter.book, chapter: String(lastChapter.chapter) },
+                })
+              }
+              style={[pillStyle, { backgroundColor: colors.primary }]}
+            >
+              <Text style={{ color: colors.primaryText, fontWeight: '700', fontSize: theme.font.md }}>
+                {t('tanakh.continue', {
+                  label: t('tanakh.chapterLabel', {
+                    book: he ? lastTanakhBook.he : lastTanakhBook.title,
+                    n: numberLabel(lastChapter.chapter, he),
+                  }),
+                })}
+              </Text>
+            </Pressable>
+          ) : null}
+          <Pressable
+            testID="learn-tanakh-browse"
+            accessibilityRole="button"
+            onPress={() => router.push('/tanakh')}
+            style={[pillStyle, { borderWidth: 1, borderColor: colors.primary }]}
+          >
+            <Text style={{ color: colors.primary, fontWeight: '700', fontSize: theme.font.md }}>{t('tanakh.browse')}</Text>
+          </Pressable>
+        </View>
       </Card>
 
       <Card title={t('learn.books')} testID="learn-books">

@@ -15,6 +15,8 @@ type Props = {
   /** Mark (Ashkenazi) or hide (Sephardi) the Rema's glosses. */
   remaGlosses?: boolean;
   tradition: Tradition;
+  /** Optional label shown before each segment (e.g. verse numbers). */
+  labels?: readonly string[];
 };
 
 function runStyle(style: RunStyle, base: ReadingTextStyle, styles: ResolvedTextStyle): ReadingTextStyle {
@@ -34,7 +36,7 @@ function runStyle(style: RunStyle, base: ReadingTextStyle, styles: ResolvedTextS
  * One chunk of a book in the user's reading styles: a single column, Hebrew and/or English by
  * the layout preference (Hebrew only / English only / both, segment by segment).
  */
-export function ReadingText({ he, en, remaGlosses, tradition }: Props) {
+export function ReadingText({ he, en, remaGlosses, tradition, labels }: Props) {
   const { theme } = useTheme();
   const { t } = useTranslation();
   const { prefs, styles } = useReadingStyle();
@@ -84,6 +86,11 @@ export function ReadingText({ he, en, remaGlosses, tradition }: Props) {
     <View testID="reading-text" style={{ gap: theme.spacing.md }}>
       {Array.from({ length: count }, (_, i) => (
         <View key={i} style={{ gap: theme.spacing.xs }}>
+          {labels?.[i] ? (
+            <Text testID="reading-label" style={{ color: theme.colors.textMuted, fontSize: theme.font.sm, fontWeight: '600' }}>
+              {labels[i]}
+            </Text>
+          ) : null}
           {showHe && he[i] ? parts(he[i], 'he').map((p, j) => renderPart(p, 'he', `he${j}`)) : null}
           {showEn && en[i] ? parts(en[i], 'en').map((p, j) => renderPart(p, 'en', `en${j}`)) : null}
         </View>
