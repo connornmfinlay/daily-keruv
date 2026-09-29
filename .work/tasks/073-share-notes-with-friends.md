@@ -17,3 +17,4 @@ User decision (2026-09-29): when sharing a note you choose who sees it: your par
 
 ## Out of scope
 - Nudges, progress.
+- NOTE (orchestrator): also replace the ReadingText accessibility label "Open your partner's note" with the author's display name (fallback "your partner"/"your friend"), left over from 071.
