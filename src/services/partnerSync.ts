@@ -140,6 +140,14 @@ export function supabaseFromEnv(): SupabaseClient | null {
   });
 }
 
+let appClient: SupabaseClient | null | undefined;
+
+/** One Supabase client for the whole app (streak sync and shared notes share its session). */
+export function appSupabase(): SupabaseClient | null {
+  if (appClient === undefined) appClient = supabaseFromEnv();
+  return appClient;
+}
+
 function randomId(): string {
   const r = () => Math.random().toString(36).slice(2, 10);
   return `${Date.now().toString(36)}-${r()}-${r()}`;
@@ -437,7 +445,7 @@ export function createPartnerSync(deps: PartnerSyncDeps): PartnerSync {
 export function connectStreakSync(
   deps: Pick<PartnerSyncDeps, 'isRestNow' | 'calendar' | 'onInfo' | 'today' | 'nudgesEnabled'> & { client?: SupabaseClient | null },
 ): PartnerSync | null {
-  const client = deps.client === undefined ? supabaseFromEnv() : deps.client;
+  const client = deps.client === undefined ? appSupabase() : deps.client;
   if (!client) return null;
   const sync = createPartnerSync({
     client,

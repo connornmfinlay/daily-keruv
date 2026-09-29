@@ -712,7 +712,13 @@
     "sheetTitle": "Highlight",
     "noteLabel": "Note",
     "notePlaceholder": "Write a note (optional)",
-    "openNote": "Open note"
+    "openNote": "Open note",
+    "share": "Share with partner",
+    "shareHint": "Only this note, the words you highlighted and their place in the book are shared with your partner. Everything else stays on this device.",
+    "partnerNote": "Your partner’s note",
+    "close": "Close",
+    "shareTooLong": "This passage is too long to share. Highlight a shorter part to share it with your partner.",
+    "openPartnerNote": "Open your partner’s note"
   },
   "notes": {
     "title": "My notes",
@@ -724,7 +730,9 @@
     "emptyTitle": "No highlights yet",
     "empty": "While reading any book or Tanakh chapter, long-press a word to start, tap the last word, then pick a colour or add a note. Your notes stay on this device.",
     "open": "Open: {{quote}}",
-    "textChanged": "Text changed: this passage no longer matches"
+    "textChanged": "Text changed: this passage no longer matches",
+    "fromPartner": "From your partner",
+    "shared": "Shared with your partner"
   },
   "tanakh": {
     "title": "Tanakh",

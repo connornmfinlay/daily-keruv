@@ -1,5 +1,5 @@
 # Share a note with your partner (opt-in, per note)
-Status: todo
+Status: done
 Blocked by: 068
 
 ## Goal
@@ -17,3 +17,5 @@ User decision (2026-09-29): notes are private by default, with a per-note "Share
 
 ## Out of scope
 - Applying the migration (user confirms first). Sharing highlights without a note is allowed (the note may be empty).
+
+- NOTE: The app stores no partner name, so the notes section reads 'From your partner' (en/he). Add a name if a partner-name setting ever exists. Migration 0004 is written but not applied.

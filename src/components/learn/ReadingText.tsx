@@ -5,6 +5,7 @@ import { Text, View } from 'react-native';
 
 import type { Tradition } from '../../lib/daily';
 import {
+  normalizeQuote,
   rangesForSegment,
   resolveAnchor,
   styledWords,
@@ -14,15 +15,18 @@ import {
   type HighlightSpan,
 } from '../../lib/highlights';
 import { filterRema, splitRema, type GlossPart } from '../../lib/reading';
+import { canShareHighlight, canShareQuote, sharedNoteAsHighlight } from '../../lib/sharedNotes';
 import { parseSegment, stripCantillation, stripNikud, type RunStyle } from '../../lib/siddurText';
 import type { ReadingTextStyle, ResolvedTextStyle } from '../../lib/textStyle';
 import { useHighlights } from '../../state/highlights';
-import { highlightTint } from '../../theme/highlightColors';
+import { usePartner } from '../../state/partner';
+import { usePartnerNotes } from '../../state/sharedNotes';
+import { highlightSwatch, highlightTint } from '../../theme/highlightColors';
 import type { ResolvedScheme } from '../../theme/resolve';
 import { useTheme } from '../../theme/ThemeProvider';
 import { useReadingStyle } from '../useReadingStyle';
 import { HighlightBar } from './HighlightBar';
-import { NoteSheet } from './NoteSheet';
+import { NoteSheet, PartnerNoteSheet } from './NoteSheet';
 
 /** Where this text sits in its unit, so highlights can be anchored to it. */
 export type AnchorBase = {
@@ -64,9 +68,31 @@ type Range = { start: number; end: number };
 type Selection = { segment: number; lang: HighlightLanguage; start: number; end: number | null; words: readonly string[] };
 type Sheet =
   | { kind: 'new'; selection: Selection & { end: number } }
-  | { kind: 'edit'; id: string };
+  | { kind: 'edit'; id: string }
+  | { kind: 'partner'; id: string };
 
 const NO_SPANS: HighlightSpan[] = [];
+const NO_HIGHLIGHTS: Highlight[] = [];
+
+/** Painted spans per `${segment}:${lang}`, anchors re-resolved against today's text. */
+function spansFor(
+  highlights: readonly Highlight[], ref: string | undefined, offset: number, he: readonly string[], en: readonly string[],
+): Map<string, HighlightSpan[]> {
+  const map = new Map<string, HighlightSpan[]>();
+  if (ref === undefined) return map;
+  const resolved: Highlight[] = [];
+  for (const h of highlights) {
+    if (h.anchor.ref !== ref) continue;
+    const html = (h.anchor.lang === 'he' ? he : en)[h.anchor.segment - offset];
+    const range = html ? resolveAnchor(h.anchor, html) : null;
+    if (range) resolved.push({ ...h, anchor: { ...h.anchor, ...range } });
+  }
+  for (const key of new Set(resolved.map((h) => `${h.anchor.segment}:${h.anchor.lang}`))) {
+    const [segment, lang] = key.split(':');
+    map.set(key, rangesForSegment(resolved, ref, Number(segment), lang as HighlightLanguage));
+  }
+  return map;
+}
 
 type RemaBoxProps = { children: ReactNode; styles: ResolvedTextStyle };
 
@@ -101,16 +127,19 @@ type WordSegmentProps = {
   scheme: ResolvedScheme;
   underline: string;
   spans: HighlightSpan[];
+  /** The partner's shared notes here: outlined, read-only. */
+  partnerSpans: HighlightSpan[];
   selection: Range | null;
   onPress: WordHandler;
   onLongPress: WordHandler;
   onNote: (id: string) => void;
+  onPartnerNote: (id: string) => void;
 };
 
 /** One segment in one language, word by word, with highlights painted and a pending selection marked. */
 const WordSegment = memo(function WordSegment({
-  html, lang, segment, remaGlosses, tradition, nikud, styles, scheme, underline, spans, selection,
-  onPress, onLongPress, onNote,
+  html, lang, segment, remaGlosses, tradition, nikud, styles, scheme, underline, spans, partnerSpans, selection,
+  onPress, onLongPress, onNote, onPartnerNote,
 }: WordSegmentProps) {
   const { t } = useTranslation();
   // Tokenise once per segment text, not on every render.
@@ -129,6 +158,7 @@ const WordSegment = memo(function WordSegment({
   const base = lang === 'he' ? styles.he : styles.en;
   const show = (s: string) => (lang === 'he' ? (nikud ? stripCantillation(s) : stripNikud(s)) : s);
   const spanAt = (i: number) => spans.find((s) => s.start <= i && s.end >= i);
+  const partnerAt = (i: number) => partnerSpans.find((s) => s.start <= i && s.end >= i);
   const selected = (i: number) =>
     !!selection && i >= Math.min(selection.start, selection.end) && i <= Math.max(selection.start, selection.end);
 
@@ -141,7 +171,18 @@ const WordSegment = memo(function WordSegment({
           const span = spanAt(i);
           const next = spanAt(i + 1);
           const tint = span ? { backgroundColor: highlightTint(span.highlight.color, scheme) } : null;
-          const mark = selected(i) ? { textDecorationLine: 'underline', textDecorationColor: underline } as const : null;
+          const partner = partnerAt(i);
+          const outline = partner
+            ? ({
+                textDecorationLine: 'underline',
+                textDecorationStyle: 'dashed',
+                textDecorationColor: highlightSwatch(partner.highlight.color, scheme),
+              } as const)
+            : null;
+          const mark = selected(i)
+            ? ({ textDecorationLine: 'underline', textDecorationStyle: 'solid', textDecorationColor: underline } as const)
+            : outline;
+          const partnerMark = partner?.highlight.note && i === partner.end;
           const joined = span && next === span && i < span.end;
           const noteMark = span?.highlight.note && i === span.end;
           return [
@@ -167,6 +208,18 @@ const WordSegment = memo(function WordSegment({
                 onPress={() => onNote(span.highlight.id)}
               >
                 {' ✎'}
+              </Text>
+            ) : null,
+            partnerMark ? (
+              <Text
+                key={`p${i}`}
+                testID={`partner-note-marker-${partner.highlight.sharedId}`}
+                accessibilityRole="button"
+                accessibilityLabel={t('highlights.openPartnerNote')}
+                onPress={() => onPartnerNote(partner.highlight.id)}
+                style={{ color: highlightSwatch(partner.highlight.color, scheme) }}
+              >
+                {' ❝'}
               </Text>
             ) : null,
             w.after ? (
@@ -213,34 +266,32 @@ export function ReadingText({ he, en, remaGlosses, tradition, labels, anchorBase
   const addHighlight = useHighlights((s) => s.add);
   const updateHighlight = useHighlights((s) => s.update);
   const removeHighlight = useHighlights((s) => s.remove);
+  const setShared = useHighlights((s) => s.setShared);
+  const paired = usePartner((s) => s.paired);
+  const partnerNotes = usePartnerNotes((s) => s.notes);
+  const partnerHighlights = useMemo(
+    () => (paired ? partnerNotes.map(sharedNoteAsHighlight) : NO_HIGHLIGHTS),
+    [paired, partnerNotes],
+  );
   const [selection, setSelection] = useState<Selection | null>(null);
   const [crossHint, setCrossHint] = useState(false);
   const [sheet, setSheet] = useState<Sheet | null>(null);
 
   /** Painted spans per `${segment}:${lang}`, anchors re-resolved against today's text. */
-  const spansByKey = useMemo(() => {
-    const map = new Map<string, HighlightSpan[]>();
-    if (ref === undefined) return map;
-    const resolved: Highlight[] = [];
-    for (const h of all) {
-      if (h.anchor.ref !== ref) continue;
-      const html = (h.anchor.lang === 'he' ? he : en)[h.anchor.segment - offset];
-      const range = html ? resolveAnchor(h.anchor, html) : null;
-      if (range) resolved.push({ ...h, anchor: { ...h.anchor, ...range } });
-    }
-    for (const key of new Set(resolved.map((h) => `${h.anchor.segment}:${h.anchor.lang}`))) {
-      const [segment, lang] = key.split(':');
-      map.set(key, rangesForSegment(resolved, ref, Number(segment), lang as HighlightLanguage));
-    }
-    return map;
-  }, [all, ref, offset, he, en]);
+  const spansByKey = useMemo(() => spansFor(all, ref, offset, he, en), [all, ref, offset, he, en]);
+  const partnerSpansByKey = useMemo(
+    () => spansFor(partnerHighlights, ref, offset, he, en),
+    [partnerHighlights, ref, offset, he, en],
+  );
 
   // Latest values for the stable word handlers below (stable so segments stay memoised).
   const selectionRef = useRef(selection);
   const spansRef = useRef(spansByKey);
+  const partnerSpansRef = useRef(partnerSpansByKey);
   useLayoutEffect(() => {
     selectionRef.current = selection;
     spansRef.current = spansByKey;
+    partnerSpansRef.current = partnerSpansByKey;
   });
 
   const onLongPress = useCallback<WordHandler>((segment, lang, index, words) => {
@@ -262,24 +313,31 @@ export function ReadingText({ he, en, remaGlosses, tradition, labels, anchorBase
       return;
     }
     const span = spansRef.current.get(`${segment}:${lang}`)?.find((s) => s.start <= index && s.end >= index);
-    if (span) setSheet({ kind: 'edit', id: span.highlight.id });
+    if (span) {
+      setSheet({ kind: 'edit', id: span.highlight.id });
+      return;
+    }
+    const theirs = partnerSpansRef.current.get(`${segment}:${lang}`)?.find((s) => s.start <= index && s.end >= index);
+    if (theirs) setSheet({ kind: 'partner', id: theirs.highlight.id });
   }, []);
 
   const onNote = useCallback((id: string) => setSheet({ kind: 'edit', id }), []);
+  const onPartnerNote = useCallback((id: string) => setSheet({ kind: 'partner', id }), []);
 
   const bounds = (sel: Selection) => {
     const end = sel.end ?? sel.start;
     return { start: Math.min(sel.start, end), end: Math.max(sel.start, end) };
   };
-  const create = (sel: Selection, color: HighlightColor, note?: string) => {
+  const create = (sel: Selection, color: HighlightColor, note?: string, shared = false) => {
     if (!anchorBase) return;
     const { start, end } = bounds(sel);
-    addHighlight({
+    const id = addHighlight({
       anchor: { ref: anchorBase.ref, segment: sel.segment, lang: sel.lang, start, end, quote: sel.words.slice(start, end + 1).join(' ') },
       color,
       note: note || undefined,
       bookId: anchorBase.bookId,
     });
+    if (shared) setShared(id, true);
   };
   const quoteOf = (sel: Selection) => {
     const { start, end } = bounds(sel);
@@ -325,15 +383,18 @@ export function ReadingText({ he, en, remaGlosses, tradition, labels, anchorBase
         scheme={scheme}
         underline={theme.colors.primary}
         spans={spansByKey.get(`${segment}:${lang}`) ?? NO_SPANS}
+        partnerSpans={partnerSpansByKey.get(`${segment}:${lang}`) ?? NO_SPANS}
         selection={sel ? { start: sel.start, end: sel.end ?? sel.start } : null}
         onPress={onPress}
         onLongPress={onLongPress}
         onNote={onNote}
+        onPartnerNote={onPartnerNote}
       />
     );
   };
 
   const editing = sheet?.kind === 'edit' ? all.find((h) => h.id === sheet.id) : undefined;
+  const theirs = sheet?.kind === 'partner' ? partnerHighlights.find((h) => h.id === sheet.id) : undefined;
   const count = Math.max(he.length, en.length);
   return (
     <View testID="reading-text" style={{ gap: theme.spacing.md }}>
@@ -367,9 +428,11 @@ export function ReadingText({ he, en, remaGlosses, tradition, labels, anchorBase
           key="new"
           quote={quoteOf(sheet.selection)}
           initialColor="gold"
+          canShare={paired}
+          shareTooLong={!canShareQuote(normalizeQuote(quoteOf(sheet.selection)))}
           onCancel={() => setSheet(null)}
-          onSave={({ note, color }) => {
-            create(sheet.selection, color, note);
+          onSave={({ note, color, shared }) => {
+            create(sheet.selection, color, note, shared);
             setSheet(null);
             setSelection(null);
           }}
@@ -381,9 +444,15 @@ export function ReadingText({ he, en, remaGlosses, tradition, labels, anchorBase
           quote={editing.anchor.quote}
           initialNote={editing.note}
           initialColor={editing.color}
+          canShare={paired}
+          shareTooLong={!canShareHighlight(editing)}
+          initialShared={editing.shared}
           onCancel={() => setSheet(null)}
-          onSave={({ note, color }) => {
+          onSave={({ note, color, shared }) => {
+            // Unshare before a private edit, share after it: only the final note is ever sent.
+            if (!shared) setShared(editing.id, false);
             updateHighlight(editing.id, { note: note || undefined, color });
+            if (shared) setShared(editing.id, true);
             setSheet(null);
           }}
           onDelete={() => {
@@ -391,6 +460,9 @@ export function ReadingText({ he, en, remaGlosses, tradition, labels, anchorBase
             setSheet(null);
           }}
         />
+      ) : null}
+      {theirs ? (
+        <PartnerNoteSheet quote={theirs.anchor.quote} note={theirs.note} onClose={() => setSheet(null)} />
       ) : null}
     </View>
   );

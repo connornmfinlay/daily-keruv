@@ -11,6 +11,7 @@ import { CelebrationModal } from '../src/components/CelebrationModal';
 import { RestScreen } from '../src/components/RestScreen';
 import '../src/i18n';
 import { startPartnerSync } from '../src/state/partner';
+import { startSharedNotes } from '../src/state/sharedNotes';
 import { useAppLifecycle } from '../src/state/useAppLifecycle';
 import { useReminderScheduler } from '../src/state/useReminderScheduler';
 import { useSettings } from '../src/state/settings';
@@ -18,6 +19,7 @@ import { ThemeProvider, useTheme } from '../src/theme/ThemeProvider';
 
 // Queue this device's streak events for the partner from the start (a no-op without config).
 startPartnerSync();
+startSharedNotes();
 
 /** True once the persisted settings (including `onboarded`) have loaded from storage. */
 function useSettingsHydrated(): boolean {

@@ -71,3 +71,10 @@ it('persists data only and rehydrates from device storage', async () => {
   await useHighlights.persist.rehydrate();
   expect(useHighlights.getState().highlights).toEqual(saved.state.highlights);
 });
+
+it('never shares a highlight whose quote is too long', () => {
+  const id = useHighlights.getState().add({ ...input, anchor: { ...input.anchor, quote: 'x'.repeat(2001) } });
+  useHighlights.getState().setShared(id, true);
+  expect(useHighlights.getState().highlights[0]).toMatchObject({ shared: false });
+  expect(useHighlights.getState().highlights[0].sharedId).toBeUndefined();
+});

@@ -3,6 +3,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { normalizeQuote, type Highlight } from '../lib/highlights';
+import { canShareHighlight, newUuid } from '../lib/sharedNotes';
 
 export type HighlightsValues = { highlights: Highlight[] };
 export type HighlightsStore = HighlightsValues & {
@@ -10,15 +11,17 @@ export type HighlightsStore = HighlightsValues & {
   update: (id: string, changes: Partial<Pick<Highlight, 'note' | 'color'>>) => void;
   remove: (id: string) => void;
   toggleShared: (id: string) => void;
+  /** Share with the partner or keep private; a first share gets a stable shared id. */
+  setShared: (id: string, shared: boolean) => void;
 };
 
 export const HIGHLIGHTS_STORAGE_KEY = 'daily-keruv/highlights';
 let counter = 0;
 
-/** Private on-device storage. Sharing only records intent; no network work here. */
+/** Private on-device storage. Sharing only records intent; the sync lives in state/sharedNotes. */
 export const useHighlights = create<HighlightsStore>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       highlights: [],
       add: (highlight) => {
         const now = Date.now();
@@ -33,8 +36,13 @@ export const useHighlights = create<HighlightsStore>()(
       update: (id, changes) => set((s) => ({ highlights: s.highlights.map((h) => h.id === id
         ? { ...h, ...changes, updatedAt: Date.now() } : h) })),
       remove: (id) => set((s) => ({ highlights: s.highlights.filter((h) => h.id !== id) })),
-      toggleShared: (id) => set((s) => ({ highlights: s.highlights.map((h) => h.id === id
-        ? { ...h, shared: !h.shared, updatedAt: Date.now() } : h) })),
+      toggleShared: (id) => {
+        const h = get().highlights.find((x) => x.id === id);
+        if (h) get().setShared(id, !h.shared);
+      },
+      setShared: (id, shared) => set((s) => ({ highlights: s.highlights.map((h) => h.id === id && h.shared !== shared
+        && (!shared || canShareHighlight(h))
+        ? { ...h, shared, sharedId: h.sharedId ?? newUuid(), updatedAt: Date.now() } : h) })),
     }),
     {
       name: HIGHLIGHTS_STORAGE_KEY,
