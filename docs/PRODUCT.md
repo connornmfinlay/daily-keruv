@@ -215,6 +215,11 @@ Kavanah, Guide).
   nudges (040), an optional private mitzvah journal (041), a Friday weekly recap merged with the pre-Shabbat
   reminder (042), search (043), a Jewish calendar of fasts, holidays and important dates (045), and a home-screen widget, research first (044). Home stays simple: new cards
   appear only when relevant.
+- **Tanakh study and notes (added 2026-09-29, tasks 065–069):** a Tanakh section in the Learn tab to study
+  the Torah, Nevi'im and Ketuvim chapter by chapter (Miqra according to the Masorah, CC-BY-SA; JPS 1917, PD),
+  plus Tanakh as a daily bite-sized book. In every Learn book the user can highlight words or phrases
+  (long-press to start, tap to end; gold, blue or green) and attach a note; a "My notes" list in Learn.
+  Notes stay on the device; each note can optionally be shared with the partner (synced via Supabase).
 - **Compass (added 2026-09-27):** a compass that points towards Jerusalem, for facing the
   right way when davening.
   - The target is the Temple Mount (Kodesh HaKodashim, about 31.7781 N, 35.2354 E).
