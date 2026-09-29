@@ -11,6 +11,7 @@ import { useProgress } from '../state/progress';
 import { useReading } from '../state/reading';
 import { useSettings } from '../state/settings';
 import { useStreak } from '../state/streak';
+import { useTextStyle } from '../state/textStyle';
 
 jest.mock('../services/fonts', () => ({ ensureFont: jest.fn(async () => 'ready') }));
 
@@ -31,6 +32,7 @@ const initial = {
   reading: useReading.getState(),
   progress: useProgress.getState(),
   streak: useStreak.getState(),
+  textStyle: useTextStyle.getState(),
 };
 
 beforeEach(async () => {
@@ -38,6 +40,7 @@ beforeEach(async () => {
   useReading.setState(initial.reading, true);
   useProgress.setState(initial.progress, true);
   useStreak.setState(initial.streak, true);
+  useTextStyle.setState(initial.textStyle, true);
   texts.clear();
   mockStore.get.mockClear();
   mockStore.prefetch.mockClear();
@@ -74,6 +77,23 @@ describe('Learn tab', () => {
 });
 
 describe('BookReader', () => {
+  it.each(['he', 'heEnInstructions'] as const)('shows Hebrew only with %s layout', async (layout) => {
+    useTextStyle.setState({ layout });
+    const { book, units } = parshaBook('Exodus 18:1-20:23');
+    texts.set(units[0].ref, { ref: 'x', he: ['וַיִּשְׁמַע יִתְרוֹ'], en: ['Jethro heard'] });
+    await render(<BookReader book={book} units={units} />);
+    expect(await screen.findByText('וַיִּשְׁמַע יִתְרוֹ')).toBeTruthy();
+    expect(screen.queryByText('Jethro heard')).toBeNull();
+  });
+
+  it.each(['he', 'heEnInstructions'] as const)('falls back to English with %s layout when Hebrew is absent', async (layout) => {
+    useTextStyle.setState({ layout });
+    const { book, units } = parshaBook('Exodus 18:1-20:23');
+    texts.set(units[0].ref, { ref: 'x', he: [], en: ['Jethro heard'] });
+    await render(<BookReader book={book} units={units} />);
+    expect(await screen.findByText('Jethro heard')).toBeTruthy();
+  });
+
   it('shows a chunk, awards XP once per chunk and counts the day', async () => {
     texts.set(mbUnits[0].ref, { ref: 'x', he: [words(150), words(150)], en: ['one', 'two'] });
     await render(<BookReader book={mb} units={mbUnits} />);

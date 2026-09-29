@@ -38,9 +38,11 @@ export function ReadingText({ he, en, remaGlosses, tradition }: Props) {
   const { theme } = useTheme();
   const { t } = useTranslation();
   const { prefs, styles } = useReadingStyle();
+  const hasHe = he.some((s) => s.trim());
   const hasEn = en.some((s) => s.trim());
+  const hebrewOnly = prefs.layout === 'he' || prefs.layout === 'heEnInstructions';
   const showHe = prefs.layout !== 'en' || !hasEn;
-  const showEn = hasEn && prefs.layout !== 'he';
+  const showEn = hasEn && (!hebrewOnly || !hasHe);
   const heText = (s: string) => (prefs.nikud ? stripCantillation(s) : stripNikud(s));
 
   const parts = (segment: string, lang: 'he' | 'en'): GlossPart[] =>

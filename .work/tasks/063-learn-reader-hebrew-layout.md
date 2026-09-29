@@ -1,5 +1,5 @@
 # Learn reader: treat "Hebrew, instructions in English" as Hebrew-first
-Status: todo
+Status: done
 
 ## Goal
 Follow-up from 059's review: the book reader shares the text layout setting. With `heEnInstructions` chosen it currently shows Hebrew and English together. Books have no instructions, so treat `heEnInstructions` exactly like `'he'` in the Learn reader.
