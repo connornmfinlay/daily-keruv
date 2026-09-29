@@ -15,6 +15,7 @@ import { civilDay } from '../../lib/time';
 import type { SefariaText } from '../../services/sefaria';
 import { START, useReading, type ChunkCompletion } from '../../state/reading';
 import { useSettings } from '../../state/settings';
+import { syncTrackChapter } from '../../state/tanakh';
 import { getTextStore } from '../../state/textStore';
 import { useTheme } from '../../theme/ThemeProvider';
 import { ReadingText } from './ReadingText';
@@ -148,6 +149,7 @@ export function BookReader({ book, units, progressId = book.id }: Props) {
         { chunkCount: chunks.length, unitCount: units.length },
         today,
       );
+      syncTrackChapter(progressId, pos.unitIndex, chunks.length);
       setResult(r);
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
     };

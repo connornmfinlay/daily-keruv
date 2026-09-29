@@ -2,6 +2,7 @@ import { TANAKH } from '../../content/tanakh';
 import {
   addReadChapter,
   bookProgress,
+  chapterAtTrackIndex,
   booksInSection,
   chapterRef,
   chapterXpId,
@@ -90,5 +91,19 @@ describe('numberLabel', () => {
     expect(numberLabel(1, true)).toBe('א');
     expect(numberLabel(15, true)).toBe('טו');
     expect(numberLabel(150, true)).toBe('קנ');
+  });
+});
+
+describe('chapterAtTrackIndex', () => {
+  it('maps track units to chapters across book boundaries', () => {
+    expect(chapterAtTrackIndex(0)).toEqual({ book: 'Genesis', chapter: 1 });
+    expect(chapterAtTrackIndex(49)).toEqual({ book: 'Genesis', chapter: 50 });
+    expect(chapterAtTrackIndex(50)).toEqual({ book: 'Exodus', chapter: 1 });
+    expect(chapterAtTrackIndex(928)).toEqual({ book: 'II Chronicles', chapter: 36 });
+  });
+
+  it('returns null out of range', () => {
+    expect(chapterAtTrackIndex(-1)).toBeNull();
+    expect(chapterAtTrackIndex(929)).toBeNull();
   });
 });

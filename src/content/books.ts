@@ -9,7 +9,9 @@
 import { gematriya } from '@hebcal/core';
 
 import type { Tradition } from '../lib/daily';
+import { numberLabel } from '../lib/tanakh';
 import { mishnahBerurahPage, WIKISOURCE_REF_PREFIX } from '../services/wikisource';
+import { TANAKH, TANAKH_VERSIONS } from './tanakh';
 
 export type BookUnitKind = 'daf' | 'chapter' | 'siman' | 'section';
 export type BookSource = 'sefaria' | 'wikisource';
@@ -92,6 +94,9 @@ export const TALMUD_TRACTATES: readonly { name: string; he: string; first: numbe
 
 export const MB_WIKISOURCE_LAST_SIMAN = 186;
 
+/** The daily bite-sized track through Tanakh (every chapter of the 39 books in order). */
+export const TANAKH_BOOK_ID = 'tanakh';
+
 export const BOOKS: readonly Book[] = [
   {
     id: 'talmud',
@@ -126,6 +131,15 @@ export const BOOKS: readonly Book[] = [
     versions: { he: 'On Your Way' },
     unit: 'siman',
     tradition: 'ashkenazi',
+    source: 'sefaria',
+  },
+  {
+    id: TANAKH_BOOK_ID,
+    titleEn: 'Tanakh',
+    titleHe: 'תנ״ך',
+    sefariaIndex: 'Genesis',
+    versions: { ...TANAKH_VERSIONS },
+    unit: 'chapter',
     source: 'sefaria',
   },
 ];
@@ -180,6 +194,12 @@ function buildUnits(book: Book): BookUnit[] {
           );
         }),
       );
+    case TANAKH_BOOK_ID:
+      return TANAKH.flatMap((b) =>
+        Array.from({ length: b.chapters }, (_, i) =>
+          sefariaUnit(book, `${b.title} ${i + 1}`, `${b.title} ${i + 1}`, `${b.he} ${numberLabel(i + 1, true)}`, book.versions.en),
+        ),
+      );
     case 'shulchan-aruch-oc':
       return simanUnits(book, 697, 'Orach Chaim', 'אורח חיים');
     case 'mishnah-berurah':
@@ -212,10 +232,7 @@ export function bookUnits(book: Book): BookUnit[] {
 }
 
 /** Tanakh versions for the weekly Torah portion (Hebrew CC BY-SA, English JPS 1917, PD). */
-export const TORAH_VERSIONS = {
-  he: 'Miqra according to the Masorah',
-  en: 'The Holy Scriptures: A New Translation (JPS 1917)',
-} as const;
+export const TORAH_VERSIONS = TANAKH_VERSIONS;
 
 export const PARSHA_BOOK_ID = 'parsha';
 

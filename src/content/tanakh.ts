@@ -4,8 +4,6 @@
  * Chapter counts verified live against `https://www.sefaria.org/api/v2/raw/index/<Title>`
  * (schema.lengths[0]) on 2026-09-29; run `node scripts/verify-tanakh.mjs` to check again.
  */
-import { TORAH_VERSIONS } from './books';
-
 export type TanakhSection = 'torah' | 'neviim' | 'ketuvim';
 
 export type TanakhBook = {
@@ -19,7 +17,10 @@ export type TanakhBook = {
 export const TANAKH_SECTIONS: readonly TanakhSection[] = ['torah', 'neviim', 'ketuvim'];
 
 /** Hebrew Miqra according to the Masorah (CC BY-SA), English JPS 1917 (PD). */
-export const TANAKH_VERSIONS = TORAH_VERSIONS;
+export const TANAKH_VERSIONS = {
+  he: 'Miqra according to the Masorah',
+  en: 'The Holy Scriptures: A New Translation (JPS 1917)',
+} as const;
 
 export const TANAKH: readonly TanakhBook[] = [
   { title: 'Genesis', he: 'בראשית', section: 'torah', chapters: 50 },

@@ -53,6 +53,20 @@ export function prevChapter(pos: ChapterPos): ChapterPos | null {
   return prev ? { book: prev.title, chapter: prev.chapters } : null;
 }
 
+/**
+ * The chapter at a unit index of the daily Tanakh track (every chapter of the 39 books in
+ * order, index 0 = Genesis 1); null when out of range.
+ */
+export function chapterAtTrackIndex(index: number): ChapterPos | null {
+  if (!Number.isInteger(index) || index < 0) return null;
+  let rest = index;
+  for (const b of TANAKH) {
+    if (rest < b.chapters) return { book: b.title, chapter: rest + 1 };
+    rest -= b.chapters;
+  }
+  return null;
+}
+
 /** Fraction (0..1) of a book's chapters read. */
 export function bookProgress(read: ReadChapters, title: string): number {
   const book = findTanakhBook(title);

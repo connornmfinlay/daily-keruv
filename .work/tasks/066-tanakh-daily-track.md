@@ -1,5 +1,5 @@
 # Learn: a daily bite-sized track through Tanakh
-Status: todo
+Status: done
 Blocked by: 065 (uses its catalogue)
 
 ## Goal

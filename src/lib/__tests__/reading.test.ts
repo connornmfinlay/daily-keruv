@@ -1,4 +1,5 @@
-import { bookUnits, booksFor, BOOKS, findBook, TALMUD_TRACTATES } from '../../content/books';
+import { bookUnits, booksFor, BOOKS, findBook, TALMUD_TRACTATES, TANAKH_BOOK_ID } from '../../content/books';
+import { TANAKH, TANAKH_VERSIONS } from '../../content/tanakh';
 import {
   bookFraction,
   chunkId,
@@ -159,5 +160,25 @@ describe('book catalogue', () => {
     expect(units[0]).toMatchObject({ source: 'wikisource', ref: 'wikisource:משנה ברורה על אורח חיים א' });
     expect(units[185]).toMatchObject({ source: 'wikisource', ref: 'wikisource:משנה ברורה על אורח חיים קפו' });
     expect(units[186]).toMatchObject({ source: 'sefaria', ref: 'Mishnah Berurah 187', versions: { he: 'On Your Way' } });
+  });
+});
+
+describe('tanakh daily track', () => {
+  const book = findBook(TANAKH_BOOK_ID)!;
+  const units = bookUnits(book);
+
+  it('has one chapter unit per chapter of the 39 books (929)', () => {
+    expect(book.unit).toBe('chapter');
+    expect(booksFor('ashkenazi')).toContain(book);
+    expect(booksFor('sephardi')).toContain(book);
+    expect(units).toHaveLength(TANAKH.reduce((n, b) => n + b.chapters, 0));
+    expect(units).toHaveLength(929);
+  });
+
+  it('labels the first and last chapters and requests the Tanakh versions', () => {
+    expect(units[0]).toMatchObject({ ref: 'Genesis 1', labelEn: 'Genesis 1', labelHe: 'בראשית א' });
+    expect(units[0].versions).toEqual({ he: TANAKH_VERSIONS.he, en: TANAKH_VERSIONS.en });
+    expect(units[928]).toMatchObject({ ref: 'II Chronicles 36', labelEn: 'II Chronicles 36' });
+    expect(units[928].labelHe).toBe(`${TANAKH[38].he} לו`);
   });
 });
