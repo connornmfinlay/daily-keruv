@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { router } from 'expo-router';
+import { StyleSheet } from 'react-native';
 
 import BookScreen from '../../app/learn/[bookId]';
 import SiddurServiceScreen from '../../app/siddur/[service]';
@@ -11,6 +12,11 @@ import { useTextStyle } from '../state/textStyle';
 jest.mock('../services/fonts', () => ({ ensureFont: jest.fn(async () => 'ready') }));
 jest.mock('../components/siddur/SiddurReader', () => ({ SiddurReader: () => null }));
 jest.mock('../components/learn/BookReader', () => ({ BookReader: () => null }));
+
+jest.mock('react-native-safe-area-context', () => ({
+  ...jest.requireActual('react-native-safe-area-context'),
+  useSafeAreaInsets: () => ({ top: 0, bottom: 34, left: 0, right: 0 }),
+}));
 
 let mockParams: Record<string, string> = {};
 jest.mock('expo-router', () => {
@@ -40,6 +46,12 @@ describe('quick text menu', () => {
     await fireEvent.press(screen.getByTestId('aa-button'));
     await fireEvent.press(screen.getByTestId('quick-layout-heEnInstructions'));
     expect(useTextStyle.getState().layouts).toEqual({ siddur: 'heEnInstructions', tanakh: 'koren', books: 'koren' });
+  });
+
+  it('pads the sheet bottom by the safe-area inset', async () => {
+    await render(<QuickTextSheet context="books" onClose={() => {}} />);
+    const style = StyleSheet.flatten(screen.getByTestId('quick-text-sheet').props.style);
+    expect(style.paddingBottom).toBeGreaterThanOrEqual(34);
   });
 
   it('offers Hebrew with English instructions only in the siddur', async () => {

@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Modal, Pressable, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
   FONT_SCALE_MAX,
@@ -25,6 +26,7 @@ export function QuickTextSheet({ context, onClose }: Props) {
   const { t } = useTranslation();
   const router = useRouter();
   const s = useTextStyle();
+  const insets = useSafeAreaInsets();
   const current = layoutFor(s, context);
   const choices = LAYOUT_CHOICES.filter((v) => v !== 'heEnInstructions' || context === 'siddur');
   const { colors, spacing, radius, font } = theme;
@@ -37,6 +39,7 @@ export function QuickTextSheet({ context, onClose }: Props) {
         style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.4)' }}
       >
         <Pressable
+          testID="quick-text-sheet"
           accessibilityViewIsModal
           onPress={() => {}}
           style={{
@@ -44,6 +47,7 @@ export function QuickTextSheet({ context, onClose }: Props) {
             borderTopLeftRadius: radius.lg,
             borderTopRightRadius: radius.lg,
             padding: spacing.md,
+            paddingBottom: spacing.md + insets.bottom,
             gap: spacing.md,
           }}
         >
