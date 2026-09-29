@@ -1,6 +1,6 @@
 import { resolveService, type Nusach, type ServiceId, type SiddurSectionId } from '../siddur';
 import type { SiddurFlags } from '../siddurFlags';
-import { amidahMatchText, buildRows, withAmidahNotes, type SiddurRow } from '../siddurReader';
+import { AMIDAH_NOTES, amidahMatchText, buildRows, withAmidahNotes, type SiddurRow } from '../siddurReader';
 
 const plain: SiddurFlags = {
   yaalehVeyavo: false,
@@ -132,6 +132,42 @@ describe('withAmidahNotes', () => {
     ]);
     const avot = withNotes[0].find((r) => r.key === 'amidah-note-avot')!;
     expect(avot.en!.runs[0].text).toMatch(/^Bow at “Baruch”/);
+  });
+
+  describe('basic mode', () => {
+    // Real segments from Sefaria's Ashkenaz Shema and Nefilat Apayim (Shacharit and Minchah).
+    const SHEMA: Sample = {
+      shema: [
+        '<small>יחיד אומר</small>',
+        'אֵל מֶֽלֶךְ נֶאֱמָן:',
+        '<b>שְׁמַ<big>ע</big> יִשְׂרָאֵל יְהֹוָה אֱלֹהֵֽינוּ יְהֹוָה אֶחָ<big>ד</big>:</b>',
+        '<small>בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד:</small>',
+      ],
+      nefilatApayim: ['<b>רַחוּם וְחַנּוּן</b> חָטָֽאתִי לְפָנֶֽיךָ יְהֹוָה מָלֵא רַחֲמִים'],
+      tachanun: ['<b>רַחוּם וְחַנּוּן</b> חָטָֽאתִי לְפָנֶֽיךָ יְהֹוָה מָלֵא רַחֲמִים'],
+    };
+    const basicNotes = (nusach: Nusach, service: ServiceId, basic: boolean) => {
+      const { sections } = build(nusach, service, SHEMA);
+      return withAmidahNotes(sections, nusach, service, { basic }).map(order);
+    };
+
+    it('adds the sourced Shema and Tachanun cues only in basic mode', () => {
+      expect(basicNotes('ashkenaz', 'shacharit', true)).toEqual([
+        [1, 2, 'shema-note-shemaCoverEyes', 3, 'shema-note-baruchShem', 4],
+        ['nefilatApayim-note-tachanunLean', 1],
+      ]);
+      expect(basicNotes('ashkenaz', 'mincha', true)).toEqual([['tachanun-note-tachanunLean', 1]]);
+      expect(basicNotes('ashkenaz', 'shacharit', false).flat().filter((x) => typeof x === 'string')).toEqual([]);
+    });
+
+    it('keeps the lean on the arm to Ashkenaz, and every cue has a source', () => {
+      const { sections } = build('edot', 'shacharit', { shema: SHEMA.shema });
+      expect(noteIds(withAmidahNotes(sections, 'edot', 'shacharit', { basic: true }).flat())).toEqual([
+        'shema-note-shemaCoverEyes',
+        'shema-note-baruchShem',
+      ]);
+      for (const n of AMIDAH_NOTES) expect(n.source).toMatch(/Shulchan Aruch|Tur/);
+    });
   });
 
   it('leaves other services alone', () => {

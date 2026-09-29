@@ -54,5 +54,42 @@
     "en": "Bow and take three steps back. At “Oseh shalom bimromav” bow to the left, at “hu ya'aseh shalom aleinu” to the right, and at “v'al kol Yisrael” bow forward. Stand a moment before stepping forward again.",
     "he": "שוחים ופוסעים שלוש פסיעות לאחור. ב״עושה שלום במרומיו״ פונים לשמאל, ב״הוא יעשה שלום עלינו״ לימין, וב״ועל כל ישראל״ שוחים לפנים. עומדים רגע ואחר כך חוזרים קדימה.",
     "source": "Shulchan Aruch OC 123:1–2"
+  },
+  {
+    "id": "shemaCoverEyes",
+    "nusach": "both",
+    "sections": [
+      "shema"
+    ],
+    "basicOnly": true,
+    "beforeHe": "שמע ישראל",
+    "en": "Cover your eyes for the first line.",
+    "he": "מכסים את העיניים בפסוק הראשון.",
+    "source": "Shulchan Aruch OC 61:5"
+  },
+  {
+    "id": "baruchShem",
+    "nusach": "both",
+    "sections": [
+      "shema"
+    ],
+    "basicOnly": true,
+    "beforeHe": "ברוך שם כבוד מלכותו",
+    "en": "Say this line quietly.",
+    "he": "אומרים שורה זו בלחש.",
+    "source": "Shulchan Aruch OC 61:13"
+  },
+  {
+    "id": "tachanunLean",
+    "nusach": "ashkenaz",
+    "sections": [
+      "nefilatApayim",
+      "tachanun"
+    ],
+    "basicOnly": true,
+    "beforeHe": "רחום וחנון חטאתי לפניך",
+    "en": "Sit and rest your head on your arm.",
+    "he": "יושבים ומניחים את הראש על הזרוע.",
+    "source": "Shulchan Aruch OC 131:1 and the Rema there"
   }
 ]

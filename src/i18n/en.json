@@ -370,6 +370,13 @@
     },
     "hebrewText": "Hebrew text",
     "nikud": "Show nikud (vowels)",
+    "instructions": {
+      "label": "Siddur instructions",
+      "full": "Full",
+      "basic": "Basic",
+      "hint": "Basic: only when to stand, bow and bend the knees; hides the extra commentary. Applies when Hebrew is the main text."
+    },
+    "kavanahNotes": "Kavanah notes",
     "kabbalisticName": "Kabbalistic vocalisation of the Name",
     "kabbalisticNameHint": "Only affects texts that have these forms (Edot HaMizrach). When off, the Name is shown in its standard spelling.",
     "sampleInstruction": "On waking",

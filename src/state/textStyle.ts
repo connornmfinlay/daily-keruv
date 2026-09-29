@@ -6,6 +6,7 @@ import {
   clampFontScale,
   type EnglishFont,
   type HebrewFontId,
+  type InstructionsMode,
   type LineSpacing,
   type ReaderContext,
   type TextLayout,
@@ -22,6 +23,8 @@ export type TextStyleState = TextStylePrefs & {
   setLayout: (context: ReaderContext, layout: TextLayout) => void;
   setNikud: (nikud: boolean) => void;
   setKabbalisticName: (kabbalisticName: boolean) => void;
+  setInstructions: (instructions: InstructionsMode) => void;
+  setKavanahNotes: (kavanahNotes: boolean) => void;
 };
 
 export const TEXT_STYLE_STORAGE_KEY = 'daily-keruv/text-style';
@@ -34,15 +37,22 @@ export const DEFAULT_TEXT_STYLE: TextStylePrefs = {
   layouts: { siddur: 'koren', tanakh: 'koren', books: 'koren' },
   nikud: true,
   kabbalisticName: false,
+  instructions: 'full',
+  kavanahNotes: true,
 };
 
-/** v0 stored one `layout` for everything: every reader starts from it. */
+export const TEXT_STYLE_VERSION = 2;
+
+/**
+ * v0 stored one `layout` for everything: every reader starts from it.
+ * v1 had no `instructions` or `kavanahNotes`: they start at their defaults.
+ */
 export function migrateTextStyle(stored: unknown, version: number): TextStylePrefs {
   const old = (stored ?? {}) as Partial<TextStylePrefs> & { layout?: TextLayout };
-  if (version >= 1 && old.layouts) return old as TextStylePrefs;
   const { layout, ...rest } = old;
   const l = layout ?? DEFAULT_TEXT_STYLE.layouts.siddur;
-  return { ...DEFAULT_TEXT_STYLE, ...rest, layouts: { siddur: l, tanakh: l, books: l } };
+  const layouts = version >= 1 && old.layouts ? old.layouts : { siddur: l, tanakh: l, books: l };
+  return { ...DEFAULT_TEXT_STYLE, ...rest, layouts };
 }
 
 export const useTextStyle = create<TextStyleState>()(
@@ -56,10 +66,12 @@ export const useTextStyle = create<TextStyleState>()(
       setLayout: (context, layout) => set((s) => ({ layouts: { ...s.layouts, [context]: layout } })),
       setNikud: (nikud) => set({ nikud }),
       setKabbalisticName: (kabbalisticName) => set({ kabbalisticName }),
+      setInstructions: (instructions) => set({ instructions }),
+      setKavanahNotes: (kavanahNotes) => set({ kavanahNotes }),
     }),
     {
       name: TEXT_STYLE_STORAGE_KEY,
-      version: 1,
+      version: TEXT_STYLE_VERSION,
       migrate: migrateTextStyle,
       storage: createJSONStorage(() => AsyncStorage),
       partialize: ({
@@ -70,6 +82,8 @@ export const useTextStyle = create<TextStyleState>()(
         layouts,
         nikud,
         kabbalisticName,
+        instructions,
+        kavanahNotes,
       }): TextStylePrefs => ({
         hebrewFont,
         englishFont,
@@ -78,6 +92,8 @@ export const useTextStyle = create<TextStyleState>()(
         layouts,
         nikud,
         kabbalisticName,
+        instructions,
+        kavanahNotes,
       }),
     },
   ),

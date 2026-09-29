@@ -1,6 +1,7 @@
 import { resolveService, type ResolvedSection } from '../siddur';
 import type { SiddurFlags } from '../siddurFlags';
-import { buildRows, flagsService, flattenText, segmentRange, specialToday } from '../siddurReader';
+import { basicRow, buildRows, flagsService, flattenText, segmentRange, specialToday, type SiddurRow } from '../siddurReader';
+import type { Segment } from '../siddurText';
 
 const plain: SiddurFlags = {
   yaalehVeyavo: false,
@@ -112,5 +113,79 @@ describe('helpers', () => {
     expect(segmentRange('X, Morning Blessings 5')).toEqual({ node: 'X, Morning Blessings', from: 5, to: 5 });
     expect(segmentRange('X 3-4')).toEqual({ node: 'X', from: 3, to: 4 });
     expect(segmentRange('X, Amidah')).toBeNull();
+  });
+});
+
+describe('basicRow', () => {
+  const seg = (kind: Segment['kind'], runs: Segment['runs'], footnotes: string[] = []): Segment => ({
+    kind,
+    runs,
+    footnotes,
+  });
+  const small = (t: string) => seg('note', [{ text: t, style: 'instruction' }]);
+  const plainSeg = (t: string, footnotes: string[] = []) => seg('text', [{ text: t, style: 'normal' }], footnotes);
+  const row = (he: Segment | null, en: Segment | null, insert = false): SiddurRow => ({
+    key: 'k-1',
+    index: 1,
+    he,
+    en,
+    insert,
+  });
+
+  it('hides a halachic note on both sides', () => {
+    expect(basicRow(row(small('כשאומר מודים כורע'), small('At the words We are thankful, bend forward')))).toBeNull();
+  });
+
+  it('keeps prayer text without its footnotes', () => {
+    const out = basicRow(row(plainSeg('מודים אנחנו לך', ['f']), plainSeg('We are thankful', ['g'])));
+    expect(out?.he?.footnotes).toEqual([]);
+    expect(out?.en?.footnotes).toEqual([]);
+    expect(out?.en?.runs[0].text).toBe('We are thankful');
+  });
+
+  it('keeps small-print Hebrew whose English is prayer text', () => {
+    const out = basicRow(row(small('ברוך שם כבוד מלכותו'), plainSeg('Blessed be His Name')));
+    expect(out?.he).toEqual(plainSeg('ברוך שם כבוד מלכותו'));
+  });
+
+  it("keeps today's small-print insert with no English, but not an untranslated note", () => {
+    expect(basicRow(row(small('עננו אבינו עננו'), null, true))?.he?.kind).toBe('text');
+    expect(basicRow(row(small('בחזרת הש"ץ אומרים'), null))).toBeNull();
+  });
+
+  it('drops bracketed and mostly-italic English directions', () => {
+    expect(basicRow(row(small('בקיץ:'), plainSeg('[In Summer]')))).toBeNull();
+    const mixed = seg('text', [
+      { text: 'When reciting the prayer you must adhere to these rules', style: 'instruction' },
+      { text: 'Kuzari', style: 'normal' },
+    ]);
+    expect(basicRow(row(small('המתפלל צריך שיכוין'), mixed))).toBeNull();
+  });
+
+  it('keeps headings', () => {
+    const h = seg('heading', [{ text: 'Amidah', style: 'heading' }]);
+    expect(basicRow(row(null, h))?.en).toEqual(h);
+  });
+});
+
+describe('Edot Shema and Kaddish in basic mode (real Sefaria segments, no English)', () => {
+  const shema = resolveService('edot', 'shacharit', plain, TUE).find((r) => r.section.id === 'shema')!;
+  const text = {
+    he: [
+      '<small>קדושת יוצר צריך לאמרה מיושב ואם היה עומד צריך שישב <small>(בא"ח שמות ה"ב)</small></small> ',
+      '<b>שְׁמַ֖<big>ע</big> יִשְׂרָאֵ֑ל יְהֹוָ֥ה אֱלֹהֵ֖ינוּ יְהֹוָ֥ה ׀ אֶחָֽ<big>ד</big></b>',
+      '<small><small>בלחש:</small> בָּרוּךְ, שֵׁם כְּבוֹד מַלְכוּתוֹ, לְעוֹלָם וָעֶד:</small> ',
+      '<small><b>יִתְגַּדַּל</b> וְיִתְקַדַּשׁ שְׁמֵהּ רַבָּא. <small>[אָמֵן]</small> בְּעָלְמָא דִּי בְרָא',
+    ],
+    en: [],
+  };
+
+  it('keeps Baruch Shem right after Shema Yisrael and the Kaddish as prayer text; drops the note', () => {
+    const rows = buildRows(text, shema, { nikud: true, kabbalisticName: false });
+    expect(rows.map((r) => r.he?.kind)).toEqual(['note', 'text', 'text', 'text']);
+    const basic = rows.map(basicRow).filter((r): r is SiddurRow => r !== null);
+    expect(basic.map((r) => r.index)).toEqual([2, 3, 4]);
+    expect(basic[1].he?.runs.map((r) => r.style)).toEqual(['instruction', 'normal']);
+    expect(basic[2].he?.runs.map((r) => r.style)).toEqual(['bold', 'normal', 'instruction', 'normal']);
   });
 });

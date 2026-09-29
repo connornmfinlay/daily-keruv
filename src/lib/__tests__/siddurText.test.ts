@@ -1,10 +1,12 @@
 import {
+  asPrayerText,
   normalizeDivineName,
   parseSegment,
   stripCantillation,
   stripNikud,
   toPhraseLines,
   visibleLength,
+  withoutCommentary,
   type Segment,
 } from '../siddurText';
 import ashkenaz from './fixtures/sefaria-sample-ashkenaz.json';
@@ -328,5 +330,62 @@ describe('toPhraseLines', () => {
   it('treats newlines as hard breaks and ignores empty input', () => {
     expect(toPhraseLines('one\ntwo')).toEqual(['one', 'two']);
     expect(toPhraseLines('   ')).toEqual([]);
+  });
+});
+
+describe('withoutCommentary', () => {
+  const seg = (runs: { text: string; style: 'normal' | 'instruction' | 'bold' }[], footnotes: string[] = []) => ({
+    kind: 'text' as const,
+    runs,
+    footnotes,
+  });
+  const long = 'הערה ארוכה מאד שמסבירה את הדין בפרטי פרטים ובמקורות רבים';
+
+  it('drops notes and footnotes and keeps headings', () => {
+    expect(withoutCommentary({ kind: 'note', runs: [{ text: 'x', style: 'instruction' }], footnotes: [] })).toBeNull();
+    const h = { kind: 'heading' as const, runs: [{ text: 'עמידה', style: 'heading' as const }], footnotes: ['f'] };
+    expect(withoutCommentary(h)).toEqual({ ...h, footnotes: [] });
+    expect(withoutCommentary(seg([{ text: 'שמע', style: 'normal' }], ['note']))?.footnotes).toEqual([]);
+  });
+
+  it('keeps short labels and mid-line small print, drops long commentary on its own line', () => {
+    const out = withoutCommentary(
+      seg([
+        { text: 'בקיץ:', style: 'instruction' },
+        { text: ' מוריד הטל. ', style: 'normal' },
+        { text: long, style: 'instruction' },
+        { text: ' סוף\n', style: 'normal' },
+        { text: long, style: 'instruction' },
+      ]),
+    );
+    expect(out?.runs.map((r) => r.text).join('|')).toBe(`בקיץ:| מוריד הטל. |${long}| סוף`);
+  });
+
+  it('tidies the brackets left behind and returns null when nothing is left', () => {
+    const out = withoutCommentary(
+      seg([
+        { text: 'עשה (', style: 'normal' },
+        { text: long, style: 'instruction' },
+        { text: ') שלום', style: 'normal' },
+      ]),
+    );
+    // Mid-line small print stays; a leading long note alone is dropped entirely.
+    expect(out?.runs.length).toBe(3);
+    expect(withoutCommentary(seg([{ text: long, style: 'instruction' }]))).toBeNull();
+    const gap = withoutCommentary(
+      seg([
+        { text: 'עשה (', style: 'normal' },
+        { text: '\n' + long, style: 'instruction' },
+        { text: ' השלום) שלום', style: 'normal' },
+      ]),
+    );
+    expect(gap?.runs.map((r) => r.text).join('')).toBe('עשה (השלום) שלום');
+  });
+});
+
+describe('asPrayerText', () => {
+  it('turns small print into ordinary text', () => {
+    const out = asPrayerText({ kind: 'note', runs: [{ text: 'עננו', style: 'instruction' }], footnotes: ['f'] });
+    expect(out).toEqual({ kind: 'text', runs: [{ text: 'עננו', style: 'normal' }], footnotes: [] });
   });
 });

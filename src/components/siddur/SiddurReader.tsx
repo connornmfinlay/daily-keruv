@@ -9,13 +9,16 @@ import type { Service } from '../../lib/progress';
 import { resolveService, type ResolvedSection, type ServiceId, type SiddurSectionId } from '../../lib/siddur';
 import { getSiddurFlags } from '../../lib/siddurFlags';
 import { formatRefuahNames } from '../../lib/refuah';
+import { basicInstructions } from '../../lib/textStyle';
 import {
+  basicRow,
   buildRows,
   flagsService,
   specialToday,
   withAmidahNotes,
   withRefuahNames,
   type ReaderRow,
+  type SiddurRow,
 } from '../../lib/siddurReader';
 import { useRefuahNames } from '../../state/refuahNames';
 import { useSettings } from '../../state/settings';
@@ -81,19 +84,24 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
     `${download.status}:${download.progress.done}`,
   );
 
-  const { nikud, kabbalisticName } = prefs;
+  const { nikud, kabbalisticName, kavanahNotes } = prefs;
+  // Basic instructions apply only when Hebrew leads; the English only layout is always full.
+  const basic = basicInstructions(prefs.instructions, layout);
   const refuahEntries = useRefuahNames((s) => s.entries);
   const refuahNames = useMemo(() => formatRefuahNames(refuahEntries), [refuahEntries]);
   const sections: ReaderSection[] = useMemo(() => {
-    // Rows per section, with the Amidah's bowing and stepping notes placed across the service,
-    // and the user's names filled into the Healing blessing.
+    // Rows per section (without the source's commentary in basic mode), with the bundled bowing
+    // and stepping notes placed across the service, and the user's names in the Healing blessing.
     const noted = withAmidahNotes(
       resolved.map((r) => {
         const text = texts[r.section.ref];
-        return { id: r.section.id, rows: text ? buildRows(text, r, { nikud, kabbalisticName }) : [] };
+        const all = text ? buildRows(text, r, { nikud, kabbalisticName }) : [];
+        const rows = basic ? all.map(basicRow).filter((x): x is SiddurRow => x !== null) : all;
+        return { id: r.section.id, rows };
       }),
       nusach,
       service,
+      { basic },
     );
     const rows = withRefuahNames(
       resolved.map((r, i) => ({ id: r.section.id, rows: noted[i] })),
@@ -103,7 +111,7 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
       nikud,
     );
     return resolved.map((r, i) => {
-      const intro: Item[] = hasSectionKavanah(r.section.id)
+      const intro: Item[] = hasSectionKavanah(r.section.id, kavanahNotes)
         ? [{ key: `${r.section.id}-kavanah`, intro: r.section.id }]
         : [];
       return {
@@ -118,7 +126,7 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
         ],
       };
     });
-  }, [resolved, texts, flags, weekday, nikud, kabbalisticName, nusach, service, refuahNames]);
+  }, [resolved, texts, flags, weekday, nikud, kabbalisticName, basic, kavanahNotes, nusach, service, refuahNames]);
 
   // The section a jump is heading for, retried once if its rows are not laid out yet.
   const jump = useRef<{ sectionIndex: number; retried: boolean } | null>(null);
@@ -232,7 +240,7 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
         )}
         renderItem={({ item }) =>
           'intro' in item ? (
-            <SectionKavanah id={item.intro} lang={lang} />
+            <SectionKavanah id={item.intro} lang={lang} notes={kavanahNotes} />
           ) : 'refuahLink' in item ? (
             <Text
               testID={`refuah-link-${item.refuahLink}`}

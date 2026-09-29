@@ -47,10 +47,14 @@ describe('TextStyleScreen', () => {
     await fireEvent.press(screen.getByTestId('english-font-sans'));
     await fireEvent.press(screen.getByTestId('line-spacing-airy'));
     await fireEvent(screen.getByTestId('kabbalistic-name'), 'valueChange', true);
+    await fireEvent.press(screen.getByTestId('instructions-basic'));
+    await fireEvent(screen.getByTestId('kavanah-notes'), 'valueChange', false);
     expect(useTextStyle.getState()).toMatchObject({
       englishFont: 'sans',
       lineSpacing: 'airy',
       kabbalisticName: true,
+      instructions: 'basic',
+      kavanahNotes: false,
     });
   });
 

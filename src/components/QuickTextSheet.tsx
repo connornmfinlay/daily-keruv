@@ -9,17 +9,19 @@ import {
   FONT_SCALE_STEP,
   LAYOUT_CHOICES,
   layoutFor,
+  type InstructionsMode,
   type ReaderContext,
 } from '../lib/textStyle';
 import { useTextStyle } from '../state/textStyle';
 import { useTheme } from '../theme/ThemeProvider';
-import { StepButton, ToggleRow } from './FormControls';
+import { Segmented, StepButton, ToggleRow, type Option } from './FormControls';
 
 type Props = { context: ReaderContext; onClose: () => void };
 
 /**
  * A compact bottom sheet for the reader it was opened from: that reader's layout, nikud and text
- * size. Changes apply live; everything else is under "More text settings".
+ * size, and in the siddur the instructions mode and kavanah notes. Changes apply live; everything
+ * else is under "More text settings".
  */
 export function QuickTextSheet({ context, onClose }: Props) {
   const { theme } = useTheme();
@@ -30,6 +32,10 @@ export function QuickTextSheet({ context, onClose }: Props) {
   const current = layoutFor(s, context);
   const choices = LAYOUT_CHOICES.filter((v) => v !== 'heEnInstructions' || context === 'siddur');
   const { colors, spacing, radius, font } = theme;
+  const instructionModes: Option<InstructionsMode>[] = (['full', 'basic'] as const).map((v) => ({
+    value: v,
+    label: t(`textStyle.instructions.${v}`),
+  }));
   return (
     <Modal transparent animationType="slide" visible onRequestClose={onClose}>
       <Pressable
@@ -81,6 +87,25 @@ export function QuickTextSheet({ context, onClose }: Props) {
             })}
           </View>
           <ToggleRow label={t('textStyle.nikud')} testID="quick-nikud" value={s.nikud} onValueChange={s.setNikud} />
+          {context === 'siddur' ? (
+            <>
+              <View style={{ gap: spacing.xs }}>
+                <Text style={{ color: colors.text, fontSize: font.md }}>{t('textStyle.instructions.label')}</Text>
+                <Segmented
+                  testID="quick-instructions"
+                  options={instructionModes}
+                  value={s.instructions}
+                  onChange={s.setInstructions}
+                />
+              </View>
+              <ToggleRow
+                label={t('textStyle.kavanahNotes')}
+                testID="quick-kavanah-notes"
+                value={s.kavanahNotes}
+                onValueChange={s.setKavanahNotes}
+              />
+            </>
+          ) : null}
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
             <StepButton
               testID="quick-font-smaller"

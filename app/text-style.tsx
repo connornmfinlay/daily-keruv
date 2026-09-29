@@ -14,6 +14,7 @@ import {
   READER_CONTEXTS,
   type EnglishFont,
   type HebrewFontId,
+  type InstructionsMode,
   type LineSpacing,
   type ReaderContext,
   type TextLayout,
@@ -139,6 +140,10 @@ export default function TextStyleScreen() {
       value: v,
       label: t(`textStyle.layout.${v}`),
     }));
+  const instructionModes: Option<InstructionsMode>[] = (['full', 'basic'] as const).map((v) => ({
+    value: v,
+    label: t(`textStyle.instructions.${v}`),
+  }));
   const muted = { color: theme.colors.textMuted, fontSize: theme.font.sm };
 
   return (
@@ -194,6 +199,16 @@ export default function TextStyleScreen() {
           />
         </Section>
       ))}
+      <Section title={t('textStyle.instructions.label')}>
+        <Segmented testID="instructions" options={instructionModes} value={s.instructions} onChange={s.setInstructions} />
+        <Text style={muted}>{t('textStyle.instructions.hint')}</Text>
+        <ToggleRow
+          label={t('textStyle.kavanahNotes')}
+          testID="kavanah-notes"
+          value={s.kavanahNotes}
+          onValueChange={s.setKavanahNotes}
+        />
+      </Section>
       <Section title={t('textStyle.hebrewText')}>
         <ToggleRow label={t('textStyle.nikud')} testID="nikud" value={s.nikud} onValueChange={s.setNikud} />
         <ToggleRow

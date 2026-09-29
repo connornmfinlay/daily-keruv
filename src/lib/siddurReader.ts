@@ -7,7 +7,7 @@ import type { RefuahNames } from './refuah';
 import type { Condition, Nusach, ResolvedSection, ServiceId, SiddurSectionId } from './siddur';
 import { evalCondition, normaliseHe } from './siddur';
 import type { Service, SiddurFlags } from './siddurFlags';
-import { normalizeDivineName, parseSegment, stripNikud, type Segment } from './siddurText';
+import { asPrayerText, normalizeDivineName, parseSegment, stripNikud, withoutCommentary, type Segment } from './siddurText';
 
 /** The service whose calendar flags apply to a siddur service. */
 export function flagsService(id: ServiceId): Service {
@@ -140,6 +140,44 @@ export function buildRows(
   return rows;
 }
 
+const plainText = (seg: Segment) => seg.runs.map((r) => r.text).join('').trim();
+
+/** English that is only a bracketed direction, e.g. "[In Summer]" or "(Rosh Hodesh … say)". */
+const bracketedOnly = (seg: Segment) => /^[[(][^\])]*[\])]$/.test(plainText(seg));
+
+/** Mostly printed as instructions (small / italic): a note, or small-print text. */
+function mostlyInstruction(seg: Segment): boolean {
+  if (seg.kind === 'note' || seg.kind === 'instruction') return true;
+  if (seg.kind === 'heading') return false;
+  const count = (runs: Segment['runs']) => runs.reduce((n, r) => n + r.text.replace(/\s/g, '').length, 0);
+  return count(seg.runs.filter((r) => r.style === 'instruction')) * 2 > count(seg.runs);
+}
+
+/** English prayer text: not a note, heading, bracketed direction or mostly-italic commentary. */
+const isEnglishPrayer = (seg: Segment | null): seg is Segment =>
+  !!seg && seg.kind === 'text' && !bracketedOnly(seg) && !mostlyInstruction(seg);
+
+/**
+ * A row for the basic instructions mode: the source's notes, instructions, footnotes and long
+ * commentary runs are hidden; prayer text, headings, today's inserts and the bundled notes stay.
+ * Hebrew printed mostly small still counts as prayer text (whole) when its English is prayer
+ * text, or when it is today's insert with no English. Null when nothing is left to show.
+ */
+export function basicRow(row: SiddurRow): SiddurRow | null {
+  if (row.note) return row;
+  let he: Segment | null = null;
+  if (row.he && mostlyInstruction(row.he)) {
+    if (isEnglishPrayer(row.en) || (row.insert && !row.en)) he = asPrayerText(row.he);
+  } else if (row.he) {
+    he = withoutCommentary(row.he);
+  }
+  let en: Segment | null = null;
+  if (row.en?.kind === 'heading') en = withoutCommentary(row.en);
+  else if (isEnglishPrayer(row.en)) en = withoutCommentary(row.en);
+  if (!he && !en) return null;
+  return { ...row, he, en };
+}
+
 /** "X 5" or "X 5-7" → the node "X" and the 1-based range; null for a node ref. */
 export function segmentRange(ref: string): { node: string; from: number; to: number } | null {
   const m = /^(.*) (\d+)(?:-(\d+))?$/.exec(ref);
@@ -151,11 +189,15 @@ export function segmentRange(ref: string): { node: string; from: number; to: num
 export type AmidahNote = {
   id: string;
   nusach: Nusach | 'both';
-  /** Shown before the first Amidah segment whose `amidahMatchText` contains this. */
+  /** Shown before the first segment (of `sections`) whose `amidahMatchText` contains this. */
   beforeHe: string;
   en: string;
   he: string;
   source: string;
+  /** The sections searched; by default the service's Amidah sections. */
+  sections?: SiddurSectionId[];
+  /** Only in the basic instructions mode, where it stands in for the source's hidden instruction. */
+  basicOnly?: boolean;
 };
 
 export const AMIDAH_NOTES = notesJson as AmidahNote[];
@@ -177,24 +219,30 @@ const instruction = (text: string, source: string): Segment => ({
   footnotes: [source],
 });
 
+const inSection = (n: AmidahNote, id: SiddurSectionId) =>
+  n.sections ? n.sections.includes(id) : id.startsWith('amidah');
+
 /**
- * Adds the bundled bowing and stepping notes to a weekday Amidah: each note goes before the
- * first matching segment of the service's Amidah sections, once per service.
+ * Adds the bundled bowing and stepping notes to a weekday service: each note goes before the
+ * first matching segment of its sections (the Amidah by default), once per service. The
+ * `basicOnly` notes (Shema, Tachanun) are added only when `basic` is set.
  */
 export function withAmidahNotes(
   sections: { id: SiddurSectionId; rows: SiddurRow[] }[],
   nusach: Nusach,
   service: ServiceId,
-  notes: AmidahNote[] = AMIDAH_NOTES,
+  { basic = false, notes = AMIDAH_NOTES }: { basic?: boolean; notes?: AmidahNote[] } = {},
 ): SiddurRow[][] {
   if (!AMIDAH_SERVICES.has(service)) return sections.map((s) => s.rows);
-  const pending = notes.filter((n) => n.nusach === 'both' || n.nusach === nusach);
+  const pending = notes.filter(
+    (n) => (n.nusach === 'both' || n.nusach === nusach) && (basic || !n.basicOnly),
+  );
   return sections.map(({ id, rows }) => {
-    if (!id.startsWith('amidah') || !pending.length) return rows;
+    if (!pending.some((n) => inSection(n, id))) return rows;
     const out: SiddurRow[] = [];
     for (const row of rows) {
-      const text = row.he ? amidahMatchText(row.he.runs.map((r) => r.text).join('')) : '';
-      for (const n of text ? pending.filter((p) => text.includes(p.beforeHe)) : []) {
+      const text = row.he && !row.note ? amidahMatchText(row.he.runs.map((r) => r.text).join('')) : '';
+      for (const n of text ? pending.filter((p) => inSection(p, id) && text.includes(p.beforeHe)) : []) {
         pending.splice(pending.indexOf(n), 1);
         out.push({
           key: `${id}-note-${n.id}`,

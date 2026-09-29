@@ -9,23 +9,29 @@ import type { Language } from '../../i18n/locale';
 import { useSiddurNotes } from '../../state/siddurNotes';
 import { useTheme } from '../../theme/ThemeProvider';
 
-/** Whether a section has anything to show above its text (note, lessons or compass). */
-export function hasSectionKavanah(id: SiddurSectionId): boolean {
-  return !!kavanahNoteFor(id) || lessonsForSection(foundationsPath, id).length > 0 || isAmidahStart(id);
+const hasNotes = (id: SiddurSectionId) =>
+  !!kavanahNoteFor(id) || lessonsForSection(foundationsPath, id).length > 0;
+
+/**
+ * Whether a section has anything to show above its text (note, lessons or compass). With
+ * `notes` off (the kavanah notes text-style option) only the Amidah's compass button is left.
+ */
+export function hasSectionKavanah(id: SiddurSectionId, notes = true): boolean {
+  return (notes && hasNotes(id)) || isAmidahStart(id);
 }
 
-type Props = { id: SiddurSectionId; lang: Language };
+type Props = { id: SiddurSectionId; lang: Language; notes?: boolean };
 
 /** Collapsible kavanah note and related lessons for a section; a compass button at the Amidah. */
-export function SectionKavanah({ id, lang }: Props) {
+export function SectionKavanah({ id, lang, notes = true }: Props) {
   const { theme } = useTheme();
   const { t } = useTranslation();
   const router = useRouter();
   const { colors, spacing, font, radius } = theme;
   const collapsed = useSiddurNotes((s) => s.collapsed.includes(id));
   const toggle = useSiddurNotes((s) => s.toggle);
-  const note = kavanahNoteFor(id);
-  const lessons = lessonsForSection(foundationsPath, id);
+  const note = notes ? kavanahNoteFor(id) : undefined;
+  const lessons = notes ? lessonsForSection(foundationsPath, id) : [];
   const he = lang === 'he';
 
   return (

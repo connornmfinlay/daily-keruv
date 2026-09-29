@@ -8,6 +8,8 @@ export type HebrewFontId = 'frankRuhl' | 'davidLibre' | 'notoSerifHebrew' | 'not
 export type EnglishFont = 'serif' | 'sans';
 export type LineSpacing = 'compact' | 'normal' | 'airy';
 export type TextLayout = 'he' | 'heEnInstructions' | 'en' | 'sideBySide' | 'interlinear' | 'koren';
+/** Siddur instructions: the source's full commentary, or only the basic bowing and standing cues. */
+export type InstructionsMode = 'full' | 'basic';
 
 /** Which reader: the siddur, Tanakh (chapters, the parsha text, the daily Tanakh), or the other Learn books. */
 export type ReaderContext = 'siddur' | 'tanakh' | 'books';
@@ -23,6 +25,10 @@ export type TextStylePrefs = {
   layouts: Record<ReaderContext, TextLayout>;
   nikud: boolean;
   kabbalisticName: boolean;
+  /** Siddur only, Hebrew-led layouts: `basic` hides the source's commentary. */
+  instructions: InstructionsMode;
+  /** Siddur only: the app's inline kavanah notes and lesson links. */
+  kavanahNotes: boolean;
 };
 
 /** Layouts in the order they are offered. */
@@ -39,6 +45,11 @@ export const LAYOUT_CHOICES: readonly TextLayout[] = [
 export function layoutFor(prefs: Pick<TextStylePrefs, 'layouts'>, context: ReaderContext): TextLayout {
   const layout = prefs.layouts[context];
   return layout === 'heEnInstructions' && context !== 'siddur' ? 'he' : layout;
+}
+
+/** True when basic instructions apply: the siddur in a Hebrew-led layout (not `en`). */
+export function basicInstructions(mode: InstructionsMode, layout: TextLayout): boolean {
+  return mode === 'basic' && layout !== 'en';
 }
 
 export const HEBREW_FONTS: readonly HebrewFontId[] = [

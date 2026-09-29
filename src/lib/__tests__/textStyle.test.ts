@@ -2,6 +2,7 @@ import {
   clampFontScale,
   englishFamily,
   FRANK_RUHL_BOLD_FAMILY,
+  basicInstructions,
   layoutFor,
   resolveTextStyle,
   type TextStylePrefs,
@@ -16,7 +17,19 @@ const prefs: TextStylePrefs = {
   layouts: { siddur: 'koren', tanakh: 'koren', books: 'koren' },
   nikud: true,
   kabbalisticName: false,
+  instructions: 'full',
+  kavanahNotes: true,
 };
+
+describe('basicInstructions', () => {
+  it('applies basic mode to every Hebrew-led layout, never to English only', () => {
+    for (const l of ['he', 'heEnInstructions', 'koren', 'interlinear', 'sideBySide'] as const) {
+      expect(basicInstructions('basic', l)).toBe(true);
+      expect(basicInstructions('full', l)).toBe(false);
+    }
+    expect(basicInstructions('basic', 'en')).toBe(false);
+  });
+});
 
 describe('clampFontScale', () => {
   it('clamps to 0.8–1.8 and rounds to 0.1 steps', () => {

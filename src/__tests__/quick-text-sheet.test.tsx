@@ -71,6 +71,19 @@ describe('quick text menu', () => {
     expect(router.push).toHaveBeenCalledWith('/text-style');
   });
 
+  it('sets siddur instructions and kavanah notes, only in the siddur', async () => {
+    await render(<QuickTextSheet context="siddur" onClose={() => {}} />);
+    await fireEvent.press(screen.getByTestId('quick-instructions-basic'));
+    await fireEvent(screen.getByTestId('quick-kavanah-notes'), 'valueChange', false);
+    expect(useTextStyle.getState()).toMatchObject({ instructions: 'basic', kavanahNotes: false });
+  });
+
+  it('leaves siddur instructions out of the other readers', async () => {
+    await render(<QuickTextSheet context="books" onClose={() => {}} />);
+    expect(screen.queryByTestId('quick-instructions-basic')).toBeNull();
+    expect(screen.queryByTestId('quick-kavanah-notes')).toBeNull();
+  });
+
   it('shows the Aa button and the settings cog in the siddur header', async () => {
     mockParams = { service: 'shacharit' };
     await render(<SiddurServiceScreen />);

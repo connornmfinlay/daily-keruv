@@ -85,4 +85,30 @@ describe('text style store', () => {
     const layouts = { siddur: 'he', tanakh: 'sideBySide', books: 'en' };
     expect(migrateTextStyle({ layouts }, 1).layouts).toEqual(layouts);
   });
+
+  it('gives v1 prefs the default instructions and kavanah notes', async () => {
+    const layouts = { siddur: 'he', tanakh: 'koren', books: 'en' };
+    await AsyncStorage.setItem(
+      TEXT_STYLE_STORAGE_KEY,
+      JSON.stringify({ state: { ...DEFAULT_TEXT_STYLE, layouts, instructions: undefined, kavanahNotes: undefined, nikud: false }, version: 1 }),
+    );
+    await useTextStyle.persist.rehydrate();
+    const s = useTextStyle.getState();
+    expect(s).toMatchObject({ instructions: 'full', kavanahNotes: true, nikud: false, layouts });
+    expect(migrateTextStyle({ layouts, nikud: false }, 1)).toEqual({ ...DEFAULT_TEXT_STYLE, layouts, nikud: false });
+  });
+
+  it('keeps stored v2 instructions and kavanah notes', () => {
+    const v2 = { ...DEFAULT_TEXT_STYLE, instructions: 'basic', kavanahNotes: false };
+    expect(migrateTextStyle(v2, 2)).toEqual(v2);
+  });
+
+  it('persists instructions and kavanah notes', async () => {
+    useTextStyle.getState().setInstructions('basic');
+    useTextStyle.getState().setKavanahNotes(false);
+    await new Promise((r) => setTimeout(r, 0));
+    const saved = JSON.parse((await AsyncStorage.getItem(TEXT_STYLE_STORAGE_KEY)) ?? '{}');
+    expect(saved.version).toBe(2);
+    expect(saved.state).toMatchObject({ instructions: 'basic', kavanahNotes: false });
+  });
 });

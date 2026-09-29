@@ -246,8 +246,66 @@ function classify(runs: Run[]): SegmentKind {
   return 'text';
 }
 
-/** Longest short label ("בלחש:") allowed before a quietly said line (see `quietLine`). */
-const LABEL_MAX_CHARS = 40;
+/**
+ * Longest short label ("בלחש:") allowed before a quietly said line (see `quietLine`). Also, in
+ * the basic instructions mode, instruction runs inside prayer text up to this many visible
+ * characters are labels that say when a phrase applies ("בקיץ:", "On Chanukah:") and stay.
+ */
+export const LABEL_MAX_CHARS = 40;
+
+// --- Basic instructions mode ----------------------------------------------
+
+/** Tidy the gaps left where runs were removed: "( x)" → "(x)", "()" → "". */
+function tidyRuns(pieces: Run[]): Run[] {
+  const runs: Run[] = [];
+  for (const p of pieces) {
+    const last = runs[runs.length - 1];
+    if (last && last.style === p.style) last.text += p.text;
+    else runs.push({ ...p });
+  }
+  const text = runs.map((r) => r.text).join('\u0000');
+  const tidy = text
+    .replace(/\(\s*\)/g, '')
+    .replace(/\( +/g, '(')
+    .replace(/ +\)/g, ')')
+    .replace(/ {2,}/g, ' ');
+  const parts = tidy.split('\u0000');
+  const out = runs.map((r, i) => ({ ...r, text: parts[i] ?? '' })).filter((r) => r.text.length > 0);
+  if (out.length) {
+    out[0].text = out[0].text.replace(/^\s+/, '');
+    out[out.length - 1].text = out[out.length - 1].text.replace(/\s+$/, '');
+  }
+  return out.filter((r) => r.text.length > 0);
+}
+
+/**
+ * A segment without the source's commentary, for the basic instructions mode: notes and
+ * instructions go (null), headings stay, and prayer text loses its footnotes and any long
+ * instruction run that starts a line (short labels and small print mid-line stay). Null when
+ * nothing visible is left.
+ */
+export function withoutCommentary(seg: Segment): Segment | null {
+  if (seg.kind === 'note' || seg.kind === 'instruction') return null;
+  if (seg.kind === 'heading') return { ...seg, footnotes: [] };
+  // Commentary starts on a line of its own; small print inside a line is part of the prayer.
+  const kept = seg.runs.filter((r, i) => {
+    if (r.style !== 'instruction' || visibleLength(r.text.trim()) <= LABEL_MAX_CHARS) return true;
+    const lineStart = i === 0 || r.text.startsWith('\n') || seg.runs[i - 1].text.endsWith('\n');
+    return !lineStart;
+  });
+  const runs = tidyRuns(kept);
+  if (!runs.some((r) => /\S/.test(r.text))) return null;
+  return { kind: 'text', runs, footnotes: [] };
+}
+
+/** Prayer text the source printed small (a note-styled segment), shown as ordinary text. */
+export function asPrayerText(seg: Segment): Segment {
+  return {
+    kind: 'text',
+    runs: seg.runs.map((r) => (r.style === 'instruction' ? { ...r, style: 'normal' } : r)),
+    footnotes: [],
+  };
+}
 
 // --- Hebrew marks ----------------------------------------------------------
 
