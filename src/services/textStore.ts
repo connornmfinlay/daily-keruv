@@ -41,6 +41,8 @@ export type TextStore = {
   get(ref: string, versions?: TextVersions): Promise<SefariaText>;
   /** True when the ref + versions is stored on disk (per the index); never fetches. */
   has(req: TextRequest): Promise<boolean>;
+  /** Deletes a stored ref + versions (file and index entry); a no-op if it is not stored. */
+  remove(req: TextRequest): Promise<void>;
   /** How many of `reqs` are stored, and their total bytes. */
   stat(reqs: TextRequest[]): Promise<{ stored: number; bytes: number }>;
   pin(setId: string, refs: TextRequest[]): Promise<void>;
@@ -227,6 +229,16 @@ export function createTextStore(opts: TextStoreOptions): TextStore {
     async has(req) {
       const index = await loadIndex();
       return resolve(req).key in index.entries;
+    },
+    async remove(req) {
+      const index = await loadIndex();
+      const { key } = resolve(req);
+      const entry = index.entries[key];
+      memory.delete(key);
+      if (!entry) return;
+      await fs().remove(entry.file);
+      delete index.entries[key];
+      await saveIndex(index);
     },
     async stat(reqs) {
       const index = await loadIndex();

@@ -9,6 +9,7 @@ import { useSettings } from '../settings';
 import {
   ensureSiddur,
   nusachFor,
+  SIDDUR_CONTENT_VERSION,
   SIDDUR_STORAGE_KEY,
   useSiddur,
   useSiddurDownload,
@@ -86,6 +87,35 @@ describe('ensureSiddur', () => {
     await ensureSiddur('edot');
     expect(pins()[pinSetId('ashkenaz')]).toBeUndefined();
     expect(pins()[pinSetId('edot')]).toBeDefined();
+  });
+
+  it('re-downloads sections an older build stored without Hebrew, once per content version', async () => {
+    const edot = allRequests('edot');
+    const bad = edot[edot.length - 1];
+    const englishOnly = async (url: string) => ({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        ref: decodeURIComponent(url.split('/texts/')[1].split('?')[0]),
+        versions: [{ language: 'en', versionTitle: 'En', text: ['a'] }],
+      }),
+    });
+    fetchMock.mockImplementationOnce(englishOnly);
+    await mockStore.get(bad.ref, bad.versions);
+    for (const r of edot.slice(0, -1)) await mockStore.get(r.ref, r.versions);
+    fetchMock.mockClear();
+
+    await ensureSiddur('edot');
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls[0][0]).toContain(encodeURIComponent(bad.ref));
+    expect(useSiddur.getState()).toMatchObject({
+      status: 'complete',
+      contentVersion: SIDDUR_CONTENT_VERSION,
+    });
+
+    fetchMock.mockClear();
+    await ensureSiddur('edot');
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it('does not persist an in-progress status', async () => {

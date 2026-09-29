@@ -90,4 +90,15 @@ describe('fetchText', () => {
     const f = mockFetch({}, 404);
     await expect(fetchText('Nope 1', { isRestNow: notRest, fetch: f })).rejects.toThrow('404');
   });
+
+  // Sefaria answers 200 with no versions for an unknown version title, and 200 with `error` for
+  // some bad refs: storing that would pin an empty section for good.
+  it('throws when Sefaria returns no text at all', async () => {
+    const empty = mockFetch({ versions: [] });
+    await expect(fetchText('Genesis 1', { isRestNow: notRest, fetch: empty })).rejects.toThrow('No text');
+    const blank = mockFetch({ versions: [{ language: 'he', text: ['', ['<br>']] }] });
+    await expect(fetchText('Genesis 1', { isRestNow: notRest, fetch: blank })).rejects.toThrow('No text');
+    const error = mockFetch({ error: 'Bad ref' });
+    await expect(fetchText('Genesis 1', { isRestNow: notRest, fetch: error })).rejects.toThrow('Bad ref');
+  });
 });

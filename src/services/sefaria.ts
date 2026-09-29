@@ -75,12 +75,17 @@ export function buildTextsUrl(
   );
 }
 
+/** True when some segment has visible text once markup is removed. */
+export const hasText = (segments: string[]): boolean =>
+  segments.some((s) => /\S/.test(s.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ')));
+
 export async function fetchText(ref: string, opts: FetchTextOptions): Promise<SefariaText> {
   if (opts.isRestNow()) throw new RestWindowError();
   const doFetch: FetchLike = opts.fetch ?? ((url) => fetch(url));
   const res = await doFetch(buildTextsUrl(ref, opts));
   if (!res.ok) throw new Error(`Sefaria request failed (${res.status}) for ${ref}`);
-  const body = (await res.json()) as { ref?: string; versions?: V3Version[] };
+  const body = (await res.json()) as { ref?: string; versions?: V3Version[]; error?: string };
+  if (body.error) throw new Error(`Sefaria error for ${ref}: ${body.error}`);
   const versions = body.versions ?? [];
   const lang = (v: V3Version) => v.actualLanguage ?? v.language;
   const heV = versions.find((v) => lang(v) === 'he');
@@ -88,10 +93,14 @@ export async function fetchText(ref: string, opts: FetchTextOptions): Promise<Se
   const clean = opts.raw ? (t: string) => t : stripHtml;
   const licenses = [heV?.license, enV?.license].filter((l): l is string => !!l);
   const license = [...new Set(licenses)].join(' / ') || undefined;
+  const he = flatten(heV?.text).map(clean);
+  const en = flatten(enV?.text).map(clean);
+  // An unknown version title gets a 200 with no versions: never let that be stored as the text.
+  if (!hasText(he) && !hasText(en)) throw new Error(`No text from Sefaria for ${ref}`);
   return {
     ref: body.ref ?? ref,
-    he: flatten(heV?.text).map(clean),
-    en: flatten(enV?.text).map(clean),
+    he,
+    en,
     heVersion: heV?.versionTitle,
     enVersion: enV?.versionTitle,
     license,

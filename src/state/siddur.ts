@@ -6,6 +6,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import type { Nusach } from '../lib/siddur';
 import { RestWindowError } from '../services/sefaria';
 import {
+  repairSiddur,
   siddurStatus,
   switchNusach,
   type SiddurStatus,
@@ -25,7 +26,16 @@ export type SiddurDownloadState = {
   lastError: string | null;
   /** How many sections failed in the last run (0 after a clean run). */
   failedCount: number;
+  /** SIDDUR_CONTENT_VERSION the stored texts were last checked against (absent before v2). */
+  contentVersion?: number;
 };
+
+/**
+ * Bump when stored siddur texts must be checked again after a fix. On the first run with a new
+ * version, stored refs of both nusachs that hold no Hebrew are removed, so they are downloaded
+ * again. v2 (task 057): an empty Sefaria response could be stored and pinned as a blank section.
+ */
+export const SIDDUR_CONTENT_VERSION = 2;
 
 export const SIDDUR_STORAGE_KEY = 'daily-keruv/siddur';
 
@@ -65,6 +75,10 @@ async function run(nusach: Nusach, store: SiddurStore): Promise<void> {
     );
   set({ nusach, status: 'downloading', lastError: null, failedCount: 0 });
   try {
+    if (useSiddur.getState().contentVersion !== SIDDUR_CONTENT_VERSION) {
+      for (const n of [nusach, otherNusach(nusach)]) await repairSiddur(n, store);
+      set({ contentVersion: SIDDUR_CONTENT_VERSION });
+    }
     // The other nusach stays pinned until this one is complete.
     const { failed } = await switchNusach(otherNusach(nusach), nusach, store, {
       onProgress: (done, total) => set({ progress: { done, total } }),

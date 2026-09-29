@@ -5,6 +5,7 @@ import {
   downloadSiddur,
   MAX_CONCURRENCY,
   pinSetId,
+  repairSiddur,
   siddurStatus,
   switchNusach,
 } from '../siddurDownload';
@@ -12,7 +13,7 @@ import { cacheKey, createTextStore, INDEX_FILE } from '../textStore';
 
 const refOf = (url: string) => decodeURIComponent(url.split('/texts/')[1].split('?')[0]);
 
-function setup(failRefs: string[] = []) {
+function setup(failRefs: string[] = [], noHebrewRefs: string[] = []) {
   const files = new Map<string, string>();
   const fs: FileSystemAdapter = {
     read: async (name) => files.get(name) ?? null,
@@ -38,7 +39,7 @@ function setup(failRefs: string[] = []) {
       json: async () => ({
         ref,
         versions: [
-          { language: 'he', versionTitle: 'He', text: ['א'] },
+          { language: 'he', versionTitle: 'He', text: noHebrewRefs.includes(ref) ? [] : ['א'] },
           { language: 'en', versionTitle: 'En', text: ['a'] },
         ],
       }),
@@ -139,6 +140,33 @@ describe('downloadSiddur', () => {
       downloadSiddur('ashkenaz', { store: t.store, signal: ctrl.signal }),
     ).rejects.toThrow('stop');
     expect(t.fetch).not.toHaveBeenCalled();
+  });
+});
+
+describe('empty sections', () => {
+  it('does not keep a ref that came back without Hebrew, so it is fetched again', async () => {
+    const [r] = allRequests('ashkenaz');
+    const t = setup([], [r.ref]);
+    const result = await downloadSiddur('ashkenaz', { store: t.store });
+    expect(result.failed).toEqual([r.ref]);
+    expect(await t.store.has(r)).toBe(false);
+    expect((await siddurStatus('ashkenaz', t.store)).status).toBe('partial');
+  });
+
+  it('repairSiddur drops stored entries with no Hebrew (e.g. from an older build)', async () => {
+    const requests = allRequests('ashkenaz');
+    const bad = requests.find((r) => r.ref.endsWith('Tachanun, Half Kaddish'))!;
+    const t = setup([], [bad.ref]);
+    // An older build stored whatever Sefaria returned: simulate that entry.
+    await t.store.get(bad.ref, bad.versions);
+    const others = requests.filter((r) => r !== bad);
+    for (const r of others) await t.store.get(r.ref, r.versions);
+    expect((await siddurStatus('ashkenaz', t.store)).status).toBe('complete');
+
+    expect(await repairSiddur('ashkenaz', t.store)).toEqual([bad.ref]);
+    expect(await t.store.has(bad)).toBe(false);
+    expect(await t.store.has(others[0])).toBe(true);
+    expect(await repairSiddur('ashkenaz', t.store)).toEqual([]);
   });
 });
 

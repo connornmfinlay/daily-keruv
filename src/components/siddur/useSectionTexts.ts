@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 import { allRequests, sectionRefs, sectionVersions, type Nusach, type SiddurSection } from '../../lib/siddur';
 import { flattenText, segmentRange } from '../../lib/siddurReader';
-import type { SefariaText } from '../../services/sefaria';
+import { hasText, type SefariaText } from '../../services/sefaria';
 import type { TextStore } from '../../services/textStore';
 import { getTextStore } from '../../state/textStore';
 
@@ -32,7 +32,9 @@ export async function loadSection(
     const parts: SectionText[] = [];
     for (const ref of sectionRefs(section)) {
       const part = await loadRef(ref);
-      if (!part) return null;
+      // No Hebrew means a bad stored response (the download drops and refetches those): show
+      // the section as pending rather than as an empty one.
+      if (!part || !hasText(part.he)) return null;
       // Pad to equal length so Hebrew and English stay aligned across the joined parts.
       const n = Math.max(part.he.length, part.en.length);
       const pad = (a: string[]) => [...a, ...Array<string>(n - a.length).fill('')];

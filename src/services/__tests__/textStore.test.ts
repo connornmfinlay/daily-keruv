@@ -206,6 +206,18 @@ describe('textStore', () => {
     expect(fetch).toHaveBeenCalledTimes(1);
   });
 
+  it('remove deletes a stored entry so the next get refetches it', async () => {
+    const { store, fetch, files } = setup();
+    const v = { he: 'H' };
+    await store.get('A', v);
+    await store.remove({ ref: 'A', versions: v });
+    expect(await store.has({ ref: 'A', versions: v })).toBe(false);
+    expect(files.has(fileNameForRef(cacheKey('A', v)))).toBe(false);
+    await store.remove('never stored');
+    await store.get('A', v);
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+
   it('keys entries by ref and version pair so versions never collide', async () => {
     const { store, fetch, files } = setup({ maxBytes: 10_000 });
     const a = { he: 'Ashkenaz He', en: 'Ashkenaz En' };

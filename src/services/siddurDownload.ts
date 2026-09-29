@@ -3,14 +3,17 @@
  * works fully offline and is never evicted. Nothing is fetched during a rest window.
  */
 import { allRequests, type Nusach } from '../lib/siddur';
-import { RestWindowError } from './sefaria';
+import { hasText, RestWindowError } from './sefaria';
 import type { TextStore } from './textStore';
 
 export const MAX_CONCURRENCY = 3;
 
 export type SiddurStatus = 'none' | 'partial' | 'complete';
 
-export type SiddurStore = Pick<TextStore, 'get' | 'has' | 'stat' | 'pin' | 'unpin' | 'isRestNow'>;
+export type SiddurStore = Pick<
+  TextStore,
+  'get' | 'has' | 'remove' | 'stat' | 'pin' | 'unpin' | 'isRestNow'
+>;
 
 export type DownloadOptions = {
   store: SiddurStore;
@@ -55,7 +58,14 @@ export async function downloadSiddur(
       }
       const { ref, versions } = todo[next++];
       try {
-        await store.get(ref, versions);
+        const text = await store.get(ref, versions);
+        // Every siddur section has Hebrew: a text without it is a bad response, so drop it
+        // rather than pin an empty section for good.
+        if (!hasText(text.he)) {
+          await store.remove({ ref, versions });
+          failed.push(ref);
+          continue;
+        }
         done++;
         onProgress?.(done, total);
       } catch (e) {
@@ -69,6 +79,30 @@ export async function downloadSiddur(
   if (rest) throw new RestWindowError();
   if (signal?.aborted) throw signal.reason ?? new Error('Siddur download aborted');
   return { ok: done, failed };
+}
+
+/**
+ * Removes stored siddur refs of `nusach` that hold no Hebrew text (an older build could store
+ * an empty Sefaria response, which then showed as an empty section for good), so the next
+ * download fetches them again. Reads only what is stored, never the network. Returns the refs
+ * removed.
+ */
+export async function repairSiddur(
+  nusach: Nusach,
+  store: Pick<TextStore, 'get' | 'has' | 'remove'>,
+): Promise<string[]> {
+  const removed: string[] = [];
+  for (const r of allRequests(nusach)) {
+    if (!(await store.has(r))) continue;
+    try {
+      if (hasText((await store.get(r.ref, r.versions)).he)) continue;
+    } catch {
+      continue; // unreadable now (e.g. a rest window): leave it for the next run
+    }
+    await store.remove(r);
+    removed.push(r.ref);
+  }
+  return removed;
 }
 
 /** How much of the nusach's siddur is stored, and its size on disk. */
