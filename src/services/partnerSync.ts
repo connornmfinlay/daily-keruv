@@ -51,6 +51,8 @@ export type SyncInfo = {
   lastNudgeDay: string | null;
   /** The partner's display name (from their profile), or null when unknown. */
   partnerName: string | null;
+  /** The partner's user id (from the members list), to tell their notes from a friend's. */
+  partnerId?: string | null;
 };
 
 export type IncomingNudge = { id: string; kind: NudgeKind; day: string };
@@ -235,7 +237,7 @@ export function createPartnerSync(deps: PartnerSyncDeps): PartnerSync {
     if (!coupleId || rows.length < 2) {
       // Unlinked (by either partner): forget the old couple's log so it never mixes with a new one.
       if (!coupleId) await forgetCouple();
-      deps.onInfo?.({ paired: false, partnerLastDay: null, nudge: null, partnerName: null });
+      deps.onInfo?.({ paired: false, partnerLastDay: null, nudge: null, partnerName: null, partnerId: null });
       return 'unpaired';
     }
 
@@ -283,6 +285,7 @@ export function createPartnerSync(deps: PartnerSyncDeps): PartnerSync {
     deps.onInfo?.({
       ...(names && partnerId ? { partnerName: names[partnerId] ?? null } : {}),
       paired: true,
+      partnerId: partnerId ?? null,
       ...lastDays(state.log, state.outbox, uid),
       syncedAt: now().toISOString(),
       nudge,
@@ -438,7 +441,7 @@ export function createPartnerSync(deps: PartnerSyncDeps): PartnerSync {
         const { error } = await client.rpc('leave_couple');
         if (error) return { ok: false, error: pairError(error.message) };
         await forgetCouple();
-        deps.onInfo?.({ paired: false, partnerLastDay: null, nudge: null, partnerName: null });
+        deps.onInfo?.({ paired: false, partnerLastDay: null, nudge: null, partnerName: null, partnerId: null });
         return { ok: true, value: null };
       }),
   };

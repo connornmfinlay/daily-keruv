@@ -1,5 +1,5 @@
 # Share a note with friends (all or chosen)
-Status: todo
+Status: done
 Blocked by: 072
 
 ## Goal

@@ -733,13 +733,26 @@
     "noteLabel": "הערה",
     "notePlaceholder": "כתבו הערה (לא חובה)",
     "openNote": "פתיחת ההערה",
-    "share": "שיתוף עם בן/בת הזוג",
-    "shareHint": "רק ההערה הזו, המילים שסימנת ומקומן בספר משותפים עם בן/בת הזוג. כל השאר נשאר במכשיר הזה.",
+    "share": "שיתוף עם",
+    "shareHint": "רק ההערה הזו, המילים שסימנת ומקומן בספר משותפים, ורק עם מי שבחרת. כל השאר נשאר במכשיר הזה.",
     "partnerNote": "ההערה של בן/בת הזוג",
     "partnerNoteNamed": "ההערה של {{name}}",
     "close": "סגירה",
-    "shareTooLong": "הקטע ארוך מדי לשיתוף. סמנו חלק קצר יותר כדי לשתף אותו עם בן/בת הזוג.",
-    "openPartnerNote": "פתיחת ההערה של בן/בת הזוג"
+    "shareTooLong": "הקטע ארוך מדי לשיתוף. סמנו חלק קצר יותר כדי לשתף אותו.",
+    "openPartnerNote": "פתיחת ההערה של בן/בת הזוג",
+    "sharePartner": "בן/בת הזוג",
+    "shareAllFriends": "כל החברים",
+    "shareChoose": "בחירת חברים…",
+    "shareChooseHide": "הסתרת הרשימה",
+    "shareNoFriends": "אפשר להוסיף חברים בהגדרות כדי לשתף איתם.",
+    "sharePrivate": "פרטי: רק במכשיר הזה.",
+    "shareSummary": "משותף עם {{who}}.",
+    "shareWhoPartner": "בן/בת הזוג",
+    "shareWhoAllFriends": "כל החברים",
+    "shareWhoFriend": "חבר/ה",
+    "openNoteOf": "פתיחת ההערה של {{name}}",
+    "openFriendNote": "פתיחת ההערה של חבר/ה",
+    "friendNote": "ההערה של חבר/ה"
   },
   "notes": {
     "title": "ההערות שלי",
@@ -755,7 +768,9 @@
     "fromPartner": "מבן/בת הזוג",
     "fromPartnerNamed": "מאת {{name}}",
     "shared": "משותף עם בן/בת הזוג",
-    "sharedNamed": "משותף עם {{name}}"
+    "sharedNamed": "משותף עם {{name}}",
+    "fromFriend": "מחבר/ה",
+    "sharedWith": "משותף עם {{who}}"
   },
   "tanakh": {
     "title": "תנ״ך",

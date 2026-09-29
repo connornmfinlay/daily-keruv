@@ -247,6 +247,7 @@ describe('partnerSync info and pairing', () => {
       nudge: null,
       lastNudgeDay: null,
       partnerName: null,
+      partnerId: PARTNER,
     });
   });
 
@@ -269,7 +270,13 @@ describe('partnerSync info and pairing', () => {
     const info = jest.fn();
     const { sync } = setup({ fake: fakeSupabase({ members: [ME] }), onInfo: info });
     await sync.syncNow();
-    expect(info).toHaveBeenLastCalledWith({ paired: false, partnerLastDay: null, nudge: null, partnerName: null });
+    expect(info).toHaveBeenLastCalledWith({
+      paired: false,
+      partnerLastDay: null,
+      nudge: null,
+      partnerName: null,
+      partnerId: null,
+    });
   });
 
   it('creates an invite code', async () => {
@@ -312,7 +319,7 @@ describe('partnerSync info and pairing', () => {
     await sync.record({ type: 'dayCompleted', day: '2026-10-14', by: 'me' });
     expect(await sync.unlink()).toEqual({ ok: true, value: null });
     expect(fake.rpc).toHaveBeenCalledWith('leave_couple');
-    expect(info).toHaveBeenLastCalledWith({ paired: false, partnerLastDay: null, nudge: null, partnerName: null });
+    expect(info).toHaveBeenLastCalledWith({ paired: false, partnerLastDay: null, nudge: null, partnerName: null, partnerId: null });
     const stored = JSON.parse((await AsyncStorage.getItem(SYNC_STORAGE_KEY)) ?? '{}');
     expect(stored).toMatchObject({ log: [], cursor: null });
     expect(stored.outbox).toHaveLength(1);

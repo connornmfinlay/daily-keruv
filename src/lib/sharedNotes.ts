@@ -1,4 +1,4 @@
-import type { Anchor, Highlight, HighlightColor } from './highlights';
+import type { Anchor, Audience, Highlight, HighlightColor } from './highlights';
 
 /** The server's limit on a shared note's text (and quote). */
 export const SHARED_NOTE_MAX = 2000;
@@ -9,10 +9,36 @@ export const canShareQuote = (quote: string): boolean => quote.length <= SHARED_
 /** Whether a highlight can be shared: its quote must fit the server's limit, whole. */
 export const canShareHighlight = (h: Pick<Highlight, 'anchor'>): boolean => canShareQuote(h.anchor.quote);
 
-/** A note the partner shared, as kept on this device (read-only here). */
+export const NO_AUDIENCE: Audience = { partner: false, allFriends: false, friendIds: [] };
+export const PARTNER_ONLY: Audience = { partner: true, allFriends: false, friendIds: [] };
+
+export const isAudienceEmpty = (a: Audience): boolean => !a.partner && !a.allFriends && a.friendIds.length === 0;
+
+/** Sorted, de-duplicated; named friends are redundant once all friends are chosen. */
+export function normalizeAudience(a: Audience): Audience {
+  return {
+    partner: a.partner,
+    allFriends: a.allFriends,
+    friendIds: a.allFriends ? [] : [...new Set(a.friendIds)].sort(),
+  };
+}
+
+export const sameAudience = (a: Audience, b: Audience): boolean => {
+  const x = normalizeAudience(a);
+  const y = normalizeAudience(b);
+  return x.partner === y.partner && x.allFriends === y.allFriends && x.friendIds.join() === y.friendIds.join();
+};
+
+/** The audience of a highlight: none if private; older shared notes were partner shares. */
+export const audienceOf = (h: Pick<Highlight, 'shared' | 'audience'>): Audience =>
+  !h.shared ? NO_AUDIENCE : (h.audience ?? PARTNER_ONLY);
+
+/** A note someone else shared with me, as kept on this device (read-only here). */
 export type SharedNote = {
   id: string;
   authorId: string;
+  /** Their display name, when known (fetched with the notes). */
+  authorName?: string | null;
   anchor: Anchor;
   quote: string;
   note: string;
@@ -56,7 +82,7 @@ export function mergeSharedNotes(current: readonly SharedNote[], incoming: reado
   return [...byId.values()];
 }
 
-/** A partner's note in the shape the reader and notes list paint (never stored as one's own). */
+/** Another person's note in the shape the reader and notes list paint (never stored as one's own). */
 export function sharedNoteAsHighlight(n: SharedNote): Highlight {
   const at = Date.parse(n.updatedAt) || 0;
   return {
@@ -69,6 +95,8 @@ export function sharedNoteAsHighlight(n: SharedNote): Highlight {
     updatedAt: at,
     shared: true,
     sharedId: n.id,
+    authorId: n.authorId,
+    authorName: n.authorName ?? null,
   };
 }
 

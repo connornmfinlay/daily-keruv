@@ -9,18 +9,20 @@ import {
   rangesForSegment,
   resolveAnchor,
   styledWords,
+  type Audience,
   type Highlight,
   type HighlightColor,
   type HighlightLanguage,
   type HighlightSpan,
 } from '../../lib/highlights';
 import { filterRema, splitRema, type GlossPart } from '../../lib/reading';
-import { canShareHighlight, canShareQuote, sharedNoteAsHighlight } from '../../lib/sharedNotes';
+import { audienceOf, canShareHighlight, canShareQuote, isAudienceEmpty } from '../../lib/sharedNotes';
 import { parseSegment, stripCantillation, stripNikud, type RunStyle } from '../../lib/siddurText';
 import type { ReadingTextStyle, ResolvedTextStyle } from '../../lib/textStyle';
 import { useHighlights } from '../../state/highlights';
 import { usePartner } from '../../state/partner';
-import { usePartnerNotes } from '../../state/sharedNotes';
+import { useFriends } from '../../state/friends';
+import { useOthersNotes } from '../sharedNoteHighlights';
 import { highlightSwatch, highlightTint } from '../../theme/highlightColors';
 import type { ResolvedScheme } from '../../theme/resolve';
 import { useTheme } from '../../theme/ThemeProvider';
@@ -82,7 +84,6 @@ type Sheet =
   | { kind: 'partner'; id: string };
 
 const NO_SPANS: HighlightSpan[] = [];
-const NO_HIGHLIGHTS: Highlight[] = [];
 
 /** Painted spans per `${segment}:${lang}`, anchors re-resolved against today's text. */
 function spansFor(
@@ -236,7 +237,11 @@ const WordSegment = memo(function WordSegment({
                 key={`p${i}`}
                 testID={`partner-note-marker-${partner.highlight.sharedId}`}
                 accessibilityRole="button"
-                accessibilityLabel={t('highlights.openPartnerNote')}
+                accessibilityLabel={
+                  partner.highlight.authorName
+                    ? t('highlights.openNoteOf', { name: partner.highlight.authorName })
+                    : t(partner.highlight.authorKind === 'friend' ? 'highlights.openFriendNote' : 'highlights.openPartnerNote')
+                }
                 onPress={() => onPartnerNote(partner.highlight.id)}
                 style={{ color: highlightSwatch(partner.highlight.color, scheme) }}
               >
@@ -287,13 +292,12 @@ export function ReadingText({ he, en, remaGlosses, tradition, context = 'books',
   const addHighlight = useHighlights((s) => s.add);
   const updateHighlight = useHighlights((s) => s.update);
   const removeHighlight = useHighlights((s) => s.remove);
-  const setShared = useHighlights((s) => s.setShared);
+  const setAudience = useHighlights((s) => s.setAudience);
   const paired = usePartner((s) => s.paired);
-  const partnerNotes = usePartnerNotes((s) => s.notes);
-  const partnerHighlights = useMemo(
-    () => (paired ? partnerNotes.map(sharedNoteAsHighlight) : NO_HIGHLIGHTS),
-    [paired, partnerNotes],
-  );
+  const friends = useFriends((s) => s.friends);
+  const canShare = paired || friends.length > 0;
+  // Notes others shared with me (the server only sends what I may see).
+  const partnerHighlights = useOthersNotes();
   const [selection, setSelection] = useState<Selection | null>(null);
   const [crossHint, setCrossHint] = useState(false);
   const [sheet, setSheet] = useState<Sheet | null>(null);
@@ -382,7 +386,7 @@ export function ReadingText({ he, en, remaGlosses, tradition, context = 'books',
     const end = sel.end ?? sel.start;
     return { start: Math.min(sel.start, end), end: Math.max(sel.start, end) };
   };
-  const create = (sel: Selection, color: HighlightColor, note?: string, shared = false) => {
+  const create = (sel: Selection, color: HighlightColor, note?: string, audience?: Audience) => {
     if (!anchorBase) return;
     const { start, end } = bounds(sel);
     const id = addHighlight({
@@ -391,7 +395,7 @@ export function ReadingText({ he, en, remaGlosses, tradition, context = 'books',
       note: note || undefined,
       bookId: anchorBase.bookId,
     });
-    if (shared) setShared(id, true);
+    if (audience && !isAudienceEmpty(audience)) setAudience(id, audience);
   };
   const quoteOf = (sel: Selection) => {
     const { start, end } = bounds(sel);
@@ -488,11 +492,13 @@ export function ReadingText({ he, en, remaGlosses, tradition, context = 'books',
           key="new"
           quote={quoteOf(sheet.selection)}
           initialColor="gold"
-          canShare={paired}
+          canShare={canShare}
+          canPartner={paired}
+          friends={friends}
           shareTooLong={!canShareQuote(normalizeQuote(quoteOf(sheet.selection)))}
           onCancel={() => setSheet(null)}
-          onSave={({ note, color, shared }) => {
-            create(sheet.selection, color, note, shared);
+          onSave={({ note, color, audience }) => {
+            create(sheet.selection, color, note, audience);
             setSheet(null);
             setSelection(null);
           }}
@@ -504,15 +510,18 @@ export function ReadingText({ he, en, remaGlosses, tradition, context = 'books',
           quote={editing.anchor.quote}
           initialNote={editing.note}
           initialColor={editing.color}
-          canShare={paired}
+          canShare={canShare}
+          canPartner={paired}
+          friends={friends}
           shareTooLong={!canShareHighlight(editing)}
-          initialShared={editing.shared}
+          initialAudience={audienceOf(editing)}
           onCancel={() => setSheet(null)}
-          onSave={({ note, color, shared }) => {
+          onSave={({ note, color, audience }) => {
             // Unshare before a private edit, share after it: only the final note is ever sent.
-            if (!shared) setShared(editing.id, false);
+            const priv = isAudienceEmpty(audience);
+            if (priv) setAudience(editing.id, audience);
             updateHighlight(editing.id, { note: note || undefined, color });
-            if (shared) setShared(editing.id, true);
+            if (!priv) setAudience(editing.id, audience);
             setSheet(null);
           }}
           onDelete={() => {
@@ -522,7 +531,13 @@ export function ReadingText({ he, en, remaGlosses, tradition, context = 'books',
         />
       ) : null}
       {theirs ? (
-        <PartnerNoteSheet quote={theirs.anchor.quote} note={theirs.note} onClose={() => setSheet(null)} />
+        <PartnerNoteSheet
+          quote={theirs.anchor.quote}
+          note={theirs.note}
+          name={theirs.authorName}
+          kind={theirs.authorKind}
+          onClose={() => setSheet(null)}
+        />
       ) : null}
     </View>
   );

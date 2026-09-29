@@ -4,6 +4,7 @@ import { create } from 'zustand';
 import { sharedChanges, type SharedNote } from '../lib/sharedNotes';
 import { appSupabase } from '../services/partnerSync';
 import { createSharedNotesSync, type SharedNotesStatus, type SharedNotesSync } from '../services/sharedNotes';
+import { useFriends } from './friends';
 import { useHighlights } from './highlights';
 import { isRestNow } from './restGuard';
 
@@ -37,6 +38,15 @@ export function startSharedNotes(client?: SupabaseClient | null): SharedNotesSyn
     client: c,
     isRestNow: () => isRestNow(),
     onNotes: (notes) => usePartnerNotes.setState({ notes }),
+    friendIds: () => useFriends.getState().friends.map((f) => f.id),
+    onStaleRecipients: (noteId, ids) => {
+      const h = useHighlights.getState().highlights.find((x) => x.sharedId === noteId);
+      if (!h?.audience) return;
+      useHighlights.getState().setAudience(h.id, {
+        ...h.audience,
+        friendIds: h.audience.friendIds.filter((id) => !ids.includes(id)),
+      });
+    },
     // Unlinking keeps the flags, so pairing again re-shares these.
     sharedHighlights: () => useHighlights.getState().highlights.filter((h) => h.shared),
   });

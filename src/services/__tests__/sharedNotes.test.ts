@@ -13,6 +13,7 @@ type Row = Record<string, unknown> & { id: string; author_id: string; couple_id:
 /** In-memory stand-in for the Supabase client: just the calls sharedNotes makes. */
 function fakeSupabase(opts: { members?: string[]; pushError?: boolean; rejectIds?: string[] } = {}) {
   const rows: Row[] = [];
+  let recipients: { note_id: string; user_id: string }[] = [];
   let clock = Date.parse('2026-10-18T08:00:00Z');
   const tick = () => new Date((clock += 1000)).toISOString();
   const members = (opts.members ?? [ME, PARTNER]).map((user_id) => ({ user_id, couple_id: COUPLE }));
@@ -28,6 +29,27 @@ function fakeSupabase(opts: { members?: string[]; pushError?: boolean; rejectIds
     return { error: null };
   });
   const from = jest.fn((table: string) => {
+    if (table === 'shared_note_recipients') {
+      return {
+        delete: () => ({
+          eq: async (_col: string, v: string) => {
+            recipients = recipients.filter((r) => r.note_id !== v);
+            return { error: null };
+          },
+        }),
+        insert: async (list: { note_id: string; user_id: string }[]) => {
+          recipients.push(...list);
+          return { error: null };
+        },
+      };
+    }
+    if (table === 'profiles') {
+      return {
+        select: () => ({
+          in: async () => ({ data: [{ user_id: PARTNER, display_name: 'Dana' }], error: null }),
+        }),
+      };
+    }
     const filters: ((r: Row) => boolean)[] = [];
     const b = {
       select: () => b,
@@ -66,7 +88,7 @@ function fakeSupabase(opts: { members?: string[]; pushError?: boolean; rejectIds
     if (i >= 0) rows[i] = row;
     else rows.push(row);
   };
-  return { client, rows, from, upsert, partnerWrites };
+  return { client, rows, from, upsert, partnerWrites, recipients: () => recipients };
 }
 
 const highlight: Highlight = {
@@ -109,7 +131,7 @@ it('pushes a shared note with only its quote, place and note, as this user in th
     deleted: false,
   });
   expect(Object.keys(fake.rows[0]).sort()).toEqual(
-    ['anchor', 'author_id', 'book_id', 'color', 'couple_id', 'deleted', 'id', 'note', 'quote', 'updated_at'],
+    ['anchor', 'author_id', 'book_id', 'color', 'couple_id', 'deleted', 'id', 'note', 'quote', 'to_all_friends', 'to_partner', 'updated_at'],
   );
 });
 
@@ -155,7 +177,9 @@ it("pulls the partner's shared notes, not this user's own, and drops unshared on
   fake.partnerWrites('p1');
   expect(await sync.syncNow()).toBe('synced');
   const notes = onNotes.mock.calls.at(-1)?.[0];
-  expect(notes).toEqual([expect.objectContaining({ id: 'p1', authorId: PARTNER, note: 'their thought', color: 'green' })]);
+  expect(notes).toEqual([
+    expect.objectContaining({ id: 'p1', authorId: PARTNER, authorName: 'Dana', note: 'their thought', color: 'green' }),
+  ]);
   expect(await sync.cached()).toHaveLength(1);
 
   fake.partnerWrites('p1', { deleted: true });
@@ -168,6 +192,7 @@ it('does nothing while unpaired and without config', async () => {
   expect(await unpaired.sync.syncNow()).toBe('unpaired');
   expect(unpaired.onNotes).toHaveBeenLastCalledWith([]);
 
+  await AsyncStorage.clear();
   const solo = createSharedNotesSync({ client: null, isRestNow: () => false });
   await solo.push(highlight);
   expect(await solo.syncNow()).toBe('disabled');
@@ -242,4 +267,123 @@ it('re-shares every note marked shared with a new couple after unlinking', async
   fake = fakeSupabase({ members: [ME, 'user-new'] }); // Paired with a new couple.
   expect(await sync.syncNow()).toBe('synced');
   expect(fake.rows).toEqual([expect.objectContaining({ id: highlight.sharedId, author_id: ME, deleted: false })]);
+});
+
+describe('sharing with friends', () => {
+  const FRIEND = 'user-friend';
+  const friendShare = {
+    ...highlight,
+    audience: { partner: false, allFriends: false, friendIds: [FRIEND, 'user-other'] },
+  };
+
+  it('sends a friends-only note without a couple, with its recipients', async () => {
+    const { fake, sync } = setup({ fake: fakeSupabase({ members: [] }) });
+    await sync.push(friendShare);
+    expect(fake.rows[0]).toMatchObject({ couple_id: null, to_partner: false, to_all_friends: false });
+    expect(fake.rows[0]).not.toHaveProperty('recipients');
+    expect(fake.recipients()).toEqual([
+      { note_id: highlight.sharedId, user_id: FRIEND },
+      { note_id: highlight.sharedId, user_id: 'user-other' },
+    ]);
+  });
+
+  it('replaces the recipients when the audience changes, and sends none for all friends', async () => {
+    const { fake, sync } = setup();
+    await sync.push(friendShare);
+    await sync.push({ ...friendShare, audience: { partner: true, allFriends: false, friendIds: [FRIEND] } });
+    expect(fake.rows[0]).toMatchObject({ couple_id: COUPLE, to_partner: true });
+    expect(fake.recipients()).toEqual([{ note_id: highlight.sharedId, user_id: FRIEND }]);
+    await sync.push({ ...friendShare, audience: { partner: false, allFriends: true, friendIds: [FRIEND] } });
+    expect(fake.rows[0]).toMatchObject({ couple_id: null, to_partner: false, to_all_friends: true });
+    expect(fake.recipients()).toEqual([]);
+  });
+
+  it('keeps a partner share queued while there is no partner', async () => {
+    const { fake, sync } = setup({ fake: fakeSupabase({ members: [] }) });
+    await sync.push(highlight); // Partner share (older notes have no audience).
+    expect(fake.rows).toEqual([]);
+    const saved = JSON.parse((await AsyncStorage.getItem(SHARED_NOTES_STORAGE_KEY)) ?? '{}');
+    expect(Object.keys(saved.outbox)).toEqual([highlight.sharedId]);
+  });
+
+  it('drops a cached note that stops being visible to me', async () => {
+    const { fake, sync, onNotes } = setup();
+    fake.partnerWrites('p1');
+    await sync.syncNow();
+    expect(onNotes.mock.calls.at(-1)?.[0]).toHaveLength(1);
+    fake.rows.length = 0; // The author narrowed the audience: RLS hides the row.
+    await sync.syncNow();
+    expect(onNotes.mock.calls.at(-1)?.[0]).toEqual([]);
+  });
+
+  it('sends a partner + friends note to the friends only while unpaired, then to the partner once paired', async () => {
+    let members: string[] = [];
+    let fake = fakeSupabase({ members });
+    const client = new Proxy({} as SupabaseClient, { get: (_, k) => (fake.client as never)[k] });
+    const both = { ...highlight, audience: { partner: true, allFriends: true, friendIds: [] } };
+    const sync = createSharedNotesSync({ client, isRestNow: () => false, sharedHighlights: () => [both] });
+    await sync.push(both);
+    expect(fake.rows[0]).toMatchObject({ couple_id: null, to_partner: false, to_all_friends: true });
+
+    members = [ME, PARTNER]; // A partner arrives.
+    fake = fakeSupabase({ members });
+    expect(await sync.syncNow()).toBe('synced');
+    expect(fake.rows[0]).toMatchObject({ couple_id: COUPLE, to_partner: true, to_all_friends: true });
+  });
+
+  it('upgrades outbox rows saved before friends existed (partner shares, no audience fields)', async () => {
+    const old = {
+      id: highlight.sharedId as string, anchor: highlight.anchor, quote: 'In the', note: 'n', color: 'gold',
+      book_id: 'tanakh:Genesis', deleted: true,
+    };
+    await AsyncStorage.setItem(
+      SHARED_NOTES_STORAGE_KEY,
+      JSON.stringify({ outbox: { [old.id]: old }, partner: [], cursor: null, coupleId: COUPLE }),
+    );
+    const { fake, sync } = setup();
+    fake.partnerWrites(old.id, { author_id: ME, note: 'x' }); // Already on the server, shared.
+    expect(await sync.syncNow()).toBe('synced');
+    expect(fake.rows[0]).toMatchObject({ deleted: true, to_partner: true, couple_id: COUPLE, to_all_friends: false });
+  });
+
+  it('skips only a rejected recipient, and reports it as stale', async () => {
+    const fake = fakeSupabase();
+    const ins = jest.fn(async (list: { note_id: string; user_id: string }[]) => {
+      if (list.length > 1 || list.some((r) => r.user_id === 'gone')) {
+        return { error: { message: 'not_a_friend', code: '23514' } };
+      }
+      fake.recipients().push(...list);
+      return { error: null };
+    });
+    const orig = fake.from.getMockImplementation()!;
+    (fake.from as jest.Mock).mockImplementation((t: string) =>
+      t === 'shared_note_recipients' ? { ...(orig(t) as object), insert: ins } : orig(t));
+    const onStaleRecipients = jest.fn();
+    const { sync } = setup({ fake, onStaleRecipients });
+    await sync.push({ ...highlight, audience: { partner: false, allFriends: false, friendIds: ['a', 'gone', 'b'] } });
+    expect(fake.recipients().map((r) => r.user_id)).toEqual(['a', 'b']);
+    expect(onStaleRecipients).toHaveBeenCalledWith(highlight.sharedId, ['gone']);
+    const saved = JSON.parse((await AsyncStorage.getItem(SHARED_NOTES_STORAGE_KEY)) ?? '{}');
+    expect(saved.outbox).toEqual({});
+  });
+
+  it('does not send recipients that are no longer friends', async () => {
+    const { fake, sync } = setup({ friendIds: () => ['a'] });
+    await sync.push({ ...highlight, audience: { partner: false, allFriends: false, friendIds: ['a', 'gone'] } });
+    expect(fake.recipients().map((r) => r.user_id)).toEqual(['a']);
+  });
+
+  it('keeps the row queued and reports an error when the recipients step fails offline', async () => {
+    const fake = fakeSupabase();
+    const orig = fake.from.getMockImplementation()!;
+    (fake.from as jest.Mock).mockImplementation((t: string) =>
+      t === 'shared_note_recipients'
+        ? { ...(orig(t) as object), insert: async () => ({ error: { message: 'offline' } }) }
+        : orig(t));
+    const { sync } = setup({ fake });
+    await sync.push({ ...highlight, audience: { partner: false, allFriends: false, friendIds: ['a'] } });
+    expect(await sync.syncNow()).toBe('error');
+    const saved = JSON.parse((await AsyncStorage.getItem(SHARED_NOTES_STORAGE_KEY)) ?? '{}');
+    expect(Object.keys(saved.outbox)).toEqual([highlight.sharedId]);
+  });
 });

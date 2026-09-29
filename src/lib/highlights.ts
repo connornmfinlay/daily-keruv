@@ -10,6 +10,9 @@ export type Anchor = {
   end: number;
   quote: string;
 };
+/** Who a note is shared with: the partner, all friends, or particular friends (ids). */
+export type Audience = { partner: boolean; allFriends: boolean; friendIds: string[] };
+
 export type Highlight = {
   id: string;
   anchor: Anchor;
@@ -21,6 +24,12 @@ export type Highlight = {
   updatedAt: number;
   shared: boolean;
   sharedId?: string;
+  /** Who it is shared with while `shared`; missing on older notes (they are partner shares). */
+  audience?: Audience;
+  /** Only on notes others shared with me (painted read-only): who wrote it. */
+  authorId?: string;
+  authorName?: string | null;
+  authorKind?: 'partner' | 'friend';
 };
 export type WordToken = { index: number; text: string };
 export type WordRange = { start: number; end: number };

@@ -733,13 +733,26 @@
     "noteLabel": "Note",
     "notePlaceholder": "Write a note (optional)",
     "openNote": "Open note",
-    "share": "Share with partner",
-    "shareHint": "Only this note, the words you highlighted and their place in the book are shared with your partner. Everything else stays on this device.",
+    "share": "Share with",
+    "shareHint": "Only this note, the words you highlighted and their place in the book are shared, and only with the people you choose. Everything else stays on this device.",
     "partnerNote": "Your partner’s note",
     "partnerNoteNamed": "{{name}}’s note",
     "close": "Close",
-    "shareTooLong": "This passage is too long to share. Highlight a shorter part to share it with your partner.",
-    "openPartnerNote": "Open your partner’s note"
+    "shareTooLong": "This passage is too long to share. Highlight a shorter part to share it.",
+    "openPartnerNote": "Open your partner’s note",
+    "sharePartner": "Partner",
+    "shareAllFriends": "All friends",
+    "shareChoose": "Choose friends…",
+    "shareChooseHide": "Hide the list",
+    "shareNoFriends": "Add friends in Settings to share with them.",
+    "sharePrivate": "Private: only on this device.",
+    "shareSummary": "Shared with {{who}}.",
+    "shareWhoPartner": "your partner",
+    "shareWhoAllFriends": "all friends",
+    "shareWhoFriend": "a friend",
+    "openNoteOf": "Open {{name}}’s note",
+    "openFriendNote": "Open your friend’s note",
+    "friendNote": "Your friend’s note"
   },
   "notes": {
     "title": "My notes",
@@ -755,7 +768,9 @@
     "fromPartner": "From your partner",
     "fromPartnerNamed": "From {{name}}",
     "shared": "Shared with your partner",
-    "sharedNamed": "Shared with {{name}}"
+    "sharedNamed": "Shared with {{name}}",
+    "fromFriend": "From a friend",
+    "sharedWith": "Shared with {{who}}"
   },
   "tanakh": {
     "title": "Tanakh",

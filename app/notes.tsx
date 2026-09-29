@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 
 import { Card, CardText } from '../src/components/Card';
-import { usePartnerName, withPartnerName } from '../src/components/partnerName';
+import { usePartnerName } from '../src/components/partnerName';
 import { bookUnits, findBook, PARSHA_BOOK_ID, TORAH_VERSIONS } from '../src/content/books';
 import { TANAKH_VERSIONS } from '../src/content/tanakh';
 import {
@@ -15,13 +15,14 @@ import {
   tanakhTitleOf,
   type Highlight,
 } from '../src/lib/highlights';
-import { sharedNoteAsHighlight } from '../src/lib/sharedNotes';
+import { audienceOf } from '../src/lib/sharedNotes';
+import { audienceSummary, useOthersNotes } from '../src/components/sharedNoteHighlights';
+import { useFriends } from '../src/state/friends';
 import { findTanakhBook } from '../src/lib/tanakh';
 import type { TextVersions } from '../src/services/textStore';
 import { useHighlights } from '../src/state/highlights';
-import { usePartner } from '../src/state/partner';
 import { useSettings } from '../src/state/settings';
-import { syncSharedNotesNow, usePartnerNotes } from '../src/state/sharedNotes';
+import { syncSharedNotesNow } from '../src/state/sharedNotes';
 import { getTextStore } from '../src/state/textStore';
 import { highlightSwatch } from '../src/theme/highlightColors';
 import { useTheme } from '../src/theme/ThemeProvider';
@@ -40,8 +41,8 @@ const textKey = (h: Highlight) => `${h.bookId}|${h.anchor.ref}`;
 /**
  * `/notes`: every highlight and note, grouped by book, newest first, with a search box.
  * Anchors are checked only against texts already on the device (never fetched), so a
- * highlight whose words are gone is marked "text changed". When paired, the partner's shared
- * notes follow under "From your partner" (read-only; pulled on open, never during a rest window).
+ * highlight whose words are gone is marked "text changed". Notes others shared with me follow,
+ * one card per person (read-only; pulled on open, never during a rest window).
  */
 export default function NotesScreen() {
   const { theme, scheme } = useTheme();
@@ -49,9 +50,9 @@ export default function NotesScreen() {
   const { t } = useTranslation();
   const he = useSettings((s) => s.language) === 'he';
   const highlights = useHighlights((s) => s.highlights);
-  const paired = usePartner((s) => s.paired);
   const partnerName = usePartnerName();
-  const partnerNotes = usePartnerNotes((s) => s.notes);
+  const friends = useFriends((s) => s.friends);
+  const others = useOthersNotes();
   const [query, setQuery] = useState('');
   const [orphans, setOrphans] = useState<ReadonlySet<string>>(new Set());
   const dir = { writingDirection: he ? 'rtl' : 'ltr', textAlign: he ? 'right' : 'left' } as const;
@@ -93,10 +94,19 @@ export default function NotesScreen() {
     () => groupHighlights(highlights.filter((h) => matchesHighlight(h, query))).filter((g) => g.items.length),
     [highlights, query],
   );
-  const fromPartner = useMemo(
-    () => (paired ? partnerNotes.map(sharedNoteAsHighlight).filter((h) => matchesHighlight(h, query)) : []),
-    [paired, partnerNotes, query],
-  );
+  // "Shared with me", grouped by person.
+  const fromPeople = useMemo(() => {
+    const byAuthor = new Map<string, Highlight[]>();
+    for (const h of others) {
+      if (!matchesHighlight(h, query)) continue;
+      byAuthor.set(h.authorId ?? '', [...(byAuthor.get(h.authorId ?? '') ?? []), h]);
+    }
+    return [...byAuthor.entries()].map(([authorId, items]) => ({ authorId, items, first: items[0] }));
+  }, [others, query]);
+  const personTitle = (h: Highlight) =>
+    h.authorName
+      ? t('notes.fromPartnerNamed', { name: h.authorName })
+      : t(h.authorKind === 'friend' ? 'notes.fromFriend' : 'notes.fromPartner');
 
   const bookTitle = (bookId: string) => {
     const tanakh = tanakhTitleOf(bookId);
@@ -116,7 +126,7 @@ export default function NotesScreen() {
       contentContainerStyle={{ paddingVertical: spacing.md }}
       keyboardShouldPersistTaps="handled"
     >
-      {highlights.length === 0 && fromPartner.length === 0 ? (
+      {highlights.length === 0 && fromPeople.length === 0 ? (
         <Card title={t('notes.emptyTitle')} testID="notes-empty">
           <CardText muted>{t('notes.empty')}</CardText>
         </Card>
@@ -144,7 +154,7 @@ export default function NotesScreen() {
               ]}
             />
           </View>
-          {groups.length === 0 && fromPartner.length === 0 ? (
+          {groups.length === 0 && fromPeople.length === 0 ? (
             <Text testID="notes-no-match" style={[{ color: colors.textMuted, fontSize: font.md, paddingHorizontal: spacing.md }, dir]}>
               {t('notes.noMatch')}
             </Text>
@@ -169,9 +179,9 @@ export default function NotesScreen() {
                       <Text style={{ color: colors.textMuted, fontSize: font.sm, textAlign: 'auto' }}>{h.note}</Text>
                     ) : null}
                     <Text style={[{ color: colors.textMuted, fontSize: font.sm }, dir]}>{h.anchor.ref}</Text>
-                    {paired && h.shared ? (
+                    {h.shared ? (
                       <Text testID={`notes-shared-${h.id}`} style={[{ color: colors.textMuted, fontSize: font.sm }, dir]}>
-                        {withPartnerName(t, 'notes.shared', partnerName)}
+                        {audienceSummary(t, audienceOf(h), partnerName, friends)}
                       </Text>
                     ) : null}
                     {orphans.has(h.id) ? (
@@ -184,9 +194,13 @@ export default function NotesScreen() {
               ))}
             </Card>
           ))}
-          {fromPartner.length > 0 ? (
-            <Card title={withPartnerName(t, 'notes.fromPartner', partnerName)} testID="notes-from-partner">
-              {fromPartner.map((h) => (
+          {fromPeople.map((person) => (
+            <Card
+              key={person.authorId}
+              title={personTitle(person.first)}
+              testID={`notes-from-${person.first.authorKind === 'partner' ? 'partner' : person.authorId}`}
+            >
+              {person.items.map((h) => (
                 <Pressable
                   key={h.id}
                   testID={`notes-partner-item-${h.sharedId}`}
@@ -218,7 +232,7 @@ export default function NotesScreen() {
                 </Pressable>
               ))}
             </Card>
-          ) : null}
+          ))}
         </>
       )}
     </ScrollView>

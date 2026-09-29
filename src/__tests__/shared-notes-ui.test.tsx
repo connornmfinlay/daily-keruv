@@ -6,9 +6,10 @@ import NotesScreen from '../../app/notes';
 import { ReadingText } from '../components/learn/ReadingText';
 import { setLanguage } from '../i18n';
 import { tanakhHighlightBookId } from '../lib/highlights';
-import type { SharedNote } from '../lib/sharedNotes';
+import { audienceOf, type SharedNote } from '../lib/sharedNotes';
 import { useHighlights } from '../state/highlights';
 import { usePartner } from '../state/partner';
+import { useFriends } from '../state/friends';
 import { usePartnerNotes } from '../state/sharedNotes';
 import { useSettings } from '../state/settings';
 import { useTextStyle } from '../state/textStyle';
@@ -33,6 +34,7 @@ const initial = {
   highlights: useHighlights.getState(),
   textStyle: useTextStyle.getState(),
   partner: usePartner.getState(),
+  friends: useFriends.getState(),
 };
 
 let push: jest.SpyInstance;
@@ -42,6 +44,7 @@ beforeEach(async () => {
   useHighlights.setState(initial.highlights, true);
   useTextStyle.setState(initial.textStyle, true);
   usePartner.setState(initial.partner, true);
+  useFriends.setState(initial.friends, true);
   usePartnerNotes.setState({ notes: [] });
   push = jest.spyOn(router, 'push').mockImplementation(() => {});
   await setLanguage('en');
@@ -75,7 +78,7 @@ describe('sharing a note', () => {
   it('shows no share switch when unpaired', async () => {
     await render(<ReadingText he={HE} en={EN} tradition="ashkenazi" anchorBase={base} />);
     await openNoteSheet();
-    expect(screen.queryByTestId('note-share')).toBeNull();
+    expect(screen.queryByTestId('note-share-partner')).toBeNull();
     await fireEvent.press(screen.getByTestId('note-save'));
     expect(useHighlights.getState().highlights[0]).toMatchObject({ shared: false });
   });
@@ -85,18 +88,94 @@ describe('sharing a note', () => {
     await render(<ReadingText he={HE} en={EN} tradition="ashkenazi" anchorBase={base} />);
     await openNoteSheet();
     expect(screen.getByTestId('note-share-hint').props.children).toMatch(/Only this note/);
-    await fireEvent(screen.getByTestId('note-share'), 'valueChange', true);
+    await fireEvent(screen.getByTestId('note-share-partner'), 'valueChange', true);
     await fireEvent.changeText(screen.getByTestId('note-input'), 'For us both');
     await fireEvent.press(screen.getByTestId('note-save'));
     const [h] = useHighlights.getState().highlights;
-    expect(h).toMatchObject({ shared: true, note: 'For us both' });
+    expect(h).toMatchObject({ shared: true, note: 'For us both', audience: { partner: true, allFriends: false, friendIds: [] } });
+    expect(screen.queryByTestId('note-share-friends')).toBeNull();
     expect(h.sharedId).toMatch(/^[0-9a-f-]{36}$/);
 
     await fireEvent.press(screen.getByTestId(`note-marker-${h.id}`));
-    expect(screen.getByTestId('note-share').props.value).toBe(true);
-    await fireEvent(screen.getByTestId('note-share'), 'valueChange', false);
+    expect(screen.getByTestId('note-share-partner').props.value).toBe(true);
+    await fireEvent(screen.getByTestId('note-share-partner'), 'valueChange', false);
     await fireEvent.press(screen.getByTestId('note-save'));
     expect(useHighlights.getState().highlights[0]).toMatchObject({ shared: false, sharedId: h.sharedId });
+  });
+});
+
+describe('choosing who sees a note', () => {
+  const friends = [
+    { id: 'f1', name: 'Yoni', since: '2026-10-01T00:00:00Z' },
+    { id: 'f2', name: 'Miri', since: '2026-10-01T00:00:00Z' },
+  ];
+
+  it('offers friends without a partner, and shares with chosen friends', async () => {
+    useFriends.setState({ friends });
+    await render(<ReadingText he={HE} en={EN} tradition="ashkenazi" anchorBase={base} />);
+    await openNoteSheet();
+    expect(screen.queryByTestId('note-share-partner')).toBeNull();
+    expect(screen.getByTestId('note-share-summary').props.children).toMatch(/Private/);
+    await fireEvent.press(screen.getByTestId('note-share-choose'));
+    await fireEvent.press(screen.getByTestId('note-friend-f2'));
+    expect(screen.getByTestId('note-share-summary').props.children).toBe('Shared with Miri.');
+    await fireEvent.changeText(screen.getByTestId('note-input'), 'For Miri');
+    await fireEvent.press(screen.getByTestId('note-save'));
+    const [h] = useHighlights.getState().highlights;
+    expect(h).toMatchObject({ shared: true, audience: { partner: false, allFriends: false, friendIds: ['f2'] } });
+
+    await fireEvent.press(screen.getByTestId(`note-marker-${h.id}`));
+    expect(screen.getByTestId('note-friend-f2').props.accessibilityState.checked).toBe(true);
+    expect(screen.getByTestId('note-friend-f1').props.accessibilityState.checked).toBe(false);
+  });
+
+  it('shares with the partner and all friends together, and can go back to private', async () => {
+    usePartner.setState({ paired: true, partnerName: 'Dana' });
+    useFriends.setState({ friends });
+    await render(<ReadingText he={HE} en={EN} tradition="ashkenazi" anchorBase={base} />);
+    await openNoteSheet();
+    await fireEvent(screen.getByTestId('note-share-partner'), 'valueChange', true);
+    await fireEvent(screen.getByTestId('note-share-friends'), 'valueChange', true);
+    expect(screen.queryByTestId('note-share-choose')).toBeNull();
+    expect(screen.getByTestId('note-share-summary').props.children).toBe('Shared with Dana, all friends.');
+    await fireEvent.changeText(screen.getByTestId('note-input'), 'For everyone');
+    await fireEvent.press(screen.getByTestId('note-save'));
+    const [h] = useHighlights.getState().highlights;
+    expect(h.audience).toEqual({ partner: true, allFriends: true, friendIds: [] });
+
+    await fireEvent.press(screen.getByTestId(`note-marker-${h.id}`));
+    await fireEvent(screen.getByTestId('note-share-partner'), 'valueChange', false);
+    await fireEvent(screen.getByTestId('note-share-friends'), 'valueChange', false);
+    await fireEvent.press(screen.getByTestId('note-save'));
+    expect(useHighlights.getState().highlights[0]).toMatchObject({ shared: false, audience: undefined });
+  });
+
+  it('keeps a partner share when an unpaired user with friends edits its text', async () => {
+    useFriends.setState({ friends });
+    useHighlights.setState({ highlights: [{
+      id: 'h1', anchor: { ref: 'Genesis 1', segment: 0, lang: 'en', start: 0, end: 1, quote: 'In the' },
+      color: 'gold', note: 'old', bookId: base.bookId, createdAt: 1, updatedAt: 1, shared: true,
+      sharedId: '00000000-0000-4000-8000-000000000001',
+    }] });
+    await render(<ReadingText he={HE} en={EN} tradition="ashkenazi" anchorBase={base} />);
+    await fireEvent.press(screen.getByTestId('note-marker-h1'));
+    expect(screen.getByTestId('note-share-summary').props.children).toMatch(/your partner/);
+    await fireEvent.changeText(screen.getByTestId('note-input'), 'new text');
+    await fireEvent.press(screen.getByTestId('note-save'));
+    const [h] = useHighlights.getState().highlights;
+    expect(h).toMatchObject({ shared: true, note: 'new text' });
+    expect(audienceOf(h).partner).toBe(true); // Older notes have no audience: they are partner shares.
+  });
+
+  it('lists notes shared with me grouped by person, and labels a friend’s note in the reader', async () => {
+    useFriends.setState({ friends });
+    const friendNote: SharedNote = { ...theirs, id: '00000000-0000-4000-8000-00000000000b', authorId: 'f1', authorName: 'Yoni' };
+    usePartnerNotes.setState({ notes: [friendNote] });
+    await render(<NotesScreen />);
+    expect(screen.getByText('From Yoni')).toBeTruthy();
+    expect(screen.getByTestId('notes-from-f1')).toBeTruthy();
+    await render(<ReadingText he={HE} en={EN} tradition="ashkenazi" anchorBase={base} />);
+    expect(screen.getByLabelText('Open Yoni’s note')).toBeTruthy();
   });
 });
 
@@ -107,7 +186,7 @@ it('explains instead of offering to share when the quote is too long', async () 
   await fireEvent(screen.getByTestId('word-0-en-0'), 'longPress');
   await fireEvent.press(screen.getByTestId('word-0-en-449'));
   await fireEvent.press(screen.getByTestId('highlight-add-note'));
-  expect(screen.queryByTestId('note-share')).toBeNull();
+  expect(screen.queryByTestId('note-share-partner')).toBeNull();
   expect(screen.getByTestId('note-share-too-long').props.children).toMatch(/too long to share/);
   await fireEvent.press(screen.getByTestId('note-save'));
   expect(useHighlights.getState().highlights[0]).toMatchObject({ shared: false });
@@ -115,7 +194,7 @@ it('explains instead of offering to share when the quote is too long', async () 
 
 describe("the partner's shared notes", () => {
   it('are outlined in the reader and open read-only', async () => {
-    usePartner.setState({ paired: true });
+    usePartner.setState({ paired: true, partnerId: 'partner' });
     usePartnerNotes.setState({ notes: [theirs] });
     await render(<ReadingText he={HE} en={EN} tradition="ashkenazi" anchorBase={base} />);
     const style = StyleSheet.flatten(screen.getByTestId('word-0-en-3').props.style);
@@ -130,8 +209,7 @@ describe("the partner's shared notes", () => {
     expect(useHighlights.getState().highlights).toEqual([]);
   });
 
-  it('are hidden when unpaired', async () => {
-    usePartnerNotes.setState({ notes: [theirs] });
+  it('are absent when nothing is shared with me', async () => {
     await render(<ReadingText he={HE} en={EN} tradition="ashkenazi" anchorBase={base} />);
     expect(StyleSheet.flatten(screen.getByTestId('word-0-en-3').props.style)?.textDecorationStyle).toBeUndefined();
     await render(<NotesScreen />);
@@ -140,7 +218,7 @@ describe("the partner's shared notes", () => {
   });
 
   it('are listed on the notes screen under "From your partner"', async () => {
-    usePartner.setState({ paired: true });
+    usePartner.setState({ paired: true, partnerId: 'partner' });
     usePartnerNotes.setState({ notes: [theirs] });
     await render(<NotesScreen />);
     expect(screen.getByTestId('notes-from-partner')).toBeTruthy();
@@ -151,7 +229,7 @@ describe("the partner's shared notes", () => {
   });
 
   it('are labelled with the partner’s name once it is known', async () => {
-    usePartner.setState({ paired: true, partnerName: 'Dana' });
+    usePartner.setState({ paired: true, partnerId: 'partner', partnerName: 'Dana' });
     usePartnerNotes.setState({ notes: [theirs] });
     await render(<NotesScreen />);
     expect(screen.getByText('From Dana')).toBeTruthy();
