@@ -60,6 +60,8 @@ export type SiddurSectionId =
   | 'pesukeiDezimra'
   | 'offerings'
   // Shema
+  | 'vehuRachum'
+  | 'viyehiNoam'
   | 'barchu'
   | 'shema'
   // Amidah (`amidah` is its first blessing, or the whole Amidah where Sefaria has one node)
@@ -139,6 +141,7 @@ export type Condition = {
   rainRequest?: SiddurFlags['rainRequest'];
   aseretYemeiTeshuva?: boolean;
   aneinu?: boolean;
+  motzaeiShabbat?: boolean;
   roshChodesh?: boolean;
   cholHamoed?: boolean;
   ledavid?: boolean;
@@ -236,6 +239,7 @@ export function evalCondition(c: Condition | undefined, f: SiddurFlags, weekday:
     (c.rainRequest === undefined || c.rainRequest === f.rainRequest) &&
     boolMatches(c.aseretYemeiTeshuva, f.aseretYemeiTeshuva) &&
     boolMatches(c.aneinu, f.aneinu) &&
+    boolMatches(c.motzaeiShabbat, f.motzaeiShabbat) &&
     boolMatches(c.roshChodesh, f.roshChodesh) &&
     boolMatches(c.cholHamoed, f.cholHamoed) &&
     boolMatches(c.ledavid, f.ledavid) &&

@@ -22,6 +22,7 @@ const summer: SiddurFlags = {
   cholHamoed: false,
   ledavid: false,
   fastDay: null,
+  motzaeiShabbat: false,
 };
 const winter: SiddurFlags = {
   ...summer,
@@ -170,11 +171,11 @@ describe('Edot Amidah rules on real Sefaria segments', () => {
       73,
       ...range(74, 106),
     ]);
-    expect(all('mincha')).toEqual([14, 15, 20, 21, 27, 32, 33, 36, 37, 38, 39, 40, 47, 48, 49, 52]);
-    expect(all('maariv')).toEqual([18, 19, 27, 28, 31, 32, 33, 34, 35, 41, 42, 43]);
+    expect(all('mincha')).toEqual([14, 15, 20, 21, 27, 32, 33, 36, 37, 38, 39, 40, 47, 48, 49, 52, ...range(73, 107)]);
+    expect(all('maariv')).toEqual([18, 19, 27, 28, 31, 32, 33, 34, 35, 41, 42, 43, ...range(53, 61)]);
   });
 
-  it('keeps Birkat Kohanim, Avinu Malkeinu and the Arvit Kedushah', () => {
+  it('keeps Birkat Kohanim and private-fast notes, and gates seasonal passages', () => {
     const summerHidden = (s: ServiceId) => hidden('edot', s, summer);
     // Shacharit/Mincha 60: "אלהינו ואלהי אבותינו, ברכנו בברכה המשלשת". Shacharit 101/104 and Mincha
     // 100/103: "אבינו מלכנו חננו ועננו". Arvit 60: the Kedushah. Mincha 69-70: notes on a private fast.
@@ -182,8 +183,12 @@ describe('Edot Amidah rules on real Sefaria segments', () => {
     const mincha = Object.values(summerHidden('mincha')).flat();
     const maariv = Object.values(summerHidden('maariv')).flat();
     expect(shacharit).not.toContain(60);
-    for (const n of [60, 69, 70, 100, 103]) expect(mincha).not.toContain(n);
-    expect(maariv).not.toContain(60);
+    for (const n of [60, 69, 70]) expect(mincha).not.toContain(n);
+    expect(maariv).toContain(60);
+    const tenDays = hidden('edot', 'mincha', { ...summer, aseretYemeiTeshuva: true });
+    for (const n of [100, 103]) expect(tenDays['Weekday Mincha, Amida']).not.toContain(n);
+    const saturdayNight = hidden('edot', 'maariv', { ...summer, motzaeiShabbat: true });
+    expect(saturdayNight['Weekday Arvit, Amidah']).not.toContain(60);
   });
 
   it("shows Ya'aleh V'Yavo only when it applies (stored as raw HTML, so headings are seen)", () => {

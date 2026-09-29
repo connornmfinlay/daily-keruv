@@ -30,6 +30,8 @@ export type SiddurFlags = {
   rainRequest: 'tenTalUmatar' | 'tenBeracha';
   aseretYemeiTeshuva: boolean;
   aneinu: boolean;
+  /** Saturday after nightfall, including Sunday before dawn, for Maariv only. */
+  motzaeiShabbat: boolean;
   /** The Omer day counted on the night that began this Hebrew day (Maariv: tonight's count). */
   omerDay: number | null;
   isRestDay: boolean;
@@ -59,7 +61,11 @@ const {
 } = months;
 
 function localHour(date: Date, timeZone: string): number {
-  const h = new Intl.DateTimeFormat('en-US', { timeZone, hour: 'numeric', hourCycle: 'h23' })
+  const h = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    hour: 'numeric',
+    hourCycle: 'h23',
+  })
     .formatToParts(date)
     .find((p) => p.type === 'hour')?.value;
   return Number(h);
@@ -285,6 +291,17 @@ function aneinu(hd: HDate, tradition: Tradition, service: Service): boolean {
   return service === 'mincha' || (service === 'shacharit' && tradition === 'sephardi');
 }
 
+function motzaeiShabbat(date: Date, loc: Loc, service: Service): boolean {
+  if (service !== 'maariv') return false;
+  const weekday = dayIn(date, loc.timeZone).getDay();
+  const z = getZmanim(date, loc);
+  // Never infer Shabbat's end when the astronomical boundary is unavailable.
+  return (
+    (weekday === 6 && z.tzeit !== null && date >= z.tzeit) ||
+    (weekday === 0 && z.alotHaShachar !== null && date < z.alotHaShachar)
+  );
+}
+
 export function getSiddurFlags(
   date: Date,
   loc: Loc,
@@ -307,6 +324,7 @@ export function getSiddurFlags(
     rainRequest: rainRequest(hd, israel),
     aseretYemeiTeshuva: m === TISHREI && d <= 10,
     aneinu: aneinu(hd, tradition, service),
+    motzaeiShabbat: motzaeiShabbat(date, loc, service),
     omerDay: omerDay(hd),
     isRestDay: isShabbat(hd) || yomTov,
     roshChodesh: isRoshChodesh(hd),

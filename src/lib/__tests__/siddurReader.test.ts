@@ -18,6 +18,7 @@ const plain: SiddurFlags = {
   cholHamoed: false,
   ledavid: false,
   fastDay: null,
+  motzaeiShabbat: false,
 };
 const TUE = 2;
 const MON = 1;

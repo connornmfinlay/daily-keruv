@@ -36,6 +36,7 @@ const plain: SiddurFlags = {
   cholHamoed: false,
   ledavid: false,
   fastDay: null,
+  motzaeiShabbat: false,
 };
 const flags = (over: Partial<SiddurFlags> = {}): SiddurFlags => ({
   ...plain,
@@ -114,7 +115,13 @@ describe('conditions', () => {
     expect(find(n, 'shacharit', id).include).toBe(true);
     expect(find(n, 'shacharit', id, flags({ tachanun: false })).include).toBe(false);
     const minchaId = n === 'ashkenaz' ? 'tachanun' : 'vidui';
-    expect(find(n, 'mincha', minchaId, flags({ tachanun: false })).include).toBe(false);
+    const mincha = find(n, 'mincha', minchaId, flags({ tachanun: false }));
+    if (n === 'ashkenaz') expect(mincha.include).toBe(false);
+    else {
+      expect(mincha.include).toBe(true);
+      expect(mincha.segmentFilter!(1, '')).toBe(false);
+      expect(mincha.segmentFilter!(12, '')).toBe(true); // Full Kaddish remains.
+    }
   });
 
   it('Ashkenaz Monday/Thursday Tachanun additions only on Mon/Thu', () => {

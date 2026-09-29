@@ -214,9 +214,24 @@ const shacharit: SiddurSection[] = [
 
 const mincha: SiddurSection[] = [
   s('offerings', 'Offerings and Ashrei', 'קרבנות ואשרי', 'Weekday Mincha, Offerings'),
-  amidah('Weekday Mincha, Amida'),
+  // Live source check 2026-09-29: Offerings includes Ashrei and Half Kaddish;
+  // Amida ends with Avinu Malkeinu and the no-Tachanun verses.
+  amidah('Weekday Mincha, Amida', [
+    {
+      segment: 73,
+      to: 105,
+      when: { aseretYemeiTeshuva: true, tachanun: true },
+    },
+    { segment: 106, to: 107, when: { tachanun: false } },
+  ]),
   s('vidui', 'Vidui and Tachanun', 'וידוי ונפילת אפים', 'Weekday Mincha, Vidui', {
-    when: TACHANUN,
+    // Keep the concluding Kaddishes even when the confession is omitted.
+    segmentRules: [
+      { segment: 1, to: 10, when: TACHANUN },
+      { segment: 16, to: 17, when: { weekdays: [0, 1, 2, 3, 4] } },
+      { segment: 18, to: 19, when: { weekdays: [5] } },
+      { segment: 20, to: 21, when: { fastDay: true } },
+    ],
   }),
   s('aleinu', 'Aleinu', 'עלינו', 'Weekday Mincha, Alenu'),
 ];
@@ -225,7 +240,9 @@ const maariv: SiddurSection[] = [
   s('barchu', 'Barchu', 'ברכו', 'Weekday Arvit, Barchu'),
   s('shema', 'Shema and its Blessings', 'קריאת שמע וברכותיה', 'Weekday Arvit, The Shema'),
   // "Amidah" in Arvit, "Amida" in Shacharit and Mincha.
-  amidah('Weekday Arvit, Amidah'),
+  // The node includes Motza'ei Shabbat passages, Full Kaddish, Psalm 121,
+  // Mourner's Kaddish and Barchu. Count the Omer here, before Alenu.
+  amidah('Weekday Arvit, Amidah', [{ segment: 53, to: 61, when: { motzaeiShabbat: true } }]),
   s('sefiratHaomer', 'Counting the Omer', 'ספירת העומר', 'Counting of the Omer', {
     when: { omer: true },
   }),

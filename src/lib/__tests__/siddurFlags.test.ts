@@ -53,6 +53,7 @@ describe('getSiddurFlags', () => {
       cholHamoed: false,
       ledavid: false,
       fastDay: null,
+      motzaeiShabbat: false,
     });
     expect(flags('2026-11-03', 'mincha').tachanun).toBe(true);
     expect(flags('2026-11-03', 'maariv').tachanun).toBe(false);

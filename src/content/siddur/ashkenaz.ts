@@ -107,7 +107,7 @@ const MAARIV_RULES: Rules = {
 function amidah(
   base: string,
   rules: Rules,
-  opts: { kedushah?: string; birkatKohanim?: boolean } = {},
+  opts: { kedushah?: string; birkatKohanim?: boolean | Condition } = {},
 ): SiddurSection[] {
   const b = (id: SiddurSectionId, en: string, he: string, node: string) =>
     s(id, en, he, `${base}, ${node}`, rules[node] ? { segmentRules: rules[node] } : {});
@@ -132,7 +132,10 @@ function amidah(
     b('amidahTempleService', 'Temple Service', 'עבודה', 'Temple Service'),
     b('amidahThanksgiving', 'Thanksgiving', 'הודאה', 'Thanksgiving'),
     ...(opts.birkatKohanim
-      ? [b('amidahBirkatKohanim', 'Priestly Blessing', 'ברכת כהנים', 'Birkat Kohanim')]
+      ? [{
+          ...b('amidahBirkatKohanim', 'Priestly Blessing', 'ברכת כהנים', 'Birkat Kohanim'),
+          ...(typeof opts.birkatKohanim === 'object' ? { when: opts.birkatKohanim } : {}),
+        }]
       : []),
     b('amidahPeace', 'Peace', 'שלום', 'Peace'),
     b('amidahConcluding', 'Concluding Passage', 'אלהי נצור', 'Concluding Passage'),
@@ -343,32 +346,80 @@ const shacharit: SiddurSection[] = [
 
 const mincha: SiddurSection[] = [
   s('ashrei', 'Ashrei', 'אשרי', 'Weekday, Minchah, Ashrei'),
+  s('halfKaddish', 'Half Kaddish', 'חצי קדיש', 'Kaddish, Half Kaddish', {
+    hebrewOnly: true,
+    versions: { he: 'Daat Siddur Ashkenaz' },
+  }),
   // Sefaria spells this node "Amida" and its Kedushah "Keduasha".
-  ...amidah('Weekday, Minchah, Amida', MINCHA_RULES, { kedushah: 'Keduasha' }),
+  ...amidah('Weekday, Minchah, Amida', MINCHA_RULES, {
+    kedushah: 'Keduasha',
+    birkatKohanim: { aneinu: true },
+  }),
+  s(
+    'avinuMalkeinu',
+    'Avinu Malkeinu',
+    'אבינו מלכנו',
+    'Weekday, Minchah, Post Amidah, Avinu Malkenu',
+    {
+      when: { tachanun: true, any: [ASY, { fastDay: true }] },
+    },
+  ),
+  // The Minchah Vidui and 13 Middot node has no text (live check 2026-09-29).
   s('tachanun', 'Tachanun', 'תחנון', 'Weekday, Minchah, Post Amidah, Tachanun', {
     refs: leaves('Weekday, Minchah, Post Amidah, Tachanun', ['Nefilat Appayim', 'Shomer Yisrael']),
     when: TACHANUN,
   }),
+  s('kaddishShalem', 'Full Kaddish', 'קדיש שלם', 'Weekday, Minchah, Post Amidah, Kaddish Shalem'),
   s('aleinu', 'Aleinu', 'עלינו', 'Weekday, Minchah, Concluding Prayers, Alenu'),
+  s(
+    'mournersKaddish',
+    "Mourner's Kaddish",
+    'קדיש יתום',
+    "Weekday, Minchah, Concluding Prayers, Mourner's Kaddish",
+  ),
 ];
 
 const maariv: SiddurSection[] = [
-  s('shema', 'Shema and its Blessings', 'קריאת שמע וברכותיה', 'Weekday, Maariv, Blessings of the Shema', {
-    refs: leaves('Weekday, Maariv, Blessings of the Shema', [
-      'First Blessing before Shema',
-      'Second Blessing before Shema',
-      'Shema',
-      'First Blessing after Shema',
-      'Second Blessing after Shema',
-      'Third Blessing after Shema',
-      'Half Kaddish',
-    ]),
-  }),
+  s('vehuRachum', 'Vehu Rachum', 'והוא רחום', 'Weekday, Maariv, Vehu Rachum'),
+  s('barchu', 'Barchu', 'ברכו', 'Weekday, Maariv, Barchu'),
+  s(
+    'shema',
+    'Shema and its Blessings',
+    'קריאת שמע וברכותיה',
+    'Weekday, Maariv, Blessings of the Shema',
+    {
+      refs: leaves('Weekday, Maariv, Blessings of the Shema', [
+        'First Blessing before Shema',
+        'Second Blessing before Shema',
+        'Shema',
+        'First Blessing after Shema',
+        'Second Blessing after Shema',
+        'Third Blessing after Shema',
+        'Half Kaddish',
+      ]),
+    },
+  ),
   ...amidah('Weekday, Maariv, Amidah', MAARIV_RULES),
+  s('kaddishShalem', 'Full Kaddish', 'קדיש שלם', 'Weekday, Maariv, Kaddish Shalem'),
+  s(
+    'viyehiNoam',
+    'Viyehi Noam',
+    'ויהי נעם',
+    "Weekday, Maariv, Additions for Motza'ei Shabbat, Viyehi Noam",
+    {
+      when: { motzaeiShabbat: true },
+    },
+  ),
+  // Veyiten Lekha only has an unknown-license version on Sefaria (2026-09-29).
+  // Omit until a freely licensed text is available, per docs/PRODUCT.md.
   s('sefiratHaomer', 'Counting the Omer', 'ספירת העומר', 'Weekday, Maariv, Sefirat HaOmer', {
     when: { omer: true },
   }),
   s('aleinu', 'Aleinu', 'עלינו', 'Weekday, Maariv, Alenu'),
+  s('mournersKaddish', "Mourner's Kaddish", 'קדיש יתום', "Weekday, Maariv, Mourner's Kaddish"),
+  s('ledavid', 'LeDavid (Psalm 27)', 'לדוד ה׳ אורי', 'Weekday, Maariv, LeDavid', {
+    when: { ledavid: true },
+  }),
 ];
 
 export const ASHKENAZ: SiddurContent = {

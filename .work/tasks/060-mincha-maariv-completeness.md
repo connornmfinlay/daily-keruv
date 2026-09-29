@@ -1,5 +1,5 @@
 # Mincha and Maariv: missing sections
-Status: todo
+Status: done
 Blocked by: 056 (same content files and new flags)
 
 ## Goal
@@ -17,3 +17,7 @@ User request (2026-09-29): "make sure the siddur has everything in it". Add the 
 
 ## Out of scope
 - Shacharit (056), new services (061).
+
+- NOTE: Live Sefaria index/text audit (2026-09-29): fetched all new Ashkenaz refs and all eight Edot Mincha/Arvit leaves plus Counting of the Omer. Ashkenaz Mincha Vidui and 13 Middot is empty, so omitted. Generic Half Kaddish has Daat Hebrew only and is pinned to that PD version.
+- NOTE: Veyiten Lekha is blocked by the product brief's freely licensed text requirement: the live text endpoint lists only "Siddur Veshinantam " with license "unknown"; explicitly fetching Daat returns empty Hebrew, and Metsudah is unavailable. Omitted pending a licensed source. Viyehi Noam is available in Metsudah.
+- NOTE: Edot's existing Omer section remains immediately before Alenu. Offerings includes Ashrei and Half Kaddish; Mincha Vidui includes Full Kaddish, closing psalms and Mourner's Kaddish; Arvit Amidah includes the Saturday-night passages, Full Kaddish, Psalm 121, Mourner's Kaddish and Barchu. Added segment conditions so these closing prayers are not lost when Tachanun is omitted and Saturday-night passages are not shown every night.
