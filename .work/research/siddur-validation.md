@@ -108,6 +108,7 @@ Report only: fixes belong to other tasks. "fail" checks fail the suite; "warn" c
 - ashkenaz Siddur Ashkenaz, Weekday, Maariv, Amidah, Thanksgiving [8-9] aseretYemeiTeshuva: 8: בעשי"ת: וכתוב לחיים טובים כל בני בריתך: | 9: אם שכח לומר וכתוב אם נזכר קודם שאמר השם 
 - ashkenaz Siddur Ashkenaz, Weekday, Maariv, Amidah, Peace [2-3] aseretYemeiTeshuva: 2: בעשי"ת: בספר חיים ברכה ושלום ופרנסה טובה | 3: ואם לא אמר בספר חיים כיון שסיים הברכה או
 - ashkenaz brachotFood/brachot: English aligned for segments 1-2 of 7 (enSegments)
+- ashkenaz chanukahLights/brachot: English aligned for segments 1-25 of 30 (enSegments)
 - ashkenaz tefilatHaderech/tefilatHaderech: English aligned for segments 1-1 of 6 (enSegments)
 
 ### edot: served versions
@@ -163,4 +164,5 @@ Report only: fixes belong to other tasks. "fail" checks fail the suite; "warn" c
 - edot maariv/amidah: English aligned for segments 1-67 of 73 (enSegments)
 - edot maariv/aleinu: English aligned for segments 1-3 of 4 (enSegments)
 - edot brachotFood/brachot: English aligned for segments 1-13 of 21 (enSegments)
+- edot havdalah/havdalah: English aligned for segments 1-16 of 21 (enSegments)
 - edot tefilatHaderech/tefilatHaderech: English aligned for segments 1-3 of 9 (enSegments)

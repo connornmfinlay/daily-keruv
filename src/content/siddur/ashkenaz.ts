@@ -533,6 +533,8 @@ export const ASHKENAZ: SiddurContent = {
             he: 'Daat Siddur Ashkenaz',
             en: 'The Standard Prayer Book, tr. by Simeon Singer, [1915]',
           },
+          // Singer does not translate the last stanza of Maoz Tzur (checked 2026-09-29).
+          enSegments: 25,
         },
       ),
     ],

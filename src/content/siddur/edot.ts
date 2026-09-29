@@ -321,7 +321,8 @@ export const EDOT: SiddurContent = {
         'Assorted Blessings and Prayers, Blessings on Lighting and Thunder',
       ),
     ],
-    havdalah: [s('havdalah', 'Havdalah', 'הבדלה', 'Havdalah, Havdala')],
+    // The English stops before the after-blessing (checked 2026-09-29).
+    havdalah: [s('havdalah', 'Havdalah', 'הבדלה', 'Havdalah, Havdala', { enSegments: 16 })],
     birkatHalevana: [s('birkatHalevana', 'Kiddush Levana', 'ברכת הלבנה', 'Blessing of the Moon')],
     chanukahLights: [
       s(
