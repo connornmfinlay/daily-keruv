@@ -1,16 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, ScrollView, Share, Text, View } from 'react-native';
+import { Alert, Pressable, ScrollView, Share, Text, View } from 'react-native';
 
 import { ProgressRing } from '../src/components/kavanah/ProgressRing';
 import { ShareProgressSwitch } from '../src/components/ShareProgressSwitch';
+import { NUDGE_KINDS, type NudgeKind } from '../src/lib/nudges';
 import { progressToNext } from '../src/lib/progress';
 
 import { DisplayNameField } from '../src/components/DisplayNameField';
 import { Button, Field, Section } from '../src/components/FormControls';
 import type { Friend, FriendError, FriendResult } from '../src/services/friends';
 import { getFriendsService, refreshFriends, removeFriend, useFriends } from '../src/state/friends';
+import {
+  dismissFriendNudge,
+  refreshFriendNudges,
+  sendFriendNudge,
+  sentToday,
+  useFriendNudges,
+} from '../src/state/friendNudges';
 import { useProfile } from '../src/state/profile';
+import { isRestNow } from '../src/state/restGuard';
 import { useTheme } from '../src/theme/ThemeProvider';
 
 /**
@@ -30,12 +39,17 @@ export default function FriendsScreen() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<FriendError | null>(null);
   const [added, setAdded] = useState(false);
+  const [nudging, setNudging] = useState<string | null>(null);
+  const incoming = useFriendNudges((s) => s.incoming);
+  const sent = useFriendNudges((s) => s.sent);
   const mounted = useRef(true);
 
   useEffect(() => {
     mounted.current = true;
     // Refresh the list when the screen opens (a no-op during a rest window).
-    if (service) void refreshFriends();
+    if (service) {
+      void refreshFriends().then((r) => (r.ok ? refreshFriendNudges(r.value.map((f) => f.id)) : undefined));
+    }
     return () => {
       mounted.current = false;
     };
@@ -81,6 +95,15 @@ export default function FriendsScreen() {
 
   const refresh = () => run(() => refreshFriends());
 
+  const nudge = async (friendId: string, kind: NudgeKind) => {
+    setNudging(null);
+    await sendFriendNudge(friendId, kind);
+  };
+
+  // Never during a Shabbat / Yom Tov window.
+  const canNudge = !isRestNow();
+  const nameOf = (id: string) => friends.find((f) => f.id === id)?.name ?? t('friends.unnamed');
+
   const confirmRemove = (friend: Friend) => {
     const name = friend.name ?? t('friends.unnamed');
     Alert.alert(t('friends.removeTitle'), t('friends.removeBody', { name }), [
@@ -112,6 +135,21 @@ export default function FriendsScreen() {
   } else {
     content = (
       <>
+        {canNudge && incoming.length > 0 ? (
+          <Section title={t('friends.nudge.receivedTitle')}>
+            {incoming.map((n) => (
+              <View key={n.id} testID={`friend-nudge-received-${n.id}`} style={{ gap: theme.spacing.xs }}>
+                <Text style={muted}>{t('partner.nudge.receivedNamed', { name: nameOf(n.sender) })}</Text>
+                <Text style={body}>{t(`partner.nudge.kinds.${n.kind}`)}</Text>
+                <Button
+                  label={t('partner.nudge.dismiss')}
+                  testID={`friend-nudge-dismiss-${n.id}`}
+                  onPress={() => dismissFriendNudge(n.id)}
+                />
+              </View>
+            ))}
+          </Section>
+        ) : null}
         <Section title={t('friends.listTitle')}>
           {friends.length === 0 ? (
             <Text testID="friends-empty" style={muted}>
@@ -119,8 +157,8 @@ export default function FriendsScreen() {
             </Text>
           ) : (
             friends.map((f) => (
+              <View key={f.id} style={{ gap: theme.spacing.xs }}>
               <View
-                key={f.id}
                 testID={`friend-${f.id}`}
                 style={{ flexDirection: 'row', alignItems: 'center', gap: theme.spacing.sm }}
               >
@@ -150,6 +188,40 @@ export default function FriendsScreen() {
                   onPress={() => confirmRemove(f)}
                   disabled={busy}
                 />
+              </View>
+              {canNudge && sentToday(sent, f.id) ? (
+                <Text testID={`friend-nudge-sent-${f.id}`} style={muted}>
+                  {t('friends.nudge.sent')}
+                </Text>
+              ) : canNudge && nudging === f.id ? (
+                <View testID={`friend-nudge-kinds-${f.id}`} style={{ flexDirection: 'row', flexWrap: 'wrap', gap: theme.spacing.xs }}>
+                  {NUDGE_KINDS.map((kind) => (
+                    <Pressable
+                      key={kind}
+                      testID={`friend-nudge-${kind}-${f.id}`}
+                      accessibilityRole="button"
+                      onPress={() => void nudge(f.id, kind)}
+                      style={{
+                        borderColor: theme.colors.border,
+                        borderWidth: 1,
+                        borderRadius: theme.radius.pill,
+                        paddingHorizontal: theme.spacing.md,
+                        paddingVertical: theme.spacing.xs,
+                      }}
+                    >
+                      <Text style={{ color: theme.colors.text, fontSize: theme.font.sm }}>
+                        {t(`partner.nudge.kinds.${kind}`)}
+                      </Text>
+                    </Pressable>
+                  ))}
+                </View>
+              ) : canNudge ? (
+                <Button
+                  label={t('friends.nudge.send')}
+                  testID={`friend-nudge-${f.id}`}
+                  onPress={() => setNudging(f.id)}
+                />
+              ) : null}
               </View>
             ))
           )}

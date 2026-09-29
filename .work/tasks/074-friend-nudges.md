@@ -1,5 +1,5 @@
 # Nudges for friends
-Status: todo
+Status: done
 Blocked by: 072 (and after 075, which also edits the friends screen)
 
 ## Goal
@@ -16,3 +16,4 @@ User decision (2026-09-29): send friends the same gentle preset nudges you send 
 
 ## Out of scope
 - Changing partner nudges.
+- NOTE (review): received friend nudges show only on the Friends screen (not Home); Refresh does not re-pull nudges. Possible follow-up.

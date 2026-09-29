@@ -1069,6 +1069,11 @@
     "added": "You’re now friends.",
     "addTitle": "Add a friend",
     "listTitle": "Your friends",
+    "nudge": {
+      "send": "Send a nudge",
+      "sent": "Nudge sent 💛",
+      "receivedTitle": "Nudges from friends"
+    },
     "remove": "Remove",
     "removeTitle": "Remove this friend?",
     "removeBody": "{{name}} will no longer see what you share with friends. You can add each other again with a new code.",
