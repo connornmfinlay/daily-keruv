@@ -57,6 +57,10 @@ The full report is in **`.work/research/sefaria.md`**. Raw samples are in `.work
 - Tests that aren't routes go in `src/__tests__/`, because anything under `app/` becomes a route.
 
 ## Known follow-ups noted by devs (not bugs yet)
+- 082–083 (action markers, 2026-09-30):
+  - 139 sourced marks are in `src/content/siddur/actionMarks.json`. Sources are listed as `- NOTE: verify` in the task files, with the research in `.work/research/siddur-actions.md`.
+  - Not researched yet: Me'ein Shalosh, mayim acharonim, the Torah reading, Birkat Kohanim, lulav (Sukkot).
+  - The inline triangle's touch target is small (no hitSlop on nested Text).
 - 077–081 (siddur port, 2026-09-30):
   - The new Basic-mode cue sources in `amidahNotes.json` (SA OC 61:5, 61:13, 131:1 + Rema) were cited from memory; verify them.
   - Edot Arvit shows the source's "בלחש:" label next to the Baruch Shem cue.

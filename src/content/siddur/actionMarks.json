@@ -74,10 +74,30 @@
     "at": 0,
     "occurrence": 1,
     "action": {
-      "en": "Bow",
-      "he": "כורעים ושוחים"
+      "en": "Bow from the waist",
+      "he": "כורעים בגוף"
     },
-    "source": "Shulchan Aruch OC 113:7"
+    "source": "Shulchan Aruch OC 113:7; Ben Ish Chai, Beshalach 6"
+  },
+  {
+    "id": "avot-atah",
+    "nusach": "edot",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv"
+    ],
+    "sections": [
+      "amidah"
+    ],
+    "anchorHe": "ברוך אתה יהוה אלהינו ואלהי אבותינו",
+    "at": 1,
+    "occurrence": 1,
+    "action": {
+      "en": "Bow your head too",
+      "he": "מרכינים גם את הראש"
+    },
+    "source": "Shulchan Aruch OC 113:7; Ben Ish Chai, Beshalach 6"
   },
   {
     "id": "avot-name",
@@ -94,10 +114,10 @@
     "at": 2,
     "occurrence": 1,
     "action": {
-      "en": "Straighten up at God's Name (some straighten just before it; customs vary)",
-      "he": "זוקפים בשם (יש הזוקפים מעט לפניו; המנהגים שונים)"
+      "en": "Straighten up at God's Name: first your body, then your head",
+      "he": "זוקפים בשם: תחילה הגוף ואחר כך הראש"
     },
-    "source": "Shulchan Aruch OC 113:7"
+    "source": "Shulchan Aruch OC 113:7; Ben Ish Chai, Beshalach 6"
   },
   {
     "id": "magenAvraham-baruch",
@@ -174,10 +194,30 @@
     "at": 0,
     "occurrence": 1,
     "action": {
-      "en": "Bow",
-      "he": "כורעים ושוחים"
+      "en": "Bow from the waist",
+      "he": "כורעים בגוף"
     },
-    "source": "Shulchan Aruch OC 113:7"
+    "source": "Shulchan Aruch OC 113:7; Ben Ish Chai, Beshalach 6"
+  },
+  {
+    "id": "magenAvraham-atah",
+    "nusach": "edot",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv"
+    ],
+    "sections": [
+      "amidah"
+    ],
+    "anchorHe": "ברוך אתה יהוה מגן אברהם",
+    "at": 1,
+    "occurrence": 1,
+    "action": {
+      "en": "Bow your head too",
+      "he": "מרכינים גם את הראש"
+    },
+    "source": "Shulchan Aruch OC 113:7; Ben Ish Chai, Beshalach 6"
   },
   {
     "id": "magenAvraham-name",
@@ -194,10 +234,10 @@
     "at": 2,
     "occurrence": 1,
     "action": {
-      "en": "Straighten up at God's Name (some straighten just before it; customs vary)",
-      "he": "זוקפים בשם (יש הזוקפים מעט לפניו; המנהגים שונים)"
+      "en": "Straighten up at God's Name: first your body, then your head",
+      "he": "זוקפים בשם: תחילה הגוף ואחר כך הראש"
     },
-    "source": "Shulchan Aruch OC 113:7"
+    "source": "Shulchan Aruch OC 113:7; Ben Ish Chai, Beshalach 6"
   },
   {
     "id": "hatovShimcha-baruch",
@@ -278,10 +318,31 @@
     "at": 0,
     "occurrence": 1,
     "action": {
-      "en": "Bow",
-      "he": "כורעים ושוחים"
+      "en": "Bow from the waist",
+      "he": "כורעים בגוף"
     },
-    "source": "Shulchan Aruch OC 113:7"
+    "source": "Shulchan Aruch OC 113:7; Ben Ish Chai, Beshalach 6"
+  },
+  {
+    "id": "hatovShimcha-atah",
+    "nusach": "edot",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv"
+    ],
+    "sections": [
+      "amidah",
+      "amidahThanksgiving"
+    ],
+    "anchorHe": "ברוך אתה יהוה הטוב שמך",
+    "at": 1,
+    "occurrence": 1,
+    "action": {
+      "en": "Bow your head too",
+      "he": "מרכינים גם את הראש"
+    },
+    "source": "Shulchan Aruch OC 113:7; Ben Ish Chai, Beshalach 6"
   },
   {
     "id": "hatovShimcha-name",
@@ -299,10 +360,10 @@
     "at": 2,
     "occurrence": 1,
     "action": {
-      "en": "Straighten up at God's Name (some straighten just before it; customs vary)",
-      "he": "זוקפים בשם (יש הזוקפים מעט לפניו; המנהגים שונים)"
+      "en": "Straighten up at God's Name: first your body, then your head",
+      "he": "זוקפים בשם: תחילה הגוף ואחר כך הראש"
     },
-    "source": "Shulchan Aruch OC 113:7"
+    "source": "Shulchan Aruch OC 113:7; Ben Ish Chai, Beshalach 6"
   },
   {
     "id": "modim-bow",
@@ -609,5 +670,1946 @@
       "he": "אומרים מיד כשמתעוררים, עוד על המיטה; אין צורך ליטול ידיים לפני כן"
     },
     "source": "Kitzur Shulchan Aruch 1:2; Mishnah Berurah 1:8"
+  },
+  {
+    "id": "netilatYadayim",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "netilatYadayim"
+    ],
+    "anchorHe": "ברוך אתה יהוה אלהינו מלך העולם אשר קדשנו במצותיו וצונו על נטילת ידים",
+    "at": 0,
+    "action": {
+      "en": "Wash first (pour water over each hand three times), then say the blessing",
+      "he": "נוטלים ידיים תחילה (שלוש פעמים על כל יד), ואחר כך מברכים"
+    },
+    "source": "Shulchan Aruch OC 4:1–2"
+  },
+  {
+    "id": "netilatYadayim",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "morningBlessings"
+    ],
+    "anchorHe": "ברוך אתה יהוה אלהינו מלך העולם אשר קדשנו במצותיו וצונו על נטילת ידים",
+    "at": 0,
+    "action": {
+      "en": "Wash first (pour water over each hand three times), then say the blessing; the custom is to raise your hands to head height as you say it",
+      "he": "נוטלים ידיים תחילה (שלוש פעמים על כל יד), ואחר כך מברכים; נוהגים להגביה את הידיים כנגד הראש בשעת הברכה"
+    },
+    "source": "Shulchan Aruch OC 4:1–2; Ben Ish Chai, Toldot 4"
+  },
+  {
+    "id": "tallit",
+    "nusach": "both",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "tallit"
+    ],
+    "anchorHe": "ברוך אתה יהוה אלהינו מלך העולם אשר קדשנו במצותיו וצונו להתעטף בציצית",
+    "at": 0,
+    "action": {
+      "en": "Stand, say the blessing, then wrap yourself in the tallit (it is proper to cover your head with it)",
+      "he": "עומדים, מברכים ומתעטפים בטלית (נכון לכסות בה את הראש)"
+    },
+    "source": "Shulchan Aruch OC 8:1–2"
+  },
+  {
+    "id": "tefillinHand",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "tefillin"
+    ],
+    "anchorHe": "ברוך אתה יהוה אלהינו מלך העולם אשר קדשנו במצותיו וצונו להניח תפלין",
+    "at": 0,
+    "action": {
+      "en": "Place the hand tefillin on the upper arm, facing the heart (the left arm, if you are right-handed); say the blessing, then tighten the strap",
+      "he": "מניחים תפילין של יד על הזרוע כנגד הלב (בשמאל, למי שאינו איטר); מברכים ואחר כך מהדקים"
+    },
+    "source": "Shulchan Aruch OC 25:8, 27:1, 27:6"
+  },
+  {
+    "id": "tefillinHand",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "tefillin"
+    ],
+    "anchorHe": "ברוך אתה יהוה אלהינו מלך העולם אשר קדשנו במצותיו וצונו להניח תפלין",
+    "at": 0,
+    "occurrence": 1,
+    "action": {
+      "en": "Place the hand tefillin on the upper arm, facing the heart (the left arm, if you are right-handed); say the blessing, tighten the strap, then put on the head tefillin (one blessing covers both)",
+      "he": "מניחים תפילין של יד על הזרוע כנגד הלב (בשמאל, למי שאינו איטר); מברכים, מהדקים ומניחים תפילין של ראש (ברכה אחת לשתיהן)"
+    },
+    "source": "Shulchan Aruch OC 25:5, 25:8, 27:1, 27:6"
+  },
+  {
+    "id": "tefillinHead",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "tefillin"
+    ],
+    "anchorHe": "ברוך אתה יהוה אלהינו מלך העולם אשר קדשנו במצותיו וצונו על מצות תפלין",
+    "at": 0,
+    "action": {
+      "en": "Place the head tefillin above the hairline, centred between the eyes; say the blessing, then tighten the strap",
+      "he": "מניחים תפילין של ראש מעל תחילת השיער, כנגד בין העיניים; מברכים ואחר כך מהדקים"
+    },
+    "source": "Shulchan Aruch OC 25:5, 25:8 (with the Rema), 27:9"
+  },
+  {
+    "id": "tefillinBaruchShem",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "tefillin"
+    ],
+    "anchorHe": "ברוך שם כבוד מלכותו לעולם ועד",
+    "at": 0,
+    "action": {
+      "en": "Say this once the head tefillin is on",
+      "he": "אומרים זאת אחרי הנחת תפילין של ראש"
+    },
+    "source": "Rema OC 25:5"
+  },
+  {
+    "id": "tefillinFinger",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "tefillin"
+    ],
+    "anchorHe": "וארשתיך לי לעולם",
+    "at": 0,
+    "action": {
+      "en": "Wind the hand strap around your middle finger as you say this: once on the middle joint, twice on the lower one (a custom)",
+      "he": "כורכים את הרצועה על האצבע האמצעית בשעת אמירה זו: כריכה אחת בפרק האמצעי ושתיים בפרק התחתון (מנהג)"
+    },
+    "source": "Ben Ish Chai, Vayera 16"
+  },
+  {
+    "id": "hashemMelech",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "hodu"
+    ],
+    "anchorHe": "יהוה מלך יהוה מלך יהוה ימלך",
+    "at": 0,
+    "action": {
+      "en": "Stand for this verse (a custom, from the Arizal)",
+      "he": "עומדים בפסוק זה (מנהג, על פי האר\"י)"
+    },
+    "source": "Ben Ish Chai, Vayigash 2"
+  },
+  {
+    "id": "baruchSheamar",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "pesukeiDezimra"
+    ],
+    "anchorHe": "ברוך שאמר והיה העולם",
+    "at": 0,
+    "action": {
+      "en": "Stand and hold the two front tzitzit; kiss them at the end of Baruch She'amar",
+      "he": "עומדים ואוחזים בשתי הציציות שלפנים; מנשקים אותן בסוף ברוך שאמר"
+    },
+    "source": "Rema OC 51:7; Mishnah Berurah 51:1"
+  },
+  {
+    "id": "baruchSheamar",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "pesukeiDezimra"
+    ],
+    "anchorHe": "ברוך שאמר והיה העולם",
+    "at": 0,
+    "action": {
+      "en": "Stand and hold the two front tzitzit; kiss them at the end of Baruch She'amar",
+      "he": "עומדים ואוחזים בשתי הציציות שלפנים; מנשקים אותן בסוף ברוך שאמר"
+    },
+    "source": "Ben Ish Chai, Vayigash 7"
+  },
+  {
+    "id": "vayevarechDavid",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "pesukeiDezimra"
+    ],
+    "anchorHe": "ויברך דויד את יהוה לעיני כל הקהל",
+    "at": 0,
+    "action": {
+      "en": "Stand until \"Atah hu Adonai ha-Elohim\" (a custom)",
+      "he": "עומדים עד \"אתה הוא ה' האלהים\" (מנהג)"
+    },
+    "source": "Rema OC 51:7; Mishnah Berurah 51:19"
+  },
+  {
+    "id": "vayevarechDavid-sit",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "pesukeiDezimra"
+    ],
+    "anchorHe": "אשר בחרת באברם",
+    "at": 0,
+    "action": {
+      "en": "You may sit again",
+      "he": "אפשר לשבת"
+    },
+    "source": "Rema OC 51:7; Mishnah Berurah 51:19"
+  },
+  {
+    "id": "vayevarechDavid",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "pesukeiDezimra"
+    ],
+    "anchorHe": "ויברך דויד את יהוה לעיני כל הקהל",
+    "at": 0,
+    "action": {
+      "en": "Stand until \"Atah hu Adonai ha-Elohim\" (a custom)",
+      "he": "עומדים עד \"אתה הוא ה' האלהים\" (מנהג)"
+    },
+    "source": "Kaf HaChayim OC 51:43"
+  },
+  {
+    "id": "vayevarechDavid-sit",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "pesukeiDezimra"
+    ],
+    "anchorHe": "אשר בחרת באברם",
+    "at": 0,
+    "action": {
+      "en": "You may sit again",
+      "he": "אפשר לשבת"
+    },
+    "source": "Kaf HaChayim OC 51:43"
+  },
+  {
+    "id": "tzedakah",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "pesukeiDezimra"
+    ],
+    "anchorHe": "ואתה מושל בכל",
+    "at": 0,
+    "action": {
+      "en": "Some give a little tzedakah here, standing (the Arizal's custom)",
+      "he": "יש נותנים כאן מעט צדקה, מעומד (מנהג האר\"י)"
+    },
+    "source": "Mishnah Berurah 51:19"
+  },
+  {
+    "id": "tzedakah",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "pesukeiDezimra"
+    ],
+    "anchorHe": "ואתה מושל בכל",
+    "at": 0,
+    "action": {
+      "en": "The custom is to give a little tzedakah here, standing (the Arizal's custom)",
+      "he": "נוהגים לתת כאן מעט צדקה, מעומד (מנהג האר\"י)"
+    },
+    "source": "Ben Ish Chai, Vayigash 13"
+  },
+  {
+    "id": "poteach",
+    "nusach": "both",
+    "services": [
+      "shacharit",
+      "mincha"
+    ],
+    "sections": [
+      "pesukeiDezimra",
+      "ashrei",
+      "offerings"
+    ],
+    "anchorHe": "פותח את ידך ומשביע לכל חי רצון",
+    "at": 0,
+    "action": {
+      "en": "Concentrate on the meaning of this verse (if you did not, say it again)",
+      "he": "מכוונים במיוחד בפסוק זה (ואם לא כיוונו, חוזרים עליו)"
+    },
+    "source": "Shulchan Aruch OC 51:7"
+  },
+  {
+    "id": "yishtabach",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "pesukeiDezimra"
+    ],
+    "anchorHe": "ישתבח שמך לעד מלכנו",
+    "at": 0,
+    "action": {
+      "en": "Stand (the custom)",
+      "he": "עומדים (כמנהג)"
+    },
+    "source": "Rema OC 51:7"
+  },
+  {
+    "id": "barchu-bow",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit",
+      "maariv"
+    ],
+    "sections": [
+      "shema",
+      "barchu"
+    ],
+    "anchorHe": "ברכו את יהוה המברך",
+    "at": 0,
+    "action": {
+      "en": "The leader bows at \"Barchu\" (a custom)",
+      "he": "שליח הציבור כורע ב\"ברכו\" (מנהג)"
+    },
+    "source": "Ta'amei HaMinhagim 55:2 (citing Kol Bo 7)"
+  },
+  {
+    "id": "barchu-name",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit",
+      "maariv"
+    ],
+    "sections": [
+      "shema",
+      "barchu"
+    ],
+    "anchorHe": "ברכו את יהוה המברך",
+    "at": 2,
+    "action": {
+      "en": "…and straightens up at God's Name",
+      "he": "…וזוקף בשם"
+    },
+    "source": "Ta'amei HaMinhagim 55:2 (citing Kol Bo 7)"
+  },
+  {
+    "id": "yotzerTefillin",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "shema"
+    ],
+    "anchorHe": "יוצר אור ובורא חשך",
+    "at": 0,
+    "occurrence": 1,
+    "action": {
+      "en": "Touch the hand tefillin (a custom)",
+      "he": "ממשמשים בתפילין של יד (מנהג)"
+    },
+    "source": "Ben Ish Chai, Shemot 1"
+  },
+  {
+    "id": "kedushatYotzer",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "shema"
+    ],
+    "anchorHe": "קדוש קדוש קדוש יהוה צבאות",
+    "at": 0,
+    "occurrence": 1,
+    "action": {
+      "en": "Say this Kedushah sitting (a custom)",
+      "he": "אומרים קדושה זו בישיבה (מנהג)"
+    },
+    "source": "Ben Ish Chai, Shemot 2"
+  },
+  {
+    "id": "tzitzitGather",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "shema"
+    ],
+    "anchorHe": "והביאנו לשלום מארבע כנפות",
+    "at": 0,
+    "action": {
+      "en": "Gather the four tzitzit and hold them in your left hand, by your heart, through the Shema (a custom)",
+      "he": "אוספים את ארבע הציציות ואוחזים אותן ביד שמאל כנגד הלב במשך קריאת שמע (מנהג)"
+    },
+    "source": "Shulchan Aruch OC 24:2; Arukh HaShulchan OC 60:9"
+  },
+  {
+    "id": "tzitzitShoulders",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "shema"
+    ],
+    "anchorHe": "מהר והבא עלינו ברכה ושלום",
+    "at": 0,
+    "action": {
+      "en": "Put both sides of the tallit over your shoulders (a custom)",
+      "he": "שמים את שני צדי הטלית על הכתפיים (מנהג)"
+    },
+    "source": "Ben Ish Chai, Shemot 5"
+  },
+  {
+    "id": "tzitzitGather",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "shema"
+    ],
+    "anchorHe": "מהר והבא עלינו ברכה ושלום מהרה מארבע כנפות",
+    "at": 6,
+    "action": {
+      "en": "Gather the four tzitzit and hold them in your left hand, by your heart (a custom)",
+      "he": "אוספים את ארבע הציציות ואוחזים אותן ביד שמאל כנגד הלב (מנהג)"
+    },
+    "source": "Shulchan Aruch OC 24:2; Ben Ish Chai, Shemot 5"
+  },
+  {
+    "id": "shemaEyes",
+    "nusach": "both",
+    "services": [
+      "shacharit",
+      "maariv",
+      "kriatShemaAlHamita"
+    ],
+    "sections": [
+      "shema",
+      "kriatShemaAlHamita"
+    ],
+    "anchorHe": "שמע ישראל יהוה אלהינו יהוה אחד",
+    "at": 0,
+    "action": {
+      "en": "Cover your eyes with your right hand for this first verse (the custom)",
+      "he": "מכסים את העיניים ביד ימין בפסוק ראשון (כמנהג)"
+    },
+    "source": "Shulchan Aruch OC 61:5; Mishnah Berurah 61:17"
+  },
+  {
+    "id": "baruchShemQuiet",
+    "nusach": "both",
+    "services": [
+      "shacharit",
+      "maariv",
+      "kriatShemaAlHamita"
+    ],
+    "sections": [
+      "shema",
+      "kriatShemaAlHamita"
+    ],
+    "anchorHe": "ברוך שם כבוד מלכותו לעולם ועד",
+    "at": 0,
+    "occurrence": 1,
+    "action": {
+      "en": "Say this line quietly",
+      "he": "אומרים שורה זו בלחש"
+    },
+    "source": "Shulchan Aruch OC 61:13"
+  },
+  {
+    "id": "shemaHandTefillin",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "shema"
+    ],
+    "anchorHe": "וקשרתם לאות על ידך",
+    "at": 0,
+    "action": {
+      "en": "Touch the hand tefillin",
+      "he": "ממשמשים בתפילין של יד"
+    },
+    "source": "Shulchan Aruch OC 28:1"
+  },
+  {
+    "id": "shemaHeadTefillin",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "shema"
+    ],
+    "anchorHe": "והיו לטטפת בין עיניך",
+    "at": 0,
+    "action": {
+      "en": "Touch the head tefillin",
+      "he": "ממשמשים בתפילין של ראש"
+    },
+    "source": "Shulchan Aruch OC 28:1"
+  },
+  {
+    "id": "shemaHandTefillin",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "shema"
+    ],
+    "anchorHe": "וקשרתם לאות על ידך",
+    "at": 0,
+    "action": {
+      "en": "Touch the hand tefillin",
+      "he": "ממשמשים בתפילין של יד"
+    },
+    "source": "Shulchan Aruch OC 28:1; Ben Ish Chai, Vaera 21"
+  },
+  {
+    "id": "shemaHeadTefillin",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "shema"
+    ],
+    "anchorHe": "והיו לטטפת בין עיניך",
+    "at": 0,
+    "action": {
+      "en": "Touch the head tefillin",
+      "he": "ממשמשים בתפילין של ראש"
+    },
+    "source": "Shulchan Aruch OC 28:1; Ben Ish Chai, Vaera 21"
+  },
+  {
+    "id": "shemaHandTefillin",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "shema"
+    ],
+    "anchorHe": "וקשרתם אתם לאות על ידכם",
+    "at": 0,
+    "action": {
+      "en": "Touch the hand tefillin",
+      "he": "ממשמשים בתפילין של יד"
+    },
+    "source": "Shulchan Aruch OC 28:1; Ben Ish Chai, Vaera 21"
+  },
+  {
+    "id": "shemaHeadTefillin",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "shema"
+    ],
+    "anchorHe": "והיו לטוטפת בין עיניכם",
+    "at": 0,
+    "action": {
+      "en": "Touch the head tefillin",
+      "he": "ממשמשים בתפילין של ראש"
+    },
+    "source": "Shulchan Aruch OC 28:1; Ben Ish Chai, Vaera 21"
+  },
+  {
+    "id": "tzitzitLook",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "shema"
+    ],
+    "anchorHe": "וראיתם אתו",
+    "at": 0,
+    "action": {
+      "en": "Look at the tzitzit (a custom)",
+      "he": "מסתכלים בציציות (מנהג)"
+    },
+    "source": "Mishnah Berurah 24:4; Arukh HaShulchan OC 60:9"
+  },
+  {
+    "id": "tzitzitLook",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "shema"
+    ],
+    "anchorHe": "וראיתם אתו",
+    "at": 0,
+    "action": {
+      "en": "Look at the tzitzit in your hand twice, passing them over your eyes each time, then kiss them (a custom)",
+      "he": "מסתכלים בציציות פעמיים, ומעבירים אותן על העיניים אחרי כל פעם, ואחר כך מנשקים אותן (מנהג)"
+    },
+    "source": "Ben Ish Chai, Vaera 22"
+  },
+  {
+    "id": "tzitzitEyes",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "shema"
+    ],
+    "anchorHe": "ואחרי עיניכם",
+    "at": 0,
+    "action": {
+      "en": "Pass the tzitzit over your eyes and kiss them (a custom)",
+      "he": "מעבירים את הציציות על העיניים ומנשקים אותן (מנהג)"
+    },
+    "source": "Ben Ish Chai, Vaera 22"
+  },
+  {
+    "id": "tzitzitKiss",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "shema"
+    ],
+    "anchorHe": "ונחמדים לעד",
+    "at": 1,
+    "action": {
+      "en": "Kiss the tzitzit and let them go (a custom)",
+      "he": "מנשקים את הציציות ומניחים אותן (מנהג)"
+    },
+    "source": "Mishnah Berurah 24:4"
+  },
+  {
+    "id": "tzitzitKiss",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "shema"
+    ],
+    "anchorHe": "ונחמדים לעד",
+    "at": 1,
+    "action": {
+      "en": "Kiss the tzitzit, pass them over your eyes and let them go (a custom)",
+      "he": "מנשקים את הציציות, מעבירים אותן על העיניים ומניחים אותן (מנהג)"
+    },
+    "source": "Ben Ish Chai, Shemot 8"
+  },
+  {
+    "id": "tehillotStand",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "shema"
+    ],
+    "anchorHe": "תהילות לאל עליון",
+    "at": 0,
+    "action": {
+      "en": "Stand up here, ready for the Amidah (a custom)",
+      "he": "קמים כאן לקראת העמידה (מנהג)"
+    },
+    "source": "Ben Ish Chai, Shemot 8"
+  },
+  {
+    "id": "amidahStart",
+    "nusach": "both",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv"
+    ],
+    "sections": [
+      "amidah",
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "אדני שפתי תפתח",
+    "at": 0,
+    "action": {
+      "en": "Stand with your feet together (many first take three steps forward)",
+      "he": "עומדים ברגליים צמודות (רבים פוסעים קודם שלוש פסיעות קדימה)"
+    },
+    "source": "Shulchan Aruch OC 95:1 (with the Rema)"
+  },
+  {
+    "id": "modimDerabbanan",
+    "nusach": "edot",
+    "services": [
+      "shacharit",
+      "mincha"
+    ],
+    "sections": [
+      "amidah",
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "מודים דרבנן",
+    "at": 0,
+    "action": {
+      "en": "In the repetition, when the leader says Modim, bow and say Modim deRabbanan",
+      "he": "בחזרת הש\"ץ, כשהחזן אומר מודים, שוחים ואומרים מודים דרבנן"
+    },
+    "source": "Shulchan Aruch OC 127:1"
+  },
+  {
+    "id": "avot-baruch",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "ברוך אתה ה אלהינו ואלהי אבותינו",
+    "at": 0,
+    "occurrence": 1,
+    "action": {
+      "en": "Bend your knees",
+      "he": "כורעים בברכיים"
+    },
+    "source": "Shulchan Aruch OC 113:7; Mishnah Berurah 113:12–13"
+  },
+  {
+    "id": "avot-atah",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "ברוך אתה ה אלהינו ואלהי אבותינו",
+    "at": 1,
+    "occurrence": 1,
+    "action": {
+      "en": "Bow",
+      "he": "שוחים"
+    },
+    "source": "Shulchan Aruch OC 113:7; Mishnah Berurah 113:12–13"
+  },
+  {
+    "id": "avot-name",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "ברוך אתה ה אלהינו ואלהי אבותינו",
+    "at": 2,
+    "occurrence": 1,
+    "action": {
+      "en": "Straighten up at God's Name",
+      "he": "זוקפים בשם"
+    },
+    "source": "Shulchan Aruch OC 113:7; Mishnah Berurah 113:12–13"
+  },
+  {
+    "id": "magenAvraham-baruch",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "ברוך אתה ה",
+    "at": 0,
+    "occurrence": 2,
+    "action": {
+      "en": "Bend your knees",
+      "he": "כורעים בברכיים"
+    },
+    "source": "Shulchan Aruch OC 113:7; Mishnah Berurah 113:12–13"
+  },
+  {
+    "id": "magenAvraham-atah",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "ברוך אתה ה",
+    "at": 1,
+    "occurrence": 2,
+    "action": {
+      "en": "Bow",
+      "he": "שוחים"
+    },
+    "source": "Shulchan Aruch OC 113:7; Mishnah Berurah 113:12–13"
+  },
+  {
+    "id": "magenAvraham-name",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "ברוך אתה ה",
+    "at": 2,
+    "occurrence": 2,
+    "action": {
+      "en": "Straighten up at God's Name",
+      "he": "זוקפים בשם"
+    },
+    "source": "Shulchan Aruch OC 113:7; Mishnah Berurah 113:12–13"
+  },
+  {
+    "id": "hatovShimcha-baruch",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "ברוך אתה ה הטוב שמך",
+    "at": 0,
+    "occurrence": 1,
+    "action": {
+      "en": "Bend your knees",
+      "he": "כורעים בברכיים"
+    },
+    "source": "Shulchan Aruch OC 113:7; Mishnah Berurah 113:12–13"
+  },
+  {
+    "id": "hatovShimcha-atah",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "ברוך אתה ה הטוב שמך",
+    "at": 1,
+    "occurrence": 1,
+    "action": {
+      "en": "Bow",
+      "he": "שוחים"
+    },
+    "source": "Shulchan Aruch OC 113:7; Mishnah Berurah 113:12–13"
+  },
+  {
+    "id": "hatovShimcha-name",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "ברוך אתה ה הטוב שמך",
+    "at": 2,
+    "occurrence": 1,
+    "action": {
+      "en": "Straighten up at God's Name",
+      "he": "זוקפים בשם"
+    },
+    "source": "Shulchan Aruch OC 113:7; Mishnah Berurah 113:12–13"
+  },
+  {
+    "id": "avot-baruch",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "ברוך אתה יהוה אלהינו ואלהי אבותינו",
+    "at": 0,
+    "occurrence": 1,
+    "action": {
+      "en": "Bow from the waist",
+      "he": "כורעים בגוף"
+    },
+    "source": "Shulchan Aruch OC 113:7; Ben Ish Chai, Beshalach 6"
+  },
+  {
+    "id": "avot-atah",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "ברוך אתה יהוה אלהינו ואלהי אבותינו",
+    "at": 1,
+    "occurrence": 1,
+    "action": {
+      "en": "Bow your head too",
+      "he": "מרכינים גם את הראש"
+    },
+    "source": "Shulchan Aruch OC 113:7; Ben Ish Chai, Beshalach 6"
+  },
+  {
+    "id": "avot-name",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "ברוך אתה יהוה אלהינו ואלהי אבותינו",
+    "at": 2,
+    "occurrence": 1,
+    "action": {
+      "en": "Straighten up at God's Name: first your body, then your head",
+      "he": "זוקפים בשם: תחילה הגוף ואחר כך הראש"
+    },
+    "source": "Shulchan Aruch OC 113:7; Ben Ish Chai, Beshalach 6"
+  },
+  {
+    "id": "magenAvraham-baruch",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "ברוך אתה יהוה מגן אברהם",
+    "at": 0,
+    "occurrence": 1,
+    "action": {
+      "en": "Bow from the waist",
+      "he": "כורעים בגוף"
+    },
+    "source": "Shulchan Aruch OC 113:7; Ben Ish Chai, Beshalach 6"
+  },
+  {
+    "id": "magenAvraham-atah",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "ברוך אתה יהוה מגן אברהם",
+    "at": 1,
+    "occurrence": 1,
+    "action": {
+      "en": "Bow your head too",
+      "he": "מרכינים גם את הראש"
+    },
+    "source": "Shulchan Aruch OC 113:7; Ben Ish Chai, Beshalach 6"
+  },
+  {
+    "id": "magenAvraham-name",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "ברוך אתה יהוה מגן אברהם",
+    "at": 2,
+    "occurrence": 1,
+    "action": {
+      "en": "Straighten up at God's Name: first your body, then your head",
+      "he": "זוקפים בשם: תחילה הגוף ואחר כך הראש"
+    },
+    "source": "Shulchan Aruch OC 113:7; Ben Ish Chai, Beshalach 6"
+  },
+  {
+    "id": "hatovShimcha-baruch",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "ברוך אתה יהוה הטוב שמך",
+    "at": 0,
+    "occurrence": 1,
+    "action": {
+      "en": "Bow from the waist",
+      "he": "כורעים בגוף"
+    },
+    "source": "Shulchan Aruch OC 113:7; Ben Ish Chai, Beshalach 6"
+  },
+  {
+    "id": "hatovShimcha-atah",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "ברוך אתה יהוה הטוב שמך",
+    "at": 1,
+    "occurrence": 1,
+    "action": {
+      "en": "Bow your head too",
+      "he": "מרכינים גם את הראש"
+    },
+    "source": "Shulchan Aruch OC 113:7; Ben Ish Chai, Beshalach 6"
+  },
+  {
+    "id": "hatovShimcha-name",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "ברוך אתה יהוה הטוב שמך",
+    "at": 2,
+    "occurrence": 1,
+    "action": {
+      "en": "Straighten up at God's Name: first your body, then your head",
+      "he": "זוקפים בשם: תחילה הגוף ואחר כך הראש"
+    },
+    "source": "Shulchan Aruch OC 113:7; Ben Ish Chai, Beshalach 6"
+  },
+  {
+    "id": "modim-bow",
+    "nusach": "both",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "מודים אנחנו לך",
+    "action": {
+      "en": "Bow (in the repetition, the congregation bows at Modim deRabbanan too)",
+      "he": "שוחים (בחזרת הש\"ץ הציבור שוחה גם במודים דרבנן)"
+    },
+    "source": "Shulchan Aruch OC 113:1, 127:1; Mishnah Berurah 113:12"
+  },
+  {
+    "id": "modim-name",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "מודים אנחנו לך שאתה הוא ה",
+    "at": 5,
+    "occurrence": 1,
+    "action": {
+      "en": "Straighten up at God's Name",
+      "he": "זוקפים בשם"
+    },
+    "source": "Shulchan Aruch OC 113:7; Mishnah Berurah 113:12–13"
+  },
+  {
+    "id": "modim-name",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "מודים אנחנו לך שאתה הוא יהוה",
+    "at": 5,
+    "occurrence": 1,
+    "action": {
+      "en": "Straighten up at God's Name",
+      "he": "זוקפים בשם"
+    },
+    "source": "Shulchan Aruch OC 113:7; Ben Ish Chai, Beshalach 21"
+  },
+  {
+    "id": "kedushah-feet",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "נקדש את שמך",
+    "occurrence": 1,
+    "action": {
+      "en": "Stand with your feet together for Kedushah",
+      "he": "עומדים ברגליים צמודות בקדושה"
+    },
+    "source": "Shulchan Aruch OC 125:2; Mishnah Berurah 125:4"
+  },
+  {
+    "id": "kedushah-kadosh",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "קדוש קדוש קדוש",
+    "occurrence": 1,
+    "action": {
+      "en": "Rise on your toes (a custom; not everywhere)",
+      "he": "מתרוממים על קצות האצבעות (מנהג; לא בכל מקום)"
+    },
+    "source": "Rema OC 125:2; Mishnah Berurah 125:8 (Tanchuma, Tzav)"
+  },
+  {
+    "id": "kedushah-baruch",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "ברוך כבוד ה ממקומו",
+    "occurrence": 1,
+    "action": {
+      "en": "Rise on your toes (a custom; not everywhere)",
+      "he": "מתרוממים על קצות האצבעות (מנהג; לא בכל מקום)"
+    },
+    "source": "Rema OC 125:2; Mishnah Berurah 125:7 (Shelah)"
+  },
+  {
+    "id": "kedushah-yimloch",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "ימלך ה לעולם",
+    "occurrence": 1,
+    "action": {
+      "en": "Rise on your toes (a custom; not everywhere)",
+      "he": "מתרוממים על קצות האצבעות (מנהג; לא בכל מקום)"
+    },
+    "source": "Rema OC 125:2; Mishnah Berurah 125:7 (Shelah)"
+  },
+  {
+    "id": "kedushah-feet",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "כתר יתנו לך",
+    "occurrence": 1,
+    "action": {
+      "en": "Stand with your feet together for Kedushah",
+      "he": "עומדים ברגליים צמודות בקדושה"
+    },
+    "source": "Shulchan Aruch OC 125:2; Mishnah Berurah 125:4"
+  },
+  {
+    "id": "kedushah-kadosh",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "קדוש קדוש קדוש",
+    "occurrence": 1,
+    "withinHe": "כתר יתנו לך",
+    "action": {
+      "en": "Rise on your toes (a custom; not everywhere)",
+      "he": "מתרוממים על קצות האצבעות (מנהג; לא בכל מקום)"
+    },
+    "source": "Rema OC 125:2; Mishnah Berurah 125:8 (Tanchuma, Tzav)"
+  },
+  {
+    "id": "kedushah-baruch",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "ברוך כבוד יהוה ממקומו",
+    "occurrence": 1,
+    "withinHe": "כתר יתנו לך",
+    "action": {
+      "en": "Rise on your toes (a custom; not everywhere)",
+      "he": "מתרוממים על קצות האצבעות (מנהג; לא בכל מקום)"
+    },
+    "source": "Rema OC 125:2; Mishnah Berurah 125:7 (Shelah)"
+  },
+  {
+    "id": "kedushah-yimloch",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "ימלך יהוה לעולם",
+    "occurrence": 1,
+    "withinHe": "כתר יתנו לך",
+    "action": {
+      "en": "Rise on your toes (a custom; not everywhere)",
+      "he": "מתרוממים על קצות האצבעות (מנהג; לא בכל מקום)"
+    },
+    "source": "Rema OC 125:2; Mishnah Berurah 125:7 (Shelah)"
+  },
+  {
+    "id": "osehShalom-left",
+    "nusach": "both",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "עשה שלום",
+    "occurrence": 1,
+    "action": {
+      "en": "Bowing, take three steps back; then turn and bow to the left",
+      "he": "בכריעה, פוסעים שלוש פסיעות לאחור; ואז פונים ומשתחווים לשמאל"
+    },
+    "source": "Shulchan Aruch OC 123:1; Mishnah Berurah 123:4–5"
+  },
+  {
+    "id": "osehShalom-right",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "הוא יעשה שלום עלינו",
+    "occurrence": 1,
+    "action": {
+      "en": "Turn and bow to the right",
+      "he": "פונים ומשתחווים לימין"
+    },
+    "source": "Shulchan Aruch OC 123:1; Mishnah Berurah 123:4–5"
+  },
+  {
+    "id": "osehShalom-right",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "הוא ברחמיו יעשה שלום עלינו",
+    "occurrence": 1,
+    "action": {
+      "en": "Turn and bow to the right",
+      "he": "פונים ומשתחווים לימין"
+    },
+    "source": "Shulchan Aruch OC 123:1; Mishnah Berurah 123:4–5"
+  },
+  {
+    "id": "osehShalom-forward",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "ועל כל ישראל",
+    "occurrence": 1,
+    "withinHe": "עשה שלום",
+    "action": {
+      "en": "Bow forward",
+      "he": "משתחווים לפנים"
+    },
+    "source": "Shulchan Aruch OC 123:1; Mishnah Berurah 123:4–5"
+  },
+  {
+    "id": "osehShalom-forward",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "ועל כל עמו ישראל",
+    "occurrence": 1,
+    "withinHe": "עשה שלום",
+    "action": {
+      "en": "Bow forward",
+      "he": "משתחווים לפנים"
+    },
+    "source": "Shulchan Aruch OC 123:1; Mishnah Berurah 123:4–5"
+  },
+  {
+    "id": "nefilatApayim",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "nefilatApayim"
+    ],
+    "anchorHe": "רחום וחנון חטאתי לפניך",
+    "at": 0,
+    "action": {
+      "en": "Sit and rest your head on your arm: the arm without the tefillin (usually the right). The custom is to do this only where there is a Torah scroll; elsewhere say it sitting, without covering your face",
+      "he": "יושבים ומניחים את הראש על הזרוע שאין עליה תפילין (בדרך כלל הימנית). נוהגים כך רק במקום שיש ספר תורה; במקום אחר אומרים בישיבה בלי כיסוי פנים"
+    },
+    "source": "Shulchan Aruch OC 131:1–2 (with the Rema); Mishnah Berurah 131:10"
+  },
+  {
+    "id": "nefilatApayim",
+    "nusach": "ashkenaz",
+    "services": [
+      "mincha"
+    ],
+    "sections": [
+      "tachanun"
+    ],
+    "anchorHe": "רחום וחנון חטאתי לפניך",
+    "at": 0,
+    "action": {
+      "en": "Sit and rest your head on your left arm. The custom is to do this only where there is a Torah scroll; elsewhere say it sitting, without covering your face",
+      "he": "יושבים ומניחים את הראש על הזרוע השמאלית. נוהגים כך רק במקום שיש ספר תורה; במקום אחר אומרים בישיבה בלי כיסוי פנים"
+    },
+    "source": "Shulchan Aruch OC 131:1–2 (with the Rema); Mishnah Berurah 131:10"
+  },
+  {
+    "id": "vaanachnuLoNeda",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit",
+      "mincha"
+    ],
+    "sections": [
+      "shomerYisrael",
+      "tachanun"
+    ],
+    "anchorHe": "ואנחנו לא נדע מה נעשה",
+    "at": 3,
+    "action": {
+      "en": "Stand up here (a custom)",
+      "he": "קמים כאן (מנהג)"
+    },
+    "source": "Mishnah Berurah 131:9"
+  },
+  {
+    "id": "aleinu",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv"
+    ],
+    "sections": [
+      "aleinu"
+    ],
+    "anchorHe": "ואנחנו כורעים ומשתחוים",
+    "at": 0,
+    "action": {
+      "en": "Bend your knees and bow",
+      "he": "כורעים ומשתחווים"
+    },
+    "source": "Mishnah Berurah 132:9"
+  },
+  {
+    "id": "aleinu",
+    "nusach": "edot",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv"
+    ],
+    "sections": [
+      "aleinu",
+      "aleinuRoshChodesh"
+    ],
+    "anchorHe": "ואנחנו משתחוים לפני מלך",
+    "at": 0,
+    "action": {
+      "en": "Bow deeply",
+      "he": "משתחווים השתחוויה גדולה"
+    },
+    "source": "Ba'er Hetev OC 132:4 (the Arizal)"
+  },
+  {
+    "id": "kaddish-yitgadal",
+    "nusach": "both",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv",
+      "birkatHalevana"
+    ],
+    "anchorHe": "יתגדל ויתקדש",
+    "at": 0,
+    "action": {
+      "en": "The one saying Kaddish bows here",
+      "he": "האומר קדיש כורע כאן"
+    },
+    "source": "Shulchan Aruch OC 56:4"
+  },
+  {
+    "id": "kaddish-yehei",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv",
+      "birkatHalevana"
+    ],
+    "anchorHe": "יהא שמה רבא מברך",
+    "at": 0,
+    "action": {
+      "en": "The one saying Kaddish bows here",
+      "he": "האומר קדיש כורע כאן"
+    },
+    "source": "Shulchan Aruch OC 56:4"
+  },
+  {
+    "id": "kaddish-yehei",
+    "nusach": "edot",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv",
+      "birkatHalevana"
+    ],
+    "anchorHe": "יהא שמיה רבא מברך",
+    "at": 0,
+    "action": {
+      "en": "The one saying Kaddish bows here",
+      "he": "האומר קדיש כורע כאן"
+    },
+    "source": "Shulchan Aruch OC 56:4"
+  },
+  {
+    "id": "kaddish-yitbarach",
+    "nusach": "both",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv",
+      "birkatHalevana"
+    ],
+    "anchorHe": "יתברך וישתבח ויתפאר",
+    "at": 0,
+    "action": {
+      "en": "The one saying Kaddish bows here",
+      "he": "האומר קדיש כורע כאן"
+    },
+    "source": "Shulchan Aruch OC 56:4"
+  },
+  {
+    "id": "kaddish-brichHu",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv",
+      "birkatHalevana"
+    ],
+    "anchorHe": "דקודשא בריך הוא",
+    "at": 1,
+    "withinHe": "יתברך וישתבח",
+    "action": {
+      "en": "The one saying Kaddish bows here",
+      "he": "האומר קדיש כורע כאן"
+    },
+    "source": "Shulchan Aruch OC 56:4"
+  },
+  {
+    "id": "kaddish-brichHu",
+    "nusach": "both",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv",
+      "birkatHalevana"
+    ],
+    "anchorHe": "דקדשא בריך הוא",
+    "at": 1,
+    "withinHe": "יתברך וישתבח",
+    "action": {
+      "en": "The one saying Kaddish bows here",
+      "he": "האומר קדיש כורע כאן"
+    },
+    "source": "Shulchan Aruch OC 56:4"
+  },
+  {
+    "id": "kaddish-osehShalom",
+    "nusach": "both",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv",
+      "birkatHalevana"
+    ],
+    "anchorHe": "עושה שלום במרומיו",
+    "at": 0,
+    "action": {
+      "en": "Take three steps back, then say this",
+      "he": "פוסעים שלוש פסיעות לאחור ואחר כך אומרים"
+    },
+    "source": "Shulchan Aruch OC 56:5"
+  },
+  {
+    "id": "foodRightHand",
+    "nusach": "both",
+    "services": [
+      "brachotFood"
+    ],
+    "sections": [
+      "brachot"
+    ],
+    "anchorHe": "ברוך אתה",
+    "at": 0,
+    "withinHe": "המוציא לחם מן הארץ",
+    "action": {
+      "en": "Hold what you are blessing (food, drink or spices) in your right hand as you say the blessing",
+      "he": "אוחזים את מה שמברכים עליו (מאכל, משקה או בשמים) ביד ימין בשעת הברכה"
+    },
+    "source": "Shulchan Aruch OC 206:4"
+  },
+  {
+    "id": "foodRightHand",
+    "nusach": "both",
+    "services": [
+      "brachotFood"
+    ],
+    "sections": [
+      "brachot"
+    ],
+    "anchorHe": "ברוך אתה",
+    "at": 0,
+    "withinHe": "בורא מיני מזונות",
+    "action": {
+      "en": "Hold what you are blessing (food, drink or spices) in your right hand as you say the blessing",
+      "he": "אוחזים את מה שמברכים עליו (מאכל, משקה או בשמים) ביד ימין בשעת הברכה"
+    },
+    "source": "Shulchan Aruch OC 206:4"
+  },
+  {
+    "id": "foodRightHand",
+    "nusach": "both",
+    "services": [
+      "brachotFood"
+    ],
+    "sections": [
+      "brachot"
+    ],
+    "anchorHe": "ברוך אתה",
+    "at": 0,
+    "withinHe": "בורא פרי הגפן",
+    "action": {
+      "en": "Hold what you are blessing (food, drink or spices) in your right hand as you say the blessing",
+      "he": "אוחזים את מה שמברכים עליו (מאכל, משקה או בשמים) ביד ימין בשעת הברכה"
+    },
+    "source": "Shulchan Aruch OC 206:4"
+  },
+  {
+    "id": "foodRightHand",
+    "nusach": "both",
+    "services": [
+      "brachotFood"
+    ],
+    "sections": [
+      "brachot"
+    ],
+    "anchorHe": "ברוך אתה",
+    "at": 0,
+    "withinHe": "בורא פרי העץ",
+    "action": {
+      "en": "Hold what you are blessing (food, drink or spices) in your right hand as you say the blessing",
+      "he": "אוחזים את מה שמברכים עליו (מאכל, משקה או בשמים) ביד ימין בשעת הברכה"
+    },
+    "source": "Shulchan Aruch OC 206:4"
+  },
+  {
+    "id": "foodRightHand",
+    "nusach": "both",
+    "services": [
+      "brachotFood"
+    ],
+    "sections": [
+      "brachot"
+    ],
+    "anchorHe": "ברוך אתה",
+    "at": 0,
+    "withinHe": "בורא פרי האדמה",
+    "action": {
+      "en": "Hold what you are blessing (food, drink or spices) in your right hand as you say the blessing",
+      "he": "אוחזים את מה שמברכים עליו (מאכל, משקה או בשמים) ביד ימין בשעת הברכה"
+    },
+    "source": "Shulchan Aruch OC 206:4"
+  },
+  {
+    "id": "foodRightHand",
+    "nusach": "both",
+    "services": [
+      "brachotFood"
+    ],
+    "sections": [
+      "brachot"
+    ],
+    "anchorHe": "ברוך אתה",
+    "at": 0,
+    "withinHe": "שהכל נהיה בדברו",
+    "action": {
+      "en": "Hold what you are blessing (food, drink or spices) in your right hand as you say the blessing",
+      "he": "אוחזים את מה שמברכים עליו (מאכל, משקה או בשמים) ביד ימין בשעת הברכה"
+    },
+    "source": "Shulchan Aruch OC 206:4"
+  },
+  {
+    "id": "foodRightHand",
+    "nusach": "both",
+    "services": [
+      "brachotFood"
+    ],
+    "sections": [
+      "brachot"
+    ],
+    "anchorHe": "ברוך אתה",
+    "at": 0,
+    "withinHe": "בשמים",
+    "action": {
+      "en": "Hold what you are blessing (food, drink or spices) in your right hand as you say the blessing",
+      "he": "אוחזים את מה שמברכים עליו (מאכל, משקה או בשמים) ביד ימין בשעת הברכה"
+    },
+    "source": "Shulchan Aruch OC 206:4"
+  },
+  {
+    "id": "birkatHamazonSit",
+    "nusach": "both",
+    "services": [
+      "birkatHamazon"
+    ],
+    "sections": [
+      "birkatHamazon"
+    ],
+    "anchorHe": "ברוך אתה יהוה אלהינו מלך העולם",
+    "at": 0,
+    "occurrence": 1,
+    "withinHe": "הזן",
+    "action": {
+      "en": "Sit while saying Birkat HaMazon",
+      "he": "יושבים בשעת ברכת המזון"
+    },
+    "source": "Shulchan Aruch OC 183:9"
+  },
+  {
+    "id": "tefilatHaderech",
+    "nusach": "both",
+    "services": [
+      "tefilatHaderech"
+    ],
+    "sections": [
+      "tefilatHaderech"
+    ],
+    "anchorHe": "יהי רצון מלפניך",
+    "at": 0,
+    "occurrence": 1,
+    "withinHe": "שתוליכנו לשלום",
+    "action": {
+      "en": "If you can, stop walking while you say this (in a vehicle there is no need to get out)",
+      "he": "אם אפשר, עומדים מלכת בשעת אמירתה (הנוסע ברכב אינו צריך לרדת)"
+    },
+    "source": "Shulchan Aruch OC 110:4"
+  },
+  {
+    "id": "havdalahCup",
+    "nusach": "ashkenaz",
+    "services": [
+      "havdalah"
+    ],
+    "sections": [
+      "havdalah"
+    ],
+    "anchorHe": "הנה אל ישועתי",
+    "at": 0,
+    "action": {
+      "en": "Stand (the Ashkenazi custom), holding the cup of wine in your right hand",
+      "he": "עומדים (מנהג אשכנז) ואוחזים את כוס היין ביד ימין"
+    },
+    "source": "Shulchan Aruch OC 296:6 (with the Rema)"
+  },
+  {
+    "id": "havdalahCup",
+    "nusach": "edot",
+    "services": [
+      "havdalah"
+    ],
+    "sections": [
+      "havdalah"
+    ],
+    "anchorHe": "כוס ישועות אשא",
+    "at": 0,
+    "action": {
+      "en": "Hold the cup in your right hand and the spices in your left",
+      "he": "אוחזים את הכוס ביד ימין ואת הבשמים בשמאל"
+    },
+    "source": "Shulchan Aruch OC 296:6"
+  },
+  {
+    "id": "havdalahSpices",
+    "nusach": "both",
+    "services": [
+      "havdalah"
+    ],
+    "sections": [
+      "havdalah"
+    ],
+    "anchorHe": "ברוך אתה",
+    "at": 0,
+    "withinHe": "בשמים",
+    "action": {
+      "en": "Hold the spices in your right hand for their blessing, then smell them",
+      "he": "אוחזים את הבשמים ביד ימין בשעת ברכתם, ואחר כך מריחים"
+    },
+    "source": "Shulchan Aruch OC 206:4, 296:6"
+  },
+  {
+    "id": "havdalahFire",
+    "nusach": "ashkenaz",
+    "services": [
+      "havdalah"
+    ],
+    "sections": [
+      "havdalah"
+    ],
+    "anchorHe": "ברוך אתה",
+    "at": 0,
+    "withinHe": "מאורי האש",
+    "action": {
+      "en": "Look at the fingernails of your right hand by the light of the flame, fingers bent into the palm",
+      "he": "מסתכלים בציפורני יד ימין לאור הנר, כשהאצבעות כפופות לתוך כף היד"
+    },
+    "source": "Shulchan Aruch OC 298:3 (with the Rema)"
+  },
+  {
+    "id": "havdalahFire",
+    "nusach": "edot",
+    "services": [
+      "havdalah"
+    ],
+    "sections": [
+      "havdalah"
+    ],
+    "anchorHe": "ברוך אתה",
+    "at": 0,
+    "withinHe": "מאורי האש",
+    "action": {
+      "en": "Look at your fingernails by the light of the flame: bend the fingertips of your right hand into the palm, the thumb under the fingers",
+      "he": "מסתכלים בציפורניים לאור הנר: כופפים את ראשי אצבעות יד ימין לתוך כף היד, והאגודל מכוסה תחתיהן"
+    },
+    "source": "Shulchan Aruch OC 298:3; Ben Ish Chai, Vayetzei (2nd year) 15"
+  },
+  {
+    "id": "levanaBlessing",
+    "nusach": "ashkenaz",
+    "services": [
+      "birkatHalevana"
+    ],
+    "sections": [
+      "birkatHalevana"
+    ],
+    "anchorHe": "ברוך אתה יהוה אלהינו מלך העולם אשר במאמרו",
+    "at": 0,
+    "action": {
+      "en": "Stand with your feet together; look up at the moon, then say the blessing",
+      "he": "עומדים ברגליים צמודות; נושאים עיניים אל הלבנה ומברכים"
+    },
+    "source": "Shulchan Aruch OC 426:2"
+  },
+  {
+    "id": "levanaLook",
+    "nusach": "edot",
+    "services": [
+      "birkatHalevana"
+    ],
+    "sections": [
+      "birkatHalevana"
+    ],
+    "anchorHe": "כי אראה שמיך",
+    "at": 0,
+    "action": {
+      "en": "Look at the moon as you say this verse",
+      "he": "מסתכלים בלבנה באמירת פסוק זה"
+    },
+    "source": "Ben Ish Chai, Vayikra (2nd year) 23"
+  },
+  {
+    "id": "levanaBlessing",
+    "nusach": "edot",
+    "services": [
+      "birkatHalevana"
+    ],
+    "sections": [
+      "birkatHalevana"
+    ],
+    "anchorHe": "ברוך אתה יהוה אלהינו מלך העולם אשר במאמרו",
+    "at": 0,
+    "action": {
+      "en": "Stand with your feet together; do not look at the moon while you say the blessing",
+      "he": "עומדים ברגליים צמודות; אין מסתכלים בלבנה בשעת הברכה"
+    },
+    "source": "Shulchan Aruch OC 426:2; Ben Ish Chai, Vayikra (2nd year) 23"
+  },
+  {
+    "id": "levanaToes",
+    "nusach": "ashkenaz",
+    "services": [
+      "birkatHalevana"
+    ],
+    "sections": [
+      "birkatHalevana"
+    ],
+    "anchorHe": "כשם שאני רוקד",
+    "at": 0,
+    "action": {
+      "en": "Rise on your toes towards the moon, three times (a custom)",
+      "he": "מתרוממים על קצות האצבעות כנגד הלבנה, שלוש פעמים (מנהג)"
+    },
+    "source": "Rema OC 426:2"
+  },
+  {
+    "id": "levanaToes",
+    "nusach": "edot",
+    "services": [
+      "birkatHalevana"
+    ],
+    "sections": [
+      "birkatHalevana"
+    ],
+    "anchorHe": "כשם שאנחנו מרקדים",
+    "at": 0,
+    "action": {
+      "en": "Rise on your toes towards the moon, three times (a custom)",
+      "he": "מתרוממים על קצות האצבעות כנגד הלבנה, שלוש פעמים (מנהג)"
+    },
+    "source": "Ben Ish Chai, Vayikra (2nd year) 25"
+  },
+  {
+    "id": "levanaShalom",
+    "nusach": "both",
+    "services": [
+      "birkatHalevana"
+    ],
+    "sections": [
+      "birkatHalevana"
+    ],
+    "anchorHe": "שלום עליכם",
+    "at": 0,
+    "action": {
+      "en": "Say \"Shalom aleichem\" to those around you (a custom); they answer \"Aleichem shalom\"",
+      "he": "אומרים \"שלום עליכם\" לסובבים (מנהג), והם עונים \"עליכם שלום\""
+    },
+    "source": "Rema OC 426:2"
+  },
+  {
+    "id": "chanukahHaneirot",
+    "nusach": "both",
+    "services": [
+      "chanukahLights"
+    ],
+    "sections": [
+      "brachot",
+      "chanukahLights"
+    ],
+    "anchorHe": "הנרות הללו",
+    "at": 0,
+    "occurrence": 1,
+    "action": {
+      "en": "Light the first light, then say this while you light the rest",
+      "he": "מדליקים את הנר הראשון, ואומרים זאת בזמן הדלקת השאר"
+    },
+    "source": "Shulchan Aruch OC 676:4; Mishnah Berurah 676:8"
+  },
+  {
+    "id": "omerStand",
+    "nusach": "both",
+    "services": [
+      "maariv"
+    ],
+    "sections": [
+      "sefiratHaomer"
+    ],
+    "anchorHe": "ברוך אתה יהוה אלהינו מלך העולם אשר קדשנו במצותיו וצונו על ספירת העמר",
+    "at": 0,
+    "action": {
+      "en": "Stand to say the blessing and count",
+      "he": "עומדים בשעת הברכה והספירה"
+    },
+    "source": "Shulchan Aruch OC 489:1"
   }
 ]

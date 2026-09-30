@@ -13,8 +13,8 @@ export type ActionMark = {
   nusach: Nusach | 'both';
   /** Services it applies in; all when absent. */
   services?: ServiceId[];
-  /** Sections searched for the anchor. */
-  sections: SiddurSectionId[];
+  /** Sections searched for the anchor; all when absent (e.g. Kaddish, said in many sections). */
+  sections?: SiddurSectionId[];
   /** Bare Hebrew words (no nikud, standard Name) the action belongs to. */
   anchorHe: string;
   /** Which word of `anchorHe` the triangle goes before (0-based, default 0). */
@@ -67,26 +67,27 @@ type Word = { token: string; start: number };
 
 /**
  * The prayer words of a segment with their offsets in its joined text: bare letters, the Name in
- * its standard spelling; words in instructions, headings or (asides) left out.
+ * its standard spelling; words in instructions, headings or (asides) left out. A word can run
+ * across styles: a large letter (styled as a heading) inside a prayer word stays part of it, as in
+ * שמ<big>ע</big>; instruction letters are never part of a word.
  */
 export function prayerWords(seg: Segment): Word[] {
   if (seg.kind !== 'text') return [];
+  const text = seg.runs.map((r) => r.text).join('');
+  const styles = seg.runs.flatMap((r) => Array<string | undefined>(r.text.length).fill(r.style));
+  const parens = (s: string) => (s.match(/\(/g)?.length ?? 0) - (s.match(/\)/g)?.length ?? 0);
   const words: Word[] = [];
-  let pos = 0;
   let depth = 0;
-  for (const run of seg.runs) {
-    const skip = run.style === 'heading';
-    let last = 0;
-    for (const m of run.text.matchAll(WORD_RE)) {
-      const between = run.text.slice(last, m.index);
-      depth = Math.max(0, depth + (between.match(/\(/g)?.length ?? 0) - (between.match(/\)/g)?.length ?? 0));
-      last = m.index + m[0].length;
-      const token = normalizeDivineName(m[0], 'standard').replace(LETTERS_RE, '');
-      if (!skip && depth === 0 && token) words.push({ token, start: pos + m.index });
-    }
-    const rest = run.text.slice(last);
-    depth = Math.max(0, depth + (rest.match(/\(/g)?.length ?? 0) - (rest.match(/\)/g)?.length ?? 0));
-    pos += run.text.length;
+  let last = 0;
+  for (const m of text.matchAll(WORD_RE)) {
+    depth = Math.max(0, depth + parens(text.slice(last, m.index)));
+    last = m.index + m[0].length;
+    const at = Array.from({ length: m[0].length }, (_, k) => m.index + k);
+    const prayer = at.some((i) => styles[i] !== 'heading' && styles[i] !== 'instruction');
+    const kept = at.filter((i) => styles[i] !== 'instruction');
+    if (depth > 0 || !prayer) continue;
+    const token = normalizeDivineName(kept.map((i) => text[i]).join(''), 'standard').replace(LETTERS_RE, '');
+    if (token) words.push({ token, start: kept[0] });
   }
   return words;
 }
@@ -131,7 +132,7 @@ export function withActionMarks(
   );
   const seen = new Map<ActionMark, number>();
   return sections.map(({ id, rows }) => {
-    const here = active.filter((m) => m.sections.includes(id));
+    const here = active.filter((m) => !m.sections || m.sections.includes(id));
     if (!here.length) return rows;
     return rows.map((row) => {
       if (!isRow(row) || row.note || !row.he || row.variants) return row;

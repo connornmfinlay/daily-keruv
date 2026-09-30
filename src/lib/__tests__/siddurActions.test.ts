@@ -72,8 +72,10 @@ const OSEH = (key: string) => [
 ];
 const AVOT_E = [
   'avot-baruch@amidah-3: ברוך',
+  'avot-atah@amidah-3: אתה',
   'avot-name@amidah-3: יהוה',
   'magenAvraham-baruch@amidah-3: ברוך',
+  'magenAvraham-atah@amidah-3: אתה',
   'magenAvraham-name@amidah-3: יהוה',
 ];
 const KEDUSHAH_E = (n: number) => [
@@ -87,44 +89,61 @@ const MODIM_E = (modim: number, closing: number, derabbanan?: number) => [
   `modim-name@amidah-${modim}: יהוה`,
   ...(derabbanan ? [`modim-bow@amidah-${derabbanan}: מודים`] : []),
   `hatovShimcha-baruch@amidah-${closing}: ברוך`,
+  `hatovShimcha-atah@amidah-${closing}: אתה`,
   `hatovShimcha-name@amidah-${closing}: יהוה`,
 ];
 
+/** The Amidah marks of task 082 (weekday Amidot and Modeh Ani; not the Musaf). */
+const AMIDAH_IDS = /^(modehAni|avot|magenAvraham|hatovShimcha|modim|kedushah|osehShalom)[-@]/;
+const amidah = (list: string[]) =>
+  list.filter((p) => AMIDAH_IDS.test(p) && !p.includes('@musafRoshChodesh-'));
+/** The Amidah marks placed in `section`. */
+const amidahIn = (list: string[], section: string) =>
+  list.filter((p) => AMIDAH_IDS.test(p) && p.includes(`@${section}-`));
+/** Placements whose mark id matches `ids`. */
+const only = (list: string[], ids: RegExp) => list.filter((p) => ids.test(p.split('@')[0]));
+
 describe('withActionMarks on the stored text', () => {
   it('marks the Ashkenaz Amidot, Kedushah and Modeh Ani at the right words', () => {
-    expect(placed('ashkenaz', 'shacharit')).toEqual([
+    expect(amidah(placed('ashkenaz', 'shacharit'))).toEqual([
       'modehAni@modehAni-1: מודה',
       ...AVOT_A(3, 6),
       ...KEDUSHAH_A,
       ...MODIM_A(12, true),
       ...OSEH('amidahConcluding-3'),
     ]);
-    expect(placed('ashkenaz', 'mincha')).toEqual([
+    expect(amidah(placed('ashkenaz', 'mincha'))).toEqual([
       ...AVOT_A(4, 7),
       ...KEDUSHAH_A,
       ...MODIM_A(12, true),
       ...OSEH('amidahConcluding-3'),
     ]);
-    expect(placed('ashkenaz', 'maariv')).toEqual([...AVOT_A(3, 6), ...MODIM_A(10, false), ...OSEH('amidahConcluding-3')]);
+    expect(amidah(placed('ashkenaz', 'maariv'))).toEqual([
+      ...AVOT_A(3, 6),
+      ...MODIM_A(10, false),
+      ...OSEH('amidahConcluding-3'),
+    ]);
   });
 
   it('marks the Edot HaMizrach Amidot, Kedushah and Modeh Ani at the right words', () => {
-    expect(placed('edot', 'shacharit')).toEqual([
+    expect(amidah(placed('edot', 'shacharit'))).toEqual([
       'modehAni@modehAni-4: מודה',
       ...AVOT_E,
       ...KEDUSHAH_E(9),
-      // Modim deRabbanan (45) is printed as a collapsible note in this source: no triangle.
+      // Modim deRabbanan (45) is printed as a collapsible note here: its title row (43) gets the triangle.
       ...MODIM_E(42, 50),
       ...OSEH('amidah-71'),
     ]);
-    expect(placed('edot', 'mincha')).toEqual([
+    // Modim deRabbanan (45) is in small print, so modim-bow skips it; modimDerabbanan marks its title.
+    expect(amidah(placed('edot', 'mincha'))).toEqual([
       ...AVOT_E,
       ...KEDUSHAH_E(8),
-      ...MODIM_E(44, 50, 45),
+      ...MODIM_E(44, 50),
       ...OSEH('amidah-71'),
     ]);
-    // No Kedushah in Maariv: Kedushah deSidra (60) and Kaddish's Oseh Shalom (66, 70) stay unmarked.
-    expect(placed('edot', 'maariv')).toEqual([...AVOT_E, ...MODIM_E(39, 44), ...OSEH('amidah-50')]);
+    // No Kedushah in Maariv: Kedushah deSidra (60) stays unmarked; Kaddish's עושה שלום (66, 70) gets
+    // only the Kaddish mark (checked below).
+    expect(amidah(placed('edot', 'maariv'))).toEqual([...AVOT_E, ...MODIM_E(39, 44), ...OSEH('amidah-50')]);
   });
 
   it('finds the same words without nikud', () => {
@@ -154,6 +173,243 @@ describe('withActionMarks on the stored text', () => {
       expect.objectContaining({ id: 'modehAni', source: expect.stringContaining('Kitzur Shulchan Aruch 1:2') }),
     ]);
     expect(row.actions![0].action.en).toMatch(/wake/);
+  });
+});
+
+describe('action marks in every service (task 083)', () => {
+  const PREP = /^(netilatYadayim|tallit|tefillin|hashemMelech|baruchSheamar|vayevarechDavid|tzedakah|poteach|yishtabach|barchu|yotzerTefillin|kedushatYotzer|tzitzit|shema|baruchShemQuiet|tehillotStand)/;
+
+  it('marks the morning blessings, tallit, tefillin, Pesukei deZimra and the Shema (Ashkenaz)', () => {
+    expect(only(placed('ashkenaz', 'shacharit'), PREP)).toEqual([
+      'netilatYadayim@netilatYadayim-1: ברוך',
+      'tallit@tallit-4: ברוך',
+      'tefillinHand@tefillin-3: ברוך',
+      'tefillinHead@tefillin-5: ברוך',
+      'tefillinBaruchShem@tefillin-7: ברוך',
+      'baruchSheamar@pesukeiDezimra-11: ברוך',
+      'poteach@pesukeiDezimra-21: פותח',
+      'vayevarechDavid@pesukeiDezimra-31: ויברך',
+      'tzedakah@pesukeiDezimra-31: ואתה',
+      'vayevarechDavid-sit@pesukeiDezimra-32: אשר',
+      'yishtabach@pesukeiDezimra-37: ישתבח',
+      'barchu-bow@shema-3: ברכו',
+      'barchu-name@shema-3: יהוה',
+      'tzitzitGather@shema-15: והביאנו',
+      'shemaEyes@shema-18: שמע',
+      'baruchShemQuiet@shema-20: ברוך',
+      'shemaHandTefillin@shema-21: וקשרתם',
+      'shemaHeadTefillin@shema-21: והיו',
+      'tzitzitLook@shema-23: וראיתם',
+      'tzitzitKiss@shema-29: לעד',
+      'poteach@ashrei-1: פותח',
+    ]);
+    // No tallit or tefillin at night: only the Shema's own actions.
+    expect(only(placed('ashkenaz', 'maariv'), PREP)).toEqual([
+      'barchu-bow@barchu-2: ברכו',
+      'barchu-name@barchu-2: יהוה',
+      'shemaEyes@shema-5: שמע',
+      'baruchShemQuiet@shema-7: ברוך',
+    ]);
+    expect(only(placed('ashkenaz', 'mincha'), PREP)).toEqual(['poteach@ashrei-1: פותח']);
+  });
+
+  it('marks the morning blessings, tallit, tefillin, Pesukei deZimra and the Shema (Edot HaMizrach)', () => {
+    expect(only(placed('edot', 'shacharit'), PREP)).toEqual([
+      'netilatYadayim@morningBlessings-3: ברוך',
+      'tallit@tallit-3: ברוך',
+      // One blessing for both tefillin: the conditional second blessing in the same row gets none.
+      'tefillinHand@tefillin-3: ברוך',
+      'tefillinFinger@tefillin-4: וארשתיך',
+      'hashemMelech@hodu-10: יהוה',
+      'baruchSheamar@pesukeiDezimra-2: ברוך',
+      'poteach@pesukeiDezimra-7: פותח',
+      'vayevarechDavid@pesukeiDezimra-15: ויברך',
+      'tzedakah@pesukeiDezimra-15: ואתה',
+      'vayevarechDavid-sit@pesukeiDezimra-15: אשר',
+      'yotzerTefillin@shema-2: יוצר',
+      'kedushatYotzer@shema-5: קדוש',
+      'tzitzitShoulders@shema-9: מהר',
+      'tzitzitGather@shema-9: מארבע',
+      'shemaEyes@shema-11: שמע',
+      'baruchShemQuiet@shema-12: ברוך',
+      'shemaHandTefillin@shema-13: וקשרתם',
+      'shemaHeadTefillin@shema-13: והיו',
+      'shemaHandTefillin@shema-14: וקשרתם',
+      'shemaHeadTefillin@shema-14: והיו',
+      'tzitzitLook@shema-15: וראיתם',
+      'tzitzitEyes@shema-15: ואחרי',
+      'tzitzitKiss@shema-18: לעד',
+      'tehillotStand@shema-21: תהילות',
+      'poteach@ashrei-4: פותח',
+    ]);
+    expect(only(placed('edot', 'maariv'), PREP)).toEqual(['shemaEyes@shema-5: שמע', 'baruchShemQuiet@shema-6: ברוך']);
+    expect(only(placed('edot', 'mincha'), PREP)).toEqual(['poteach@offerings-13: פותח']);
+  });
+
+  it('marks the start of each Amidah, Modim deRabbanan (Edot), Tachanun and Aleinu', () => {
+    const REST = /^(amidahStart|modimDerabbanan|nefilatApayim|vaanachnuLoNeda|aleinu)$/;
+    expect(only(placed('ashkenaz', 'shacharit'), REST)).toEqual([
+      'amidahStart@amidah-2: אדני',
+      'nefilatApayim@nefilatApayim-2: רחום',
+      'vaanachnuLoNeda@shomerYisrael-5: מה',
+      'amidahStart@musafRoshChodesh-3: אדני',
+      'aleinu@aleinu-1: ואנחנו',
+    ]);
+    expect(only(placed('ashkenaz', 'mincha'), REST)).toEqual([
+      'amidahStart@amidah-3: אדני',
+      'nefilatApayim@tachanun-2: רחום',
+      'vaanachnuLoNeda@tachanun-7: מה',
+      'aleinu@aleinu-1: ואנחנו',
+    ]);
+    expect(only(placed('ashkenaz', 'maariv'), REST)).toEqual(['amidahStart@amidah-2: אדני', 'aleinu@aleinu-1: ואנחנו']);
+    expect(only(placed('edot', 'shacharit'), REST)).toEqual([
+      'amidahStart@amidah-2: אדני',
+      'modimDerabbanan@amidah-43: מודים',
+      'amidahStart@musafRoshChodesh-3: אדני',
+      'modimDerabbanan@musafRoshChodesh-17: מודים',
+      'aleinu@aleinu-2: ואנחנו',
+      'aleinu@aleinuRoshChodesh-2: ואנחנו',
+    ]);
+    expect(only(placed('edot', 'mincha'), REST)).toEqual([
+      'amidahStart@amidah-2: אדני',
+      'modimDerabbanan@amidah-45: מודים',
+      'aleinu@aleinu-2: ואנחנו',
+    ]);
+    expect(only(placed('edot', 'maariv'), REST)).toEqual(['amidahStart@amidah-2: אדני', 'aleinu@aleinu-2: ואנחנו']);
+  });
+
+  it('marks the Rosh Chodesh Musaf like the weekday Amidah', () => {
+    const musaf = (n: Nusach) => amidahIn(placed(n, 'shacharit'), 'musafRoshChodesh');
+    // Ashkenaz Musaf writes the Name as ה' and puts "ברוך אתה ה'" / "מגן אברהם" in separate rows.
+    expect(musaf('ashkenaz')).toEqual([
+      'avot-baruch@musafRoshChodesh-4: ברוך',
+      'avot-atah@musafRoshChodesh-4: אתה',
+      "avot-name@musafRoshChodesh-4: ה'",
+      'magenAvraham-baruch@musafRoshChodesh-6: ברוך',
+      'magenAvraham-atah@musafRoshChodesh-6: אתה',
+      "magenAvraham-name@musafRoshChodesh-6: ה'",
+      'kedushah-feet@musafRoshChodesh-15: נקדש',
+      'kedushah-kadosh@musafRoshChodesh-16: קדוש',
+      'kedushah-baruch@musafRoshChodesh-18: ברוך',
+      'kedushah-yimloch@musafRoshChodesh-20: ימלך',
+      'modim-bow@musafRoshChodesh-36: מודים',
+      "modim-name@musafRoshChodesh-36: ה'",
+      'modim-bow@musafRoshChodesh-41: מודים',
+      'hatovShimcha-baruch@musafRoshChodesh-52: ברוך',
+      'hatovShimcha-atah@musafRoshChodesh-52: אתה',
+      "hatovShimcha-name@musafRoshChodesh-52: ה'.",
+      ...OSEH('musafRoshChodesh-79'),
+    ]);
+    expect(musaf('edot')).toEqual([
+      ...AVOT_E.map((p) => p.replace('amidah-3', 'musafRoshChodesh-4')),
+      'kedushah-feet@musafRoshChodesh-8: כתר',
+      'kedushah-kadosh@musafRoshChodesh-8: קדוש',
+      'kedushah-baruch@musafRoshChodesh-8: ברוך',
+      'kedushah-yimloch@musafRoshChodesh-8: ימלך',
+      'modim-bow@musafRoshChodesh-16: מודים',
+      'modim-name@musafRoshChodesh-16: יהוה',
+      'hatovShimcha-baruch@musafRoshChodesh-21: ברוך',
+      'hatovShimcha-atah@musafRoshChodesh-21: אתה',
+      'hatovShimcha-name@musafRoshChodesh-21: יהוה',
+      ...OSEH('musafRoshChodesh-40'),
+    ]);
+  });
+
+  it('marks every Kaddish, but not Brich Shmei or Leshem Yichud', () => {
+    const KADDISH = /^kaddish-/;
+    for (const n of ['ashkenaz', 'edot'] as Nusach[]) {
+      for (const s of ['shacharit', 'mincha', 'maariv'] as ServiceId[]) {
+        const list = only(placed(n, s), KADDISH);
+        const count = (id: string) => list.filter((p) => p.startsWith(`${id}@`)).length;
+        const yitgadal = count('kaddish-yitgadal');
+        expect(yitgadal).toBeGreaterThan(0);
+        for (const id of ['kaddish-yehei', 'kaddish-yitbarach', 'kaddish-brichHu']) expect(count(id)).toBe(yitgadal);
+        // Only full Kaddish (not half Kaddish) ends with עושה שלום.
+        expect(count('kaddish-osehShalom')).toBeLessThan(yitgadal);
+      }
+    }
+    // A full Kaddish, one row per line (Ashkenaz), and one row for all of it (Edot).
+    expect(only(placed('ashkenaz', 'shacharit'), KADDISH).filter((p) => p.includes('@kaddishShalem-'))).toEqual([
+      'kaddish-yitgadal@kaddishShalem-1: יתגדל',
+      'kaddish-yehei@kaddishShalem-3: יהא',
+      'kaddish-yitbarach@kaddishShalem-4: יתברך',
+      'kaddish-brichHu@kaddishShalem-4: בריך',
+      'kaddish-osehShalom@kaddishShalem-8: עושה',
+    ]);
+    expect(only(placed('edot', 'shacharit'), KADDISH).filter((p) => /@kaveh-1[46]:/.test(p))).toEqual([
+      'kaddish-yitgadal@kaveh-14: יתגדל',
+      'kaddish-yehei@kaveh-14: יהא',
+      'kaddish-yitbarach@kaveh-14: יתברך.',
+      'kaddish-brichHu@kaveh-14: בריך',
+      'kaddish-osehShalom@kaveh-16: עושה',
+    ]);
+    // The leader's line and the congregation's "[בריך הוא]" in one row: one triangle.
+    expect(only(placed('ashkenaz', 'mincha'), KADDISH).filter((p) => p.includes('@halfKaddish-'))).toEqual([
+      'kaddish-yitgadal@halfKaddish-1: יתגדל',
+      'kaddish-yehei@halfKaddish-1: יהא',
+      'kaddish-yitbarach@halfKaddish-1: יתברך',
+      'kaddish-brichHu@halfKaddish-1: בריך',
+    ]);
+    // Brich Shmei (torahReading-7) says "דקודשא בריך הוא" too.
+    expect(placed('ashkenaz', 'shacharit').some((p) => p.includes('@torahReading-7:'))).toBe(false);
+    // Edot Maariv: Kaddish's עושה שלום gets the Kaddish mark, not the Amidah's.
+    expect(placed('edot', 'maariv').filter((p) => /@amidah-(66|70):/.test(p) && p.includes('osehShalom'))).toEqual([
+      'kaddish-osehShalom@amidah-66: עושה',
+      'kaddish-osehShalom@amidah-70: עושה',
+    ]);
+  });
+
+  it('marks the other services', () => {
+    const all = (n: Nusach, s: ServiceId) => only(placed(n, s), /^(?!kaddish-)/);
+    expect(all('ashkenaz', 'kriatShemaAlHamita')).toEqual([
+      'shemaEyes@kriatShemaAlHamita-4: שמע',
+      'baruchShemQuiet@kriatShemaAlHamita-6: ברוך',
+    ]);
+    // Edot repeats "ברוך שם" after Ana BeKoach (29): only the Shema's gets the Shema mark.
+    expect(all('edot', 'kriatShemaAlHamita')).toEqual([
+      'shemaEyes@kriatShemaAlHamita-9: שמע',
+      'baruchShemQuiet@kriatShemaAlHamita-10: ברוך',
+    ]);
+    expect(all('ashkenaz', 'birkatHamazon')).toEqual(['birkatHamazonSit@birkatHamazon-22: ברוך']);
+    expect(all('edot', 'birkatHamazon')).toEqual(['birkatHamazonSit@birkatHamazon-16: ברוך']);
+    expect(all('ashkenaz', 'brachotFood')).toEqual([2, 3, 4, 5, 6, 7].map((n) => `foodRightHand@brachot-${n}: ברוך`));
+    // Not the after-blessing (13) or Shehecheyanu (21).
+    expect(all('edot', 'brachotFood')).toEqual([3, 5, 7, 9, 11, 15, 17, 19].map((n) => `foodRightHand@brachot-${n}: ברוך`));
+    expect(all('ashkenaz', 'havdalah')).toEqual([
+      'havdalahCup@havdalah-1: הנה',
+      'havdalahSpices@havdalah-13: ברוך',
+      'havdalahFire@havdalah-15: ברוך',
+    ]);
+    expect(all('edot', 'havdalah')).toEqual([
+      'havdalahCup@havdalah-5: כוס',
+      'havdalahSpices@havdalah-12: ברוך',
+      'havdalahFire@havdalah-14: ברוך',
+    ]);
+    expect(all('ashkenaz', 'birkatHalevana')).toEqual([
+      'levanaBlessing@birkatHalevana-4: ברוך',
+      'levanaToes@birkatHalevana-6: כשם',
+      'levanaShalom@birkatHalevana-10: שלום',
+    ]);
+    expect(all('edot', 'birkatHalevana')).toEqual([
+      'levanaLook@birkatHalevana-6: כי',
+      'levanaBlessing@birkatHalevana-9: ברוך',
+      'levanaToes@birkatHalevana-13: כשם',
+      'levanaShalom@birkatHalevana-26: שלום',
+    ]);
+    expect(all('ashkenaz', 'chanukahLights')).toEqual(['chanukahHaneirot@brachot-1: הנרות']);
+    expect(all('edot', 'chanukahLights')).toEqual(['chanukahHaneirot@chanukahLights-9: הנרות']);
+    expect(only(placed('ashkenaz', 'maariv'), /^omerStand$/)).toEqual(['omerStand@sefiratHaomer-5: ברוך']);
+    expect(only(placed('edot', 'maariv'), /^omerStand$/)).toEqual(['omerStand@sefiratHaomer-4: ברוך']);
+    expect(all('ashkenaz', 'tefilatHaderech')).toEqual(['tefilatHaderech@tefilatHaderech-1: יהי']);
+    expect(all('edot', 'tefilatHaderech')).toEqual(['tefilatHaderech@tefilatHaderech-3: יהי']);
+  });
+
+  it('finds the same words without nikud in every service', () => {
+    for (const n of ['ashkenaz', 'edot'] as Nusach[]) {
+      for (const s of Object.keys(FIXTURE[n]) as ServiceId[]) {
+        expect(placed(n, s, false)).toEqual(placed(n, s));
+      }
+    }
   });
 });
 
@@ -187,5 +443,39 @@ describe('splitActionMarks and prayerWords', () => {
     });
     expect(words.map((w) => w.token)).toEqual(['עשה', 'שלום', 'יהוה']);
     expect(words[0].start).toBe(6);
+  });
+
+  it('skips instructions, even ones that quote an anchor', () => {
+    const seg = parseSegment('<small>יאמר עשה שלום</small> עֹשֶׂה שָׁלוֹם בִּמְרוֹמָיו', 'he');
+    expect(seg.runs.map((r) => r.style)).toEqual(['instruction', 'normal']);
+    const words = prayerWords(seg);
+    expect(words.map((w) => w.token)).toEqual(['עשה', 'שלום', 'במרומיו']);
+    expect(words[0].start).toBe(seg.runs[0].text.length + 1);
+    const [rows] = withActionMarks(
+      [{ id: 'amidahConcluding', rows: [{ key: 'k', index: 1, he: seg, en: null, insert: false }] }],
+      'ashkenaz',
+      'shacharit',
+    );
+    const row = rows[0] as SiddurRow;
+    expect(row.actions!.map((a) => a.id)).toEqual(['osehShalom-left']);
+    expect(row.he!.runs[0].text).toBe(seg.runs[0].text);
+  });
+
+  it('keeps a large letter inside a word and drops instruction letters joined to one', () => {
+    // שמ<big>ע</big> … אח<big>ד</big> (large letters are parsed as headings), and ⟦ל⟧אמת.
+    const shema = prayerWords(parseSegment('<b>שְׁמַ<big>ע</big> יִשְׂרָאֵל יְהֹוָה אֱלֹהֵֽינוּ יְהֹוָה אֶחָ<big>ד</big>:</b>', 'he'));
+    expect(shema.map((w) => w.token)).toEqual(['שמע', 'ישראל', 'יהוה', 'אלהינו', 'יהוה', 'אחד']);
+    expect(shema[0].start).toBe(0);
+    const emet = prayerWords({
+      kind: 'text',
+      runs: [
+        { text: 'אֱלֹהֵיכֶם', style: 'normal' },
+        { text: ' ל', style: 'instruction' },
+        { text: 'אֱמֶת', style: 'normal' },
+      ],
+      footnotes: [],
+    });
+    expect(emet.map((w) => w.token)).toEqual(['אלהיכם', 'אמת']);
+    expect(emet[1].start).toBe('אֱלֹהֵיכֶם ל'.length);
   });
 });
