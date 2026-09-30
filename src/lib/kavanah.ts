@@ -1,7 +1,10 @@
 /** Kavanah curriculum: paths → units → lessons → blocks. No React. */
 
+import amidahJson from '@/content/kavanah/amidah.json';
+import everydayJson from '@/content/kavanah/everyday.json';
 import focusJson from '@/content/kavanah/focus.json';
 import foundationsJson from '@/content/kavanah/foundations.json';
+import morningBlessingsJson from '@/content/kavanah/morning-blessings.json';
 
 import type { SiddurSectionId } from './siddur';
 
@@ -71,7 +74,13 @@ export function pathProgress(path: Path, completedIds: Iterable<string>): PathPr
 }
 
 /** Every learning path, foundations first. Add new paths (src/content/kavanah/<id>.json) here. */
-export const PATHS: Path[] = [foundationsPath, focusJson as Path];
+export const PATHS: Path[] = [
+  foundationsPath,
+  morningBlessingsJson as Path,
+  amidahJson as Path,
+  focusJson as Path,
+  everydayJson as Path,
+];
 
 export function findPath(id: string | null | undefined): Path | undefined {
   return PATHS.find((p) => p.id === id);

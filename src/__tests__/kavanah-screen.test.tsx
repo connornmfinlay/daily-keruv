@@ -5,7 +5,7 @@ import KavanahScreen from '../../app/(tabs)/kavanah';
 import KavanahPathScreen from '../../app/kavanah/path/[pathId]';
 import { LessonPlayer } from '../components/kavanah/LessonPlayer';
 import { setLanguage } from '../i18n';
-import { foundationsPath, pathLessons } from '../lib/kavanah';
+import { foundationsPath, pathLessons, PATHS } from '../lib/kavanah';
 import { XP_RULES } from '../lib/progress';
 import { useProgress } from '../state/progress';
 import { useSettings } from '../state/settings';
@@ -55,9 +55,9 @@ describe('Kavanah', () => {
     expect(useSettings.getState().kavanahPathId).toBe(foundationsPath.id);
   });
 
-  it('overview shows Start for an untouched path', async () => {
+  it('overview shows Start for every untouched path', async () => {
     await render(<KavanahScreen />);
-    expect(screen.getByText('Start')).toBeTruthy();
+    expect(screen.getAllByText('Start')).toHaveLength(PATHS.length);
   });
 
   it('path screen shows the units and lesson states', async () => {
