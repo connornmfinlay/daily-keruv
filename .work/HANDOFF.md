@@ -1,8 +1,21 @@
-# Orchestrator handoff (written 2026-09-27, updated 2026-09-28)
+# Orchestrator handoff (written 2026-09-27, updated 2026-09-30)
 
 For the next orchestrator (Claude). Read this after `docs/PRODUCT.md` (the product brief, source of truth) and `AGENTS.md` (workflow). Delete or update this file once you have acted on it.
 
-## Where things stand
+## Update 2026-09-30 (read first; older sections below may be stale)
+- Development is on **`main`** now (the cloud branch is merged). Tasks 001–089 are done except 044 (widget, parked). `scripts/check.sh` passes (~1700 tests).
+- Dev agents: Claude `dev` on Sonnet (Opus for complicated/sourcing work), each in `isolation: "worktree"`; first step `git reset --hard <main HEAD>` then `npm ci`. The orchestrator reviews inline, commits in the worktree, cherry-picks onto main and runs `scripts/check.sh` on the combined head.
+- This machine reaches Sefaria: `scripts/sefaria-text.mjs`, `sefaria-grep.mjs`, `sa-rema.mjs` (Mechaber vs Rema), `dump-siddur-text.mjs` (siddur anchors). Ben Ish Chai refs: `Ben Ish Hai, Halachot 1st Year, <Parasha> <n>`.
+- Done 2026-09-30: Shema marks (2nd-paragraph tefillin, kiss at each "tzitzit", Ashkenaz); 084 Hebrew date rolls at sunset + UTC+12..+14 Shabbat/zmanim; 085 triangle tap target + Edot "בלחש:" in Basic; 086 action-mark sources verified (`.work/research/siddur-actions.md`); 087 guide/holiday/kavanah/credit sources verified (`.work/research/content-verification.md`); 088 occasion lines in `en` layout + Ashkenaz Me'ein Shalosh; 089 marks round 2 (Me'ein Shalosh, Edot mayim acharonim, Torah reading, Birkat Kohanim, lulav).
+- Open follow-ups:
+  - Lulav marks show whenever Hallel is shown (text says "On Sukkot:"); a calendar condition on marks would limit them to Sukkot.
+  - Ashkenaz mayim acharonim, a bow at Gadlu, standing for the Torah reading: no source found (left out).
+  - Native Hebrew proofread of parsha recaps and holidays text; tone read of Tisha B'Av, Rosh Chodesh, Chol HaMoed entries (087).
+  - Device test: triangles' tap target, Basic mode, occasion highlighting, Aa sheet inset.
+  - Still NEEDS SEFARIA in the batch below: 023 siddur refs, 025 Daat version titles, 032 book version titles/MB Wikisource, 038 Omer nikud.
+  - Ideas not yet tasks: more Kavanah paths; a mitzvot browse screen; Nusach Sefard; a dark-mode splash.
+
+## Where things stand (2026-09-28)
 - Branch: **`claude/sleepy-maxwell-yxx1lo`** (the cloud session's branch; development continues here). `claude/eager-volta-9vva92` (the local Sefaria work) was fast-forwarded into it on 2026-09-28, so the two are the same up to `8b99592`. **Not merged to `main`**, which is still the initial agent-structure commit. The user tests from this branch with Expo Go (`npm install && npx expo start`).
 - Stack: Expo SDK 57, expo-router, TypeScript strict, zustand + AsyncStorage, i18next, @hebcal/core, react-native-svg, expo-file-system. `scripts/check.sh` passes (757 tests).
 - Mode: `.work/mode` = `claude-all` (dev = Claude `dev` agent, reviewer = headless Claude via `scripts/review.sh NNN`). Codex is not installed in the cloud container.
@@ -57,23 +70,6 @@ The full report is in **`.work/research/sefaria.md`**. Raw samples are in `.work
 - Tests that aren't routes go in `src/__tests__/`, because anything under `app/` becomes a route.
 
 ## Known follow-ups noted by devs (not bugs yet)
-- 082–083 (action markers, 2026-09-30):
-  - 139 sourced marks are in `src/content/siddur/actionMarks.json`. Sources are listed as `- NOTE: verify` in the task files, with the research in `.work/research/siddur-actions.md`.
-  - Not researched yet: Me'ein Shalosh, mayim acharonim, the Torah reading, Birkat Kohanim, lulav (Sukkot).
-  - The inline triangle's touch target is small (no hitSlop on nested Text).
-- 077–081 (siddur port, 2026-09-30):
-  - The new Basic-mode cue sources in `amidahNotes.json` (SA OC 61:5, 61:13, 131:1 + Rema) were cited from memory; verify them.
-  - Edot Arvit shows the source's "בלחש:" label next to the Baruch Shem cue.
-  - The `en` layout doesn't split Ya'aleh V'Yavo into occasion lines.
-  - Ashkenaz Me'ein Shalosh occasion lines aren't split.
-  - Not device-tested: the Aa sheet inset, Basic mode, occasion highlighting.
-  - Network scripts, run by hand: `scripts/check-siddur-refs.mjs`, `scripts/scan-siddur-small.mjs --compare`.
-  - The superseded branch `siddur-minimal-english-instructions` (632c4be) is kept for reference; its task numbers 055–060 clash with main's.
-- The streak store passes an empty `restDays` set, so Shabbat currently counts as a missed day. Task 010 must pass the real rest days.
-- `getHebrewDate` uses the civil day and doesn't roll over at sunset.
-- `src/lib/shabbat.ts` `anchor()` is only valid for UTC−11..+11, so New Zealand and Tonga could be off by a day.
-- Saved settings load after launch, so the default theme and language can flash first. Consider keeping the splash screen up until `useSettings.persist.hasHydrated()`.
-- `src/__tests__/settings-screen.test.tsx` flakes. It failed again once in a full run on 2026-09-28 and passed on re-run and in isolation, so it's probably a timeout under load. Consider raising its timeout.
 - 016:
   - the 25 MB cache cap isn't a user setting yet
   - there's no shared `isRestNow()` helper, so callers pass their own
@@ -112,30 +108,23 @@ Full reports are in `.work/double-check/NNN.md`. **Fix the REVISE items first**,
 Each item was merged after inline review only. For each one, run `scripts/review.sh NNN` against the commit's diff (e.g. `git show <sha>`), or have a local agent review it.
 - 015 siddur calendar flags (`54e002c`): check the tachanun-free days and the Sephardi/Ashkenazi Hallel and Tal differences against a luach.
 - 017 XP/levels/badges (`fbf9637`).
-- 019 Kavanah foundations (`19f791a`): re-check the new OC 61:5 paraphrase wording against Sefaria.
 - 011 Notification planner (pure) with Shabbat/Yom Tov silence (`f1af31b`)
 - 010 Apply the Shabbat/Yom Tov rule on app open + day rollover (`55ebafd`): try on a device across a real Shabbat (RestScreen, counter +1 after havdalah)
 - 014 Jerusalem compass screen (`f9f7e99`): try on a device: true heading, haptic, calibration hint
 - 020 Kavanah section UI + lesson player (`9a9911d`): try the lesson flow on a device, incl. Hebrew RTL
 - 022 Siddur text markup parser + display transforms (pure lib) (`77bc0ca`): spot-check parse output on a few more live Sefaria segments of both nusachim
 - 023 Siddur structure data for both nusachim + service resolver (pure) (`c7e5b1b`): NEEDS SEFARIA: verify every guessed ref and Edot heading match string listed as NOTE in .work/tasks/023-siddur-structure.md (fetch each ref, confirm node names/segment numbers)
-- 021 Shabbat and Kashrut section screens (`d0e914b`): NEEDS SEFARIA: verify the guide sources listed as NOTE in .work/tasks/021-shabbat-kashrut-sections.md (incl. the unsourced Sephardi bracha-before-lighting item)
 - 024 Fix flaky settings-screen test (`bc727bd`)
 - 018 Cartoon Third Temple logo + app icon (`6077921`): Logo **redrawn 2026-09-28** to the user's reference: a columned Temple porch, side wings, steps and courtyard walls, on white. The art lives in `src/components/logoArt.json`, shared by `Logo.tsx` and `scripts/make-icons.mjs`; rerun `node scripts/make-icons.mjs --preview` after editing. USER: approve the new look (`.work/preview/logo.png`). App name: the user chose to keep **"Daily Keruv" in English in both languages** (2026-09-28; `he.json` `app.name` changed)
 - 012 Schedule notifications on device + notification settings UI (`b7f8f5d`): needs a development build to test real notifications on a device
-- 026 Text-style settings, fonts on demand, and About/credits (`4ef89b9`): check Metsudah CC-BY version on Sefaria for the credit line
 - 030 Joint streak sync engine + Supabase schema (no UI) (`7aedf68`): USER: create a Supabase project, enable anonymous sign-in, run supabase/migrations/0001_joint_streak.sql, put URL + anon key in a local .env; review RLS policies
 - 025 Siddur download + pinning service (`b7d6862`): NEEDS SEFARIA: replace the empty Daat he version title for the 4 Ashkenaz sections; do one real end-to-end download of each nusach
 - 034 Home XP/level + badges screen + daily actions XP (`83e77f9`)
-- 033 Parsha of the week: recap + explanation (`971a862`): verify the NOTE items in .work/tasks/033-parsha-recap.md (refs, attributed ideas); native Hebrew read-through of recaps
-- Kashrut guide expansion (2026-09-28, 7 new topics: blood/liver/eggs, milk-bread-wine, ingredients, appliances, mix-ups, kashrut in Israel, challah): NEEDS SEFARIA + native Hebrew read: verify the cited refs (YD 66:3, 73:1, 112, 115:1-2, 123, 322-324, 92-98) and the challah quantities/eggs/chalav Yisrael wording; check the Hebrew.
 - 027 Siddur: service list + reader (`82cc500`): try on a device with a real download of both nusachim; check layouts, RTL, inserts on a Rosh Chodesh
 - 032 Bite-sized book reader (Learn tab) (`fcf93cd`): NEEDS SEFARIA/WIKISOURCE: verify the version titles, Orot refs, Tanchuma node names and MB Wikisource page titles listed as NOTE in .work/tasks/032-book-reader.md; check the Tanakh versions used by parsha Read it (Miqra al pi ha-Masorah CC-BY-SA, JPS 1917 PD)
 - 029 First-run onboarding (`249d156`): try the first-run flow on a device (both languages); check the gate redirect to Home
-- 028 Siddur: inline kavanah notes + compass at the Amidah (`ef8a4e2`): NEEDS SEFARIA: verify kavanah-note sources listed as NOTE in .work/tasks/028-siddur-kavanah-compass.md
 - 031 Partner pairing UI + sync triggers (`4c54e86`): USER: also run supabase/migrations/0002_leave_couple.sql; test pairing end-to-end on two phones (needs a development build + .env)
 - 038 Omer counting (2026-09-28, inline review only): NEEDS native/print check: nikud of the blessing, HaRachaman and count words; בָּעֹמֶר vs לָעֹמֶר by tradition; missed-night guidance (SA OC 489:8, "practice differs"); semi-mourning periods for both traditions. Try the nightly reminder on a device.
-- 035 Holidays guide (2026-09-28, inline review only): NEEDS SEFARIA + Hebrew read: verify the seif-level sources and the other items listed as NOTE in .work/tasks/035-holidays-guide.md; proofread the agent-drafted Hebrew; read the Tisha B'Av, Rosh Chodesh and Chol HaMoed entries (not reviewed inline).
 - 036 Home holiday card + prep checklist (`2b2230b`): try on a device near a holiday; check the "Worth getting soon" wording.
 - 037 Holiday/fast/Chanukah reminders + erev Yom Tov warning (2026-09-28): device test needed. Defaults chosen by the dev (fast-day, Chanukah, prep times) and Yom Kippur start using candle lighting need a look. The scheduler plans only 7 days ahead (`PLAN_DAYS`), so a long-lead prep reminder (e.g. 28 days) is scheduled only when the app is opened in the week before it fires; fine for daily users, consider a longer horizon for `holidayPrep` if needed.
 - 046 Family guide (2026-09-28, inline review only): NEEDS a rabbi/Sefaria read before release: all sources in familyGuide.json were written from memory (ten `verify:` notes in .work/tasks/046-family-life-guide.md); the family-purity, marriage and interfaith/conversion topics especially; the Sephardi blessing-of-children item is deliberately generic; proofread the Hebrew. Family facts are not in the Home daily-fact rotation (user hasn't decided).
