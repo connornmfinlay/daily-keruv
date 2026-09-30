@@ -42,15 +42,15 @@
         "source": "Genesis 32:33; Leviticus 7:23"
       },
       {
-        "en": "Ashkenazim follow the Rema, who permits beef with certain small lung adhesions. \"Glatt\" (smooth) is a stricter standard that many Ashkenazim choose today.",
-        "he": "האשכנזים נוהגים כרמ\"א, המתיר בשר בקר עם סירכות קטנות מסוימות בריאה. \"גלאט\" (חלק) הוא הידור שרבים מהאשכנזים בוחרים בו כיום.",
-        "source": "Rema, Yoreh De'ah 39",
+        "en": "Ashkenazim follow the Rema, who permits beef with certain lung adhesions that come away when gently rubbed. \"Glatt\" (smooth) is a stricter standard that many Ashkenazim choose today.",
+        "he": "האשכנזים נוהגים כרמ\"א, המתיר בשר בקר עם סירכות מסוימות בריאה, שנמעכות ונעלמות במישוש קל. \"גלאט\" (חלק) הוא הידור שרבים מהאשכנזים בוחרים בו כיום.",
+        "source": "Rema, Yoreh De'ah 39:13",
         "tradition": "ashkenazi"
       },
       {
         "en": "Sephardim follow the Shulchan Aruch, which requires beef lungs completely free of adhesions. Look for \"Chalak Beit Yosef\" on the label.",
         "he": "הספרדים נוהגים כשולחן ערוך, המצריך ריאה חלקה לגמרי בלי סירכות. חפשו על התווית \"חלק בית יוסף\".",
-        "source": "Shulchan Aruch, Yoreh De'ah 39",
+        "source": "Shulchan Aruch, Yoreh De'ah 39:10",
         "tradition": "sephardi"
       },
       {
@@ -93,7 +93,7 @@
       {
         "en": "After dairy, it is usually enough to eat something pareve, rinse your mouth and wash your hands before eating meat. Many wait longer after hard, aged cheese.",
         "he": "אחרי מאכל חלבי מספיק בדרך כלל לאכול משהו פרווה, לשטוף את הפה ולרחוץ את הידיים לפני אכילת בשר. רבים ממתינים יותר אחרי גבינה קשה ומיושנת.",
-        "source": "Shulchan Aruch, Yoreh De'ah 89:2"
+        "source": "Shulchan Aruch, Yoreh De'ah 89:2 (hard cheese: Rema)"
       },
       {
         "en": "People eating meat and people eating dairy at the same table use a reminder between them, such as separate placemats or an object on the table.",
@@ -205,8 +205,8 @@
         "tradition": "ashkenazi"
       },
       {
-        "en": "Following the Shulchan Aruch, egg matzah (matzah ashirah) may be eaten on Pesach, though not to fulfil the mitzvah of matzah at the Seder. Many Sephardim still avoid it; ask your rabbi.",
-        "he": "לפי השולחן ערוך מותר לאכול מצה עשירה בפסח, אך לא יוצאים בה ידי חובת מצה בליל הסדר. ספרדים רבים נמנעים ממנה בכל זאת; שאלו את רבכם.",
+        "en": "Following the Shulchan Aruch, egg matzah (matzah ashirah) may be eaten on Pesach, though not to fulfil the mitzvah of matzah at the Seder. Customs differ between communities, so ask your rabbi.",
+        "he": "לפי השולחן ערוך מותר לאכול מצה עשירה בפסח, אך לא יוצאים בה ידי חובת מצה בליל הסדר. המנהגים שונים בין הקהילות, לכן שאלו את רבכם.",
         "source": "Shulchan Aruch, Orach Chaim 462:1",
         "tradition": "sephardi"
       }
@@ -256,8 +256,8 @@
         "source": "Shulchan Aruch, Yoreh De'ah 73:1"
       },
       {
-        "en": "A blood spot found in an egg is a question: customs differ about whether the spot may simply be removed, and the usual practice is to discard that egg. So crack each egg into a clear glass before it goes into other food. If in doubt, ask a rabbi.",
-        "he": "כשמוצאים כתם דם בביצה יש לכך דינים, ומנהגים שונים אם אפשר להסירו: המנהג הרווח הוא לזרוק ביצה כזו. לכן שוברים כל ביצה לכוס שקופה לפני שמוסיפים אותה למאכל. במקרה של ספק שאלו רב.",
+        "en": "A blood spot found in an egg is a question. The Shulchan Aruch allows removing a spot found in the white, while the Ashkenazi custom (the Rema) is to discard any egg with blood in it. So crack each egg into a clear glass before it goes into other food. If in doubt, ask a rabbi.",
+        "he": "כשמוצאים כתם דם בביצה יש לכך דינים. השולחן ערוך מתיר להסיר כתם שנמצא בחלבון, ומנהג אשכנז (הרמ\"א) הוא לזרוק כל ביצה שיש בה דם. לכן שוברים כל ביצה לכוס שקופה לפני שמוסיפים אותה למאכל. במקרה של ספק שאלו רב.",
         "source": "Shulchan Aruch, Yoreh De'ah 66:3"
       }
     ]
@@ -394,7 +394,7 @@
       {
         "en": "The piece that is set aside is not eaten. Traditionally it is burned, or wrapped and thrown away respectfully.",
         "he": "החתיכה שהופרשה אינה נאכלת. לפי המסורת שורפים אותה, או עוטפים וזורקים אותה בכבוד.",
-        "source": "Shulchan Aruch, Yoreh De'ah 322"
+        "source": "Rema, Yoreh De'ah 322:5"
       }
     ]
   }

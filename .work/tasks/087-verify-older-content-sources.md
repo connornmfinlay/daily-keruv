@@ -1,5 +1,5 @@
 # Verify the older "NEEDS SEFARIA" content sources
-Status: todo
+Status: done
 
 ## Goal
 Clear the Sefaria part of the double-check batch in .work/HANDOFF.md ("Double-check batch"). This machine
