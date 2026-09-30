@@ -7,13 +7,18 @@ For the next orchestrator (Claude). Read this after `docs/PRODUCT.md` (the produ
 - Dev agents: Claude `dev` on Sonnet (Opus for complicated/sourcing work), each in `isolation: "worktree"`; first step `git reset --hard <main HEAD>` then `npm ci`. The orchestrator reviews inline, commits in the worktree, cherry-picks onto main and runs `scripts/check.sh` on the combined head.
 - This machine reaches Sefaria: `scripts/sefaria-text.mjs`, `sefaria-grep.mjs`, `sa-rema.mjs` (Mechaber vs Rema), `dump-siddur-text.mjs` (siddur anchors). Ben Ish Chai refs: `Ben Ish Hai, Halachot 1st Year, <Parasha> <n>`.
 - Done 2026-09-30: Shema marks (2nd-paragraph tefillin, kiss at each "tzitzit", Ashkenaz); 084 Hebrew date rolls at sunset + UTC+12..+14 Shabbat/zmanim; 085 triangle tap target + Edot "בלחש:" in Basic; 086 action-mark sources verified (`.work/research/siddur-actions.md`); 087 guide/holiday/kavanah/credit sources verified (`.work/research/content-verification.md`); 088 occasion lines in `en` layout + Ashkenaz Me'ein Shalosh; 089 marks round 2 (Me'ein Shalosh, Edot mayim acharonim, Torah reading, Birkat Kohanim, lulav).
+- Done later 2026-09-30: 090 lulav marks only on Sukkot (marks can carry `when`); 091 siddur/book refs verified (Daat pinned, Berakhot English title, Omer sources + Sephardi count); 092 mitzvot browse screen; 093 Kavanah multi-path (PATHS registry, chosen path); 094–097 four new Kavanah paths (morning-blessings, amidah, focus, everyday; 52 lessons, sources in `.work/research/kavanah-*.md`); 098 Home "Today's learning" card.
 - Open follow-ups:
+  - Talmud Shekalim (Daf Yomi) doesn't load: Sefaria has no Bavli Shekalim; Daf Yomi uses the Yerushalmi. Needs a mapping task.
+  - About credits missing for Daat, Singer and the Sefaria Community Translation (091).
+  - Kavanah paths: native Hebrew read; 095 has 4 unquoted statements on custom differences (listed in its research file); 094's "shelo asani" lesson needs a tone read.
+  - Home learning card: no "done today" tick (reading/kavanah state keep no dates).
   - Lulav marks show whenever Hallel is shown (text says "On Sukkot:"); a calendar condition on marks would limit them to Sukkot.
   - Ashkenaz mayim acharonim, a bow at Gadlu, standing for the Torah reading: no source found (left out).
   - Native Hebrew proofread of parsha recaps and holidays text; tone read of Tisha B'Av, Rosh Chodesh, Chol HaMoed entries (087).
   - Device test: triangles' tap target, Basic mode, occasion highlighting, Aa sheet inset.
   - Still NEEDS SEFARIA in the batch below: 023 siddur refs, 025 Daat version titles, 032 book version titles/MB Wikisource, 038 Omer nikud.
-  - Ideas not yet tasks: more Kavanah paths; a mitzvot browse screen; Nusach Sefard; a dark-mode splash.
+  - Ideas not yet tasks: Nusach Sefard; a dark-mode splash.
 
 ## Where things stand (2026-09-28)
 - Branch: **`claude/sleepy-maxwell-yxx1lo`** (the cloud session's branch; development continues here). `claude/eager-volta-9vva92` (the local Sefaria work) was fast-forwarded into it on 2026-09-28, so the two are the same up to `8b99592`. **Not merged to `main`**, which is still the initial agent-structure commit. The user tests from this branch with Expo Go (`npm install && npx expo start`).
