@@ -23,9 +23,14 @@ export type ActionMark = {
   occurrence?: number;
   /** Only in segments that also contain these words. */
   withinHe?: string;
+  /** Only on days when this holds (see `ActionDay`); every day when absent. */
+  when?: 'sukkot';
   action: ActionText;
   source: string;
 };
+
+/** Today's calendar facts for marks with a `when` condition (from `SiddurFlags`). */
+export type ActionDay = { sukkot?: boolean };
 
 /** A triangle in a row: `action` in both languages and its source. */
 export type RowAction = { id: string; action: ActionText; source: string };
@@ -126,9 +131,11 @@ export function withActionMarks(
   nusach: Nusach,
   service: ServiceId,
   marks: ActionMark[] = ACTION_MARKS,
+  day: ActionDay = {},
 ): ReaderRow[][] {
   const active = marks.filter(
-    (m) => (m.nusach === 'both' || m.nusach === nusach) && (!m.services || m.services.includes(service)),
+    (m) => (m.nusach === 'both' || m.nusach === nusach) && (!m.services || m.services.includes(service)) &&
+      (!m.when || day[m.when]),
   );
   const seen = new Map<ActionMark, number>();
   return sections.map(({ id, rows }) => {

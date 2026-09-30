@@ -26,9 +26,9 @@ function rowsFor(nusach: Nusach, service: ServiceId, nikud = true) {
 }
 
 /** `id@row: next word` for every triangle, in row order. */
-function placed(nusach: Nusach, service: ServiceId, nikud = true): string[] {
+function placed(nusach: Nusach, service: ServiceId, nikud = true, sukkot = false): string[] {
   const out: string[] = [];
-  for (const rows of withActionMarks(rowsFor(nusach, service, nikud), nusach, service)) {
+  for (const rows of withActionMarks(rowsFor(nusach, service, nikud), nusach, service, undefined, { sukkot })) {
     for (const row of rows as SiddurRow[]) {
       if (!row.actions || !row.he) continue;
       const pieces = splitActionMarks(row.he.runs.map((r) => r.text).join(''));
@@ -450,19 +450,25 @@ describe('action marks in every service (task 083)', () => {
     // Lulav: the first Hodu, each Ana hoshi'a na, and the doubled Hodu at the end (Edot prints the
     // repeats as instructions, which are not marked; nor are the Ashkenaz congregation's Hodu notes).
     const lulav = /^lulav/;
-    expect(only(placed('ashkenaz', 'shacharit'), lulav)).toEqual([
+    expect(only(placed('ashkenaz', 'shacharit', true, true), lulav)).toEqual([
       'lulavHodu@hallel-8: הודו',
       'lulavAna@hallel-16: אנא',
       'lulavAna@hallel-17: אנא',
       'lulavHoduEnd@hallel-20: הודו',
       'lulavHoduEnd@hallel-20: הודו',
     ]);
-    expect(only(placed('edot', 'shacharit'), lulav)).toEqual([
+    expect(only(placed('edot', 'shacharit', true, true), lulav)).toEqual([
       'lulavHodu@hallel-15: הודו',
       'lulavAna@hallel-21: אנא',
       'lulavAna@hallel-21: אנא',
       'lulavHoduEnd@hallel-23: הודו',
     ]);
+  });
+
+  it('places the lulav marks only on Sukkot', () => {
+    for (const n of ['ashkenaz', 'edot'] as Nusach[]) {
+      expect(only(placed(n, 'shacharit'), /^lulav/)).toEqual([]);
+    }
   });
 
   it('finds the same words without nikud in every service', () => {

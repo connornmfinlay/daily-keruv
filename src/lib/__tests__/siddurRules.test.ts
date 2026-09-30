@@ -22,6 +22,7 @@ const summer: SiddurFlags = {
   roshChodesh: false,
   cholHamoed: false,
   ledavid: false,
+  sukkot: false,
   fastDay: null,
   motzaeiShabbat: false,
   yomTovThisWeek: false,

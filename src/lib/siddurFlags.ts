@@ -57,6 +57,8 @@ export type SiddurFlags = {
   cholHamoed: boolean;
   /** LeDavid (Psalm 27) after the service: 1 Elul to Hoshana Rabba (21 Tishrei) inclusive. */
   ledavid: boolean;
+  /** The lulav is taken: 15 to 21 Tishrei (Hoshana Rabba included, Shemini Atzeret not). */
+  sukkot: boolean;
   /** Which public fast today is (Shacharit and Mincha's day), e.g. for the Edot Song of the Day. */
   fastDay: 'gedaliah' | 'tevet' | 'esther' | 'tammuz' | 'av' | null;
 };
@@ -379,6 +381,7 @@ export function getSiddurFlags(
     roshChodesh: isRoshChodesh(hd),
     cholHamoed: isCholHamoed(hd, israel),
     ledavid: m === ELUL || (m === TISHREI && d <= 21),
+    sukkot: m === TISHREI && d >= 15 && d <= 21,
     fastDay: publicFast(hd),
   };
 }

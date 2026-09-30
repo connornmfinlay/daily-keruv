@@ -2875,10 +2875,11 @@
     "at": 0,
     "occurrence": 1,
     "action": {
-      "en": "On Sukkot: holding the lulav and etrog together, wave them at \"Hodu\" (and at each \"Hodu\" the congregation answers): three times out and back in each direction, east, south, west, north, up, down. The order is a custom; follow your community",
-      "he": "בסוכות: אוחזים את הלולב והאתרוג יחד ומנענעים בהודו (ובכל הודו שעונים הקהל): שלוש הולכות והובאות לכל רוח, מזרח, דרום, מערב, צפון, מעלה, מטה. הסדר מנהג; נוהגים כמנהג המקום"
+      "en": "holding the lulav and etrog together, wave them at \"Hodu\" (and at each \"Hodu\" the congregation answers): three times out and back in each direction, east, south, west, north, up, down. The order is a custom; follow your community",
+      "he": "אוחזים את הלולב והאתרוג יחד ומנענעים בהודו (ובכל הודו שעונים הקהל): שלוש הולכות והובאות לכל רוח, מזרח, דרום, מערב, צפון, מעלה, מטה. הסדר מנהג; נוהגים כמנהג המקום"
     },
-    "source": "Shulchan Aruch OC 651:8 (with Rema), 651:9, 651:10, 651:11; Mishnah Berurah 651:47"
+    "source": "Shulchan Aruch OC 651:8 (with Rema), 651:9, 651:10, 651:11; Mishnah Berurah 651:47",
+    "when": "sukkot"
   },
   {
     "id": "lulavHodu",
@@ -2893,10 +2894,11 @@
     "at": 0,
     "occurrence": 1,
     "action": {
-      "en": "On Sukkot: holding the lulav and etrog together, wave them at \"Hodu\": three times out and back in each direction. The custom in Jerusalem, after the Arizal: south, north, east, up, down, west. Customs differ; follow your community",
-      "he": "בסוכות: אוחזים את הלולב והאתרוג יחד ומנענעים בהודו: שלוש הולכות והובאות לכל רוח. מנהג ירושלים על פי האר\"י: דרום, צפון, מזרח, מעלה, מטה, מערב. המנהגים שונים; נוהגים כמנהג המקום"
+      "en": "holding the lulav and etrog together, wave them at \"Hodu\": three times out and back in each direction. The custom in Jerusalem, after the Arizal: south, north, east, up, down, west. Customs differ; follow your community",
+      "he": "אוחזים את הלולב והאתרוג יחד ומנענעים בהודו: שלוש הולכות והובאות לכל רוח. מנהג ירושלים על פי האר\"י: דרום, צפון, מזרח, מעלה, מטה, מערב. המנהגים שונים; נוהגים כמנהג המקום"
     },
-    "source": "Shulchan Aruch OC 651:8, 651:9, 651:11; Kaf HaChayim OC 651:103"
+    "source": "Shulchan Aruch OC 651:8, 651:9, 651:11; Kaf HaChayim OC 651:103",
+    "when": "sukkot"
   },
   {
     "id": "lulavHoduEnd",
@@ -2911,10 +2913,11 @@
     "at": 0,
     "withinHe": "אלי אתה ואודך",
     "action": {
-      "en": "On Sukkot: wave the lulav again at this \"Hodu\" (twice in all, as it is said twice)",
-      "he": "בסוכות: מנענעים שוב בהודו זה (שתי פעמים, לפי שכופלים אותו)"
+      "en": "wave the lulav again at this \"Hodu\" (twice in all, as it is said twice)",
+      "he": "מנענעים שוב בהודו זה (שתי פעמים, לפי שכופלים אותו)"
     },
-    "source": "Shulchan Aruch OC 651:8"
+    "source": "Shulchan Aruch OC 651:8",
+    "when": "sukkot"
   },
   {
     "id": "lulavAna",
@@ -2928,9 +2931,10 @@
     "anchorHe": "אנא יהוה הושיעה נא",
     "at": 0,
     "action": {
-      "en": "On Sukkot: wave the lulav at \"Ana Hashem hoshi'a na\" (twice in all, as it is said twice)",
-      "he": "בסוכות: מנענעים באנא ה' הושיעה נא (שתי פעמים, לפי שכופלים אותו)"
+      "en": "wave the lulav at \"Ana Hashem hoshi'a na\" (twice in all, as it is said twice)",
+      "he": "מנענעים באנא ה' הושיעה נא (שתי פעמים, לפי שכופלים אותו)"
     },
-    "source": "Shulchan Aruch OC 651:8"
+    "source": "Shulchan Aruch OC 651:8",
+    "when": "sukkot"
   }
 ]

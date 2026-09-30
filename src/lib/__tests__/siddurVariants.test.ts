@@ -225,6 +225,7 @@ describe("buildRows with Ya'aleh V'Yavo", () => {
     roshChodesh: true,
     cholHamoed: false,
     ledavid: false,
+    sukkot: false,
     fastDay: null,
     motzaeiShabbat: false,
     yomTovThisWeek: false,

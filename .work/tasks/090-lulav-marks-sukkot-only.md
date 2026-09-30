@@ -1,5 +1,5 @@
 # Siddur: show the lulav marks only on Sukkot
-Status: todo
+Status: done
 
 ## Goal
 Task 089 added lulav-waving marks in Hallel (ids in src/content/siddur/actionMarks.json with text starting

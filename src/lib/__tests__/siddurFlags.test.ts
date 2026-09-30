@@ -53,6 +53,7 @@ describe('getSiddurFlags', () => {
       roshChodesh: false,
       cholHamoed: false,
       ledavid: false,
+      sukkot: false,
       fastDay: null,
       motzaeiShabbat: false,
       yomTovThisWeek: false,
@@ -247,5 +248,12 @@ describe("yomTovThisWeek (Motza'ei Shabbat before a weekday Yom Tov, Rema OC 295
   it("is false outside Motza'ei Shabbat", () => {
     expect(flags('2027-04-18', 'maariv').yomTovThisWeek).toBe(false); // Sunday night
     expect(flags('2027-04-17', 'mincha').yomTovThisWeek).toBe(false);
+  });
+
+  it('sukkot is true on 15 to 21 Tishrei only', () => {
+    expect(flags('2026-09-26', 'shacharit').sukkot).toBe(true); // 15 Tishrei 5787
+    expect(flags('2026-10-02', 'shacharit').sukkot).toBe(true); // 21, Hoshana Rabba
+    expect(flags('2026-10-03', 'shacharit').sukkot).toBe(false); // 22, Shemini Atzeret
+    expect(flags('2026-10-11', 'shacharit').sukkot).toBe(false); // Rosh Chodesh
   });
 });

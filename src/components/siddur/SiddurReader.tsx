@@ -117,7 +117,7 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
     );
     // Triangles at the words where you bow, stand straight or rise.
     const rows = actionMarkers
-      ? withActionMarks(resolved.map((r, i) => ({ id: r.section.id, rows: named[i] })), nusach, service)
+      ? withActionMarks(resolved.map((r, i) => ({ id: r.section.id, rows: named[i] })), nusach, service, undefined, { sukkot: flags.sukkot })
       : named;
     return resolved.map((r, i) => {
       const intro: Item[] = hasSectionKavanah(r.section.id, kavanahNotes)
