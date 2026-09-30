@@ -214,3 +214,18 @@ describe("upcomingShabbat", () => {
     expect(w.id).toBe("2026-10-02-both");
   });
 });
+
+describe("far-east time zones", () => {
+  const AUCKLAND: Loc = { latitude: -36.85, longitude: 174.76, timeZone: "Pacific/Auckland", israel: false };
+  const KIRITIMATI: Loc = { latitude: 1.87, longitude: -157.4, timeZone: "Pacific/Kiritimati", israel: false };
+  const dayName = (d: Date, tz: string) =>
+    new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "long" }).format(d);
+
+  it.each([AUCKLAND, KIRITIMATI])("$timeZone: candle lighting on local Friday, havdalah on local Saturday", (loc) => {
+    const ws = getRestWindows(new Date("2026-10-12T00:00:00Z"), new Date("2026-10-22T00:00:00Z"), loc, OPTS);
+    const w = ws.find((x) => x.kind === "shabbat")!;
+    expect(dayName(w.start, loc.timeZone)).toBe("Friday");
+    expect(dayName(new Date(w.end.getTime() - MIN), loc.timeZone)).toBe("Saturday");
+    expect(w.id).toBe("2026-10-16-shabbat");
+  });
+});

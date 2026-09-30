@@ -1,4 +1,4 @@
-import { getHebrewDate, getNextPrayer, getParsha, getZmanim, Loc, ZMAN_KEYS } from '../calendar';
+import { getHebrewDate, hebrewDateFor, getNextPrayer, getParsha, getZmanim, Loc, ZMAN_KEYS } from '../calendar';
 
 const JERUSALEM: Loc = {
   latitude: 31.778,
@@ -135,5 +135,34 @@ describe('getNextPrayer', () => {
       startsAt: tomorrow.sunrise,
       endsAt: tomorrow.sofZmanTfillaGRA,
     });
+  });
+});
+
+describe('hebrewDateFor', () => {
+  const NY: Loc = { latitude: 40.7128, longitude: -74.006, timeZone: 'America/New_York', israel: false };
+  const cases: [string, Loc][] = [
+    ['Jerusalem', JERUSALEM],
+    ['New York', NY],
+  ];
+  it.each(cases)('rolls over at sunset in %s', (_n, loc) => {
+    const sunset = getZmanim(new Date('2026-10-01T12:00:00Z'), loc).sunset!;
+    const before = hebrewDateFor(new Date(sunset.getTime() - 60_000), 'en', loc);
+    const after = hebrewDateFor(new Date(sunset.getTime() + 60_000), 'en', loc);
+    expect(before).toBe('20 Tishrei 5787');
+    expect(after).toBe('21 Tishrei 5787');
+  });
+
+  it('keeps the civil day without a location or without sunset', () => {
+    expect(hebrewDateFor(new Date(2026, 9, 1, 23, 0), 'en', null)).toBe('20 Tishrei 5787');
+    const tromso: Loc = { latitude: 69.65, longitude: 18.96, timeZone: 'Europe/Oslo', israel: false };
+    expect(hebrewDateFor(new Date('2026-12-21T22:00:00Z'), 'en', tromso)).toBe('11 Tevet 5787');
+  });
+});
+
+describe('zmanim near midnight', () => {
+  it('keeps a tzeit after local midnight after sunset (far north in summer)', () => {
+    const lerwick: Loc = { latitude: 60.15, longitude: -1.14, timeZone: 'Europe/London', israel: false };
+    const z = getZmanim(new Date('2026-06-10T12:00:00Z'), lerwick);
+    if (z.sunset && z.tzeit) expect(z.tzeit.getTime()).toBeGreaterThan(z.sunset.getTime());
   });
 });

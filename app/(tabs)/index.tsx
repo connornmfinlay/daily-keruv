@@ -13,7 +13,7 @@ import { RecapLink } from '../../src/components/RecapLink';
 import { SearchButton } from '../../src/components/SearchButton';
 import { StreakCard } from '../../src/components/StreakCard';
 import { ZmanimCard } from '../../src/components/ZmanimCard';
-import { getHebrewDate } from '../../src/lib/calendar';
+import { hebrewDateFor } from '../../src/lib/calendar';
 import { getFactOfDay, getMitzvahOfDay } from '../../src/lib/daily';
 import { homeLines } from '../../src/lib/personalDates';
 import { civilDay, hourIn, localNoon } from '../../src/lib/time';
@@ -68,7 +68,7 @@ export default function HomeScreen() {
           {t(greetingKey(hourIn(now, timeZone)))}
         </Text>
         <Text testID="home-hebrew-date" style={{ color: theme.colors.textMuted, fontSize: theme.font.md }}>
-          {getHebrewDate(todayDate, lang)}
+          {hebrewDateFor(now, lang, location)}
         </Text>
         {dateLines.map((line) => (
           <Text key={line.id} testID={`home-date-${line.id}`} style={{ color: theme.colors.text, fontSize: theme.font.md }}>

@@ -10,6 +10,8 @@ import { useSettings } from '../state/settings';
 // require/transform cost (4-8 s). Touch them at file load, outside the per-test timeout.
 void [Pressable, ScrollView, Switch, Text, TextInput, View];
 
+jest.setTimeout(30000);
+
 const initial = useSettings.getState();
 
 describe('SettingsScreen', () => {

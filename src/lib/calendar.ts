@@ -62,7 +62,36 @@ function safe(fn: () => Date): Date | null {
   }
 }
 
+function civilKey(date: Date, timeZone: string): string {
+  const d = dayIn(date, timeZone);
+  return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+}
+
+/**
+ * hebcal computes a solar day from the location's longitude, so where the zone is far from
+ * the longitude's natural offset (e.g. Kiritimati, UTC+14 at 157 W) the whole day can land on
+ * the neighbouring civil day. Work out the shift in whole days from chatzot (midday is always on
+ * its own civil day) and apply it to every zman, so a late tzeit or an early alot keeps its place.
+ */
+function dayShift(chatzot: Date | null, day: Date, timeZone: string): number {
+  if (!chatzot) return 0;
+  const want = `${day.getFullYear()}-${day.getMonth()}-${day.getDate()}`;
+  for (const k of [0, -1, 1]) {
+    if (civilKey(new Date(chatzot.getTime() + k * DAY_MS), timeZone) === want) return k * DAY_MS;
+  }
+  return 0;
+}
+
 function zmanimForDay(day: Date, loc: Loc): Record<ZmanKey, Date | null> {
+  const raw = rawZmanimForDay(day, loc);
+  const shift = dayShift(raw.chatzot, day, loc.timeZone);
+  if (!shift) return raw;
+  const out = {} as Record<ZmanKey, Date | null>;
+  for (const k of ZMAN_KEYS) out[k] = raw[k] && new Date(raw[k].getTime() + shift);
+  return out;
+}
+
+function rawZmanimForDay(day: Date, loc: Loc): Record<ZmanKey, Date | null> {
   const elevation = loc.elevation ?? 0;
   const gloc = new GeoLocation(
     loc.name ?? null,
@@ -101,6 +130,19 @@ export function getHebrewDate(date: Date, lang: Lang): string {
   const hd = new HDate(date);
   if (lang === 'he') return hd.renderGematriya(true);
   return `${hd.getDate()} ${hd.getMonthName()} ${hd.getFullYear()}`;
+}
+
+/**
+ * Hebrew date shown to the user "now": after local sunset at `loc` it is the next Hebrew day.
+ * Without a location, or with no sunset (polar), the civil day is kept.
+ */
+export function hebrewDateFor(now: Date, lang: Lang, loc?: Loc | null): string {
+  const day = loc ? dayIn(now, loc.timeZone) : new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12);
+  const sunset = loc ? zmanimForDay(day, loc).sunset : null;
+  if (sunset && now.getTime() >= sunset.getTime()) {
+    return getHebrewDate(new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1, 12), lang);
+  }
+  return getHebrewDate(day, lang);
 }
 
 /**

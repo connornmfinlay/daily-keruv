@@ -1,5 +1,5 @@
 # Hebrew date rolls over at sunset; Shabbat windows right for UTC+12..+14
-Status: todo
+Status: done
 
 ## Goal
 Two calendar bugs from the handoff follow-ups:

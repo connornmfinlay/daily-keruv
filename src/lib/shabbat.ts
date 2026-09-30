@@ -40,9 +40,21 @@ function addDays(day: Day, n: number): Day {
   return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() };
 }
 
-/** An instant inside the civil day (UTC noon is the same date for UTC-11..UTC+11). */
-function anchor(day: Day): Date {
-  return new Date(Date.UTC(day.y, day.m - 1, day.d, 12));
+/** An instant at local noon of the civil day in `timeZone` (right for UTC-12..UTC+14). */
+function anchor(day: Day, timeZone: string): Date {
+  const utcNoon = Date.UTC(day.y, day.m - 1, day.d, 12);
+  const p = new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    hourCycle: "h23",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+    hour: "numeric",
+    minute: "numeric",
+  }).formatToParts(new Date(utcNoon));
+  const g = (t: string) => Number(p.find((x) => x.type === t)?.value);
+  const asUtc = Date.UTC(g("year"), g("month") - 1, g("day"), g("hour"), g("minute"));
+  return new Date(utcNoon - (asUtc - utcNoon));
 }
 
 function iso(day: Day): string {
@@ -53,7 +65,7 @@ function restDay(
   day: Day,
   israel: boolean,
 ): { shabbat: boolean; yomtov: boolean } {
-  const shabbat = anchor(day).getUTCDay() === 6;
+  const shabbat = new Date(Date.UTC(day.y, day.m - 1, day.d)).getUTCDay() === 6;
   // HDate reads the device-local y/m/d of a Date, so build one at device-local noon.
   const hd = new HDate(new Date(day.y, day.m - 1, day.d, 12));
   const events = HebrewCalendar.getHolidaysOnDate(hd, israel) ?? [];
@@ -62,18 +74,18 @@ function restDay(
 }
 
 function windowStart(erev: Day, loc: Loc, opts: RestOpts): Date {
-  const sunset = getZmanim(anchor(erev), loc).sunset;
+  const sunset = getZmanim(anchor(erev, loc.timeZone), loc).sunset;
   // No sunset (polar day/night): fall back to the anchor instant so the window still exists.
-  const base = sunset ?? anchor(erev);
+  const base = sunset ?? anchor(erev, loc.timeZone);
   return new Date(base.getTime() - opts.candleLightingMinutes * MIN_MS);
 }
 
 function windowEnd(last: Day, loc: Loc, opts: RestOpts): Date {
-  const z = getZmanim(anchor(last), loc);
+  const z = getZmanim(anchor(last, loc.timeZone), loc);
   if (opts.havdalahMinutes > 0 && z.sunset) {
     return new Date(z.sunset.getTime() + opts.havdalahMinutes * MIN_MS);
   }
-  return z.tzeit ?? z.sunset ?? new Date(anchor(last).getTime() + DAY_MS / 4);
+  return z.tzeit ?? z.sunset ?? new Date(anchor(last, loc.timeZone).getTime() + DAY_MS / 4);
 }
 
 /**
