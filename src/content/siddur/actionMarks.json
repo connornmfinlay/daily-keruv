@@ -578,7 +578,7 @@
       "en": "Rise on your toes (a custom; not everywhere)",
       "he": "מתרוממים על קצות האצבעות (מנהג; לא בכל מקום)"
     },
-    "source": "Rema OC 125:2; Mishnah Berurah 125:8 (Tanchuma, Tzav)"
+    "source": "Rema OC 125:2; Mishnah Berurah 125:8 (Tanchuma, Tzav); Beit Yosef OC 125; Kaf HaChayim OC 125:10–12"
   },
   {
     "id": "kedushah-baruch",
@@ -612,10 +612,10 @@
     "occurrence": 1,
     "withinHe": "נקדישך ונעריצך",
     "action": {
-      "en": "Rise on your toes (a custom; not everywhere)",
-      "he": "מתרוממים על קצות האצבעות (מנהג; לא בכל מקום)"
+      "en": "Some rise on their toes here (a custom; the Kaf HaChayim, following the Arizal, does not)",
+      "he": "יש מתרוממים על קצות האצבעות (מנהג; לדעת כף החיים על פי האר\"י אין מתרוממים כאן)"
     },
-    "source": "Rema OC 125:2; Mishnah Berurah 125:7 (Shelah)"
+    "source": "Rema OC 125:2; Mishnah Berurah 125:7 (Shelah); Kaf HaChayim OC 125:11"
   },
   {
     "id": "kedushah-yimloch",
@@ -649,10 +649,10 @@
     "occurrence": 1,
     "withinHe": "נקדישך ונעריצך",
     "action": {
-      "en": "Rise on your toes (a custom; not everywhere)",
-      "he": "מתרוממים על קצות האצבעות (מנהג; לא בכל מקום)"
+      "en": "Some rise on their toes here (a custom; the Kaf HaChayim, following the Arizal, does not)",
+      "he": "יש מתרוממים על קצות האצבעות (מנהג; לדעת כף החיים על פי האר\"י אין מתרוממים כאן)"
     },
-    "source": "Rema OC 125:2; Mishnah Berurah 125:7 (Shelah)"
+    "source": "Rema OC 125:2; Mishnah Berurah 125:7 (Shelah); Kaf HaChayim OC 125:11"
   },
   {
     "id": "modehAni",
@@ -772,7 +772,7 @@
       "en": "Place the head tefillin above the hairline, centred between the eyes; say the blessing, then tighten the strap",
       "he": "מניחים תפילין של ראש מעל תחילת השיער, כנגד בין העיניים; מברכים ואחר כך מהדקים"
     },
-    "source": "Shulchan Aruch OC 25:5, 25:8 (with the Rema), 27:9"
+    "source": "Shulchan Aruch OC 25:5, 25:8 (with the Rema), 27:9–10"
   },
   {
     "id": "tefillinBaruchShem",
@@ -823,7 +823,7 @@
       "en": "Stand for this verse (a custom, from the Arizal)",
       "he": "עומדים בפסוק זה (מנהג, על פי האר\"י)"
     },
-    "source": "Ben Ish Chai, Vayigash 2"
+    "source": "Ben Ish Chai, Vayigash 1"
   },
   {
     "id": "baruchSheamar",
@@ -1067,8 +1067,8 @@
     "at": 0,
     "occurrence": 1,
     "action": {
-      "en": "Say this Kedushah sitting (a custom)",
-      "he": "אומרים קדושה זו בישיבה (מנהג)"
+      "en": "Say this Kedushah sitting",
+      "he": "אומרים קדושה זו בישיבה"
     },
     "source": "Ben Ish Chai, Shemot 2"
   },
@@ -1969,7 +1969,7 @@
       "en": "Rise on your toes (a custom; not everywhere)",
       "he": "מתרוממים על קצות האצבעות (מנהג; לא בכל מקום)"
     },
-    "source": "Rema OC 125:2; Mishnah Berurah 125:8 (Tanchuma, Tzav)"
+    "source": "Rema OC 125:2; Mishnah Berurah 125:8 (Tanchuma, Tzav); Beit Yosef OC 125; Kaf HaChayim OC 125:10–12"
   },
   {
     "id": "kedushah-baruch",
@@ -1984,10 +1984,10 @@
     "occurrence": 1,
     "withinHe": "כתר יתנו לך",
     "action": {
-      "en": "Rise on your toes (a custom; not everywhere)",
-      "he": "מתרוממים על קצות האצבעות (מנהג; לא בכל מקום)"
+      "en": "Some rise on their toes here (a custom; the Kaf HaChayim, following the Arizal, does not)",
+      "he": "יש מתרוממים על קצות האצבעות (מנהג; לדעת כף החיים על פי האר\"י אין מתרוממים כאן)"
     },
-    "source": "Rema OC 125:2; Mishnah Berurah 125:7 (Shelah)"
+    "source": "Rema OC 125:2; Mishnah Berurah 125:7 (Shelah); Kaf HaChayim OC 125:11"
   },
   {
     "id": "kedushah-yimloch",
@@ -2002,10 +2002,10 @@
     "occurrence": 1,
     "withinHe": "כתר יתנו לך",
     "action": {
-      "en": "Rise on your toes (a custom; not everywhere)",
-      "he": "מתרוממים על קצות האצבעות (מנהג; לא בכל מקום)"
+      "en": "Some rise on their toes here (a custom; the Kaf HaChayim, following the Arizal, does not)",
+      "he": "יש מתרוממים על קצות האצבעות (מנהג; לדעת כף החיים על פי האר\"י אין מתרוממים כאן)"
     },
-    "source": "Rema OC 125:2; Mishnah Berurah 125:7 (Shelah)"
+    "source": "Rema OC 125:2; Mishnah Berurah 125:7 (Shelah); Kaf HaChayim OC 125:11"
   },
   {
     "id": "osehShalom-left",
@@ -2536,8 +2536,8 @@
     "at": 0,
     "withinHe": "מאורי האש",
     "action": {
-      "en": "Look at the fingernails of your right hand by the light of the flame, fingers bent into the palm",
-      "he": "מסתכלים בציפורני יד ימין לאור הנר, כשהאצבעות כפופות לתוך כף היד"
+      "en": "Look at the fingernails of your right hand by the light of the flame, fingers bent into the palm (a custom)",
+      "he": "מסתכלים בציפורני יד ימין לאור הנר, כשהאצבעות כפופות לתוך כף היד (מנהג)"
     },
     "source": "Shulchan Aruch OC 298:3 (with the Rema)"
   },
@@ -2554,8 +2554,8 @@
     "at": 0,
     "withinHe": "מאורי האש",
     "action": {
-      "en": "Look at your fingernails by the light of the flame: bend the fingertips of your right hand into the palm, the thumb under the fingers",
-      "he": "מסתכלים בציפורניים לאור הנר: כופפים את ראשי אצבעות יד ימין לתוך כף היד, והאגודל מכוסה תחתיהן"
+      "en": "Look at your fingernails by the light of the flame: bend the fingertips of your right hand into the palm, the thumb under the fingers (a custom)",
+      "he": "מסתכלים בציפורניים לאור הנר: כופפים את ראשי אצבעות יד ימין לתוך כף היד, והאגודל מכוסה תחתיהן (מנהג)"
     },
     "source": "Shulchan Aruch OC 298:3; Ben Ish Chai, Vayetzei (2nd year) 15"
   },

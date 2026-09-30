@@ -1,5 +1,5 @@
 # Verify the siddur action-mark and Basic-mode cue sources against Sefaria
-Status: todo
+Status: done
 
 ## Goal
 Accuracy over invention (docs/PRODUCT.md). Tasks 079, 082, 083 cited sources partly from memory. This machine

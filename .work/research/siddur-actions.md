@@ -130,3 +130,61 @@ Name" wording.
   (parsed as a heading) inside a prayer word (שמ<big>ע</big>), so the Shema verse can be anchored.
 - A mark's `sections` is optional: without it the anchor is searched in every section of its services
   (used for Kaddish).
+
+## Verification (task 086)
+Every distinct `source` in `actionMarks.json` and `amidahNotes.json` was fetched from Sefaria (v3 API, Hebrew,
+2026-09-30) and read against the mark's action. Nothing was removed; anchors are unchanged.
+
+| Source (as cited) | Result |
+|---|---|
+| SA OC 113:7; MB 113:12–13 (Ashkenaz Avot/Magen Avraham/Hatov Shimcha, Modim Name) | verified |
+| SA OC 113:7; BIC Beshalach 6 (Edot bows) | verified |
+| SA OC 113:1, 127:1; MB 113:12 (Modim bow) | verified |
+| SA OC 113:7; MB 113:12 / BIC Beshalach 21 (Modim, straighten at the Name) | verified |
+| SA OC 123:1; MB 123:4–5 (Oseh Shalom steps and bows) | verified |
+| SA OC 125:2; MB 125:4 (feet together at Kedushah) | verified |
+| Rema OC 125:2; MB 125:8 (Kadosh), Ashkenaz | verified |
+| same, Edot Kadosh | corrected: + Beit Yosef OC 125, Kaf HaChayim OC 125:10–12. BY: "ואינו כן שכולם נושאים גופם כלפי מעלה"; KH 125:12: "מגביהין עקבי רגליהם וגופם למעלה" |
+| Rema OC 125:2; MB 125:7 (Baruch/Yimloch), Ashkenaz | verified |
+| same, Edot Baruch/Yimloch | corrected: + Kaf HaChayim OC 125:11, action softened to "Some rise… (the Kaf HaChayim, following the Arizal, does not)". KH: "נראה דאין לו מקום לדילוג זה של ברוך וימלוך" |
+| Kitzur 1:2; MB 1:8 (Modeh Ani) | verified |
+| SA OC 4:1–2 (+ BIC Toldot 4) (netilat yadayim) | verified |
+| SA OC 8:1–2 (tallit) | verified |
+| SA OC 25:8, 27:1, 27:6 / 25:5 (hand tefillin) | verified |
+| SA OC 25:5, 25:8 (Rema), 27:9 (head tefillin) | corrected: 27:9 → 27:9–10 ("centred between the eyes" is 27:10: "כדי שתהא כנגד בין העינים") |
+| Rema OC 25:5 (Baruch Shem after the head tefillin) | verified |
+| BIC Vayera 16 (finger windings) | verified |
+| BIC Vayigash 2 (stand for "Hashem Melech") | corrected: Vayigash 2 → Vayigash 1. Vayigash 2 is about Selichot and refers back; 1 rules "וצריך לאומרו מעומד" |
+| Rema OC 51:7; MB 51:1 / BIC Vayigash 7 (Baruch She'amar) | verified |
+| Rema OC 51:7; MB 51:19 / Kaf HaChayim 51:43 (Vayevarech David) | verified |
+| MB 51:19 / BIC Vayigash 13 (tzedakah) | verified |
+| SA OC 51:7 (Poteach), Rema OC 51:7 (Yishtabach) | verified |
+| Ta'amei HaMinhagim 55:2, citing Kol Bo 7 (Barchu) | verified ("וכשאומר ברכו כורע וזוקף בשם. כל בו אות ז'", kuntres acharon) |
+| BIC Shemot 1, 2, 5, 8 (Yotzer tefillin, Kedushat Yotzer, tallit/tzitzit, stand at Tehillot) | verified; Shemot 2 says "צריך לאמרה מיושב", so the Kedushat Yotzer mark no longer says "(a custom)" |
+| SA OC 24:2; Arukh HaShulchan OC 60:9 (gather tzitzit) | verified |
+| SA OC 61:5; MB 61:17 (cover eyes); SA OC 61:13 (Baruch Shem quietly) | verified |
+| SA OC 28:1; MB 61:39 / BIC Vaera 21 (touch tefillin) | verified |
+| Kitzur 17:7; MB 24:4; AhS OC 60:9; BIC Vaera 22 (tzitzit look/kiss) | verified |
+| SA OC 95:1 (Rema) (Amidah start); SA OC 127:1 (Modim deRabbanan) | verified |
+| SA OC 131:1–2 (Rema); MB 131:10 (Nefilat Apayim); MB 131:9 (Va'anachnu) | verified |
+| MB 132:9; Ba'er Hetev OC 132:4 (Aleinu) | verified |
+| SA OC 56:4, 56:5 (Kaddish) | verified |
+| SA OC 206:4, 183:9, 110:4 (food, Birkat HaMazon, Tefilat HaDerech) | verified |
+| SA OC 296:6 (Rema); 206:4 (Havdalah cup, spices) | verified |
+| SA OC 298:3 (Rema) / BIC Vayetzei (2nd yr) 15 (Havdalah fire) | verified; SA says "נוהגים להסתכל", so both marks now end "(a custom)" |
+| SA OC 426:2, Rema there; BIC Vayikra (2nd yr) 23, 25 (Kiddush Levana) | verified (Rema "ורוקד ג' פעמים כנגדה" is read as rising on the toes; the "Shalom aleichem" mark cites only the Rema, for both nusachs) |
+| SA OC 676:4; MB 676:8 (Chanukah); SA OC 489:1 (Omer) | verified |
+
+Basic-mode cues and notes (`amidahNotes.json`):
+| Note | Result |
+|---|---|
+| steps: SA 94:1, 95:1; Rema 95:1; MB 95:3 | verified |
+| avot (Ashkenaz): SA 113:1, 113:7; MB 113:12 | verified |
+| avot (Edot): SA 113:1, 113:7 | corrected: + Kitzur 18:11 for "straighten up before God's Name" ("וקודם שאמר את השם זוקף") |
+| modim: SA 113:1, 113:5, 127:1 | corrected: 113:5 (how low to bow) → 113:7, + Kitzur 18:11 |
+| kedushah (Ashkenaz): Tur and Beit Yosef OC 125 | corrected: + Rema 125:2, MB 125:7–8 (Baruch/Yimloch is the Shelah's, in MB 125:7) |
+| kedushah (Edot): Tur and Beit Yosef OC 125 | corrected: + Kaf HaChayim OC 125:10–12; text now "some also at Baruch and Yimloch" (KH 125:11 above) |
+| shemaCoverEyes: SA 61:5 | verified, + MB 61:17; text now says "(the custom)" (SA: "נוהגין ליתן ידיהם על פניהם") |
+| baruchShem: SA 61:13 | verified ("צריך לומר בשכמל"ו בחשאי") |
+| tachanunLean: SA 131:1 and the Rema | corrected: 131:1 → 131:1–2 (sitting is 131:2: "נפילת אפים מיושב ולא מעומד") |
+| osehShalom: SA 123:1–2 | verified |

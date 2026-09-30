@@ -21,7 +21,7 @@
     "beforeHe": "ברוך אתה יהוה אלהינו ואלהי אבותינו",
     "en": "Bow at “Baruch” and straighten up before God's Name. Bow the same way at “Baruch atah… Magen Avraham” at the end of this blessing. Apart from here and Modim, do not bow at the start or end of other blessings. Customs vary; ask your rabbi.",
     "he": "שוחים ב״ברוך״ וזוקפים לפני השם. כך שוחים גם ב״ברוך אתה… מגן אברהם״ בסוף הברכה. מלבד כאן ובמודים, אין שוחים בתחילת ברכה או בסופה. המנהגים שונים; שאלו את הרב.",
-    "source": "Shulchan Aruch OC 113:1, 113:7"
+    "source": "Shulchan Aruch OC 113:1, 113:7; Kitzur Shulchan Aruch 18:11"
   },
   {
     "id": "kedushah",
@@ -29,15 +29,15 @@
     "beforeHe": "נקדש את שמך",
     "en": "Kedushah: stand with your feet together. Many rise on their toes at “Kadosh, kadosh, kadosh”, “Baruch” and “Yimloch”.",
     "he": "בקדושה עומדים ברגליים צמודות. רבים נוהגים להתרומם על קצות האצבעות ב״קדוש קדוש קדוש״, ב״ברוך״ וב״ימלוך״.",
-    "source": "Tur and Beit Yosef OC 125 (a widespread custom)"
+    "source": "Tur and Beit Yosef OC 125; Rema OC 125:2; Mishnah Berurah 125:7–8"
   },
   {
     "id": "kedushah",
     "nusach": "edot",
     "beforeHe": "נקדישך ונעריצך",
-    "en": "Kedushah: stand with your feet together. Many rise on their toes at “Kadosh, kadosh, kadosh”, “Baruch” and “Yimloch”.",
-    "he": "בקדושה עומדים ברגליים צמודות. רבים נוהגים להתרומם על קצות האצבעות ב״קדוש קדוש קדוש״, ב״ברוך״ וב״ימלוך״.",
-    "source": "Tur and Beit Yosef OC 125 (a widespread custom)"
+    "en": "Kedushah: stand with your feet together. Many rise on their toes at “Kadosh, kadosh, kadosh”; some also at “Baruch” and “Yimloch”.",
+    "he": "בקדושה עומדים ברגליים צמודות. רבים נוהגים להתרומם על קצות האצבעות ב״קדוש קדוש קדוש״, ויש שגם ב״ברוך״ וב״ימלוך״.",
+    "source": "Tur and Beit Yosef OC 125; Kaf HaChayim OC 125:10–12"
   },
   {
     "id": "modim",
@@ -45,7 +45,7 @@
     "beforeHe": "מודים אנחנו לך",
     "en": "Bow at “Modim” and straighten up before God's Name. Bow again at “Baruch atah… hatov shimcha” at the end. In the repetition, the congregation says Modim deRabbanan while bowing.",
     "he": "שוחים ב״מודים״ וזוקפים לפני השם, ושוחים שוב ב״ברוך אתה… הטוב שמך״ בסוף הברכה. בחזרת הש״ץ הקהל אומר ״מודים דרבנן״ בשחייה.",
-    "source": "Shulchan Aruch OC 113:1, 113:5, 127:1"
+    "source": "Shulchan Aruch OC 113:1, 113:7, 127:1; Kitzur Shulchan Aruch 18:11"
   },
   {
     "id": "osehShalom",
@@ -63,9 +63,9 @@
     ],
     "basicOnly": true,
     "beforeHe": "שמע ישראל",
-    "en": "Cover your eyes for the first line.",
-    "he": "מכסים את העיניים בפסוק הראשון.",
-    "source": "Shulchan Aruch OC 61:5"
+    "en": "Cover your eyes for the first line (the custom).",
+    "he": "מכסים את העיניים בפסוק הראשון (מנהג).",
+    "source": "Shulchan Aruch OC 61:5; Mishnah Berurah 61:17"
   },
   {
     "id": "baruchShem",
@@ -90,6 +90,6 @@
     "beforeHe": "רחום וחנון חטאתי לפניך",
     "en": "Sit and rest your head on your arm.",
     "he": "יושבים ומניחים את הראש על הזרוע.",
-    "source": "Shulchan Aruch OC 131:1 and the Rema there"
+    "source": "Shulchan Aruch OC 131:1–2 and the Rema there"
   }
 ]
