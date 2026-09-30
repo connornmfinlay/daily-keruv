@@ -208,6 +208,13 @@ export default function TextStyleScreen() {
           value={s.kavanahNotes}
           onValueChange={s.setKavanahNotes}
         />
+        <ToggleRow
+          label={t('textStyle.actionMarkers')}
+          testID="action-markers"
+          value={s.actionMarkers}
+          onValueChange={s.setActionMarkers}
+        />
+        <Text style={muted}>{t('textStyle.actionMarkersHint')}</Text>
       </Section>
       <Section title={t('textStyle.hebrewText')}>
         <ToggleRow label={t('textStyle.nikud')} testID="nikud" value={s.nikud} onValueChange={s.setNikud} />

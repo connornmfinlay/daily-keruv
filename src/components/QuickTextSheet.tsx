@@ -104,6 +104,12 @@ export function QuickTextSheet({ context, onClose }: Props) {
                 value={s.kavanahNotes}
                 onValueChange={s.setKavanahNotes}
               />
+              <ToggleRow
+                label={t('textStyle.actionMarkers')}
+                testID="quick-action-markers"
+                value={s.actionMarkers}
+                onValueChange={s.setActionMarkers}
+              />
             </>
           ) : null}
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>

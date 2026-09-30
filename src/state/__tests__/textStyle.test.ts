@@ -98,17 +98,30 @@ describe('text style store', () => {
     expect(migrateTextStyle({ layouts, nikud: false }, 1)).toEqual({ ...DEFAULT_TEXT_STYLE, layouts, nikud: false });
   });
 
-  it('keeps stored v2 instructions and kavanah notes', () => {
-    const v2 = { ...DEFAULT_TEXT_STYLE, instructions: 'basic', kavanahNotes: false };
-    expect(migrateTextStyle(v2, 2)).toEqual(v2);
+  it('keeps stored v2 instructions and kavanah notes, and turns action markers on', () => {
+    const { actionMarkers: _, ...v2 } = { ...DEFAULT_TEXT_STYLE, instructions: 'basic', kavanahNotes: false };
+    expect(migrateTextStyle(v2, 2)).toEqual({ ...v2, actionMarkers: true });
+  });
+
+  it('gives v2 prefs action markers on when rehydrated', async () => {
+    const { actionMarkers: _, ...v2 } = { ...DEFAULT_TEXT_STYLE, nikud: false };
+    await AsyncStorage.setItem(TEXT_STYLE_STORAGE_KEY, JSON.stringify({ state: v2, version: 2 }));
+    await useTextStyle.persist.rehydrate();
+    expect(useTextStyle.getState()).toMatchObject({ actionMarkers: true, nikud: false });
+  });
+
+  it('keeps stored v3 action markers off', () => {
+    const v3 = { ...DEFAULT_TEXT_STYLE, actionMarkers: false };
+    expect(migrateTextStyle(v3, 3)).toEqual(v3);
   });
 
   it('persists instructions and kavanah notes', async () => {
     useTextStyle.getState().setInstructions('basic');
     useTextStyle.getState().setKavanahNotes(false);
+    useTextStyle.getState().setActionMarkers(false);
     await new Promise((r) => setTimeout(r, 0));
     const saved = JSON.parse((await AsyncStorage.getItem(TEXT_STYLE_STORAGE_KEY)) ?? '{}');
-    expect(saved.version).toBe(2);
-    expect(saved.state).toMatchObject({ instructions: 'basic', kavanahNotes: false });
+    expect(saved.version).toBe(3);
+    expect(saved.state).toMatchObject({ instructions: 'basic', kavanahNotes: false, actionMarkers: false });
   });
 });

@@ -75,13 +75,15 @@ describe('quick text menu', () => {
     await render(<QuickTextSheet context="siddur" onClose={() => {}} />);
     await fireEvent.press(screen.getByTestId('quick-instructions-basic'));
     await fireEvent(screen.getByTestId('quick-kavanah-notes'), 'valueChange', false);
-    expect(useTextStyle.getState()).toMatchObject({ instructions: 'basic', kavanahNotes: false });
+    await fireEvent(screen.getByTestId('quick-action-markers'), 'valueChange', false);
+    expect(useTextStyle.getState()).toMatchObject({ instructions: 'basic', kavanahNotes: false, actionMarkers: false });
   });
 
   it('leaves siddur instructions out of the other readers', async () => {
     await render(<QuickTextSheet context="books" onClose={() => {}} />);
     expect(screen.queryByTestId('quick-instructions-basic')).toBeNull();
     expect(screen.queryByTestId('quick-kavanah-notes')).toBeNull();
+    expect(screen.queryByTestId('quick-action-markers')).toBeNull();
   });
 
   it('shows the Aa button and the settings cog in the siddur header', async () => {

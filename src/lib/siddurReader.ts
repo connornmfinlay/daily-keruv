@@ -4,6 +4,7 @@ import notesJson from '@/content/siddur/amidahNotes.json';
 import refuahJson from '@/content/siddur/refuahInsert.json';
 
 import type { RefuahNames } from './refuah';
+import type { RowAction } from './siddurActions';
 import type { Condition, Nusach, ResolvedSection, ServiceId, SiddurSectionId } from './siddur';
 import { evalCondition, normaliseHe } from './siddur';
 import type { Service, SiddurFlags } from './siddurFlags';
@@ -69,6 +70,8 @@ export type SiddurRow = {
   note?: boolean;
   /** The Hebrew split into Ya'aleh V'Yavo's occasion lines (see `withVariants`). */
   variants?: VariantLine[];
+  /** Action triangles, in the order of their placeholders in `he` (see `withActionMarks`). */
+  actions?: RowAction[];
 };
 
 export type RowOptions = { nikud: boolean; kabbalisticName: boolean };

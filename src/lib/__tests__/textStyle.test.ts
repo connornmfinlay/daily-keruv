@@ -19,6 +19,7 @@ const prefs: TextStylePrefs = {
   kabbalisticName: false,
   instructions: 'full',
   kavanahNotes: true,
+  actionMarkers: true,
 };
 
 describe('basicInstructions', () => {

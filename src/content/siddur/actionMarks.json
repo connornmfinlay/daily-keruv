@@ -1,0 +1,613 @@
+[
+  {
+    "id": "avot-baruch",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv"
+    ],
+    "sections": [
+      "amidah"
+    ],
+    "anchorHe": "ברוך אתה יהוה אלהינו ואלהי אבותינו",
+    "at": 0,
+    "occurrence": 1,
+    "action": {
+      "en": "Bend your knees",
+      "he": "כורעים בברכיים"
+    },
+    "source": "Shulchan Aruch OC 113:7; Mishnah Berurah 113:12–13"
+  },
+  {
+    "id": "avot-atah",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv"
+    ],
+    "sections": [
+      "amidah"
+    ],
+    "anchorHe": "ברוך אתה יהוה אלהינו ואלהי אבותינו",
+    "at": 1,
+    "occurrence": 1,
+    "action": {
+      "en": "Bow",
+      "he": "שוחים"
+    },
+    "source": "Shulchan Aruch OC 113:7; Mishnah Berurah 113:12–13"
+  },
+  {
+    "id": "avot-name",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv"
+    ],
+    "sections": [
+      "amidah"
+    ],
+    "anchorHe": "ברוך אתה יהוה אלהינו ואלהי אבותינו",
+    "at": 2,
+    "occurrence": 1,
+    "action": {
+      "en": "Straighten up at God's Name",
+      "he": "זוקפים בשם"
+    },
+    "source": "Shulchan Aruch OC 113:7; Mishnah Berurah 113:12–13"
+  },
+  {
+    "id": "avot-baruch",
+    "nusach": "edot",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv"
+    ],
+    "sections": [
+      "amidah"
+    ],
+    "anchorHe": "ברוך אתה יהוה אלהינו ואלהי אבותינו",
+    "at": 0,
+    "occurrence": 1,
+    "action": {
+      "en": "Bow",
+      "he": "כורעים ושוחים"
+    },
+    "source": "Shulchan Aruch OC 113:7"
+  },
+  {
+    "id": "avot-name",
+    "nusach": "edot",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv"
+    ],
+    "sections": [
+      "amidah"
+    ],
+    "anchorHe": "ברוך אתה יהוה אלהינו ואלהי אבותינו",
+    "at": 2,
+    "occurrence": 1,
+    "action": {
+      "en": "Straighten up at God's Name (some straighten just before it; customs vary)",
+      "he": "זוקפים בשם (יש הזוקפים מעט לפניו; המנהגים שונים)"
+    },
+    "source": "Shulchan Aruch OC 113:7"
+  },
+  {
+    "id": "magenAvraham-baruch",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv"
+    ],
+    "sections": [
+      "amidah"
+    ],
+    "anchorHe": "ברוך אתה יהוה מגן אברהם",
+    "at": 0,
+    "occurrence": 1,
+    "action": {
+      "en": "Bend your knees",
+      "he": "כורעים בברכיים"
+    },
+    "source": "Shulchan Aruch OC 113:7; Mishnah Berurah 113:12–13"
+  },
+  {
+    "id": "magenAvraham-atah",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv"
+    ],
+    "sections": [
+      "amidah"
+    ],
+    "anchorHe": "ברוך אתה יהוה מגן אברהם",
+    "at": 1,
+    "occurrence": 1,
+    "action": {
+      "en": "Bow",
+      "he": "שוחים"
+    },
+    "source": "Shulchan Aruch OC 113:7; Mishnah Berurah 113:12–13"
+  },
+  {
+    "id": "magenAvraham-name",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv"
+    ],
+    "sections": [
+      "amidah"
+    ],
+    "anchorHe": "ברוך אתה יהוה מגן אברהם",
+    "at": 2,
+    "occurrence": 1,
+    "action": {
+      "en": "Straighten up at God's Name",
+      "he": "זוקפים בשם"
+    },
+    "source": "Shulchan Aruch OC 113:7; Mishnah Berurah 113:12–13"
+  },
+  {
+    "id": "magenAvraham-baruch",
+    "nusach": "edot",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv"
+    ],
+    "sections": [
+      "amidah"
+    ],
+    "anchorHe": "ברוך אתה יהוה מגן אברהם",
+    "at": 0,
+    "occurrence": 1,
+    "action": {
+      "en": "Bow",
+      "he": "כורעים ושוחים"
+    },
+    "source": "Shulchan Aruch OC 113:7"
+  },
+  {
+    "id": "magenAvraham-name",
+    "nusach": "edot",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv"
+    ],
+    "sections": [
+      "amidah"
+    ],
+    "anchorHe": "ברוך אתה יהוה מגן אברהם",
+    "at": 2,
+    "occurrence": 1,
+    "action": {
+      "en": "Straighten up at God's Name (some straighten just before it; customs vary)",
+      "he": "זוקפים בשם (יש הזוקפים מעט לפניו; המנהגים שונים)"
+    },
+    "source": "Shulchan Aruch OC 113:7"
+  },
+  {
+    "id": "hatovShimcha-baruch",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv"
+    ],
+    "sections": [
+      "amidah",
+      "amidahThanksgiving"
+    ],
+    "anchorHe": "ברוך אתה יהוה הטוב שמך",
+    "at": 0,
+    "occurrence": 1,
+    "action": {
+      "en": "Bend your knees",
+      "he": "כורעים בברכיים"
+    },
+    "source": "Shulchan Aruch OC 113:7; Mishnah Berurah 113:12–13"
+  },
+  {
+    "id": "hatovShimcha-atah",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv"
+    ],
+    "sections": [
+      "amidah",
+      "amidahThanksgiving"
+    ],
+    "anchorHe": "ברוך אתה יהוה הטוב שמך",
+    "at": 1,
+    "occurrence": 1,
+    "action": {
+      "en": "Bow",
+      "he": "שוחים"
+    },
+    "source": "Shulchan Aruch OC 113:7; Mishnah Berurah 113:12–13"
+  },
+  {
+    "id": "hatovShimcha-name",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv"
+    ],
+    "sections": [
+      "amidah",
+      "amidahThanksgiving"
+    ],
+    "anchorHe": "ברוך אתה יהוה הטוב שמך",
+    "at": 2,
+    "occurrence": 1,
+    "action": {
+      "en": "Straighten up at God's Name",
+      "he": "זוקפים בשם"
+    },
+    "source": "Shulchan Aruch OC 113:7; Mishnah Berurah 113:12–13"
+  },
+  {
+    "id": "hatovShimcha-baruch",
+    "nusach": "edot",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv"
+    ],
+    "sections": [
+      "amidah",
+      "amidahThanksgiving"
+    ],
+    "anchorHe": "ברוך אתה יהוה הטוב שמך",
+    "at": 0,
+    "occurrence": 1,
+    "action": {
+      "en": "Bow",
+      "he": "כורעים ושוחים"
+    },
+    "source": "Shulchan Aruch OC 113:7"
+  },
+  {
+    "id": "hatovShimcha-name",
+    "nusach": "edot",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv"
+    ],
+    "sections": [
+      "amidah",
+      "amidahThanksgiving"
+    ],
+    "anchorHe": "ברוך אתה יהוה הטוב שמך",
+    "at": 2,
+    "occurrence": 1,
+    "action": {
+      "en": "Straighten up at God's Name (some straighten just before it; customs vary)",
+      "he": "זוקפים בשם (יש הזוקפים מעט לפניו; המנהגים שונים)"
+    },
+    "source": "Shulchan Aruch OC 113:7"
+  },
+  {
+    "id": "modim-bow",
+    "nusach": "both",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv"
+    ],
+    "sections": [
+      "amidah",
+      "amidahThanksgiving"
+    ],
+    "anchorHe": "מודים אנחנו לך",
+    "action": {
+      "en": "Bow (in the repetition, the congregation bows at Modim deRabbanan too)",
+      "he": "שוחים (בחזרת הש״ץ הקהל שוחה גם במודים דרבנן)"
+    },
+    "source": "Shulchan Aruch OC 113:1, 127:1; Mishnah Berurah 113:12"
+  },
+  {
+    "id": "modim-name",
+    "nusach": "both",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv"
+    ],
+    "sections": [
+      "amidah",
+      "amidahThanksgiving"
+    ],
+    "anchorHe": "מודים אנחנו לך שאתה הוא יהוה",
+    "at": 5,
+    "occurrence": 1,
+    "action": {
+      "en": "Straighten up at God's Name",
+      "he": "זוקפים בשם"
+    },
+    "source": "Shulchan Aruch OC 113:7; Mishnah Berurah 113:12"
+  },
+  {
+    "id": "osehShalom-left",
+    "nusach": "both",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv"
+    ],
+    "sections": [
+      "amidah",
+      "amidahConcluding"
+    ],
+    "anchorHe": "עשה שלום",
+    "occurrence": 1,
+    "action": {
+      "en": "Bowing, take three steps back; then turn and bow to the left",
+      "he": "כורעים ופוסעים שלוש פסיעות לאחור; ואז פונים ושוחים לשמאל"
+    },
+    "source": "Shulchan Aruch OC 123:1; Mishnah Berurah 123:4–5"
+  },
+  {
+    "id": "osehShalom-right",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv"
+    ],
+    "sections": [
+      "amidah",
+      "amidahConcluding"
+    ],
+    "anchorHe": "הוא יעשה שלום עלינו",
+    "occurrence": 1,
+    "action": {
+      "en": "Turn and bow to the right",
+      "he": "פונים ושוחים לימין"
+    },
+    "source": "Shulchan Aruch OC 123:1; Mishnah Berurah 123:4–5"
+  },
+  {
+    "id": "osehShalom-right",
+    "nusach": "edot",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv"
+    ],
+    "sections": [
+      "amidah",
+      "amidahConcluding"
+    ],
+    "anchorHe": "הוא ברחמיו יעשה שלום עלינו",
+    "occurrence": 1,
+    "action": {
+      "en": "Turn and bow to the right",
+      "he": "פונים ושוחים לימין"
+    },
+    "source": "Shulchan Aruch OC 123:1; Mishnah Berurah 123:4–5"
+  },
+  {
+    "id": "osehShalom-forward",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv"
+    ],
+    "sections": [
+      "amidah",
+      "amidahConcluding"
+    ],
+    "anchorHe": "ועל כל ישראל",
+    "occurrence": 1,
+    "withinHe": "עשה שלום",
+    "action": {
+      "en": "Bow forward",
+      "he": "שוחים לפנים"
+    },
+    "source": "Shulchan Aruch OC 123:1; Mishnah Berurah 123:4–5"
+  },
+  {
+    "id": "osehShalom-forward",
+    "nusach": "edot",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv"
+    ],
+    "sections": [
+      "amidah",
+      "amidahConcluding"
+    ],
+    "anchorHe": "ועל כל עמו ישראל",
+    "occurrence": 1,
+    "withinHe": "עשה שלום",
+    "action": {
+      "en": "Bow forward",
+      "he": "שוחים לפנים"
+    },
+    "source": "Shulchan Aruch OC 123:1; Mishnah Berurah 123:4–5"
+  },
+  {
+    "id": "kedushah-feet",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit",
+      "mincha"
+    ],
+    "sections": [
+      "amidahKedushah"
+    ],
+    "anchorHe": "נקדש את שמך",
+    "occurrence": 1,
+    "action": {
+      "en": "Stand with your feet together for Kedushah",
+      "he": "עומדים ברגליים צמודות בקדושה"
+    },
+    "source": "Shulchan Aruch OC 125:2; Mishnah Berurah 125:4"
+  },
+  {
+    "id": "kedushah-feet",
+    "nusach": "edot",
+    "services": [
+      "shacharit",
+      "mincha"
+    ],
+    "sections": [
+      "amidah"
+    ],
+    "anchorHe": "נקדישך ונעריצך",
+    "occurrence": 1,
+    "action": {
+      "en": "Stand with your feet together for Kedushah",
+      "he": "עומדים ברגליים צמודות בקדושה"
+    },
+    "source": "Shulchan Aruch OC 125:2; Mishnah Berurah 125:4"
+  },
+  {
+    "id": "kedushah-kadosh",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit",
+      "mincha"
+    ],
+    "sections": [
+      "amidahKedushah"
+    ],
+    "anchorHe": "קדוש קדוש קדוש",
+    "occurrence": 1,
+    "action": {
+      "en": "Rise on your toes (a custom; not everywhere)",
+      "he": "מתרוממים על קצות האצבעות (מנהג; לא בכל מקום)"
+    },
+    "source": "Rema OC 125:2; Mishnah Berurah 125:8 (Tanchuma, Tzav)"
+  },
+  {
+    "id": "kedushah-kadosh",
+    "nusach": "edot",
+    "services": [
+      "shacharit",
+      "mincha"
+    ],
+    "sections": [
+      "amidah"
+    ],
+    "anchorHe": "קדוש קדוש קדוש",
+    "occurrence": 1,
+    "withinHe": "נקדישך ונעריצך",
+    "action": {
+      "en": "Rise on your toes (a custom; not everywhere)",
+      "he": "מתרוממים על קצות האצבעות (מנהג; לא בכל מקום)"
+    },
+    "source": "Rema OC 125:2; Mishnah Berurah 125:8 (Tanchuma, Tzav)"
+  },
+  {
+    "id": "kedushah-baruch",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit",
+      "mincha"
+    ],
+    "sections": [
+      "amidahKedushah"
+    ],
+    "anchorHe": "ברוך כבוד יהוה ממקומו",
+    "occurrence": 1,
+    "action": {
+      "en": "Rise on your toes (a custom; not everywhere)",
+      "he": "מתרוממים על קצות האצבעות (מנהג; לא בכל מקום)"
+    },
+    "source": "Rema OC 125:2; Mishnah Berurah 125:7 (Shelah)"
+  },
+  {
+    "id": "kedushah-baruch",
+    "nusach": "edot",
+    "services": [
+      "shacharit",
+      "mincha"
+    ],
+    "sections": [
+      "amidah"
+    ],
+    "anchorHe": "ברוך כבוד יהוה ממקומו",
+    "occurrence": 1,
+    "withinHe": "נקדישך ונעריצך",
+    "action": {
+      "en": "Rise on your toes (a custom; not everywhere)",
+      "he": "מתרוממים על קצות האצבעות (מנהג; לא בכל מקום)"
+    },
+    "source": "Rema OC 125:2; Mishnah Berurah 125:7 (Shelah)"
+  },
+  {
+    "id": "kedushah-yimloch",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit",
+      "mincha"
+    ],
+    "sections": [
+      "amidahKedushah"
+    ],
+    "anchorHe": "ימלך יהוה לעולם",
+    "occurrence": 1,
+    "action": {
+      "en": "Rise on your toes (a custom; not everywhere)",
+      "he": "מתרוממים על קצות האצבעות (מנהג; לא בכל מקום)"
+    },
+    "source": "Rema OC 125:2; Mishnah Berurah 125:7 (Shelah)"
+  },
+  {
+    "id": "kedushah-yimloch",
+    "nusach": "edot",
+    "services": [
+      "shacharit",
+      "mincha"
+    ],
+    "sections": [
+      "amidah"
+    ],
+    "anchorHe": "ימלך יהוה לעולם",
+    "occurrence": 1,
+    "withinHe": "נקדישך ונעריצך",
+    "action": {
+      "en": "Rise on your toes (a custom; not everywhere)",
+      "he": "מתרוממים על קצות האצבעות (מנהג; לא בכל מקום)"
+    },
+    "source": "Rema OC 125:2; Mishnah Berurah 125:7 (Shelah)"
+  },
+  {
+    "id": "modehAni",
+    "nusach": "both",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "modehAni"
+    ],
+    "anchorHe": "מודה אני לפניך",
+    "occurrence": 1,
+    "action": {
+      "en": "Say this as soon as you wake, while still in bed; no need to wash your hands first",
+      "he": "אומרים מיד כשמתעוררים, עוד על המיטה; אין צורך ליטול ידיים לפני כן"
+    },
+    "source": "Kitzur Shulchan Aruch 1:2; Mishnah Berurah 1:8"
+  }
+]

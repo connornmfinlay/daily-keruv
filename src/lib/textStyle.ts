@@ -29,6 +29,8 @@ export type TextStylePrefs = {
   instructions: InstructionsMode;
   /** Siddur only: the app's inline kavanah notes and lesson links. */
   kavanahNotes: boolean;
+  /** Siddur only: triangles at the words where you bow, stand or rise. */
+  actionMarkers: boolean;
 };
 
 /** Layouts in the order they are offered. */

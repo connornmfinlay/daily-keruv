@@ -27,6 +27,7 @@ export function useReadingStyle(context: ReaderContext = 'books'): ReadingStyle 
   const kabbalisticName = useTextStyle((s) => s.kabbalisticName);
   const instructions = useTextStyle((s) => s.instructions);
   const kavanahNotes = useTextStyle((s) => s.kavanahNotes);
+  const actionMarkers = useTextStyle((s) => s.actionMarkers);
   const prefs: TextStylePrefs = {
     hebrewFont,
     englishFont,
@@ -37,6 +38,7 @@ export function useReadingStyle(context: ReaderContext = 'books'): ReadingStyle 
     kabbalisticName,
     instructions,
     kavanahNotes,
+    actionMarkers,
   };
   const [status, setStatus] = useState<{ font: string; value: FontStatus } | null>(null);
 

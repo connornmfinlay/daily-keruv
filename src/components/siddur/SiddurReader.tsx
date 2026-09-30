@@ -8,6 +8,7 @@ import { TEMPLE_MOUNT } from '../../lib/jerusalem';
 import type { Service } from '../../lib/progress';
 import { resolveService, type ResolvedSection, type ServiceId, type SiddurSectionId } from '../../lib/siddur';
 import { getSiddurFlags } from '../../lib/siddurFlags';
+import { withActionMarks } from '../../lib/siddurActions';
 import { formatRefuahNames } from '../../lib/refuah';
 import { basicInstructions } from '../../lib/textStyle';
 import {
@@ -85,7 +86,7 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
     `${download.status}:${download.progress.done}`,
   );
 
-  const { nikud, kabbalisticName, kavanahNotes } = prefs;
+  const { nikud, kabbalisticName, kavanahNotes, actionMarkers } = prefs;
   // Basic instructions apply only when Hebrew leads; the English only layout is always full.
   const basic = basicInstructions(prefs.instructions, layout);
   const refuahEntries = useRefuahNames((s) => s.entries);
@@ -107,13 +108,17 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
       service,
       { basic },
     );
-    const rows = withRefuahNames(
+    const named = withRefuahNames(
       resolved.map((r, i) => ({ id: r.section.id, rows: noted[i] })),
       nusach,
       service,
       refuahNames,
       nikud,
     );
+    // Triangles at the words where you bow, stand straight or rise.
+    const rows = actionMarkers
+      ? withActionMarks(resolved.map((r, i) => ({ id: r.section.id, rows: named[i] })), nusach, service)
+      : named;
     return resolved.map((r, i) => {
       const intro: Item[] = hasSectionKavanah(r.section.id, kavanahNotes)
         ? [{ key: `${r.section.id}-kavanah`, intro: r.section.id }]
@@ -130,7 +135,7 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
         ],
       };
     });
-  }, [resolved, texts, flags, weekday, nikud, kabbalisticName, basic, kavanahNotes, nusach, service, refuahNames]);
+  }, [resolved, texts, flags, weekday, nikud, kabbalisticName, basic, kavanahNotes, nusach, service, refuahNames, actionMarkers]);
 
   // The section a jump is heading for, retried once if its rows are not laid out yet.
   const jump = useRef<{ sectionIndex: number; retried: boolean } | null>(null);

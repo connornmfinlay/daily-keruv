@@ -49,7 +49,9 @@ describe('TextStyleScreen', () => {
     await fireEvent(screen.getByTestId('kabbalistic-name'), 'valueChange', true);
     await fireEvent.press(screen.getByTestId('instructions-basic'));
     await fireEvent(screen.getByTestId('kavanah-notes'), 'valueChange', false);
+    await fireEvent(screen.getByTestId('action-markers'), 'valueChange', false);
     expect(useTextStyle.getState()).toMatchObject({
+      actionMarkers: false,
       englishFont: 'sans',
       lineSpacing: 'airy',
       kabbalisticName: true,

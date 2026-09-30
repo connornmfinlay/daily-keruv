@@ -25,6 +25,7 @@ export type TextStyleState = TextStylePrefs & {
   setKabbalisticName: (kabbalisticName: boolean) => void;
   setInstructions: (instructions: InstructionsMode) => void;
   setKavanahNotes: (kavanahNotes: boolean) => void;
+  setActionMarkers: (actionMarkers: boolean) => void;
 };
 
 export const TEXT_STYLE_STORAGE_KEY = 'daily-keruv/text-style';
@@ -39,13 +40,15 @@ export const DEFAULT_TEXT_STYLE: TextStylePrefs = {
   kabbalisticName: false,
   instructions: 'full',
   kavanahNotes: true,
+  actionMarkers: true,
 };
 
-export const TEXT_STYLE_VERSION = 2;
+export const TEXT_STYLE_VERSION = 3;
 
 /**
  * v0 stored one `layout` for everything: every reader starts from it.
  * v1 had no `instructions` or `kavanahNotes`: they start at their defaults.
+ * v2 had no `actionMarkers`: it starts on.
  */
 export function migrateTextStyle(stored: unknown, version: number): TextStylePrefs {
   const old = (stored ?? {}) as Partial<TextStylePrefs> & { layout?: TextLayout };
@@ -68,6 +71,7 @@ export const useTextStyle = create<TextStyleState>()(
       setKabbalisticName: (kabbalisticName) => set({ kabbalisticName }),
       setInstructions: (instructions) => set({ instructions }),
       setKavanahNotes: (kavanahNotes) => set({ kavanahNotes }),
+      setActionMarkers: (actionMarkers) => set({ actionMarkers }),
     }),
     {
       name: TEXT_STYLE_STORAGE_KEY,
@@ -84,6 +88,7 @@ export const useTextStyle = create<TextStyleState>()(
         kabbalisticName,
         instructions,
         kavanahNotes,
+        actionMarkers,
       }): TextStylePrefs => ({
         hebrewFont,
         englishFont,
@@ -94,6 +99,7 @@ export const useTextStyle = create<TextStyleState>()(
         kabbalisticName,
         instructions,
         kavanahNotes,
+        actionMarkers,
       }),
     },
   ),

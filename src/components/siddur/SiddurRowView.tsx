@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View, type TextStyle } from 'react-native';
 
+import { splitActionMarks, withoutActionMarks, type RowAction } from '../../lib/siddurActions';
 import { englishInstructionBlocks, type SiddurRow } from '../../lib/siddurReader';
 import type { VariantLine } from '../../lib/siddurVariants';
 import { toPhraseLines, type Run, type Segment } from '../../lib/siddurText';
@@ -15,7 +16,9 @@ const direction = (lang: Lang): TextStyle =>
     ? { writingDirection: 'rtl', textAlign: 'right' }
     : { writingDirection: 'ltr', textAlign: 'left' };
 
-const plainText = (seg: Segment) => seg.runs.map((r) => r.text).join('').trim();
+/** Text with any action triangle placeholders (see `withActionMarks`). */
+const markedText = (seg: Segment) => seg.runs.map((r) => r.text).join('').trim();
+const plainText = (seg: Segment) => withoutActionMarks(markedText(seg));
 
 function runStyle(run: Run, styles: ResolvedTextStyle): TextStyle | undefined {
   switch (run.style) {
@@ -39,11 +42,52 @@ function Toggle({ label, onPress, testID }: { label: string; onPress: () => void
   );
 }
 
-type SegmentProps = { seg: Segment; lang: Lang; styles: ResolvedTextStyle; koren: boolean; testID: string };
+/** A row's action triangles: which one is open, and how to toggle one. */
+type Marks = { actions: RowAction[]; open: number | null; onToggle: (k: number) => void; rowKey: string };
+
+/** A small pressable triangle; pressing shows (or hides) the action below the segment. */
+function Triangle({ k, marks, lang }: { k: number; marks: Marks; lang: 'he' | 'en' }) {
+  const { theme } = useTheme();
+  const a = marks.actions[k];
+  if (!a) return null;
+  return (
+    <Text
+      testID={`${marks.rowKey}-action-${k}`}
+      accessibilityRole="button"
+      accessibilityLabel={a.action[lang]}
+      accessibilityState={{ expanded: marks.open === k }}
+      onPress={() => marks.onToggle(k)}
+      suppressHighlighting
+      style={{ color: theme.colors.accent, fontSize: theme.font.sm, fontWeight: '400' }}
+    >
+      {'\u2009▼\u00A0'}
+    </Text>
+  );
+}
+
+/** Text with its placeholders drawn as triangles (or dropped when there are no marks). */
+function marked(text: string, marks: Marks | undefined, lang: 'he' | 'en') {
+  return splitActionMarks(text).map((p, i) =>
+    typeof p === 'string' ? p : marks ? <Triangle key={`m${i}`} k={p} marks={marks} lang={lang} /> : null,
+  );
+}
+
+type SegmentProps = {
+  seg: Segment;
+  lang: Lang;
+  styles: ResolvedTextStyle;
+  koren: boolean;
+  testID: string;
+  /** Triangles in the Hebrew text; with `leading`, all of them at the start (English only layout). */
+  marks?: Marks;
+  leading?: boolean;
+};
 
 /** One segment in one language: heading, instruction, collapsible note, or prayer text. */
-export function SegmentView({ seg, lang, styles, koren, testID }: SegmentProps) {
-  const { t } = useTranslation();
+export function SegmentView({ seg, lang, styles, koren, testID, marks, leading }: SegmentProps) {
+  const { t, i18n } = useTranslation();
+  const ui: 'he' | 'en' = i18n.language?.startsWith('he') ? 'he' : 'en';
+  const lead = leading && marks ? marks.actions.map((_, k) => <Triangle key={`l${k}`} k={k} marks={marks} lang={ui} />) : null;
   const [open, setOpen] = useState(false);
   const [footnotes, setFootnotes] = useState(false);
   const dir = direction(lang);
@@ -70,17 +114,19 @@ export function SegmentView({ seg, lang, styles, koren, testID }: SegmentProps) 
 
   const body = koren ? (
     <View style={{ paddingHorizontal: 24 }}>
-      {toPhraseLines(plainText(seg)).map((line, i) => (
+      {toPhraseLines(markedText(seg)).map((line, i) => (
         <Text key={i} style={[base, dir]}>
-          {line}
+          {i === 0 ? lead : null}
+          {marked(line, marks, ui)}
         </Text>
       ))}
     </View>
   ) : (
     <Text style={[base, dir]}>
+      {lead}
       {seg.runs.map((run, i) => (
         <Text key={i} style={runStyle(run, styles)}>
-          {run.text}
+          {marked(run.text, marks, ui)}
         </Text>
       ))}
     </Text>
@@ -200,18 +246,33 @@ function NoteRowView({ row, layout, styles }: Omit<RowProps, 'wide'>) {
 /** A segment's Hebrew and/or English in the chosen layout; today's inserts get a gold marker. */
 export function SiddurRowView({ row, layout, styles, wide }: RowProps) {
   const { theme } = useTheme();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { spacing, colors } = theme;
+  const [openAction, setOpenAction] = useState<number | null>(null);
   const koren = layout === 'koren' || layout === 'heEnInstructions';
   if (row.note) return <NoteRowView row={row} layout={layout} styles={styles} />;
+  const marks: Marks | undefined = row.actions?.length
+    ? { actions: row.actions, open: openAction, onToggle: (k) => setOpenAction((o) => (o === k ? null : k)), rowKey: row.key }
+    : undefined;
   const he = row.variants ? (
     <VariantLinesView lines={row.variants} styles={styles} koren={koren} testID={`${row.key}-he`} />
   ) : row.he ? (
-    <SegmentView seg={row.he} lang="he" styles={styles} koren={koren} testID={`${row.key}-he`} />
+    <SegmentView seg={row.he} lang="he" styles={styles} koren={koren} testID={`${row.key}-he`} marks={marks} />
   ) : null;
+  // Without Hebrew on screen, the triangles lead the English.
   const en = row.en ? (
-    <SegmentView seg={row.en} lang="en" styles={styles} koren={koren} testID={`${row.key}-en`} />
+    <SegmentView
+      seg={row.en}
+      lang="en"
+      styles={styles}
+      koren={koren}
+      testID={`${row.key}-en`}
+      marks={layout === 'en' ? marks : undefined}
+      leading={layout === 'en'}
+    />
   ) : null;
+  const shown = openAction !== null ? row.actions?.[openAction] : undefined;
+  const ui: Lang = i18n.language?.startsWith('he') ? 'he' : 'en';
 
   let body;
   // Occasion lines carry their own label in the UI language, so no separate instruction block.
@@ -219,7 +280,15 @@ export function SiddurRowView({ row, layout, styles, wide }: RowProps) {
   else if (layout === 'heEnInstructions') body = (
     <View style={{ gap: spacing.md }}>
       {englishInstructionBlocks(row).map(({ lang, seg }, i) => (
-        <SegmentView key={i} seg={seg} lang={lang} styles={styles} koren testID={`${row.key}-${lang}`} />
+        <SegmentView
+          key={i}
+          seg={seg}
+          lang={lang}
+          styles={styles}
+          koren
+          testID={`${row.key}-${lang}`}
+          marks={lang === 'he' ? marks : undefined}
+        />
       ))}
     </View>
   );
@@ -257,6 +326,15 @@ export function SiddurRowView({ row, layout, styles, wide }: RowProps) {
         <Text style={{ color: colors.accent, fontSize: theme.font.sm }}>{t(row.insertLabel ?? 'siddur.addedToday')}</Text>
       ) : null}
       {body}
+      {shown ? (
+        <View testID={`${row.key}-action-text`} style={{ marginTop: spacing.xs }}>
+          <Text style={[styles.instruction, direction(ui), { color: colors.text }]}>
+            {'▼ '}
+            {shown.action[ui]}
+          </Text>
+          <Text style={[styles.instruction, direction('en'), { fontStyle: 'italic', opacity: 0.8 }]}>{shown.source}</Text>
+        </View>
+      ) : null}
     </View>
   );
 }
