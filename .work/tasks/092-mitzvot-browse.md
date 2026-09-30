@@ -1,5 +1,5 @@
 # Mitzvot browse screen
-Status: todo
+Status: done
 
 ## Goal
 Brief feature 1: "a browsable list of mitzvot, plus a mitzvah of the day". Today the 43 mitzvot in

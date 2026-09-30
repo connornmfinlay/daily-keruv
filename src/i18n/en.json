@@ -812,6 +812,24 @@
     "prev": "Previous",
     "next": "Next"
   },
+  "mitzvot": {
+    "title": "Mitzvot",
+    "card": "Browse all the mitzvot by topic.",
+    "browse": "Browse mitzvot",
+    "seeAll": "See all mitzvot",
+    "today": "Today",
+    "search": "Search mitzvot",
+    "all": "All",
+    "empty": "No mitzvot match.",
+    "cat": {
+      "daily": "Daily life",
+      "prayer": "Prayer",
+      "shabbat": "Shabbat",
+      "kashrut": "Kashrut",
+      "holidays": "Holidays",
+      "between-people": "Between people"
+    }
+  },
   "learn": {
     "today": "Today's reading",
     "continue": "Continue reading",

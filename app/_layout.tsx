@@ -80,6 +80,7 @@ function ThemedStack() {
           <Stack.Screen name="home-checklist" options={{ title: t('homeChecklist.title') }} />
           <Stack.Screen name="search" options={{ title: t('search.title') }} />
           <Stack.Screen name="recap" options={{ title: t('recap.title') }} />
+          <Stack.Screen name="mitzvot" options={{ title: t('mitzvot.title') }} />
           <Stack.Screen name="notes" options={{ title: t('notes.title') }} />
           <Stack.Screen name="tanakh/index" options={{ title: t('tanakh.title') }} />
           <Stack.Screen name="tanakh/[book]" />

@@ -104,6 +104,18 @@ export default function LearnScreen() {
         {dafYomi ? <CardText muted>{t('learn.dafYomiToday', { label: dafLabel })}</CardText> : null}
       </Card>
 
+      <Card title={t('mitzvot.title')} testID="learn-mitzvot">
+        <CardText muted>{t('mitzvot.card')}</CardText>
+        <Pressable
+          testID="learn-mitzvot-open"
+          accessibilityRole="button"
+          onPress={() => router.push('/mitzvot')}
+          style={[pillStyle, { borderWidth: 1, borderColor: colors.primary }]}
+        >
+          <Text style={{ color: colors.primary, fontWeight: '700', fontSize: theme.font.md }}>{t('mitzvot.browse')}</Text>
+        </Pressable>
+      </Card>
+
       <Card title={t('tanakh.title')} testID="learn-tanakh">
         <CardText muted>{t('tanakh.card')}</CardText>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: theme.spacing.sm }}>
