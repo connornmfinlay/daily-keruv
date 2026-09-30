@@ -113,6 +113,12 @@
     }
   },
   "home": {
+    "learning": {
+      "title": "Today's learning",
+      "reading": "Reading",
+      "kavanah": "Kavanah",
+      "allDone": "All paths complete. Well done."
+    },
     "greeting": {
       "morning": "Good morning",
       "afternoon": "Good afternoon",

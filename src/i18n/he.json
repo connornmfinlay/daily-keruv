@@ -113,6 +113,12 @@
     }
   },
   "home": {
+    "learning": {
+      "title": "הלמידה של היום",
+      "reading": "קריאה",
+      "kavanah": "כוונה",
+      "allDone": "כל המסלולים הושלמו. כל הכבוד."
+    },
     "greeting": {
       "morning": "בוקר טוב",
       "afternoon": "צהריים טובים",

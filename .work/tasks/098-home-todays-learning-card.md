@@ -1,5 +1,5 @@
 # Home: one "Today's learning" card (bite-sized reading + kavanah lesson)
-Status: todo
+Status: done
 
 ## Goal
 docs/PRODUCT.md → Home screen sketch lists "Today's bite-sized reading + kavanah lesson", but Home

@@ -12,6 +12,7 @@ import { ParshaCard } from '../../src/components/ParshaCard';
 import { RecapLink } from '../../src/components/RecapLink';
 import { SearchButton } from '../../src/components/SearchButton';
 import { StreakCard } from '../../src/components/StreakCard';
+import { TodaysLearningCard } from '../../src/components/TodaysLearningCard';
 import { ZmanimCard } from '../../src/components/ZmanimCard';
 import { hebrewDateFor } from '../../src/lib/calendar';
 import { getFactOfDay, getMitzvahOfDay } from '../../src/lib/daily';
@@ -128,6 +129,7 @@ export default function HomeScreen() {
         today={today}
         testID={`${daily.kind}-fact-card`}
       />
+      <TodaysLearningCard />
       <StreakCard today={today} />
       <ParshaCard date={todayDate} israel={location?.israel ?? false} lang={lang} />
     </ScrollView>
