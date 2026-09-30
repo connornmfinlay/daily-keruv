@@ -1,0 +1,688 @@
+{
+  "id": "focus",
+  "titleEn": "Focus and presence",
+  "titleHe": "ריכוז ונוכחות",
+  "descriptionEn": "Practical kavanah for real life: making a time and a place for prayer, remembering before Whom you stand, slowing down, meeting wandering thoughts kindly, praying from the heart, and starting again after a scattered day.",
+  "descriptionHe": "כוונה מעשית לחיים האמיתיים: להקדיש זמן ומקום לתפילה, לזכור לפני מי אתם עומדים, להאט, לפגוש מחשבות נודדות בעדינות, להתפלל מן הלב, ולהתחיל מחדש אחרי יום מפוזר.",
+  "units": [
+    {
+      "id": "focus-u1-prepare",
+      "titleEn": "Making room for prayer",
+      "titleHe": "לפנות מקום לתפילה",
+      "lessons": [
+        {
+          "id": "focus-prepare-pause",
+          "titleEn": "A moment before you begin",
+          "titleHe": "רגע לפני שמתחילים",
+          "minutes": 5,
+          "xp": 20,
+          "blocks": [
+            {
+              "type": "text",
+              "en": "Most of us rush into prayer straight from the kettle, the phone or the car. Our Sages noticed that focus rarely switches on in an instant, so they taught us to take a moment first.",
+              "he": "רובנו ממהרים אל התפילה ישר מהקומקום, מהטלפון או מהמכונית. חכמינו הבחינו שהריכוז כמעט אף פעם אינו נדלק ברגע אחד, ולכן לימדו אותנו לעצור רגע לפני כן."
+            },
+            {
+              "type": "source",
+              "ref": "Mishnah Berakhot 5:1",
+              "en": "The early pious ones would wait one hour and then pray, so that they could direct their hearts to God.",
+              "he": "חסידים הראשונים היו שוהים שעה אחת ומתפללים, כדי שיכונו את לבם למקום."
+            },
+            {
+              "type": "source",
+              "ref": "Mishneh Torah, Prayer and the Priestly Blessing 4:16",
+              "en": "Therefore one should sit a little before prayer in order to direct one's heart.",
+              "he": "לפיכך צריך לישב מעט קדם התפלה כדי לכון את לבו."
+            },
+            {
+              "type": "text",
+              "en": "An hour is the way of the very pious. The Rambam's “a little” is within everyone's reach: a minute of sitting still is already a real preparation.",
+              "he": "שעה שלמה היא דרכם של חסידים גדולים. ה„מעט” של הרמב״ם נמצא בהישג ידו של כל אחד: דקה אחת של ישיבה בשקט היא כבר הכנה של ממש."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "What are you usually doing in the minute just before you pray? What would you like to be doing instead?",
+              "promptHe": "מה אתם עושים בדרך כלל בדקה שלפני התפילה? מה הייתם רוצים לעשות במקומה?"
+            },
+            {
+              "type": "practice",
+              "en": "Before your next prayer, put the phone down, sit for one minute, and take three slow breaths. Only then open the siddur.",
+              "he": "לפני התפילה הבאה, הניחו את הטלפון, שבו דקה אחת וקחו שלוש נשימות איטיות. רק אז פתחו את הסידור."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "According to the Mishnah, why did the early pious ones wait before praying?",
+              "questionHe": "לפי המשנה, מדוע שהו החסידים הראשונים לפני התפילה?",
+              "options": [
+                { "en": "To wait for a minyan to gather", "he": "כדי לחכות שיתאסף מניין" },
+                { "en": "So they could direct their hearts to God", "he": "כדי שיכוונו את לבם למקום" },
+                { "en": "Because prayer may only begin after sunrise", "he": "כי מותר להתחיל להתפלל רק אחרי הזריחה" }
+              ],
+              "answer": 1,
+              "explainEn": "The Mishnah says they waited “so that they could direct their hearts to God.” The pause was for the heart.",
+              "explainHe": "המשנה אומרת שהם שהו „כדי שיכונו את לבם למקום”. העצירה הייתה בשביל הלב."
+            }
+          ]
+        },
+        {
+          "id": "focus-prepare-place",
+          "titleEn": "A place of your own",
+          "titleHe": "מקום משלכם",
+          "minutes": 5,
+          "xp": 20,
+          "blocks": [
+            {
+              "type": "text",
+              "en": "Habits grow roots in places. When you pray in the same spot each day, the spot itself starts to remind you what you came to do.",
+              "he": "הרגלים מכים שורשים במקומות. כשמתפללים באותה פינה בכל יום, המקום עצמו מתחיל להזכיר לכם בשביל מה באתם."
+            },
+            {
+              "type": "source",
+              "ref": "Berakhot 6b",
+              "en": "Rabbi Helbo said in the name of Rav Huna: Whoever sets a fixed place for his prayer, the God of Abraham is his help.",
+              "he": "אמר רבי חלבו, אמר רב הונא: כל הקובע מקום לתפלתו — אלהי אברהם בעזרו."
+            },
+            {
+              "type": "source",
+              "ref": "Shulchan Arukh, Orach Chayim 90:19",
+              "en": "One should set a fixed place for one's prayer and not change it unless there is a need.",
+              "he": "יקבע מקום לתפלתו שלא ישנהו אם לא לצורך."
+            },
+            {
+              "type": "source",
+              "ref": "Berakhot 34b",
+              "en": "Rabbi Yohanan said: A person should pray only in a house that has windows, as it says of Daniel: “with windows open in his upper room toward Jerusalem.”",
+              "he": "אמר רבי יוחנן: אל יתפלל אדם אלא בבית שיש שם חלונות. שנאמר: ״וכוין פתיחן ליה בעליתה נגד ירושלם״."
+            },
+            {
+              "type": "text",
+              "en": "Your place does not need to be special: a chair by a window, a corner of the bedroom, a spot facing Jerusalem (the compass in the app can help). What matters is that it becomes yours.",
+              "he": "המקום לא צריך להיות מיוחד: כיסא ליד חלון, פינה בחדר השינה, נקודה הפונה לירושלים (המצפן באפליקציה יכול לעזור). העיקר שהוא יהיה שלכם."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "Where at home do you feel calmest? Could that be your place to pray?",
+              "promptHe": "היכן בבית אתם מרגישים הכי רגועים? האם זה יכול להיות מקום התפילה שלכם?"
+            },
+            {
+              "type": "practice",
+              "en": "Choose one spot for prayer today and use it for every prayer you say. If you live together, you might each choose your own spot, or share one.",
+              "he": "בחרו היום מקום אחד לתפילה והתפללו בו כל תפילה שאתם אומרים. אם אתם גרים יחד, כל אחד יכול לבחור מקום משלו, או שתחלקו מקום אחד."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "What does the Gemara promise to one who sets a fixed place for prayer?",
+              "questionHe": "מה מבטיחה הגמרא למי שקובע מקום לתפילתו?",
+              "options": [
+                { "en": "That the God of Abraham is his help", "he": "שאלוהי אברהם בעזרו" },
+                { "en": "That he need not pray with a minyan", "he": "שאינו צריך להתפלל במניין" },
+                { "en": "That his prayers may be shorter", "he": "שמותר לו לקצר בתפילתו" }
+              ],
+              "answer": 0,
+              "explainEn": "Rav Huna taught: “Whoever sets a fixed place for his prayer, the God of Abraham is his help.”",
+              "explainHe": "רב הונא לימד: „כל הקובע מקום לתפלתו — אלהי אברהם בעזרו”."
+            }
+          ]
+        },
+        {
+          "id": "focus-prepare-joy",
+          "titleEn": "Coming to pray with joy",
+          "titleHe": "לבוא לתפילה בשמחה",
+          "minutes": 5,
+          "xp": 20,
+          "blocks": [
+            {
+              "type": "text",
+              "en": "The mood we bring into prayer colours everything inside it. The Sages listed moods to avoid, and one mood to aim for.",
+              "he": "מצב הרוח שאנחנו מביאים אל התפילה צובע את כל מה שבתוכה. חכמים מנו מצבי רוח שכדאי להימנע מהם, ומצב רוח אחד שכדאי לשאוף אליו."
+            },
+            {
+              "type": "source",
+              "ref": "Berakhot 31a",
+              "en": "One does not stand to pray out of sadness, nor out of laziness, nor out of laughter, nor out of chatter, nor out of frivolity, nor out of idle matters, but out of the joy of a mitzvah.",
+              "he": "אין עומדין להתפלל לא מתוך עצבות, ולא מתוך עצלות, ולא מתוך שחוק, ולא מתוך שיחה, ולא מתוך קלות ראש, ולא מתוך דברים בטלים, אלא מתוך שמחה של מצוה."
+            },
+            {
+              "type": "text",
+              "en": "“The joy of a mitzvah” is not forced cheerfulness. It is a quiet gladness that you get to do this at all: to speak to God, today, in your own life. Even on a hard day, a small thing to be grateful for can open that door.",
+              "he": "„שמחה של מצוה” אינה עליזות מאולצת. זו שמחה שקטה על עצם הזכות: לדבר עם ה', היום, בתוך החיים שלכם. גם ביום קשה, דבר קטן להודות עליו יכול לפתוח את הדלת הזאת."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "Which of the moods in the list do you most often bring into prayer? What small thing could lift it?",
+              "promptHe": "איזה ממצבי הרוח שברשימה אתם מביאים הכי הרבה אל התפילה? איזה דבר קטן יכול לרומם אותו?"
+            },
+            {
+              "type": "practice",
+              "en": "Before praying today, tell each other one good thing from the last day. Then begin.",
+              "he": "לפני התפילה היום, ספרו זה לזו דבר טוב אחד מהיום האחרון. ואז התחילו."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "Out of what state does the Gemara say one should stand to pray?",
+              "questionHe": "מתוך איזה מצב אומרת הגמרא שיש לעמוד להתפלל?",
+              "options": [
+                { "en": "Out of sadness about one's failings", "he": "מתוך עצבות על חסרונותיו" },
+                { "en": "Out of light-hearted laughter", "he": "מתוך שחוק" },
+                { "en": "Out of the joy of a mitzvah", "he": "מתוך שמחה של מצוה" }
+              ],
+              "answer": 2,
+              "explainEn": "Sadness and laughter are both on the list to avoid. The Gemara ends: “but out of the joy of a mitzvah.”",
+              "explainHe": "עצבות ושחוק שניהם ברשימת הדברים שיש להימנע מהם. הגמרא מסיימת: „אלא מתוך שמחה של מצוה”."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "focus-u2-presence",
+      "titleEn": "Before Whom you stand",
+      "titleHe": "לפני מי אתם עומדים",
+      "lessons": [
+        {
+          "id": "focus-presence-before-whom",
+          "titleEn": "Know before Whom you stand",
+          "titleHe": "דעו לפני מי אתם עומדים",
+          "minutes": 5,
+          "xp": 20,
+          "relatedPrayer": "amidah",
+          "blocks": [
+            {
+              "type": "text",
+              "en": "When Rabbi Eliezer was ill, his students came to visit and asked him to teach them the ways of life. Among his last teachings was one short sentence about prayer.",
+              "he": "כשחלה רבי אליעזר, נכנסו תלמידיו לבקרו וביקשו שילמד אותם אורחות חיים. בין דבריו האחרונים היה משפט קצר אחד על תפילה."
+            },
+            {
+              "type": "source",
+              "ref": "Berakhot 28b",
+              "en": "And when you pray, know before Whom you are standing.",
+              "he": "וכשאתם מתפללים — דעו לפני מי אתם עומדים."
+            },
+            {
+              "type": "source",
+              "ref": "Mishneh Torah, Prayer and the Priestly Blessing 4:16",
+              "en": "What is kavanah? That one clears the heart of all thoughts and sees oneself as if standing before the Divine Presence.",
+              "he": "כיצד היא הכונה. שיפנה את לבו מכל המחשבות ויראה עצמו כאלו הוא עומד לפני השכינה."
+            },
+            {
+              "type": "text",
+              "en": "This is the heart of the Amidah: not reciting at God, but standing with God. Many people find it helps to picture being in the presence of someone who loves them completely and is listening closely.",
+              "he": "זה לב תפילת העמידה: לא לדקלם כלפי ה', אלא לעמוד לפניו. רבים מוצאים שעוזר לדמיין שהם עומדים לפני מי שאוהב אותם לגמרי ומקשיב להם בתשומת לב."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "When you picture standing before God, what feeling comes first: awe, warmth, shyness, something else?",
+              "promptHe": "כשאתם מדמיינים שאתם עומדים לפני ה', איזו תחושה עולה ראשונה: יראה, חום, מבוכה, או משהו אחר?"
+            },
+            {
+              "type": "practice",
+              "en": "Before your next Amidah, as you take the three steps forward, say silently: “I know before Whom I am standing.”",
+              "he": "לפני תפילת העמידה הבאה, כשאתם פוסעים שלוש פסיעות קדימה, אמרו בלב: „אני יודע/ת לפני מי אני עומד/ת.”"
+            },
+            {
+              "type": "quiz",
+              "questionEn": "How does the Rambam describe kavanah?",
+              "questionHe": "כיצד מתאר הרמב״ם את הכוונה?",
+              "options": [
+                { "en": "Saying every word as fast as possible", "he": "לומר כל מילה מהר ככל האפשר" },
+                { "en": "Clearing the heart and seeing oneself as standing before the Divine Presence", "he": "לפנות את הלב ולראות את עצמו כאילו הוא עומד לפני השכינה" },
+                { "en": "Praying only in a synagogue", "he": "להתפלל רק בבית הכנסת" }
+              ],
+              "answer": 1,
+              "explainEn": "The Rambam: one clears the heart of all thoughts “and sees oneself as if standing before the Divine Presence.”",
+              "explainHe": "הרמב״ם: „שיפנה את לבו מכל המחשבות ויראה עצמו כאלו הוא עומד לפני השכינה”."
+            }
+          ]
+        },
+        {
+          "id": "focus-presence-always",
+          "titleEn": "I set God before me always",
+          "titleHe": "שויתי ה' לנגדי תמיד",
+          "minutes": 5,
+          "xp": 20,
+          "blocks": [
+            {
+              "type": "text",
+              "en": "Presence is not only for the minutes of prayer. On the very first siman of the Shulchan Aruch, which opens the laws of daily life, the Rema adds a gloss built on a verse from Psalms.",
+              "he": "נוכחות אינה רק לדקות של התפילה. כבר בסימן הראשון של השולחן ערוך, הפותח את הלכות היום־יום, מוסיף הרמ״א הגהה הבנויה על פסוק מתהלים."
+            },
+            {
+              "type": "source",
+              "ref": "Psalms 16:8",
+              "en": "I have set the Lord before me always; because He is at my right hand, I shall not be moved.",
+              "he": "שויתי ה' לנגדי תמיד כי מימיני בל אמוט."
+            },
+            {
+              "type": "source",
+              "ref": "Shulchan Arukh, Orach Chayim 1:1",
+              "en": "Rema: “I have set the Lord before me always” is a great principle in the Torah and among the ways of the righteous who walk before God.",
+              "he": "הגה: שויתי ה' לנגדי תמיד הוא כלל גדול בתורה ובמעלות הצדיקים אשר הולכים לפני האלהים."
+            },
+            {
+              "type": "text",
+              "en": "The Rema explains that a person sits, moves and speaks differently when alone at home than before a great king. Kavanah in prayer grows more easily when we practise a little of that awareness during the day too.",
+              "he": "הרמ״א מסביר שאדם יושב, נע ומדבר אחרת כשהוא לבדו בביתו מאשר לפני מלך גדול. הכוונה בתפילה צומחת בקלות רבה יותר כשמתרגלים מעט מן המודעות הזאת גם במשך היום."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "Is there a moment in your ordinary day when you already feel close to God, perhaps outdoors, with each other, or at a meal?",
+              "promptHe": "האם יש רגע ביום הרגיל שלכם שבו אתם כבר מרגישים קרובים לה', אולי בחוץ, זה עם זו, או בארוחה?"
+            },
+            {
+              "type": "practice",
+              "en": "Pick one ordinary moment today (a doorway, a red light, washing your hands) and use it as a reminder: “I have set God before me.”",
+              "he": "בחרו היום רגע רגיל אחד (מעבר בפתח, רמזור אדום, נטילת ידיים) והשתמשו בו כתזכורת: „שויתי ה' לנגדי”."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "What does the Rema call the verse “I have set the Lord before me always”?",
+              "questionHe": "כיצד מכנה הרמ״א את הפסוק „שויתי ה' לנגדי תמיד”?",
+              "options": [
+                { "en": "A great principle in the Torah", "he": "כלל גדול בתורה" },
+                { "en": "A custom only for the very pious", "he": "מנהג לחסידים גדולים בלבד" },
+                { "en": "A verse to say only on Shabbat", "he": "פסוק שאומרים רק בשבת" }
+              ],
+              "answer": 0,
+              "explainEn": "He calls it “a great principle in the Torah and among the ways of the righteous.”",
+              "explainHe": "הוא מכנה אותו „כלל גדול בתורה ובמעלות הצדיקים”."
+            }
+          ]
+        },
+        {
+          "id": "focus-presence-slow",
+          "titleEn": "Slowing down",
+          "titleHe": "להאט",
+          "minutes": 5,
+          "xp": 20,
+          "relatedPrayer": "amidah",
+          "blocks": [
+            {
+              "type": "text",
+              "en": "It is easy to treat prayer like a task to get through. The Rambam warns against exactly that, with a picture that is hard to forget.",
+              "he": "קל להתייחס לתפילה כמו למשימה שצריך לסיים. הרמב״ם מזהיר בדיוק מפני זה, בדימוי שקשה לשכוח."
+            },
+            {
+              "type": "source",
+              "ref": "Mishneh Torah, Prayer and the Priestly Blessing 4:16",
+              "en": "And then one should pray calmly and with supplication, and not make one's prayer like someone carrying a burden who throws it off and walks away.",
+              "he": "ואחר כך יתפלל בנחת ובתחנונים ולא יעשה תפלתו כמי שהיה נושא משאוי ומשליכו והולך לו."
+            },
+            {
+              "type": "source",
+              "ref": "Psalms 51:17",
+              "en": "My Lord, open my lips, and my mouth will declare Your praise.",
+              "he": "אדני שפתי תפתח ופי יגיד תהלתך."
+            },
+            {
+              "type": "text",
+              "en": "This verse is said just before the Amidah begins. It is a small request for help: we do not have to produce the right words alone. Saying it slowly is a good way to change pace.",
+              "he": "פסוק זה נאמר ממש לפני תחילת תפילת העמידה. זו בקשה קטנה לעזרה: איננו צריכים להפיק את המילים הנכונות לבדנו. אמירתו לאט היא דרך טובה לשנות קצב."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "Is there a prayer you tend to rush? What would it feel like to say it at half the speed?",
+              "promptHe": "האם יש תפילה שאתם נוטים למהר בה? איך היה מרגיש לומר אותה בחצי מהמהירות?"
+            },
+            {
+              "type": "practice",
+              "en": "Today, say “My Lord, open my lips” slowly, and let the first blessing of the Amidah be the slowest part of your prayer, even if the rest is shorter.",
+              "he": "היום, אמרו „אדני שפתי תפתח” לאט, ותנו לברכה הראשונה של העמידה להיות החלק האיטי ביותר בתפילה שלכם, גם אם השאר יהיה קצר יותר."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "What image does the Rambam use for rushed prayer?",
+              "questionHe": "באיזה דימוי משתמש הרמב״ם לתפילה חפוזה?",
+              "options": [
+                { "en": "A bird flying from its nest", "he": "ציפור שעפה מקִנה" },
+                { "en": "Someone throwing off a burden and walking away", "he": "מי שמשליך משא מעליו והולך לו" },
+                { "en": "A river rushing to the sea", "he": "נהר השוטף אל הים" }
+              ],
+              "answer": 1,
+              "explainEn": "One should not pray “like someone carrying a burden who throws it off and walks away,” but calmly.",
+              "explainHe": "אין להתפלל „כמי שהיה נושא משאוי ומשליכו והולך לו”, אלא בנחת."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "focus-u3-mind",
+      "titleEn": "When the mind wanders",
+      "titleHe": "כשהמחשבות נודדות",
+      "lessons": [
+        {
+          "id": "focus-mind-settle",
+          "titleEn": "Settling a busy mind",
+          "titleHe": "להרגיע מחשבה טרודה",
+          "minutes": 5,
+          "xp": 20,
+          "blocks": [
+            {
+              "type": "text",
+              "en": "Some days we arrive at prayer already full: a hard conversation, a long journey, a worry that will not let go. The Rambam takes this seriously.",
+              "he": "יש ימים שבהם אנחנו מגיעים לתפילה כבר מלאים: שיחה קשה, דרך ארוכה, דאגה שלא מרפה. הרמב״ם מתייחס לזה ברצינות."
+            },
+            {
+              "type": "source",
+              "ref": "Mishneh Torah, Prayer and the Priestly Blessing 4:15",
+              "en": "If one finds one's mind confused and one's heart troubled, one may not pray until one's mind is settled.",
+              "he": "מצא דעתו משבשת ולבו טרוד אסור לו להתפלל עד שתתישב דעתו."
+            },
+            {
+              "type": "text",
+              "en": "The lesson for us: settling the mind is part of prayer, not a delay to it. A glass of water, a few breaths or a short walk can be the first step of davening. Prayer times still have limits, so if you are unsure how long you may wait, ask a rabbi.",
+              "he": "הלקח עבורנו: יישוב הדעת הוא חלק מן התפילה, לא עיכוב שלה. כוס מים, כמה נשימות או הליכה קצרה יכולים להיות הצעד הראשון של התפילה. לזמני התפילה יש גבולות, ולכן אם אינכם בטוחים כמה אפשר לחכות, שאלו רב."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "What helps your mind settle when it is busy? Does it help to talk it through with each other first?",
+              "promptHe": "מה עוזר למחשבה שלכם להירגע כשהיא טרודה? האם עוזר לדבר על זה קודם זה עם זו?"
+            },
+            {
+              "type": "practice",
+              "en": "If you come to pray feeling scattered today, write down what is on your mind on a piece of paper, set it aside, and then begin.",
+              "he": "אם אתם מגיעים היום לתפילה מפוזרים, כתבו על דף מה מעסיק אתכם, הניחו אותו בצד, ואז התחילו."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "What does the Rambam say about praying with a troubled heart?",
+              "questionHe": "מה אומר הרמב״ם על תפילה כשהלב טרוד?",
+              "options": [
+                { "en": "Wait until one's mind is settled", "he": "לחכות עד שתתיישב דעתו" },
+                { "en": "Pray faster to finish sooner", "he": "להתפלל מהר יותר כדי לסיים מוקדם" },
+                { "en": "Skip prayer that day", "he": "לדלג על התפילה באותו יום" }
+              ],
+              "answer": 0,
+              "explainEn": "He teaches not to pray “until one's mind is settled”: first settle, then pray.",
+              "explainHe": "הוא מלמד שלא להתפלל „עד שתתישב דעתו”: קודם להירגע, ואז להתפלל."
+            }
+          ]
+        },
+        {
+          "id": "focus-mind-wandering",
+          "titleEn": "When a stray thought comes",
+          "titleHe": "כשמגיעה מחשבה זרה",
+          "minutes": 5,
+          "xp": 20,
+          "blocks": [
+            {
+              "type": "text",
+              "en": "Everyone's mind wanders in prayer, even people who have prayed for decades. The question is not whether it will happen, but what to do when it does.",
+              "he": "המחשבות של כולם נודדות בתפילה, גם של מי שמתפללים עשרות שנים. השאלה אינה אם זה יקרה, אלא מה עושים כשזה קורה."
+            },
+            {
+              "type": "source",
+              "ref": "Shulchan Arukh, Orach Chayim 98:1",
+              "en": "And if another thought comes to him in the middle of the prayer, he should be silent until the thought passes.",
+              "he": "ואם תבא לו מחשבה אחרת בתוך התפלה ישתוק עד שיתבטל המחשבה."
+            },
+            {
+              "type": "text",
+              "en": "Notice how gentle this is. No scolding, no starting over: just a pause, and then back to the words. Many find it helps to glance back at the last line they said with meaning and pick up from there.",
+              "he": "שימו לב כמה זה עדין. בלי נזיפה, בלי להתחיל מההתחלה: רק עצירה קטנה, ואז חזרה אל המילים. רבים מוצאים שעוזר להציץ שוב בשורה האחרונה שאמרו בכוונה ולהמשיך משם."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "What kinds of thoughts tend to pull you away in prayer: plans, worries, memories? Can you meet them with patience instead of frustration?",
+              "promptHe": "אילו מחשבות נוטות למשוך אתכם מן התפילה: תוכניות, דאגות, זיכרונות? האם תוכלו לפגוש אותן בסבלנות במקום בתסכול?"
+            },
+            {
+              "type": "practice",
+              "en": "Today, each time you notice your mind has wandered in prayer, stop for a breath, then return to the words. Count the returns, not the wanderings: each one is a small success.",
+              "he": "היום, בכל פעם שתשימו לב שהמחשבה נדדה בתפילה, עצרו לנשימה אחת וחזרו אל המילים. ספרו את החזרות, לא את הנדידות: כל חזרה היא הצלחה קטנה."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "What does the Shulchan Aruch say to do when a stray thought comes during prayer?",
+              "questionHe": "מה אומר השולחן ערוך לעשות כשמגיעה מחשבה זרה בתוך התפילה?",
+              "options": [
+                { "en": "Start the whole prayer again", "he": "להתחיל את כל התפילה מחדש" },
+                { "en": "Keep going faster to push it away", "he": "להמשיך מהר יותר כדי לדחות אותה" },
+                { "en": "Be silent until the thought passes", "he": "לשתוק עד שתתבטל המחשבה" }
+              ],
+              "answer": 2,
+              "explainEn": "He should “be silent until the thought passes,” and then continue.",
+              "explainHe": "„ישתוק עד שיתבטל המחשבה”, ואז ימשיך."
+            }
+          ]
+        },
+        {
+          "id": "focus-mind-understand",
+          "titleEn": "Understanding the words",
+          "titleHe": "להבין את המילים",
+          "minutes": 5,
+          "xp": 20,
+          "relatedPrayer": "shema",
+          "blocks": [
+            {
+              "type": "text",
+              "en": "It is hard to mean words you do not understand. The Sages were very aware of this, and allowed the core prayers to be said in any language.",
+              "he": "קשה להתכוון למילים שאינכם מבינים. חכמים היו מודעים לכך היטב, והתירו לומר את התפילות המרכזיות בכל לשון."
+            },
+            {
+              "type": "source",
+              "ref": "Mishnah Sotah 7:1",
+              "en": "These may be said in any language: … the Shema, the Prayer (Amidah), and Grace after Meals.",
+              "he": "אלו נאמרין בכל לשון... קריאת שמע, ותפלה, וברכת המזון."
+            },
+            {
+              "type": "source",
+              "ref": "Berakhot 13a",
+              "en": "The Sages learn it from the Shema's first word: “Shema”, hear, meaning in any language that you understand.",
+              "he": "אמר קרא: ״שמע״ — בכל לשון שאתה שומע."
+            },
+            {
+              "type": "source",
+              "ref": "Shulchan Arukh, Orach Chayim 101:4",
+              "en": "One may pray in any language one wishes… and some say that even an individual asking for his own needs may ask in any language he wishes, except Aramaic.",
+              "he": "יכול להתפלל בכל לשון שירצה... ויש אומרים דאף יחיד כששואל צרכיו יכול לשאול בכל לשון שירצה חוץ מלשון ארמי."
+            },
+            {
+              "type": "text",
+              "en": "The Shulchan Aruch records several views on when an individual should pray in Hebrew, and customs differ. Hebrew has its own power, so many people pray in Hebrew while learning the meaning bit by bit, or read the translation alongside. Ask your rabbi what is best for you.",
+              "he": "השולחן ערוך מביא כמה דעות מתי יחיד צריך להתפלל דווקא בלשון הקודש, והמנהגים שונים. ללשון הקודש יש כוח משלה, ולכן רבים מתפללים בעברית ולומדים את הפירוש מעט מעט, או קוראים את התרגום לצדה. שאלו את הרב שלכם מה מתאים לכם."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "Which line of the Shema or the Amidah do you understand best? Which would you most like to understand?",
+              "promptHe": "איזו שורה בקריאת שמע או בתפילת העמידה אתם מבינים הכי טוב? איזו הייתם רוצים הכי הרבה להבין?"
+            },
+            {
+              "type": "practice",
+              "en": "Choose one line of the Shema today, read its translation together, and then say it in Hebrew with its meaning in mind.",
+              "he": "בחרו היום שורה אחת מקריאת שמע, קראו יחד את התרגום שלה, ואז אמרו אותה בעברית מתוך מחשבה על פירושה."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "According to the Mishnah, which of these may be said in any language?",
+              "questionHe": "לפי המשנה, מה מהבאים נאמר בכל לשון?",
+              "options": [
+                { "en": "Only the Shema", "he": "רק קריאת שמע" },
+                { "en": "The Shema, the Amidah and Grace after Meals", "he": "קריאת שמע, תפילה וברכת המזון" },
+                { "en": "None of the prayers", "he": "אף אחת מן התפילות" }
+              ],
+              "answer": 1,
+              "explainEn": "Mishnah Sotah 7:1 lists the Shema, the Prayer and Grace after Meals among the things said in any language.",
+              "explainHe": "משנה סוטה ז, א מונה קריאת שמע, תפלה וברכת המזון בין הדברים הנאמרים בכל לשון."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "focus-u4-heart",
+      "titleEn": "From the heart, and again",
+      "titleHe": "מן הלב, ושוב",
+      "lessons": [
+        {
+          "id": "focus-heart-not-routine",
+          "titleEn": "Not just routine",
+          "titleHe": "לא רק שגרה",
+          "minutes": 5,
+          "xp": 20,
+          "blocks": [
+            {
+              "type": "text",
+              "en": "Daily prayer has fixed words and fixed times, and that is a gift: we never have to start from nothing. But the Sages also warned about what can happen when prayer becomes only routine.",
+              "he": "לתפילה היומית יש מילים קבועות וזמנים קבועים, וזו מתנה: לעולם איננו צריכים להתחיל מאפס. אבל חכמים גם הזהירו מפני מה שעלול לקרות כשהתפילה הופכת לשגרה בלבד."
+            },
+            {
+              "type": "source",
+              "ref": "Mishnah Berakhot 4:4",
+              "en": "Rabbi Eliezer says: One who makes his prayer fixed, his prayer is not supplication.",
+              "he": "רבי אליעזר אומר, העושה תפלתו קבע, אין תפלתו תחנונים."
+            },
+            {
+              "type": "source",
+              "ref": "Pirkei Avot 2:13",
+              "en": "And when you pray, do not make your prayer a fixed routine, but a plea for mercy and grace before God.",
+              "he": "וכשאתה מתפלל, אל תעש תפלתך קבע, אלא רחמים ותחנונים לפני המקום ברוך הוא."
+            },
+            {
+              "type": "text",
+              "en": "The fixed words are the vessel; your heart is what fills it. Even one line said as a real request, not a recitation, changes the whole prayer.",
+              "he": "המילים הקבועות הן הכלי; הלב שלכם הוא שממלא אותו. אפילו שורה אחת שנאמרת כבקשה אמיתית, ולא כדקלום, משנה את כל התפילה."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "What is one thing you truly need or hope for right now? Where in the daily prayers could you bring it?",
+              "promptHe": "מהו דבר אחד שאתם באמת צריכים או מקווים לו עכשיו? היכן בתפילות היומיות תוכלו להביא אותו?"
+            },
+            {
+              "type": "practice",
+              "en": "Today, choose one blessing of the Amidah (for example healing, or understanding) and say it as a personal plea, thinking of someone or something specific.",
+              "he": "היום, בחרו ברכה אחת בתפילת העמידה (למשל רפואה, או דעת) ואמרו אותה כתחינה אישית, מתוך מחשבה על מישהו או משהו מסוים."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "What does Rabbi Shimon in Pirkei Avot ask prayer to be, instead of a fixed routine?",
+              "questionHe": "מה מבקש רבי שמעון בפרקי אבות שתהיה התפילה, במקום קבע?",
+              "options": [
+                { "en": "As short as possible", "he": "קצרה ככל האפשר" },
+                { "en": "Said only in a group", "he": "נאמרת רק בציבור" },
+                { "en": "A plea for mercy and grace before God", "he": "רחמים ותחנונים לפני המקום" }
+              ],
+              "answer": 2,
+              "explainEn": "“Do not make your prayer a fixed routine, but a plea for mercy and grace before God.”",
+              "explainHe": "„אל תעש תפלתך קבע, אלא רחמים ותחנונים לפני המקום ברוך הוא”."
+            }
+          ]
+        },
+        {
+          "id": "focus-heart-own-words",
+          "titleEn": "In your own words",
+          "titleHe": "במילים שלכם",
+          "minutes": 5,
+          "xp": 20,
+          "blocks": [
+            {
+              "type": "text",
+              "en": "Besides the siddur, there is a long tradition of simply talking to God. Rabbi Nachman of Breslov made it a daily practice he called hitbodedut, being alone with God. It is a Chassidic (Breslov) custom, not an obligation, and many people outside Chassidut have found it helpful too.",
+              "he": "מלבד הסידור, יש מסורת ארוכה של פשוט לדבר עם ה'. רבי נחמן מברסלב הפך זאת לתרגול יומי שקרא לו התבודדות. זהו מנהג חסידי (ברסלב), לא חובה, ורבים גם מחוץ לחסידות מצאו בו תועלת."
+            },
+            {
+              "type": "source",
+              "ref": "Likutei Moharan, Part II 25:1",
+              "en": "Hitbodedut is a very high level, greater than all… This prayer and conversation should be in the language one speaks.",
+              "he": "ההתבודדות הוא מעלה עליונה וגדולה מן הכל... ותפלה ושיחה זו יהיה בלשון שמדברים בו."
+            },
+            {
+              "type": "source",
+              "ref": "Psalms 145:18",
+              "en": "The Lord is near to all who call upon Him, to all who call upon Him in truth.",
+              "he": "קרוב ה' לכל קראיו לכל אשר יקראהו באמת."
+            },
+            {
+              "type": "text",
+              "en": "Rabbi Nachman suggested a quiet room or a field. You can begin much smaller: a few honest sentences, in English or Hebrew, about what is on your heart. There is no wrong way to say thank you or please.",
+              "he": "רבי נחמן הציע חדר שקט או שדה. אפשר להתחיל בקטן הרבה יותר: כמה משפטים כנים, בעברית או באנגלית, על מה שעל לבכם. אין דרך שגויה לומר תודה או בבקשה."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "If you could tell God one thing today in your own words, what would it be?",
+              "promptHe": "אילו יכולתם לומר לה' היום דבר אחד במילים שלכם, מה הוא היה?"
+            },
+            {
+              "type": "practice",
+              "en": "Take two minutes today, alone, to speak to God out loud or in a whisper, in your own language. Begin with one thing you are grateful for.",
+              "he": "הקדישו היום שתי דקות, לבד, לדבר עם ה' בקול או בלחש, בשפה שלכם. התחילו בדבר אחד שאתם מודים עליו."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "In which language does Rabbi Nachman say hitbodedut should be?",
+              "questionHe": "באיזו לשון אומר רבי נחמן שתהיה ההתבודדות?",
+              "options": [
+                { "en": "The language one speaks", "he": "בלשון שמדברים בו" },
+                { "en": "Only Aramaic", "he": "רק בארמית" },
+                { "en": "Only the words of the siddur", "he": "רק במילות הסידור" }
+              ],
+              "answer": 0,
+              "explainEn": "He writes that this prayer and conversation should be “in the language one speaks,” so the heart can follow the words.",
+              "explainHe": "הוא כותב שתפילה ושיחה זו תהיה „בלשון שמדברים בו”, כדי שהלב יימשך אחרי הדיבורים."
+            }
+          ]
+        },
+        {
+          "id": "focus-heart-again",
+          "titleEn": "Starting again",
+          "titleHe": "להתחיל מחדש",
+          "minutes": 5,
+          "xp": 20,
+          "blocks": [
+            {
+              "type": "text",
+              "en": "Some days the prayers come out flat, or rushed, or not at all. That is part of every spiritual life. Our tradition's answer is not guilt, but trying again.",
+              "he": "יש ימים שבהם התפילות יוצאות שטוחות, או חפוזות, או לא יוצאות בכלל. זה חלק מכל חיים רוחניים. התשובה של המסורת שלנו אינה אשמה, אלא לנסות שוב."
+            },
+            {
+              "type": "source",
+              "ref": "Proverbs 24:16",
+              "en": "For a righteous person falls seven times and rises up.",
+              "he": "כי שבע יפול צדיק וקם."
+            },
+            {
+              "type": "source",
+              "ref": "Berakhot 32b",
+              "en": "Rabbi Hama son of Rabbi Hanina said: If a person sees that he prayed and was not answered, he should pray again, as it says: “Hope in the Lord; be strong and let your heart take courage, and hope in the Lord.”",
+              "he": "אמר רבי חמא ברבי חנינא: אם ראה אדם שהתפלל ולא נענה — יחזור ויתפלל. שנאמר: ״קוה אל ה׳ חזק ויאמץ לבך וקוה אל ה׳״."
+            },
+            {
+              "type": "source",
+              "ref": "Berakhot 21a",
+              "en": "Rabbi Yohanan said: If only a person would pray all day long!",
+              "he": "ורבי יוחנן אמר: ולואי שיתפלל אדם כל היום כולו."
+            },
+            {
+              "type": "text",
+              "en": "Rabbi Yohanan said this about someone unsure whether they had prayed: prayer is never wasted. A scattered morning does not spoil the day. The next prayer, or even one quiet bracha, is a fresh start.",
+              "he": "רבי יוחנן אמר זאת על מי שמסופק אם התפלל: תפילה לעולם אינה לשווא. בוקר מפוזר אינו מקלקל את היום. התפילה הבאה, או אפילו ברכה שקטה אחת, היא התחלה חדשה."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "How do you usually speak to yourself after a distracted prayer? How would you speak to your partner in the same situation?",
+              "promptHe": "איך אתם מדברים בדרך כלל לעצמכם אחרי תפילה בלי ריכוז? איך הייתם מדברים לבן או לבת הזוג באותו מצב?"
+            },
+            {
+              "type": "practice",
+              "en": "If today's prayer felt scattered, choose one small thing to do with full attention before bed: the Shema, a single bracha, or a few words of your own.",
+              "he": "אם התפילה היום הרגישה מפוזרת, בחרו דבר קטן אחד לעשות בתשומת לב מלאה לפני השינה: קריאת שמע, ברכה אחת, או כמה מילים משלכם."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "What does the Gemara say to do if you prayed and were not answered?",
+              "questionHe": "מה אומרת הגמרא לעשות אם התפללת ולא נענית?",
+              "options": [
+                { "en": "Stop praying for that thing", "he": "להפסיק להתפלל על אותו דבר" },
+                { "en": "Pray again, with hope and courage", "he": "לחזור ולהתפלל, בתקווה ובאומץ" },
+                { "en": "Wait a whole year before asking again", "he": "לחכות שנה שלמה לפני שמבקשים שוב" }
+              ],
+              "answer": 1,
+              "explainEn": "“He should pray again,” as the verse says: “Hope in the Lord; be strong and let your heart take courage.”",
+              "explainHe": "„יחזור ויתפלל”, כמו שנאמר: „קוה אל ה׳ חזק ויאמץ לבך”."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
