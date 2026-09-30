@@ -1,0 +1,806 @@
+{
+  "id": "amidah",
+  "titleEn": "The Amidah, blessing by blessing",
+  "titleHe": "תפילת העמידה, ברכה אחר ברכה",
+  "descriptionEn": "Walk through the Amidah slowly: its shape of praise, requests and thanks, what each group of blessings asks for, the least kavanah it needs, how to step in and out, and where your own words fit.",
+  "descriptionHe": "מסע איטי בתפילת העמידה: המבנה של שבח, בקשות והודאה, על מה מבקשת כל קבוצת ברכות, הכוונה המינימלית שהיא צריכה, כיצד נכנסים ויוצאים ממנה, והיכן נכנסות המילים שלכם.",
+  "units": [
+    {
+      "id": "amidah-u1-shape",
+      "titleEn": "The shape of the Amidah",
+      "titleHe": "המבנה של תפילת העמידה",
+      "lessons": [
+        {
+          "id": "amidah-shape-three-parts",
+          "titleEn": "Praise, requests, thanks",
+          "titleHe": "שבח, בקשות, הודאה",
+          "minutes": 5,
+          "xp": 20,
+          "relatedPrayer": "amidah",
+          "blocks": [
+            {
+              "type": "text",
+              "en": "The Amidah (“standing prayer”) is the heart of every service. It is also called Shemoneh Esrei, “eighteen”, because it began as eighteen blessings. On weekdays it has nineteen, and they fall into three parts.",
+              "he": "תפילת העמידה היא לב כל תפילה. היא נקראת גם „שמונה עשרה”, כי בתחילתה היו בה שמונה עשרה ברכות. בימות החול יש בה תשע עשרה, והן מתחלקות לשלושה חלקים."
+            },
+            {
+              "type": "source",
+              "ref": "Berakhot 34a",
+              "en": "Rabbi Chanina said: In the first blessings, one is like a servant who sets out praise before his master. In the middle blessings, one is like a servant who asks his master for a reward. In the last blessings, one is like a servant who has received a reward from his master, takes his leave and goes.",
+              "he": "דאמר רבי חנינא: ראשונות — דומה לעבד שמסדר שבח לפני רבו. אמצעיות — דומה לעבד שמבקש פרס מרבו. אחרונות — דומה לעבד שקבל פרס מרבו, ונפטר והולך לו."
+            },
+            {
+              "type": "source",
+              "ref": "Berakhot 28b",
+              "en": "Shimon HaPakuli arranged the eighteen blessings in order before Rabban Gamliel in Yavneh. Rabban Gamliel said to the Sages: Is there anyone who knows how to compose the blessing about the heretics? Shmuel HaKatan stood up and composed it.",
+              "he": "שמעון הפקולי הסדיר שמונה עשרה ברכות לפני רבן גמליאל על הסדר ביבנה. אמר להם רבן גמליאל לחכמים: כלום יש אדם שיודע לתקן ברכת המינים? עמד שמואל הקטן ותקנה."
+            },
+            {
+              "type": "text",
+              "en": "So the weekday Amidah is three blessings of praise, thirteen requests, and three blessings of thanks. The requests have a clear home in the middle: we first remember who we are speaking to, and we leave with gratitude.",
+              "he": "כך תפילת העמידה של חול היא שלוש ברכות של שבח, שלוש עשרה בקשות ושלוש ברכות של הודאה. לבקשות יש מקום ברור באמצע: קודם זוכרים לפני מי אנחנו מדברים, ובסוף נפרדים מתוך תודה."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "When you talk to someone you love about something you need, how do you usually begin, and how do you end?",
+              "promptHe": "כשאתם מדברים עם מישהו שאתם אוהבים על דבר שאתם צריכים, איך אתם בדרך כלל מתחילים, ואיך מסיימים?"
+            },
+            {
+              "type": "practice",
+              "en": "In your next Amidah, notice the two “gear changes”: from praise to asking after the third blessing, and from asking to thanks after Shema Koleinu. Just notice them; that is enough for today.",
+              "he": "בתפילת העמידה הבאה שלכם, שימו לב לשני „החלפות ההילוך”: משבח לבקשה אחרי הברכה השלישית, ומבקשה להודאה אחרי „שמע קולנו”. רק לשים לב; זה מספיק להיום."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "According to Rabbi Chanina, what is someone in the last blessings of the Amidah like?",
+              "questionHe": "לפי רבי חנינא, למה דומה אדם בברכות האחרונות של תפילת העמידה?",
+              "options": [
+                { "en": "A servant setting out praise before his master", "he": "לעבד שמסדר שבח לפני רבו" },
+                { "en": "A servant asking his master for a reward", "he": "לעבד שמבקש פרס מרבו" },
+                { "en": "A servant who has received a reward and takes his leave", "he": "לעבד שקיבל פרס מרבו ונפטר והולך לו" }
+              ],
+              "answer": 2,
+              "explainEn": "The first blessings are praise, the middle ones are requests, and the last ones are like leaving your master's presence after receiving a gift: thanks.",
+              "explainHe": "הברכות הראשונות הן שבח, האמצעיות בקשות, והאחרונות דומות לפרידה מן האדון אחרי שקיבלת מתנה: הודאה."
+            }
+          ]
+        },
+        {
+          "id": "amidah-shape-minimum",
+          "titleEn": "If you can only focus on one",
+          "titleHe": "אם אפשר לכוון רק באחת",
+          "minutes": 5,
+          "xp": 20,
+          "relatedPrayer": "amidah",
+          "blocks": [
+            {
+              "type": "text",
+              "en": "Nineteen blessings is a lot to hold in your heart, and the Sages knew it. They asked: what if you cannot keep your mind on all of them?",
+              "he": "תשע עשרה ברכות הן הרבה להחזיק בלב, וחז״ל ידעו זאת. הם שאלו: מה אם אי אפשר לכוון בכולן?"
+            },
+            {
+              "type": "source",
+              "ref": "Berakhot 34b",
+              "en": "One who prays must direct his heart in all of them; and if he cannot direct his heart in all of them, he should direct his heart in one. Rabbi Chiya said in the name of Rav Safra, in the name of one of the school of Rabbi [Yehuda HaNasi]: in “Avot” (the first blessing).",
+              "he": "המתפלל צריך שיכוין את לבו בכולן, ואם אינו יכול לכוין בכולן — יכוין את לבו באחת. אמר רבי חייא אמר רב ספרא משום חד דבי רבי: ב״אבות״."
+            },
+            {
+              "type": "source",
+              "ref": "Shulchan Arukh, Orach Chayim 101:1",
+              "en": "One who prays must have kavanah in all the blessings, and if he cannot have kavanah in all of them, he should at least have kavanah in Avot. If he did not have kavanah in Avot, even though he had kavanah in all the rest, he should go back and pray again. Rema: Nowadays we do not go back because of a lack of kavanah, since even when repeating it is likely that he will not have kavanah; if so, why repeat?",
+              "he": "המתפלל צריך שיכוין בכל הברכות ואם אינו יכול לכוין בכולם לפחות יכוין באבות אם לא כיון באבות אע״פ שכיון בכל השאר יחזור ויתפלל. הגה: והאידנא אין חוזרין בשביל חסרון כוונה שאף בחזרה קרוב הוא שלא יכוין אם כן למה יחזור."
+            },
+            {
+              "type": "text",
+              "en": "The ideal is kavanah in every blessing; the minimum is the first one. In practice today the Amidah is not repeated for lost focus, as the Rema writes. If a question like this comes up for you, ask a rabbi. The first blessing is your anchor: if you give it your full attention, the rest can grow from there.",
+              "he": "האידיאל הוא כוונה בכל ברכה; המינימום הוא הברכה הראשונה. למעשה, כפי שכותב הרמ״א, היום אין חוזרים על העמידה בגלל חוסר כוונה. אם עולה אצלכם שאלה כזאת, שאלו רב. הברכה הראשונה היא העוגן שלכם: אם תתנו לה את מלוא תשומת הלב, השאר יכול לצמוח משם."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "Where in the Amidah does your mind usually wander? Is there one blessing that already feels like yours?",
+              "promptHe": "היכן בתפילת העמידה המחשבות שלכם נוטות לנדוד? האם יש ברכה אחת שכבר מרגישה שלכם?"
+            },
+            {
+              "type": "practice",
+              "en": "Today, give the first blessing, Avot, your full attention: say it a little slower than usual and think about each phrase. Let the rest be whatever it is.",
+              "he": "היום, תנו לברכה הראשונה, „אבות”, את מלוא תשומת הלב: אמרו אותה מעט לאט מהרגיל וחשבו על כל ביטוי. את השאר הניחו להיות כפי שהוא."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "If you cannot have kavanah in all the blessings, which one should you at least focus on?",
+              "questionHe": "אם אי אפשר לכוון בכל הברכות, באיזו ברכה לפחות יש לכוון?",
+              "options": [
+                { "en": "Shema Koleinu", "he": "שמע קולנו" },
+                { "en": "Avot, the first blessing", "he": "אבות, הברכה הראשונה" },
+                { "en": "Sim Shalom, the last blessing", "he": "שים שלום, הברכה האחרונה" }
+              ],
+              "answer": 1,
+              "explainEn": "The Gemara and the Shulchan Arukh name Avot, the first blessing, as the minimum.",
+              "explainHe": "הגמרא והשולחן ערוך קובעים את ברכת „אבות”, הברכה הראשונה, כמינימום."
+            }
+          ]
+        },
+        {
+          "id": "amidah-shape-stepping-in",
+          "titleEn": "Stepping in",
+          "titleHe": "להיכנס לתפילה",
+          "minutes": 5,
+          "xp": 20,
+          "relatedPrayer": "amidah",
+          "blocks": [
+            {
+              "type": "text",
+              "en": "Before a single blessing, the Amidah begins with your body. How you stand, and a short verse, turn an ordinary moment into an audience with the King.",
+              "he": "עוד לפני הברכה הראשונה, תפילת העמידה מתחילה בגוף. הדרך שבה עומדים ופסוק קצר הופכים רגע רגיל לעמידה לפני המלך."
+            },
+            {
+              "type": "source",
+              "ref": "Shulchan Arukh, Orach Chayim 95:1",
+              "en": "One should place one's feet next to each other, as though they were only one, to be like the angels, of whom it is written “and their feet were a straight foot”. Rema: Some say that when one stands to pray, one should walk three steps forward, as a way of drawing near and approaching something that must be done.",
+              "he": "יכוין רגליו זה אצל זה בכוון כאלו אינם אלא אחד להדמות למלאכים דכתיב בהן ורגליהם רגל ישרה. (וי״א כשעומד להתפלל ילך לפניו ג׳ פסיעות דרך קירוב והגשה לדבר שצריך לעשות)."
+            },
+            {
+              "type": "source",
+              "ref": "Berakhot 4b",
+              "en": "Rabbi Yochanan said: At the beginning one says, “Lord, open my lips”, and at the end one says, “May the words of my mouth be acceptable”.",
+              "he": "אמר רבי יוחנן: בתחלה אומר: ״ה׳ שפתי תפתח״, ולבסוף הוא אומר: ״יהיו לרצון אמרי פי״."
+            },
+            {
+              "type": "text",
+              "en": "Many people take three small steps back and then three steps forward before they begin; the step forward is the custom the Rema brings. Customs differ between communities, so follow yours or ask a rabbi. Then feet together, and the verse “Lord, open my lips, and my mouth will declare Your praise” (Psalms 51:17): even the words to praise God are something we ask for.",
+              "he": "רבים פוסעים שלוש פסיעות קטנות לאחור ואז שלוש פסיעות קדימה לפני שמתחילים; הפסיעה קדימה היא המנהג שמביא הרמ״א. המנהגים שונים בין קהילות, לכן נהגו כמנהג קהילתכם או שאלו רב. אחר כך מצמידים את הרגליים ואומרים את הפסוק „אדני שפתי תפתח ופי יגיד תהלתך” (תהלים נא, יז): אפילו את המילים לשבח את ה׳ אנחנו מבקשים."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "What helps you leave the rest of the day behind for a few minutes? What pulls you back into it?",
+              "promptHe": "מה עוזר לכם להשאיר את שאר היום מאחור לכמה דקות? ומה מושך אתכם בחזרה?"
+            },
+            {
+              "type": "practice",
+              "en": "Before your next Amidah, stand still for a moment with your feet together. As you step forward (if that is your custom) or simply as you begin, think: “I am drawing near.” Then say “Lord, open my lips” slowly, as a real request.",
+              "he": "לפני תפילת העמידה הבאה, עמדו רגע בשקט עם רגליים צמודות. כשאתם פוסעים קדימה (אם זה מנהגכם) או פשוט כשאתם מתחילים, חשבו: „אני מתקרב.” ואז אמרו „אדני שפתי תפתח” לאט, כבקשה אמיתית."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "Why do we stand with our feet together in the Amidah?",
+              "questionHe": "מדוע עומדים ברגליים צמודות בתפילת העמידה?",
+              "options": [
+                { "en": "To be like the angels, whose feet look like one foot", "he": "כדי להידמות למלאכים, שרגליהם נראות כרגל אחת" },
+                { "en": "So that we do not move during the whole service", "he": "כדי שלא נזוז במשך כל התפילה" },
+                { "en": "Because it is the most comfortable way to stand", "he": "כי זו הדרך הנוחה ביותר לעמוד" }
+              ],
+              "answer": 0,
+              "explainEn": "The Shulchan Arukh explains it with the verse about the angels: “and their feet were a straight foot”.",
+              "explainHe": "השולחן ערוך מסביר זאת בפסוק על המלאכים: „ורגליהם רגל ישרה”."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amidah-u2-praise",
+      "titleEn": "Three blessings of praise",
+      "titleHe": "שלוש ברכות של שבח",
+      "lessons": [
+        {
+          "id": "amidah-praise-order",
+          "titleEn": "Fathers, might, holiness",
+          "titleHe": "אבות, גבורות, קדושה",
+          "minutes": 5,
+          "xp": 20,
+          "relatedPrayer": "amidah",
+          "blocks": [
+            {
+              "type": "text",
+              "en": "The first three blessings are pure praise, and they follow a set order. The Talmud finds that order in a single psalm.",
+              "he": "שלוש הברכות הראשונות הן שבח בלבד, והן באות בסדר קבוע. התלמוד מוצא את הסדר הזה במזמור אחד."
+            },
+            {
+              "type": "source",
+              "ref": "Megillah 17b",
+              "en": "From where do we know to say Avot (the Fathers)? As it says, “Ascribe to the Lord, you sons of the mighty.” And from where Gevurot (might)? As it says, “Ascribe to the Lord glory and strength.” And from where Kedushah (holiness)? As it says, “Ascribe to the Lord the glory of His name; bow to the Lord in the beauty of holiness” (Psalms 29:1–2).",
+              "he": "מנין שאומרים אבות — שנאמר: ״הבו לה׳ בני אלים״. ומנין שאומרים גבורות — שנאמר: ״הבו לה׳ כבוד ועוז״. ומנין שאומרים קדושות — שנאמר: ״הבו לה׳ כבוד שמו השתחוו לה׳ בהדרת קדש״."
+            },
+            {
+              "type": "source",
+              "ref": "Berakhot 34a",
+              "en": "The Sages taught: These are the blessings in which a person bows: in Avot, at the beginning and the end; in Hoda'ah (thanksgiving), at the beginning and the end.",
+              "he": "תנו רבנן: אלו ברכות שאדם שוחה בהן: ב״אבות״, תחלה וסוף. ב״הודאה״, תחלה וסוף."
+            },
+            {
+              "type": "text",
+              "en": "We start as children of Abraham, Isaac and Jacob: we come to God the way our families have for generations. We bow at “Baruch” at the start and end of this blessing, so the body says it too. Many in each generation came close to this God for the first time, just as you are doing.",
+              "he": "אנחנו פותחים כבנים לאברהם, יצחק ויעקב: אנחנו באים אל ה׳ כמו שבאו לפנינו דורות. בברכה זו כורעים ב„ברוך” בתחילתה ובסופה, כדי שגם הגוף יאמר אותה. בכל דור היו רבים שהתקרבו אל ה׳ הזה בפעם הראשונה, כמו שאתם עושים עכשיו."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "Who in your life, family or not, showed you what faith or goodness looks like?",
+              "promptHe": "מי בחייכם, מן המשפחה או מחוצה לה, הראה לכם איך נראים אמונה או טוּב?"
+            },
+            {
+              "type": "practice",
+              "en": "At “the God of Abraham, the God of Isaac and the God of Jacob” today, think for a moment of one person who brought you closer to God, and thank God for them in your heart.",
+              "he": "היום, ב„אלהי אברהם, אלהי יצחק ואלהי יעקב”, חשבו לרגע על אדם אחד שקירב אתכם אל ה׳, והודו לה׳ עליו בלבכם."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "In which two blessings does the Talmud say to bow at the beginning and the end?",
+              "questionHe": "באילו שתי ברכות אומר התלמוד לשחות בתחילה ובסוף?",
+              "options": [
+                { "en": "Avot and Hoda'ah (Modim)", "he": "אבות והודאה (מודים)" },
+                { "en": "Kedushah and Sim Shalom", "he": "קדושה ושים שלום" },
+                { "en": "Every blessing", "he": "כל ברכה וברכה" }
+              ],
+              "answer": 0,
+              "explainEn": "We bow at the beginning and end of Avot and of Hoda'ah (Modim). The Talmud even says not to add bows to every blessing.",
+              "explainHe": "שוחים בתחילת „אבות” ובסופה ובתחילת „הודאה” (מודים) ובסופה. התלמוד אף אומר שאין להוסיף כריעות בכל ברכה."
+            }
+          ]
+        },
+        {
+          "id": "amidah-praise-might-holiness",
+          "titleEn": "Might that gives life, and holiness",
+          "titleHe": "גבורה שנותנת חיים, וקדושה",
+          "minutes": 5,
+          "xp": 20,
+          "relatedPrayer": "amidahDivineMight",
+          "blocks": [
+            {
+              "type": "text",
+              "en": "The second blessing, Gevurot, praises God's might, but it is a gentle kind of power: supporting the falling, healing the sick, freeing the captive, and giving life to the dead. Even the rain is counted here.",
+              "he": "הברכה השנייה, „גבורות”, משבחת את גבורת ה׳, אבל זו גבורה עדינה: סומך נופלים, רופא חולים, מתיר אסורים ומחיה מתים. אפילו הגשם נמנה כאן."
+            },
+            {
+              "type": "source",
+              "ref": "Mishnah Berakhot 5:2",
+              "en": "We mention the might of the rains in the blessing of the revival of the dead, and we ask for rain in the blessing of the years.",
+              "he": "מזכירין גבורות גשמים בתחית המתים, ושואלין הגשמים בברכת השנים."
+            },
+            {
+              "type": "text",
+              "en": "In winter everyone adds “He makes the wind blow and the rain fall”. In summer, Sephardim and those in Israel say “He makes the dew fall”, while many Ashkenazim outside Israel add nothing. The siddur in this app shows the right words for your tradition and the date. The third blessing is holiness: when praying with a minyan, the leader's repetition includes the Kedushah, built on the angels' words.",
+              "he": "בחורף כולם מוסיפים „משיב הרוח ומוריד הגשם”. בקיץ הספרדים ובני ארץ ישראל אומרים „מוריד הטל”, ורבים מן האשכנזים בחוץ לארץ אינם מוסיפים דבר. הסידור באפליקציה מציג את הנוסח הנכון למנהגכם ולתאריך. הברכה השלישית היא קדושה: בתפילה במניין, חזרת הש״ץ כוללת את הקדושה, הבנויה על דברי המלאכים."
+            },
+            {
+              "type": "source",
+              "ref": "Isaiah 6:3",
+              "en": "And one called to another and said: Holy, holy, holy is the Lord of hosts; the whole earth is full of His glory.",
+              "he": "וקרא זה אל זה ואמר קדוש קדוש קדוש ה׳ צבאות מלא כל הארץ כבודו."
+            },
+            {
+              "type": "text",
+              "en": "The opening words of the Kedushah differ between Ashkenazi and Sephardi nusach, but the heart of it, “Kadosh, kadosh, kadosh”, is the same. In the silent Amidah everyone says the short blessing “You are holy”; the Kedushah is added in the leader's repetition.",
+              "he": "מילות הפתיחה של הקדושה שונות בין נוסח אשכנז לנוסח הספרדים, אבל לבה, „קדוש קדוש קדוש”, זהה. בתפילת הלחש כולם אומרים את הברכה הקצרה „אתה קדוש”; הקדושה נוספת בחזרת הש״ץ."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "Where have you seen strength used gently: to hold someone up, to heal, to set free?",
+              "promptHe": "היכן ראיתם כוח שמשמש בעדינות: לתמוך במישהו, לרפא, לשחרר?"
+            },
+            {
+              "type": "practice",
+              "en": "At “supports the falling” today, bring to mind someone who is struggling. Later, do one small thing to help hold them up: a message, a call, a meal.",
+              "he": "היום, ב„סומך נופלים”, העלו בדעתכם מישהו שמתקשה. מאוחר יותר עשו דבר קטן אחד כדי לתמוך בו: הודעה, שיחה, ארוחה."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "According to the Mishnah, in which blessing do we mention the might of the rains?",
+              "questionHe": "לפי המשנה, באיזו ברכה מזכירים גבורות גשמים?",
+              "options": [
+                { "en": "The blessing of the years", "he": "ברכת השנים" },
+                { "en": "The blessing of the revival of the dead", "he": "ברכת תחיית המתים" },
+                { "en": "The blessing of thanksgiving", "he": "ברכת ההודאה" }
+              ],
+              "answer": 1,
+              "explainEn": "We mention the rain's might in the second blessing (the revival of the dead), and ask for rain in the blessing of the years.",
+              "explainHe": "מזכירים את גבורת הגשמים בברכה השנייה (תחיית המתים), ושואלים את הגשמים בברכת השנים."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amidah-u3-requests",
+      "titleEn": "Thirteen requests",
+      "titleHe": "שלוש עשרה בקשות",
+      "lessons": [
+        {
+          "id": "amidah-requests-mind",
+          "titleEn": "Understanding, return, forgiveness",
+          "titleHe": "בינה, תשובה, סליחה",
+          "minutes": 5,
+          "xp": 20,
+          "relatedPrayer": "amidahKnowledge",
+          "blocks": [
+            {
+              "type": "text",
+              "en": "The first thing we ask for is not money or health but understanding. Then come return (teshuvah) and forgiveness: first a clear mind, then a turned heart, then a clean slate.",
+              "he": "הדבר הראשון שאנחנו מבקשים אינו כסף או בריאות אלא בינה. אחריה באות תשובה וסליחה: קודם דעת צלולה, אחר כך לב שחוזר, ואז דף נקי."
+            },
+            {
+              "type": "source",
+              "ref": "Berakhot 33a",
+              "en": "Rav Ami said: Great is knowledge, for it was placed at the beginning of the weekday blessings.",
+              "he": "אמר רב אמי: גדולה דעה, שנתנה בתחלת ברכה של חול."
+            },
+            {
+              "type": "source",
+              "ref": "Megillah 17b",
+              "en": "And why did they see fit to say the blessing of repentance after the blessing of understanding? For it is written: “and understand with their heart, and return and be healed” (Isaiah 6:10).",
+              "he": "ומה ראו לומר תשובה אחר בינה — דכתיב: ״ולבבו יבין ושב ורפא לו״."
+            },
+            {
+              "type": "text",
+              "en": "Teshuvah is not about feeling bad. It is turning back towards God, and it starts with understanding where you are. Then we ask for forgiveness, trusting that God “forgives abundantly”. Each of these is a request, not a demand on yourself.",
+              "he": "תשובה אינה עניין של הרגשה רעה. היא חזרה אל ה׳, והיא מתחילה בהבנה היכן אתם עומדים. אחר כך מבקשים סליחה, מתוך אמון שה׳ „מרבה לסלוח”. כל אחת מאלה היא בקשה, לא דרישה מעצמכם."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "Is there something you would like to understand better this week, about yourself, each other or Judaism?",
+              "promptHe": "האם יש משהו שהייתם רוצים להבין טוב יותר השבוע, על עצמכם, זה על זו או על היהדות?"
+            },
+            {
+              "type": "practice",
+              "en": "In “You grace humanity with knowledge” today, ask in your own words for one specific piece of understanding you need right now.",
+              "he": "היום, ב„אתה חונן לאדם דעת”, בקשו במילים שלכם הבנה אחת מסוימת שאתם צריכים עכשיו."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "Why does repentance come right after understanding, according to the Talmud?",
+              "questionHe": "לפי התלמוד, מדוע באה תשובה מיד אחרי בינה?",
+              "options": [
+                { "en": "Because the verse says “understand with their heart, and return”", "he": "כי הפסוק אומר „ולבבו יבין ושב”" },
+                { "en": "Because repentance is the shortest blessing", "he": "כי ברכת התשובה היא הקצרה ביותר" },
+                { "en": "Because it was composed last", "he": "כי היא נתקנה אחרונה" }
+              ],
+              "answer": 0,
+              "explainEn": "The Talmud links them through Isaiah 6:10: understanding with the heart leads to return.",
+              "explainHe": "התלמוד מקשר ביניהן דרך ישעיהו ו, י: הבנת הלב מביאה לידי תשובה."
+            }
+          ]
+        },
+        {
+          "id": "amidah-requests-body",
+          "titleEn": "Redemption, healing, livelihood",
+          "titleHe": "גאולה, רפואה, פרנסה",
+          "minutes": 5,
+          "xp": 20,
+          "relatedPrayer": "amidahHealing",
+          "blocks": [
+            {
+              "type": "text",
+              "en": "Next we ask about our lives in the world: rescue from trouble (Re'eh), healing (Refa'einu) and a good year and livelihood (Barech Aleinu). Even their order has meaning.",
+              "he": "אחר כך אנו מבקשים על חיינו בעולם: הצלה מצרה („ראה”), רפואה („רפאנו”) ושנה טובה ופרנסה („ברך עלינו”). אפילו לסדר שלהן יש משמעות."
+            },
+            {
+              "type": "source",
+              "ref": "Megillah 17b",
+              "en": "And why did they see fit to say the blessing of healing as the eighth? Rabbi Acha said: Since circumcision, which needs healing, was given on the eighth day, they set it as the eighth.",
+              "he": "ומה ראו לומר רפואה בשמינית? אמר רבי אחא: מתוך שנתנה מילה בשמינית שצריכה רפואה — לפיכך קבעוה בשמינית."
+            },
+            {
+              "type": "source",
+              "ref": "Avodah Zarah 8a",
+              "en": "Rav Chiya bar Ashi said in the name of Rav: Although they said that a person asks for his own needs in “Who hears prayer”, if he has a sick person in his home, he says it in the blessing of the sick; and if he needs a livelihood, he says it in the blessing of the years.",
+              "he": "אמר רב חייא בר אשי אמר רב: אף על פי שאמרו שואל אדם צרכיו ב״שומע תפלה״, אם יש לו חולה בתוך ביתו — אומר בברכת חולים, ואם צריך לפרנסה — אומר בברכת השנים."
+            },
+            {
+              "type": "text",
+              "en": "These blessings are open doors for your real worries. The siddur in this app can add the names of people you are praying for to Refa'einu (kept private on your phone). In Barech Aleinu, Ashkenazim change one phrase between winter and summer, while Sephardim say two different versions of the blessing.",
+              "he": "הברכות האלה הן דלתות פתוחות לדאגות האמיתיות שלכם. הסידור באפליקציה יכול להוסיף לברכת „רפאנו” את שמות האנשים שאתם מתפללים עליהם (נשמר בפרטיות בטלפון שלכם). ב„ברך עלינו” האשכנזים משנים ביטוי אחד בין חורף לקיץ, ואילו הספרדים אומרים שני נוסחים שונים של הברכה."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "Who is on your heart right now, needing healing or a livelihood?",
+              "promptHe": "מי נמצא עכשיו על לבכם, זקוק לרפואה או לפרנסה?"
+            },
+            {
+              "type": "practice",
+              "en": "Choose one person who is unwell. Today in Refa'einu, pause and add a short prayer for them in your own words, or add their name to the list in the siddur settings.",
+              "he": "בחרו אדם אחד שאינו בריא. היום ב„רפאנו”, עצרו והוסיפו תפילה קצרה עליו במילים שלכם, או הוסיפו את שמו לרשימה בהגדרות הסידור."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "If someone in your home is sick, where does the Talmud say to add a prayer for them?",
+              "questionHe": "אם יש חולה בביתכם, היכן אומר התלמוד להוסיף תפילה עליו?",
+              "options": [
+                { "en": "Only after the Amidah is over", "he": "רק אחרי שנגמרה תפילת העמידה" },
+                { "en": "In the first blessing, Avot", "he": "בברכה הראשונה, אבות" },
+                { "en": "In the blessing for the sick (Refa'einu)", "he": "בברכת החולים (רפאנו)" }
+              ],
+              "answer": 2,
+              "explainEn": "Rav teaches that a personal request that matches a blessing can be added in that blessing: healing in Refa'einu, livelihood in the blessing of the years.",
+              "explainHe": "רב מלמד שבקשה אישית המתאימה לברכה מסוימת אפשר להוסיף באותה ברכה: רפואה ב„רפאנו”, פרנסה בברכת השנים."
+            }
+          ]
+        },
+        {
+          "id": "amidah-requests-people",
+          "titleEn": "Gathering, justice, the righteous",
+          "titleHe": "קיבוץ גלויות, משפט, צדיקים",
+          "minutes": 5,
+          "xp": 20,
+          "relatedPrayer": "amidahIngathering",
+          "blocks": [
+            {
+              "type": "text",
+              "en": "Now the requests widen from “me” to “us”: gathering the Jewish people home, restoring just judges, an end to those who do evil, and blessing for the righteous. The Talmud shows how each leads to the next.",
+              "he": "עכשיו הבקשות מתרחבות מ„אני” ל„אנחנו”: קיבוץ עם ישראל אל ארצו, השבת שופטים צודקים, סוף לעושי הרשע וברכה לצדיקים. התלמוד מראה כיצד כל אחת מובילה לבאה אחריה."
+            },
+            {
+              "type": "source",
+              "ref": "Megillah 17b",
+              "en": "Why did they see fit to say the ingathering of the exiles after the blessing of the years? For it is written: “But you, mountains of Israel, shall give your branches and bear your fruit for My people Israel, for they are about to come” (Ezekiel 36:8). And once the exiles are gathered, judgement is done upon the wicked.",
+              "he": "ומה ראו לומר קיבוץ גליות לאחר ברכת השנים? דכתיב: ״ואתם הרי ישראל ענפכם תתנו ופריכם תשאו לעמי ישראל כי קרבו לבוא״. וכיון שנתקבצו גליות — נעשה דין ברשעים."
+            },
+            {
+              "type": "source",
+              "ref": "Megillah 17b",
+              "en": "And once the transgressors are gone, the strength of the righteous is raised up. And one includes the righteous converts with the righteous, as it says, “Rise before the aged” (Leviticus 19:32), and next to it, “And when a stranger lives with you” (Leviticus 19:33).",
+              "he": "וכיון שכלו הפושעים — מתרוממת קרן צדיקים, דכתיב: ״וכל קרני רשעים אגדע תרוממנה קרנות צדיק״. וכולל גירי הצדק עם הצדיקים, שנאמר: ״מפני שיבה תקום והדרת פני זקן״ — וסמיך ליה: ״וכי יגור אתכם גר״."
+            },
+            {
+              "type": "text",
+              "en": "Look closely at the blessing for the righteous (Al HaTzaddikim): alongside the righteous and the sages, it names “the righteous converts”. Every weekday, the whole Jewish people prays for those who chose to join it.",
+              "he": "הביטו היטב בברכת „על הצדיקים”: לצד הצדיקים והחכמים היא מזכירה את „גרי הצדק”. בכל יום חול, עם ישראל כולו מתפלל על מי שבחרו להצטרף אליו."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "Which of these “us” prayers feels closest to you today: home, justice, or blessing for good people?",
+              "promptHe": "איזו מתפילות ה„אנחנו” האלה קרובה אליכם ביותר היום: שיבה הביתה, צדק, או ברכה לאנשים טובים?"
+            },
+            {
+              "type": "practice",
+              "en": "In Al HaTzaddikim today, think of one good person you know by name and include them in your heart as you say “and upon the righteous”.",
+              "he": "היום, ב„על הצדיקים”, חשבו על אדם טוב אחד שאתם מכירים בשמו, והכלילו אותו בלבכם כשאתם אומרים „על הצדיקים”."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "Who does the Talmud say is included with the righteous in this blessing?",
+              "questionHe": "את מי כולל התלמוד עם הצדיקים בברכה זו?",
+              "options": [
+                { "en": "The righteous converts", "he": "גרי הצדק" },
+                { "en": "Only the prophets", "he": "את הנביאים בלבד" },
+                { "en": "The kings of Israel", "he": "את מלכי ישראל" }
+              ],
+              "answer": 0,
+              "explainEn": "“One includes the righteous converts with the righteous”, learned from two verses placed side by side in Leviticus 19.",
+              "explainHe": "„וכולל גירי הצדק עם הצדיקים”, כפי שלומדים משני פסוקים סמוכים בויקרא יט."
+            }
+          ]
+        },
+        {
+          "id": "amidah-requests-jerusalem",
+          "titleEn": "Jerusalem and the house of David",
+          "titleHe": "ירושלים ובית דוד",
+          "minutes": 5,
+          "xp": 20,
+          "relatedPrayer": "amidahJerusalem",
+          "blocks": [
+            {
+              "type": "text",
+              "en": "The requests reach their high point with Jerusalem. We pray for the city to be rebuilt, then for the kingdom of David, and then that our prayer be heard.",
+              "he": "הבקשות מגיעות לשיאן בירושלים. אנחנו מתפללים על בניין העיר, אחר כך על מלכות בית דוד, ואז שתפילתנו תישמע."
+            },
+            {
+              "type": "source",
+              "ref": "Megillah 18a",
+              "en": "“Afterwards the children of Israel shall return and seek the Lord their God and David their king” (Hosea 3:5). And once David comes, prayer comes, as it says: “I will bring them to My holy mountain and make them joyful in My house of prayer” (Isaiah 56:7).",
+              "he": "״אחר ישובו בני ישראל ובקשו את ה׳ אלהיהם ואת דוד מלכם״. וכיון שבא דוד — באתה תפלה, שנאמר: ״והביאותים אל הר קדשי ושמחתים בבית תפלתי״."
+            },
+            {
+              "type": "source",
+              "ref": "Berakhot 30a",
+              "en": "If one is standing outside the Land of Israel, he should direct his heart towards the Land of Israel… If he is standing in the Land of Israel, towards Jerusalem… If he is standing in Jerusalem, towards the Temple… So all Israel turns its heart to one place.",
+              "he": "היה עומד בחוץ לארץ — יכוין את לבו כנגד ארץ ישראל… היה עומד בארץ ישראל — יכוין את לבו כנגד ירושלים… היה עומד בירושלים — יכוין את לבו כנגד בית המקדש… נמצאו כל ישראל מכוונין את לבם למקום אחד."
+            },
+            {
+              "type": "text",
+              "en": "Wherever you stand, the whole Amidah faces Jerusalem; the compass in this app can help you find the direction. Picture Jews everywhere, at this same hour, turning towards the same place as you.",
+              "he": "בכל מקום שאתם עומדים, כל תפילת העמידה פונה אל ירושלים; המצפן באפליקציה יכול לעזור לכם למצוא את הכיוון. דמיינו יהודים בכל מקום, באותה שעה, פונים אל אותו מקום כמוכם."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "What does Jerusalem mean to you right now: a place, a hope, a direction?",
+              "promptHe": "מה משמעותה של ירושלים בשבילכם עכשיו: מקום, תקווה, כיוון?"
+            },
+            {
+              "type": "practice",
+              "en": "Before your next Amidah, check which way Jerusalem is (the compass can help) and face it. At “and to Jerusalem Your city”, picture the city in your mind.",
+              "he": "לפני תפילת העמידה הבאה, בדקו לאיזה כיוון נמצאת ירושלים (המצפן יכול לעזור) ופנו אליה. ב„ולירושלים עירך”, דמיינו את העיר בעיני רוחכם."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "Where should someone praying outside the Land of Israel direct their heart?",
+              "questionHe": "לאן צריך לכוון את לבו מי שמתפלל בחוץ לארץ?",
+              "options": [
+                { "en": "Towards the east, always", "he": "תמיד למזרח" },
+                { "en": "Towards the Land of Israel", "he": "כנגד ארץ ישראל" },
+                { "en": "Towards the nearest synagogue", "he": "כנגד בית הכנסת הקרוב" }
+              ],
+              "answer": 1,
+              "explainEn": "The Talmud says to face the Land of Israel, and within it Jerusalem and the Temple, so that all Israel turns to one place.",
+              "explainHe": "התלמוד אומר לכוון כנגד ארץ ישראל, ובתוכה כנגד ירושלים ובית המקדש, כך שכל ישראל מכוונים את לבם למקום אחד."
+            }
+          ]
+        },
+        {
+          "id": "amidah-requests-own-words",
+          "titleEn": "Shema Koleinu: your own words",
+          "titleHe": "שמע קולנו: המילים שלכם",
+          "minutes": 5,
+          "xp": 20,
+          "relatedPrayer": "amidahResponseToPrayer",
+          "blocks": [
+            {
+              "type": "text",
+              "en": "The last request, Shema Koleinu (“hear our voice”), asks God to accept all our prayers. It is also the one place in the fixed text where anything at all may be added.",
+              "he": "הבקשה האחרונה, „שמע קולנו”, מבקשת מה׳ לקבל את כל תפילותינו. זה גם המקום בנוסח הקבוע שבו אפשר להוסיף כל דבר."
+            },
+            {
+              "type": "source",
+              "ref": "Shulchan Arukh, Orach Chayim 119:1",
+              "en": "If one wishes to add something in any of the middle blessings that matches the blessing, one may add it. How? If one has a sick person, one asks for mercy for him in the blessing Refa'einu; if one needs a livelihood, one asks in the blessing of the years. And in Shomea Tefillah one may ask for all one's needs, for it includes all requests.",
+              "he": "אם רצה להוסיף בכל ברכ׳ מהאמצעיות מעין הברכה מוסיף כיצד היה לו חולה מבקש עליו רחמים בברכת רפאינו היה צריך פרנסה מבקש עלי׳ בברכת השנים ובשומע תפל׳ יכול לשאול כל צרכיו שהיא כוללת כל הבקשו׳."
+            },
+            {
+              "type": "source",
+              "ref": "Mishnah Berakhot 4:4",
+              "en": "Rabbi Eliezer says: One who makes his prayer fixed, his prayer is not a plea.",
+              "he": "רבי אליעזר אומר, העושה תפלתו קבע, אין תפלתו תחנונים."
+            },
+            {
+              "type": "text",
+              "en": "Your personal words can be in any language, short or long, spoken quietly. They keep the fixed words from becoming a routine. There is no wrong thing to ask for here: a hard conversation, a job, your relationship, your path into Judaism.",
+              "he": "המילים האישיות שלכם יכולות להיות בכל שפה, קצרות או ארוכות, בלחש. הן שומרות שהנוסח הקבוע לא יהפוך לשגרה. אין כאן בקשה לא נכונה: שיחה קשה, עבודה, הזוגיות שלכם, הדרך שלכם אל היהדות."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "If you could add one sentence of your own to today's Amidah, what would it be?",
+              "promptHe": "אילו יכולתם להוסיף משפט אחד משלכם לתפילת העמידה של היום, מה הוא היה?"
+            },
+            {
+              "type": "practice",
+              "en": "Today in Shema Koleinu, before “for You hear the prayer”, pause and say one sentence of your own to God. You might each pray for the other.",
+              "he": "היום ב„שמע קולנו”, לפני „כי אתה שומע תפלת”, עצרו ואמרו לה׳ משפט אחד משלכם. אולי כל אחד מכם יתפלל על השני."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "In which blessing may you ask for any of your needs?",
+              "questionHe": "באיזו ברכה אפשר לבקש את כל צרכיכם?",
+              "options": [
+                { "en": "Modim", "he": "מודים" },
+                { "en": "Shema Koleinu (Shomea Tefillah)", "he": "שמע קולנו (שומע תפלה)" },
+                { "en": "Avot", "he": "אבות" }
+              ],
+              "answer": 1,
+              "explainEn": "The Shulchan Arukh says that Shomea Tefillah “includes all requests”, so any need may be asked there.",
+              "explainHe": "השולחן ערוך אומר ש„שומע תפלה” כוללת כל הבקשות, ולכן אפשר לבקש בה כל צורך."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amidah-u4-thanks",
+      "titleEn": "Thanks, peace and stepping out",
+      "titleHe": "הודאה, שלום ויציאה מן התפילה",
+      "lessons": [
+        {
+          "id": "amidah-thanks-retzei",
+          "titleEn": "Retzei: service of the heart",
+          "titleHe": "רצה: עבודה שבלב",
+          "minutes": 5,
+          "xp": 20,
+          "relatedPrayer": "amidahTempleService",
+          "blocks": [
+            {
+              "type": "text",
+              "en": "The last three blessings begin with Retzei: “Be pleased, Lord our God, with Your people Israel and their prayer.” It asks God to accept our prayer the way the offerings in the Temple were accepted.",
+              "he": "שלוש הברכות האחרונות פותחות ב„רצה”: „רצה ה׳ אלהינו בעמך ישראל ובתפלתם”. היא מבקשת מה׳ לקבל את תפילתנו כפי שהתקבלו הקרבנות בבית המקדש."
+            },
+            {
+              "type": "source",
+              "ref": "Taanit 2a",
+              "en": "As it was taught: “To love the Lord your God and to serve Him with all your heart” (Deuteronomy 11:13). What is service that is in the heart? You must say: this is prayer.",
+              "he": "דתניא: ״לאהבה את ה׳ אלהיכם ולעבדו בכל לבבכם״, איזו היא עבודה שהיא בלב — הוי אומר: זו תפלה."
+            },
+            {
+              "type": "source",
+              "ref": "Hosea 14:3",
+              "en": "Take words with you and return to the Lord; say to Him: Forgive all iniquity and accept what is good, and we will offer the words of our lips instead of bulls.",
+              "he": "קחו עמכם דברים ושובו אל ה׳ אמרו אליו כל תשא עון וקח טוב ונשלמה פרים שפתינו."
+            },
+            {
+              "type": "text",
+              "en": "Without a Temple, our words are our offering, and the heart is the altar. On Rosh Chodesh and the intermediate days of festivals, Ya'aleh VeYavo is added here; the siddur in this app shows it when it applies.",
+              "he": "כשאין בית מקדש, המילים שלנו הן הקרבן, והלב הוא המזבח. בראש חודש ובחול המועד מוסיפים כאן „יעלה ויבוא”; הסידור באפליקציה מציג אותו כשהוא נאמר."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "What would it mean for your prayer today to be a gift, rather than a task?",
+              "promptHe": "מה פירוש הדבר שתפילתכם היום תהיה מתנה ולא משימה?"
+            },
+            {
+              "type": "practice",
+              "en": "When you reach Retzei today, think: “Please accept these words as my gift.” Even if the prayer felt distracted, offer it as it is.",
+              "he": "כשאתם מגיעים היום ל„רצה”, חשבו: „אנא, קבל את המילים האלה כמתנה ממני.” גם אם התפילה הייתה מפוזרת, הציעו אותה כפי שהיא."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "What does the Talmud call “service that is in the heart”?",
+              "questionHe": "למה קורא התלמוד „עבודה שהיא בלב”?",
+              "options": [
+                { "en": "Giving charity", "he": "נתינת צדקה" },
+                { "en": "Studying Torah", "he": "לימוד תורה" },
+                { "en": "Prayer", "he": "תפילה" }
+              ],
+              "answer": 2,
+              "explainEn": "“What is service that is in the heart? This is prayer.”",
+              "explainHe": "„איזו היא עבודה שהיא בלב — הוי אומר: זו תפלה.”"
+            }
+          ]
+        },
+        {
+          "id": "amidah-thanks-modim",
+          "titleEn": "Modim: we thank You",
+          "titleHe": "מודים אנחנו לך",
+          "minutes": 5,
+          "xp": 20,
+          "relatedPrayer": "amidahThanksgiving",
+          "blocks": [
+            {
+              "type": "text",
+              "en": "Modim thanks God “for our lives which are in Your hand, for our souls which are in Your care, for Your miracles that are with us every day”. It is the only blessing besides Avot where we bow at the start and the end.",
+              "he": "„מודים” מודה לה׳ „על חיינו המסורים בידך ועל נשמותינו הפקודות לך ועל נסיך שבכל יום עמנו”. זו הברכה היחידה מלבד „אבות” שבה שוחים בתחילתה ובסופה."
+            },
+            {
+              "type": "source",
+              "ref": "Mishnah Berakhot 5:3",
+              "en": "One who says [in his prayer]: “Your mercy reaches the bird's nest”, or “May Your name be remembered for the good”, or “We thank, we thank”, is silenced.",
+              "he": "האומר על קן צפור יגיעו רחמיך, ועל טוב יזכר שמך, מודים מודים, משתקין אותו."
+            },
+            {
+              "type": "text",
+              "en": "Why silence someone for saying “thank You” twice? The Gemara (Berakhot 33b) explains: it looks like thanking two powers. Say it once, and mean it. Thanks is not a list of everything; it is a real “yes” to what you have been given.",
+              "he": "מדוע משתיקים מי שאומר „מודים” פעמיים? הגמרא (ברכות לג ע״ב) מסבירה: משום שנראה כמודה לשתי רשויות. אמרו זאת פעם אחת, והתכוונו. הודאה אינה רשימה של הכל; היא „כן” אמיתי למה שקיבלתם."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "Which small “everyday miracle” from the last day would you like to thank God for?",
+              "promptHe": "על איזה „נס שבכל יום” קטן מהיממה האחרונה הייתם רוצים להודות לה׳?"
+            },
+            {
+              "type": "practice",
+              "en": "Before you pray today, tell each other one thing you are grateful for. When you bow at “Modim”, bring that one thing to mind.",
+              "he": "לפני שאתם מתפללים היום, ספרו זה לזו על דבר אחד שאתם מודים עליו. כשאתם שוחים ב„מודים”, העלו בדעתכם את הדבר הזה."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "What does the Mishnah say about someone who says “Modim, Modim”?",
+              "questionHe": "מה אומרת המשנה על מי שאומר „מודים מודים”?",
+              "options": [
+                { "en": "They are silenced", "he": "משתקין אותו" },
+                { "en": "They are praised for extra thanks", "he": "משבחים אותו על תודה נוספת" },
+                { "en": "They must bow again", "he": "עליו לשחות שוב" }
+              ],
+              "answer": 0,
+              "explainEn": "The Mishnah says they are silenced; we give thanks once, wholeheartedly.",
+              "explainHe": "המשנה אומרת שמשתקין אותו; מודים פעם אחת, בלב שלם."
+            }
+          ]
+        },
+        {
+          "id": "amidah-thanks-peace",
+          "titleEn": "Sim Shalom: ending with peace",
+          "titleHe": "שים שלום: לסיים בשלום",
+          "minutes": 5,
+          "xp": 20,
+          "relatedPrayer": "amidahPeace",
+          "blocks": [
+            {
+              "type": "text",
+              "en": "The Amidah's final blessing asks for peace: “Grant peace, goodness and blessing.” In the morning with a minyan, it comes right after the Priestly Blessing, and the Talmud explains why.",
+              "he": "הברכה האחרונה של תפילת העמידה מבקשת שלום: „שים שלום טובה וברכה”. בשחרית במניין היא באה מיד אחרי ברכת כהנים, והתלמוד מסביר מדוע."
+            },
+            {
+              "type": "source",
+              "ref": "Megillah 18a",
+              "en": "Why did they see fit to say “Grant peace” after the Priestly Blessing? For it is written: “So they shall put My name upon the children of Israel, and I will bless them” (Numbers 6:27); the blessing of the Holy One, blessed be He, is peace, as it says: “The Lord will bless His people with peace” (Psalms 29:11).",
+              "he": "ומה ראו לומר ״שים שלום״ אחר ברכת כהנים? דכתיב: ״ושמו את שמי על בני ישראל ואני אברכם״, ברכה דהקדוש ברוך הוא שלום, שנאמר: ״ה׳ יברך את עמו בשלום״."
+            },
+            {
+              "type": "source",
+              "ref": "Mishnah Oktzin 3:12",
+              "en": "Rabbi Shimon ben Chalafta said: The Holy One, blessed be He, found no vessel that holds blessing for Israel except peace.",
+              "he": "אמר רבי שמעון בן חלפתא, לא מצא הקדוש ברוך הוא כלי מחזיק ברכה לישראל אלא השלום."
+            },
+            {
+              "type": "text",
+              "en": "Peace is the vessel: without it, every other blessing we asked for has nowhere to rest. That is true in the world, and in a home. (The Mishnah itself ends with these words.)",
+              "he": "השלום הוא הכלי: בלעדיו, אין לכל הברכות האחרות שביקשנו מקום לשכון בו. כך בעולם, וכך בבית. (המשנה כולה מסתיימת במילים אלה.)"
+            },
+            {
+              "type": "reflect",
+              "promptEn": "Where in your home or relationships would you most like more peace this week?",
+              "promptHe": "היכן בביתכם או ביחסים שלכם הייתם רוצים יותר שלום השבוע?"
+            },
+            {
+              "type": "practice",
+              "en": "Say Sim Shalom slowly today with one relationship in mind. Afterwards, do one small thing to bring peace there: an apology, a kind word, letting something go.",
+              "he": "אמרו היום את „שים שלום” לאט, כשאתם חושבים על קשר אחד. אחר כך עשו דבר קטן אחד כדי להביא לשם שלום: התנצלות, מילה טובה, לוותר על משהו."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "According to the Mishnah, what is the only vessel that holds blessing for Israel?",
+              "questionHe": "לפי המשנה, מהו הכלי היחיד המחזיק ברכה לישראל?",
+              "options": [
+                { "en": "Wealth", "he": "עושר" },
+                { "en": "Wisdom", "he": "חכמה" },
+                { "en": "Peace", "he": "שלום" }
+              ],
+              "answer": 2,
+              "explainEn": "“The Holy One, blessed be He, found no vessel that holds blessing for Israel except peace.”",
+              "explainHe": "„לא מצא הקדוש ברוך הוא כלי מחזיק ברכה לישראל אלא השלום.”"
+            }
+          ]
+        },
+        {
+          "id": "amidah-thanks-stepping-out",
+          "titleEn": "Elokai Netzor and stepping out",
+          "titleHe": "אלהי נצור והפסיעות לאחור",
+          "minutes": 5,
+          "xp": 20,
+          "relatedPrayer": "amidahConcluding",
+          "blocks": [
+            {
+              "type": "text",
+              "en": "After the nineteen blessings, we close with a personal prayer, Elokai Netzor (“My God, guard my tongue”). It was first one sage's own words, which the whole people later adopted.",
+              "he": "אחרי תשע עשרה הברכות, מסיימים בתפילה אישית, „אלהי נצור”. בתחילה היו אלה מילותיו של חכם אחד, ואחר כך אימץ אותן העם כולו."
+            },
+            {
+              "type": "source",
+              "ref": "Berakhot 17a",
+              "en": "When Mar son of Ravina finished his prayer, he would say: “My God, guard my tongue from evil and my lips from speaking deceit. To those who curse me, let my soul be silent, and let my soul be like dust to all. Open my heart to Your Torah, and let my soul pursue Your commandments…”",
+              "he": "מר בריה דרבינא כי הוה מסיים צלותיה אמר הכי: ״אלהי, נצור לשוני מרע ושפתותי מדבר מרמה, ולמקללי נפשי תדום, ונפשי כעפר לכל תהיה. פתח לבי בתורתך, ובמצותיך תרדוף נפשי…״"
+            },
+            {
+              "type": "text",
+              "en": "Here too you may add your own words, before or after “May the words of my mouth” (Shulchan Arukh, Orach Chayim 119:1 in the Rema). Then we take three steps back, like someone taking leave of a king, and bow as we say “Oseh shalom”.",
+              "he": "גם כאן אפשר להוסיף מילים משלכם, לפני „יהיו לרצון” או אחריו (הרמ״א בשולחן ערוך אורח חיים קיט, א). אחר כך פוסעים שלוש פסיעות לאחור, כמי שנפרד ממלך, ושוחים באמירת „עושה שלום”."
+            },
+            {
+              "type": "source",
+              "ref": "Yoma 53b",
+              "en": "One who prays must take three steps backwards, and afterwards give [the greeting of] peace.",
+              "he": "המתפלל, צריך שיפסיע שלש פסיעות לאחוריו, ואחר כך יתן שלום."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "What is one thing you want to take with you from your prayer into the rest of the day?",
+              "promptHe": "מה הדבר האחד שאתם רוצים לקחת מתפילתכם אל המשך היום?"
+            },
+            {
+              "type": "practice",
+              "en": "Today, after the last blessing, say “My God, guard my tongue from evil” slowly, and pick one word you will not say today. Then take your three steps back without rushing.",
+              "he": "היום, אחרי הברכה האחרונה, אמרו לאט „אלהי, נצור לשוני מרע”, ובחרו מילה אחת שלא תאמרו היום. אחר כך פסעו את שלוש הפסיעות לאחור בלי למהר."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "Where does the prayer Elokai Netzor come from?",
+              "questionHe": "מאין באה התפילה „אלהי נצור”?",
+              "options": [
+                { "en": "It is a verse from the Torah", "he": "זהו פסוק מן התורה" },
+                { "en": "It was the personal prayer of the sage Mar son of Ravina", "he": "זו הייתה תפילתו האישית של החכם מר בריה דרבינא" },
+                { "en": "It was composed in modern times", "he": "היא חוברה בימינו" }
+              ],
+              "answer": 1,
+              "explainEn": "The Talmud records it as what Mar son of Ravina said when he finished his prayer.",
+              "explainHe": "התלמוד מביא אותה כדברים שאמר מר בריה דרבינא כשסיים את תפילתו."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

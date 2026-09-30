@@ -1,5 +1,5 @@
 # Kavanah path: The Amidah, blessing by blessing
-Status: todo
+Status: done
 
 ## Goal
 A new Kavanah learning path (brief feature 14, a flagship area), as bundled bilingual content in
