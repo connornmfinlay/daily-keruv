@@ -35,6 +35,11 @@ const VESHINANTAM_HE = 'Siddur Veshinantam ';
 
 const ASY = { aseretYemeiTeshuva: true } as const;
 
+/** Any day but Tisha B'Av: Condition has no negation, so list the other fasts. */
+const NOT_TISHA_BAV = {
+  any: [{ fastDay: false }, { fastDay: 'gedaliah' }, { fastDay: 'tevet' }, { fastDay: 'esther' }, { fastDay: 'tammuz' }],
+} as const satisfies Condition;
+
 /** Full refs of the leaves `names` under the parent node `base` (Sefaria serves only leaves). */
 const leaves = (base: string, names: string[]): string[] => names.map((n) => `${P}${base}, ${n}`);
 
@@ -80,6 +85,9 @@ const MINCHA_RULES: Rules = {
   ...SHACHARIT_RULES,
   // One extra opening verse ("Ki Shem Adonoy") shifts the Patriarchs by one.
   Patriarchs: [seg(5, 6, ASY)],
+  // Nachem (2-3, heading and text with its own ending "מנחם ציון ובונה ירושלים") replaces the
+  // regular ending (4) on Tisha B'Av only.
+  'Rebuilding Jerusalem': [seg(2, 3, { fastDay: 'av' }), seg(4, undefined, NOT_TISHA_BAV)],
   'Response to Prayer': [seg(2, 3, { aneinu: true })],
   // Fast days replace Shalom Rav (1) with Sim Shalom (2).
   Peace: [seg(1, undefined, { aneinu: false }), seg(2, undefined, { aneinu: true }), seg(3, 4, ASY)],

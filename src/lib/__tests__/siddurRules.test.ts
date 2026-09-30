@@ -89,6 +89,7 @@ describe('Ashkenaz Amidah rules on real Sefaria segments', () => {
       'Amida, Holiness of God': [3, 4],
       'Amida, Prosperity': [4, 5],
       'Amida, Justice': [3, 4],
+      'Amida, Rebuilding Jerusalem': [2, 3],
       'Amida, Response to Prayer': [2, 3],
       'Amida, Temple Service': [2, 3, 4],
       'Amida, Thanksgiving': [5, 6, 7, 8, 10, 11],
@@ -112,6 +113,12 @@ describe('Ashkenaz Amidah rules on real Sefaria segments', () => {
     const fast = { ...summer, aneinu: true };
     expect(hidden('ashkenaz', 'mincha', fast)['Amida, Peace']).toEqual([1, 3, 4]);
     expect(hidden('ashkenaz', 'mincha', fast)['Amida, Response to Prayer']).toBeUndefined();
+    expect(hidden('ashkenaz', 'mincha', { ...fast, fastDay: 'tammuz' })['Amida, Rebuilding Jerusalem']).toEqual([2, 3]);
+  });
+
+  it("shows Nachem and its ending instead of the regular ending only on Tisha B'Av", () => {
+    const av = { ...summer, aneinu: true, fastDay: 'av' as const };
+    expect(hidden('ashkenaz', 'mincha', av)['Amida, Rebuilding Jerusalem']).toEqual([4]);
   });
 
   it.each([
