@@ -2,6 +2,7 @@ import { resolveService, type ResolvedSection } from '../siddur';
 import type { SiddurFlags } from '../siddurFlags';
 import { basicRow, buildRows, flagsService, flattenText, segmentRange, specialToday, type SiddurRow } from '../siddurReader';
 import type { Segment } from '../siddurText';
+import samples from './fixtures/siddur-rule-samples.json';
 
 const plain: SiddurFlags = {
   yaalehVeyavo: false,
@@ -189,5 +190,30 @@ describe('Edot Shema and Kaddish in basic mode (real Sefaria segments, no Englis
     expect(basic.map((r) => r.index)).toEqual([2, 3, 4]);
     expect(basic[1].he?.runs.map((r) => r.style)).toEqual(['instruction', 'normal']);
     expect(basic[2].he?.runs.map((r) => r.style)).toEqual(['bold', 'normal', 'instruction', 'normal']);
+  });
+});
+
+describe('Modim DeRabbanan (real Sefaria segments)', () => {
+  const SAMPLES = samples as unknown as Record<string, string[]>;
+  /** Segment numbers of each Amidah section marked as the repetition's, with `start` first. */
+  const marked = (nusach: 'ashkenaz' | 'edot', service: 'shacharit' | 'mincha' | 'maariv') =>
+    Object.fromEntries(
+      resolveService(nusach, service, plain, TUE)
+        .filter((r) => SAMPLES[r.section.ref])
+        .map((r) => [r.section.id, buildRows({ he: SAMPLES[r.section.ref], en: [] }, r, { nikud: true, kabbalisticName: false })])
+        .map(([id, rows]) => [id, (rows as SiddurRow[]).filter((x) => x.repetition).map((x) => `${x.index}:${x.repetition}${x.repetitionEnd ? ':end' : ''}`)])
+        .filter(([, v]) => v.length),
+    );
+
+  it('marks its note and text in the Ashkenaz Thanksgiving, not in Maariv (no repetition)', () => {
+    expect(marked('ashkenaz', 'shacharit')).toEqual({ amidahThanksgiving: ['3:start', '4:rest:end'] });
+    expect(marked('ashkenaz', 'mincha')).toEqual({ amidahThanksgiving: ['3:start', '4:rest:end'] });
+    expect(marked('ashkenaz', 'maariv')).toEqual({});
+  });
+
+  it('marks its heading, note and text in Edot, not the Birkat Kohanim note after it', () => {
+    expect(marked('edot', 'shacharit')).toEqual({ amidah: ['43:start', '44:rest', '45:rest:end'] });
+    expect(marked('edot', 'mincha')).toEqual({ amidah: ['45:start:end'] });
+    expect(marked('edot', 'maariv')).toEqual({});
   });
 });

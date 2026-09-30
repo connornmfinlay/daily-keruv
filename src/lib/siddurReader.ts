@@ -69,6 +69,10 @@ export type SiddurRow = {
   insertLabel?: string;
   /** A bundled instruction (e.g. when to bow in the Amidah), not part of the source text. */
   note?: boolean;
+  /** Part of Modim DeRabbanan, said only during the chazan's repetition; `start` on its first row. */
+  repetition?: 'start' | 'rest';
+  /** The last row of Modim DeRabbanan, after which the silent Amidah goes on. */
+  repetitionEnd?: boolean;
   /** The Hebrew split into Ya'aleh V'Yavo's occasion lines (see `withVariants`). */
   variants?: VariantLine[];
   /** The English split the same way, when its shape is known (for the English-only layout). */
@@ -155,7 +159,27 @@ export function buildRows(
       insert: resolved.isInsert?.(n, heHtml) ?? false,
     });
   }
-  return variants ? yaalehAsPrayer(rows) : rows;
+  const out = variants ? yaalehAsPrayer(rows) : rows;
+  return resolved.section.id.startsWith('amidah') ? withRepetition(out) : out;
+}
+
+/**
+ * Modim DeRabbanan (its heading, the note on when it is said, and its text "אלהי כל בשר"): not
+ * the note on Birkat Kohanim after it ("לאחר שענו מודים דרבנן").
+ */
+function isModimDerabbanan(he: string): boolean {
+  if (he.includes('הכהנים')) return false;
+  return ['אלהי כל בשר', 'שליח צבור למודים', 'כשהחזן אומר מודים', 'מודים דרבנן'].some((m) => he.includes(m));
+}
+
+/** Marks Modim DeRabbanan's rows so they stand apart from the Modim said in the silent Amidah. */
+export function withRepetition(rows: SiddurRow[]): SiddurRow[] {
+  const hits = rows.map((row) => !!row.he && isModimDerabbanan(normaliseHe(plainText(row.he))));
+  return rows.map((row, i) => {
+    if (!hits[i]) return row;
+    const out: SiddurRow = { ...row, repetition: hits[i - 1] ? 'rest' : 'start' };
+    return hits[i + 1] ? out : { ...out, repetitionEnd: true };
+  });
 }
 
 /**

@@ -330,18 +330,31 @@ export function SiddurRowView({ row, layout, styles, wide }: RowProps) {
 
   return (
     <View
-      testID={row.insert ? `${row.key}-insert` : undefined}
+      testID={row.insert ? `${row.key}-insert` : row.repetition ? `${row.key}-repetition` : undefined}
       style={{
         paddingHorizontal: spacing.md,
         paddingVertical: koren ? spacing.lg : spacing.sm,
-        borderStartWidth: row.insert ? 3 : 0,
-        borderColor: colors.accent,
+        borderStartWidth: row.insert || row.repetition ? 3 : 0,
+        borderColor: row.repetition ? colors.primary : colors.accent,
+        // Modim DeRabbanan: a tinted block set apart from the silent Amidah's Modim above it.
+        ...(row.repetition ? { backgroundColor: colors.surface } : {}),
+        ...(row.repetition === 'start' ? { marginTop: spacing.md } : {}),
       }}
     >
+      {row.repetition === 'start' ? (
+        <Text testID={`${row.key}-repetition-label`} style={[styles.instruction, direction(ui), { color: colors.primary }]}>
+          {t('siddur.repetitionOnly')}
+        </Text>
+      ) : null}
       {row.insert ? (
         <Text style={{ color: colors.accent, fontSize: theme.font.sm }}>{t(row.insertLabel ?? 'siddur.addedToday')}</Text>
       ) : null}
       {body}
+      {row.repetitionEnd ? (
+        <Text testID={`${row.key}-repetition-end`} style={[styles.instruction, direction(ui), { color: colors.primary, marginTop: spacing.sm }]}>
+          {t('siddur.repetitionEnd')}
+        </Text>
+      ) : null}
       {shown ? (
         <View testID={`${row.key}-action-text`} style={{ marginTop: spacing.xs }}>
           <Text style={[styles.instruction, direction(ui), { color: colors.text }]}>

@@ -709,6 +709,8 @@
     },
     "noLocation": "Set your location in Settings so today's inserts match where you are.",
     "addedToday": "Added today",
+    "repetitionOnly": "Modim DeRabbanan: said only during the chazan's repetition, while the chazan says Modim",
+    "repetitionEnd": "End of Modim DeRabbanan. In the silent Amidah, carry on from here.",
     "occasion": {
       "roshChodesh": "Rosh Chodesh",
       "pesach": "Pesach",
