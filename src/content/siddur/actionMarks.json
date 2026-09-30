@@ -1200,6 +1200,40 @@
   },
   {
     "id": "shemaHandTefillin",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "shema"
+    ],
+    "anchorHe": "וקשרתם אתם לאות על ידכם",
+    "at": 0,
+    "action": {
+      "en": "Touch the hand tefillin",
+      "he": "ממשמשים בתפילין של יד"
+    },
+    "source": "Shulchan Aruch OC 28:1; Mishnah Berurah 61:39"
+  },
+  {
+    "id": "shemaHeadTefillin",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "shema"
+    ],
+    "anchorHe": "והיו לטוטפת בין עיניכם",
+    "at": 0,
+    "action": {
+      "en": "Touch the head tefillin",
+      "he": "ממשמשים בתפילין של ראש"
+    },
+    "source": "Shulchan Aruch OC 28:1; Mishnah Berurah 61:39"
+  },
+  {
+    "id": "shemaHandTefillin",
     "nusach": "edot",
     "services": [
       "shacharit"
@@ -1265,6 +1299,57 @@
       "he": "ממשמשים בתפילין של ראש"
     },
     "source": "Shulchan Aruch OC 28:1; Ben Ish Chai, Vaera 21"
+  },
+  {
+    "id": "tzitzitWordKiss",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "shema"
+    ],
+    "anchorHe": "ועשו להם ציצת",
+    "at": 2,
+    "action": {
+      "en": "Kiss the tzitzit at the word \"tzitzit\" (a custom)",
+      "he": "מנשקים את הציציות בתיבת \"ציצית\" (מנהג)"
+    },
+    "source": "Kitzur Shulchan Aruch 17:7"
+  },
+  {
+    "id": "tzitzitWordKiss",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "shema"
+    ],
+    "anchorHe": "ונתנו על ציצת",
+    "at": 2,
+    "action": {
+      "en": "Kiss the tzitzit at the word \"tzitzit\" (a custom)",
+      "he": "מנשקים את הציציות בתיבת \"ציצית\" (מנהג)"
+    },
+    "source": "Kitzur Shulchan Aruch 17:7"
+  },
+  {
+    "id": "tzitzitWordKiss",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "shema"
+    ],
+    "anchorHe": "והיה לכם לציצת",
+    "at": 2,
+    "action": {
+      "en": "Kiss the tzitzit at the word \"tzitzit\" (a custom)",
+      "he": "מנשקים את הציציות בתיבת \"ציצית\" (מנהג)"
+    },
+    "source": "Kitzur Shulchan Aruch 17:7"
   },
   {
     "id": "tzitzitLook",

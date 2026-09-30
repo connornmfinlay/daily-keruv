@@ -62,12 +62,13 @@ Name" wording.
 | Gather the tzitzit at "Me'arba kanfot" | E | … מארבע כנפות @6 | SA 24:2; BIH Shemot 5 | H + C | added |
 | Cover the eyes with the right hand for the first verse | A, E | שמע ישראל יהוה אלהינו יהוה אחד | SA 61:5; MB 61:17 | C ("נוהגין") | added (Shacharit, Maariv, bedtime) |
 | "Baruch shem" quietly | A, E | ברוך שם כבוד מלכותו לעולם ועד (occurrence 1) | SA 61:13 | H | added (Shacharit, Maariv, bedtime) |
-| Touch hand / head tefillin at "Ukshartam" / "Vehayu letotafot" (1st paragraph) | A | וקשרתם לאות על ידך; והיו לטטפת בין עיניך | SA 28:1 | H | added (Shacharit) |
+| Touch hand / head tefillin at "Ukshartam" / "Vehayu letotafot", both paragraphs | A | וקשרתם לאות על ידך; והיו לטטפת בין עיניך; וקשרתם אתם לאות על ידכם; והיו לטוטפת בין עיניכם | SA 28:1; MB 61:39 ("וכן בפרשה שניה") | H | added (Shacharit) |
 | Same, both paragraphs | E | also וקשרתם אתם לאות על ידכם; והיו לטוטפת בין עיניכם | SA 28:1; BIH Vaera 21 | H + C | added (Shacharit) |
 | Look at the tzitzit at "Ure'item oto" | A | וראיתם אתו | MB 24:4; Arukh HaShulchan 60:9 | C | added |
 | Look twice, pass over the eyes, kiss | E | וראיתם אתו | BIH Vaera 22 | C | added |
 | Pass the tzitzit over the eyes and kiss at "Ve'acharei eineichem" | E | ואחרי עיניכם | BIH Vaera 22 | C | added |
-| Kiss at each "tzitzit" in the third paragraph | A | – | none found | – | left out: no source found |
+| Kiss at each "tzitzit" in the third paragraph | A | ועשו להם ציצת @2; ונתנו על ציצת @2; והיה לכם לציצת @2 | Kitzur SA 17:7 ("ונוהגין שבכל פעם שאומר תבת ציצית, נושקן") | C | added (2026-09-30) |
+| Same | E | – | not in BIH Vaera 21–22 or Shemot 5–8, nor marked in the source siddur | – | left out |
 | Kiss the tzitzit at "la'ad" and let go | A | ונחמדים לעד @1 | MB 24:4 | C | added |
 | Same, passing them over the eyes | E | ונחמדים לעד @1 | BIH Shemot 8 | C | added |
 | Stand at "Tehillot le'El elyon" | E | תהילות לאל עליון | BIH Shemot 8 | C | added |
