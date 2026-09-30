@@ -297,6 +297,8 @@
     },
     "continue": "Continue: {{title}}",
     "pathDone": "You have walked the whole path. Well done!",
+    "pathNotFound": "This path could not be found.",
+    "action": { "start": "Start", "continue": "Continue", "done": "Done" },
     "goal": "Jerusalem",
     "lesson": {
       "title": "Lesson",

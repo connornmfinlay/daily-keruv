@@ -2,15 +2,25 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import * as Haptics from 'expo-haptics';
 
 import KavanahScreen from '../../app/(tabs)/kavanah';
+import KavanahPathScreen from '../../app/kavanah/path/[pathId]';
 import { LessonPlayer } from '../components/kavanah/LessonPlayer';
 import { setLanguage } from '../i18n';
 import { foundationsPath, pathLessons } from '../lib/kavanah';
 import { XP_RULES } from '../lib/progress';
 import { useProgress } from '../state/progress';
+import { useSettings } from '../state/settings';
 
 jest.mock('expo-haptics', () => ({
   notificationAsync: jest.fn(() => Promise.resolve()),
   NotificationFeedbackType: { Success: 'success' },
+}));
+
+const mockParams: { pathId?: string } = {};
+jest.mock('expo-router', () => ({
+  ...jest.requireActual('expo-router'),
+  useRouter: () => ({ push: jest.fn() }),
+  useLocalSearchParams: () => mockParams,
+  Stack: { Screen: () => null },
 }));
 
 const initialProgress = useProgress.getState();
@@ -33,15 +43,31 @@ describe('Kavanah', () => {
     jest.clearAllMocks();
   });
 
-  it('overview shows the path, its units and lesson states', async () => {
+  it('overview lists path cards with progress and opens the chosen path', async () => {
     useProgress.setState({ completedLessons: [first.id] });
     await render(<KavanahScreen />);
     expect(screen.getByText(foundationsPath.titleEn)).toBeTruthy();
+    expect(screen.getByTestId(`kavanah-path-progress-${foundationsPath.id}`)).toHaveTextContent(
+      `1 of ${lessons.length} lessons`,
+    );
+    expect(screen.getByText('Continue')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId(`kavanah-path-${foundationsPath.id}`));
+    expect(useSettings.getState().kavanahPathId).toBe(foundationsPath.id);
+  });
+
+  it('overview shows Start for an untouched path', async () => {
+    await render(<KavanahScreen />);
+    expect(screen.getByText('Start')).toBeTruthy();
+  });
+
+  it('path screen shows the units and lesson states', async () => {
+    useProgress.setState({ completedLessons: [first.id] });
+    mockParams.pathId = foundationsPath.id;
+    await render(<KavanahPathScreen />);
     for (const u of foundationsPath.units) {
       expect(screen.getByTestId(`kavanah-unit-${u.id}`)).toBeTruthy();
       expect(screen.getByText(u.titleEn)).toBeTruthy();
     }
-    expect(screen.getByTestId('kavanah-path-progress')).toHaveTextContent(`1 of ${lessons.length} lessons`);
     expect(screen.getByTestId(`lesson-node-${first.id}`).props.accessibilityLabel).toMatch(/Completed$/);
     expect(screen.getByTestId(`lesson-node-${lessons[1].id}`).props.accessibilityLabel).toMatch(/Up next$/);
     expect(screen.getByTestId(`lesson-node-${lessons[2].id}`).props.accessibilityLabel).toMatch(/Locked$/);
@@ -51,7 +77,6 @@ describe('Kavanah', () => {
     await setLanguage('he');
     await render(<KavanahScreen />);
     expect(screen.getByText(foundationsPath.titleHe)).toBeTruthy();
-    expect(screen.getByText(foundationsPath.units[0].titleHe)).toBeTruthy();
   });
 
   it('plays a lesson to completion and awards XP once', async () => {

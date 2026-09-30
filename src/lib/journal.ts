@@ -1,7 +1,7 @@
 /** Pure helpers for the private journal: prompt rotation, resurfacing, export. No React. */
 
 import { getMitzvah } from './daily';
-import { foundationsPath, pathLessons } from './kavanah';
+import { findLesson } from './kavanah';
 
 export type JournalKind = 'mitzvah' | 'kavanah';
 
@@ -95,7 +95,7 @@ export function entryTitle(entry: Pick<JournalEntry, 'kind' | 'refId'>, lang: 'e
     const m = getMitzvah(entry.refId);
     return m ? (lang === 'he' ? m.titleHe : m.titleEn) : null;
   }
-  const l = pathLessons(foundationsPath).find((x) => x.id === entry.refId);
+  const l = findLesson(entry.refId)?.lesson;
   return l ? (lang === 'he' ? l.titleHe : l.titleEn) : null;
 }
 

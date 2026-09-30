@@ -1,4 +1,15 @@
-import { foundationsPath, nextLesson, pathProgress, type Block, type Path } from '../kavanah';
+import {
+  PATHS,
+  allLessons,
+  currentPath,
+  findLesson,
+  foundationsPath,
+  nextLesson,
+  pathLessons,
+  pathProgress,
+  type Block,
+  type Path,
+} from '../kavanah';
 
 const HEBREW = /[֐-׿]/;
 const SECTIONS = ['shema', 'amidah', 'brachot', 'birkatHamazon'];
@@ -138,5 +149,32 @@ describe('pathProgress', () => {
       total: 0,
       fraction: 0,
     });
+  });
+});
+
+describe('paths registry', () => {
+  it('has unique lesson ids across all paths, foundations first', () => {
+    const ids = allLessons().map((l) => l.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(PATHS[0]).toBe(foundationsPath);
+  });
+
+  it('findLesson looks across paths', () => {
+    const l = pathLessons(foundationsPath)[0];
+    expect(findLesson(l.id)).toEqual({ path: foundationsPath, lesson: l });
+    expect(findLesson('nope')).toBeUndefined();
+  });
+
+  it('currentPath defaults to foundations for null or unknown ids', () => {
+    expect(currentPath(null, [])).toBe(foundationsPath);
+    expect(currentPath('missing', [])).toBe(foundationsPath);
+    expect(currentPath(foundationsPath.id, [])).toBe(foundationsPath);
+  });
+
+  it('currentPath moves to the first unfinished path when the chosen one is done', () => {
+    const done = pathLessons(foundationsPath).map((l) => l.id);
+    const expected = PATHS.find((p) => pathLessons(p).some((l) => !done.includes(l.id))) ?? foundationsPath;
+    expect(currentPath(foundationsPath.id, done)).toBe(expected);
+    expect(currentPath(foundationsPath.id, allLessons().map((l) => l.id))).toBe(foundationsPath);
   });
 });

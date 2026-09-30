@@ -34,6 +34,8 @@ export type SettingsValues = {
   familyPurityEnabled: boolean;
   /** Show my streak and level to friends. On by default; turning it off deletes the shared row. */
   shareProgress: boolean;
+  /** Kavanah learning path the user last opened; null means the first path. */
+  kavanahPathId: string | null;
 };
 
 export type SettingsState = SettingsValues & {
@@ -47,6 +49,7 @@ export type SettingsState = SettingsValues & {
   setOnboarded: (onboarded: boolean) => void;
   setFamilyPurityEnabled: (enabled: boolean) => void;
   setShareProgress: (on: boolean) => void;
+  setKavanahPathId: (id: string | null) => void;
 };
 
 export const SETTINGS_STORAGE_KEY = 'daily-keruv/settings';
@@ -64,6 +67,7 @@ export function mergePersistedSettings<T extends SettingsValues>(persisted: unkn
     onboarded: stored.onboarded ?? (stored.location != null),
     familyPurityEnabled: stored.familyPurityEnabled === true,
     shareProgress: stored.shareProgress !== false,
+    kavanahPathId: typeof stored.kavanahPathId === 'string' ? stored.kavanahPathId : null,
   };
 }
 
@@ -80,6 +84,7 @@ export const useSettings = create<SettingsState>()(
       onboarded: false,
       familyPurityEnabled: false,
       shareProgress: true,
+      kavanahPathId: null,
       setLanguage: (language) => set({ language }),
       setThemePref: (themePref) => set({ themePref }),
       setTradition: (tradition) => set({ tradition }),
@@ -90,6 +95,7 @@ export const useSettings = create<SettingsState>()(
       setOnboarded: (onboarded) => set({ onboarded }),
       setFamilyPurityEnabled: (familyPurityEnabled) => set({ familyPurityEnabled }),
       setShareProgress: (shareProgress) => set({ shareProgress }),
+      setKavanahPathId: (kavanahPathId) => set({ kavanahPathId }),
     }),
     {
       name: SETTINGS_STORAGE_KEY,
@@ -105,6 +111,7 @@ export const useSettings = create<SettingsState>()(
         onboarded,
         familyPurityEnabled,
         shareProgress,
+        kavanahPathId,
       }): SettingsValues => ({
         language,
         themePref,
@@ -116,6 +123,7 @@ export const useSettings = create<SettingsState>()(
         onboarded,
         familyPurityEnabled,
         shareProgress,
+        kavanahPathId,
       }),
       merge: mergePersistedSettings,
     },

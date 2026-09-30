@@ -2,15 +2,17 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
 
-import { foundationsPath } from '../../lib/kavanah';
+import { PATHS } from '../../lib/kavanah';
 import { isAmidahStart, kavanahNoteFor, lessonsForSection } from '../../lib/kavanahNotes';
 import type { SiddurSectionId } from '../../lib/siddur';
 import type { Language } from '../../i18n/locale';
 import { useSiddurNotes } from '../../state/siddurNotes';
 import { useTheme } from '../../theme/ThemeProvider';
 
+const sectionLessons = (id: SiddurSectionId) => PATHS.flatMap((p) => lessonsForSection(p, id));
+
 const hasNotes = (id: SiddurSectionId) =>
-  !!kavanahNoteFor(id) || lessonsForSection(foundationsPath, id).length > 0;
+  !!kavanahNoteFor(id) || sectionLessons(id).length > 0;
 
 /**
  * Whether a section has anything to show above its text (note, lessons or compass). With
@@ -31,7 +33,7 @@ export function SectionKavanah({ id, lang, notes = true }: Props) {
   const collapsed = useSiddurNotes((s) => s.collapsed.includes(id));
   const toggle = useSiddurNotes((s) => s.toggle);
   const note = notes ? kavanahNoteFor(id) : undefined;
-  const lessons = notes ? lessonsForSection(foundationsPath, id) : [];
+  const lessons = notes ? sectionLessons(id) : [];
   const he = lang === 'he';
 
   return (

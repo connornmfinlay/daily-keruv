@@ -10,7 +10,7 @@ import type { Lang } from './calendar';
 import type { Mitzvah, Tradition } from './daily';
 import { getGuide, getKashrutQuestions, type GuideSection } from './guide';
 import { getHolidays } from './holidays';
-import { foundationsPath, pathLessons, type Block } from './kavanah';
+import { allLessons, type Block } from './kavanah';
 import { PARSHA_IDS, loadParsha } from './parsha';
 
 export type SearchType = 'mitzvah' | 'topic' | 'question' | 'holiday' | 'lesson' | 'parsha';
@@ -180,7 +180,7 @@ function draftsFor(tradition: Tradition): Draft[] {
     });
   }
 
-  for (const lesson of pathLessons(foundationsPath)) {
+  for (const lesson of allLessons()) {
     const texts = lesson.blocks.map(blockTexts);
     drafts.push({
       type: 'lesson',

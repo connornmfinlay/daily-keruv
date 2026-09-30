@@ -4,7 +4,7 @@ import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 
-import { foundationsPath, pathLessons, type Block, type Path } from '../../lib/kavanah';
+import { findLesson, type Block } from '../../lib/kavanah';
 import { levelFor } from '../../lib/progress';
 import { civilDay } from '../../lib/time';
 import { noteKey, useProgress, type LessonCompletion } from '../../state/progress';
@@ -13,10 +13,10 @@ import { useTheme } from '../../theme/ThemeProvider';
 import { JournalPrompt } from '../JournalPrompt';
 import { CelebrationBurst } from './CelebrationBurst';
 
-type Props = { lessonId: string; path?: Path };
+type Props = { lessonId: string };
 
 /** Steps through a lesson's blocks one at a time, then celebrates and awards XP once. */
-export function LessonPlayer({ lessonId, path = foundationsPath }: Props) {
+export function LessonPlayer({ lessonId }: Props) {
   const { theme } = useTheme();
   const { colors } = theme;
   const { t } = useTranslation();
@@ -29,8 +29,9 @@ export function LessonPlayer({ lessonId, path = foundationsPath }: Props) {
   const he = lang === 'he';
   const dir = { writingDirection: he ? 'rtl' : 'ltr', textAlign: 'auto' } as const;
 
-  const lesson = pathLessons(path).find((l) => l.id === lessonId);
-  if (!lesson) {
+  const found = findLesson(lessonId);
+  const lesson = found?.lesson;
+  if (!found || !lesson) {
     return (
       <View style={{ flex: 1, padding: theme.spacing.md, backgroundColor: colors.background }}>
         <Text style={[{ color: colors.text, fontSize: theme.font.md }, dir]}>{t('kavanah.lesson.notFound')}</Text>
@@ -50,7 +51,7 @@ export function LessonPlayer({ lessonId, path = foundationsPath }: Props) {
       setStep(step + 1);
       return;
     }
-    setResult(completeLesson(path, lesson.id, civilDay(new Date(), timeZone)));
+    setResult(completeLesson(found.path, lesson.id, civilDay(new Date(), timeZone)));
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
   };
 

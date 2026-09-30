@@ -297,6 +297,8 @@
     },
     "continue": "להמשיך: {{title}}",
     "pathDone": "הלכתם את כל הדרך. כל הכבוד!",
+    "pathNotFound": "המסלול לא נמצא.",
+    "action": { "start": "להתחיל", "continue": "להמשיך", "done": "הושלם" },
     "goal": "ירושלים",
     "lesson": {
       "title": "שיעור",

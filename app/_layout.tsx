@@ -87,6 +87,7 @@ function ThemedStack() {
           <Stack.Screen name="mitzvah/[id]" />
           <Stack.Screen name="family-purity" options={{ headerShown: false }} />
           <Stack.Screen name="kavanah/[lessonId]" />
+          <Stack.Screen name="kavanah/path/[pathId]" />
           <Stack.Screen name="siddur/[service]" />
           <Stack.Screen name="topic/[section]/[id]" />
         </Stack.Protected>

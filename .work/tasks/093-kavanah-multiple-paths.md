@@ -1,5 +1,5 @@
 # Kavanah: support several learning paths
-Status: todo
+Status: done
 
 ## Goal
 Brief feature 14 calls Kavanah a flagship area with "learning paths". The code has one path
@@ -28,3 +28,5 @@ src/content/kavanah/<id>.json with the same `Path` shape (tasks 094–097); make
 
 ## Out of scope
 - Writing new path content (094–097).
+
+- NOTE: Home had no kavanah/reading card; added as task 098.

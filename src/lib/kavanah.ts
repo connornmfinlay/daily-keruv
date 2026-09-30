@@ -68,3 +68,35 @@ export function pathProgress(path: Path, completedIds: Iterable<string>): PathPr
   const total = lessons.length;
   return { completed, total, fraction: total === 0 ? 0 : completed / total };
 }
+
+/** Every learning path, foundations first. Add new paths (src/content/kavanah/<id>.json) here. */
+export const PATHS: Path[] = [foundationsPath];
+
+export function findPath(id: string | null | undefined): Path | undefined {
+  return PATHS.find((p) => p.id === id);
+}
+
+/** All lessons across every path, in path then curriculum order. */
+export function allLessons(): Lesson[] {
+  return PATHS.flatMap(pathLessons);
+}
+
+/** A lesson and the path it belongs to, looked up across all paths. */
+export function findLesson(id: string): { path: Path; lesson: Lesson } | undefined {
+  for (const path of PATHS) {
+    const lesson = pathLessons(path).find((l) => l.id === id);
+    if (lesson) return { path, lesson };
+  }
+  return undefined;
+}
+
+/**
+ * The path to continue: the chosen one (else foundations); when it is finished, the first
+ * unfinished path in order. Falls back to the chosen path when every path is done.
+ */
+export function currentPath(chosenId: string | null | undefined, completedIds: Iterable<string>): Path {
+  const done = new Set(completedIds);
+  const chosen = findPath(chosenId) ?? PATHS[0];
+  if (nextLesson(chosen, done)) return chosen;
+  return PATHS.find((p) => nextLesson(p, done)) ?? chosen;
+}
