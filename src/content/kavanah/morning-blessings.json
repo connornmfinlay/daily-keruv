@@ -1,0 +1,743 @@
+{
+  "id": "morning-blessings",
+  "titleEn": "Morning Blessings",
+  "titleHe": "ברכות השחר",
+  "descriptionEn": "Waking up with gratitude: Modeh Ani, washing the hands, Asher Yatzar, Elokai Neshama, the morning blessings one by one, and the blessings over the Torah. Small words for the first minutes of the day.",
+  "descriptionHe": "להתעורר מתוך הכרת טובה: מודה אני, נטילת ידיים, אשר יצר, אלוהי נשמה, ברכות השחר אחת אחת וברכות התורה. מילים קטנות לדקות הראשונות של היום.",
+  "units": [
+    {
+      "id": "morning-blessings-u1-waking",
+      "titleEn": "Waking with gratitude",
+      "titleHe": "להתעורר בהכרת טובה",
+      "lessons": [
+        {
+          "id": "morning-blessings-modeh-ani",
+          "titleEn": "Modeh Ani: the first words of the day",
+          "titleHe": "מודה אני: המילים הראשונות של היום",
+          "minutes": 5,
+          "xp": 20,
+          "relatedPrayer": "modehAni",
+          "blocks": [
+            {
+              "type": "text",
+              "en": "Before the phone, before the coffee, before your feet touch the floor, Jewish tradition offers one short sentence. Many Jews say it every morning while still lying in bed. It is only twelve words long, and it begins with thanks.",
+              "he": "לפני הטלפון, לפני הקפה, לפני שהרגליים נוגעות ברצפה, המסורת היהודית מציעה משפט קצר אחד. יהודים רבים אומרים אותו בכל בוקר כשהם עוד שוכבים במיטה. יש בו שתים־עשרה מילים בלבד, והוא פותח בתודה."
+            },
+            {
+              "type": "source",
+              "ref": "Siddur Ashkenaz, Weekday, Shacharit, Preparatory Prayers, Modeh Ani",
+              "en": "I give thanks before You, living and enduring King, for You have returned my soul to me with compassion. Great is Your faithfulness.",
+              "he": "מוֹדֶה אֲנִי לְפָנֶיךָ מֶלֶךְ חַי וְקַיָּם שֶׁהֶחֱזַרְתָּ בִּי נִשְׁמָתִי בְּחֶמְלָה, רַבָּה אֱמוּנָתֶךָ."
+            },
+            {
+              "type": "text",
+              "en": "The closing words, “great is Your faithfulness,” echo a verse in Lamentations about God’s kindness being renewed every morning. A woman says “modah” (מוֹדָה) instead of “modeh”, as the Edot HaMizrach siddur notes.",
+              "he": "המילים החותמות, „רבה אמונתך”, מהדהדות פסוק במגילת איכה על חסדי ה' המתחדשים בכל בוקר. אישה אומרת „מוֹדָה” במקום „מוֹדֶה”, כפי שמציין סידור עדות המזרח."
+            },
+            {
+              "type": "source",
+              "ref": "Lamentations 3:23",
+              "en": "They are new every morning; great is Your faithfulness.",
+              "he": "חֲדָשִׁים לַבְּקָרִים רַבָּה אֱמוּנָתֶךָ."
+            },
+            {
+              "type": "source",
+              "ref": "Kitzur Shulchan Arukh 1:2",
+              "en": "While still lying in bed, one says: “I give thanks before You, living and enduring King, for You have returned my soul to me with compassion; great is Your faithfulness” (and even though his hands are not yet clean, he may say it, since it contains no Name of God). And one pauses a little between the word “with compassion” and the word “great”.",
+              "he": "ובעודו על משכבו, יאמר, מודה אני לפניך מלך חי וקים שהחזרת בי נשמתי בחמלה, רבה אמונתך (ואף על פי שעדין אין ידיו נקיות, יכול לומר זאת, כיון שאין בו שם). ויפסיק מעט בין תבת בחמלה לתבת רבה."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "What is one thing you are glad to wake up to this morning, however small?",
+              "promptHe": "מהו דבר אחד שאתם שמחים להתעורר אליו הבוקר, קטן ככל שיהיה?"
+            },
+            {
+              "type": "practice",
+              "en": "Tomorrow, say Modeh Ani before you reach for your phone. Say it slowly, with the small pause before “rabbah emunatecha”. If you wake up next to each other, you can say it together.",
+              "he": "מחר, אמרו מודה אני לפני שאתם מושיטים יד לטלפון. אמרו לאט, עם העצירה הקטנה לפני „רבה אמונתך”. אם אתם מתעוררים זה לצד זו, אפשר לומר יחד."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "Why may Modeh Ani be said in bed, before washing the hands?",
+              "questionHe": "מדוע מותר לומר מודה אני במיטה, לפני נטילת ידיים?",
+              "options": [
+                { "en": "Because it contains no Name of God", "he": "כי אין בו שם ה'" },
+                { "en": "Because it is not really a prayer", "he": "כי זו לא באמת תפילה" },
+                { "en": "Because hands need no washing in the morning", "he": "כי אין צורך ליטול ידיים בבוקר" }
+              ],
+              "answer": 0,
+              "explainEn": "The Kitzur Shulchan Arukh explains that it may be said before washing “since it contains no Name of God”.",
+              "explainHe": "הקיצור שולחן ערוך מסביר שאפשר לאומרו לפני הנטילה „כיון שאין בו שם”."
+            }
+          ]
+        },
+        {
+          "id": "morning-blessings-netilat-yadayim",
+          "titleEn": "Washing the hands",
+          "titleHe": "נטילת ידיים",
+          "minutes": 5,
+          "xp": 20,
+          "relatedPrayer": "netilatYadayim",
+          "blocks": [
+            {
+              "type": "text",
+              "en": "The new day starts with a small act of renewal: pouring water over the hands and saying a blessing. It turns the most ordinary morning moment into a mitzvah.",
+              "he": "היום החדש מתחיל במעשה קטן של התחדשות: שפיכת מים על הידיים ואמירת ברכה. כך הרגע השגרתי ביותר של הבוקר הופך למצווה."
+            },
+            {
+              "type": "source",
+              "ref": "Shulchan Arukh, Orach Chayim 4:1",
+              "en": "One washes his hands and says the blessing “al netilat yadayim”. Rema: Some say that one also says Asher Yatzar, even if he did not relieve himself (and this is the custom).",
+              "he": "ירחץ ידיו ויברך על נטילת ידים: הגה וי״א גם אשר יצר ואפי׳ לא עשה צרכיו (וכן נהגו)."
+            },
+            {
+              "type": "source",
+              "ref": "Siddur Ashkenaz, Weekday, Shacharit, Preparatory Prayers, Netilat Yadayim",
+              "en": "Blessed are You, Lord our God, King of the universe, who has made us holy with His commandments and commanded us concerning the washing of the hands.",
+              "he": "בָּרוּךְ אַתָּה ה' אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ עַל נְטִילַת יָדָיִם."
+            },
+            {
+              "type": "text",
+              "en": "The Edot HaMizrach siddur, following the Ben Ish Chai, adds a lovely gesture: after washing, lift your hands up before saying the blessing. The exact way of pouring (which hand first, how many times) differs between customs; your siddur or a rabbi can show you your community’s way.",
+              "he": "סידור עדות המזרח, בעקבות הבן איש חי, מוסיף תנועה יפה: אחרי הנטילה מרימים את הידיים לפני הברכה. אופן השפיכה המדויק (באיזו יד מתחילים, כמה פעמים) שונה בין המנהגים; הסידור שלכם או רב יוכלו להראות לכם את מנהג הקהילה שלכם."
+            },
+            {
+              "type": "source",
+              "ref": "Siddur Edot HaMizrach, Preparatory Prayers, Morning Blessings",
+              "en": "Right after washing, raise your hands and fingers upwards, lifting them up to your head, or at least to the height of your face, and say the blessing over washing the hands.",
+              "he": "אחר שנטל ידיו תכף ומיד תזקיף ידיו ואצבעותיו למעלה ותגביהם עד הראש, ולפחות תגביהם עד כנגד הפנים, ותברך על נטילת ידים."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "What would you like to wash away from yesterday, and what would you like to carry into today?",
+              "promptHe": "מה הייתם רוצים לשטוף מאתמול, ומה הייתם רוצים לקחת איתכם אל היום?"
+            },
+            {
+              "type": "practice",
+              "en": "Put a cup by the sink tonight. Tomorrow, wash and say the blessing slowly, noticing the feel of the water. Lift your hands for a moment before the blessing, as the Edot HaMizrach siddur suggests.",
+              "he": "הניחו הערב כוס ליד הכיור. מחר, טלו ידיים ואמרו את הברכה לאט, תוך שימת לב לתחושת המים. הרימו את הידיים לרגע לפני הברכה, כפי שמציע סידור עדות המזרח."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "According to the Rema, what is customarily said together with the morning washing?",
+              "questionHe": "לפי הרמ״א, מה נוהגים לומר יחד עם נטילת הידיים של הבוקר?",
+              "options": [
+                { "en": "Asher Yatzar", "he": "אשר יצר" },
+                { "en": "Havdalah", "he": "הבדלה" },
+                { "en": "Birkat HaMazon", "he": "ברכת המזון" }
+              ],
+              "answer": 0,
+              "explainEn": "The Rema writes that some say Asher Yatzar too, even without having relieved oneself, “and this is the custom”.",
+              "explainHe": "הרמ״א כותב שיש אומרים גם אשר יצר, אפילו לא עשה צרכיו, „וכן נהגו”."
+            }
+          ]
+        },
+        {
+          "id": "morning-blessings-hundred",
+          "titleEn": "A hundred blessings a day",
+          "titleHe": "מאה ברכות בכל יום",
+          "minutes": 5,
+          "xp": 20,
+          "blocks": [
+            {
+              "type": "text",
+              "en": "The morning blessings are the start of something bigger. The Sages hoped that a day would be full of blessings, so that thanks becomes a habit rather than an occasional event.",
+              "he": "ברכות השחר הן התחלה של משהו גדול יותר. חז״ל קיוו שהיום יהיה מלא ברכות, כך שהתודה תהפוך להרגל ולא לאירוע חד־פעמי."
+            },
+            {
+              "type": "source",
+              "ref": "Menachot 43b",
+              "en": "Rabbi Meir used to say: A person must say one hundred blessings every day, as it is said: “And now, Israel, what does the Lord your God ask of you?”",
+              "he": "היה רבי מאיר אומר: חייב אדם לברך מאה ברכות בכל יום, שנאמר: ״ועתה ישראל מה ה׳ אלהיך שאל מעמך״."
+            },
+            {
+              "type": "source",
+              "ref": "Rashi on Menachot 43b:15:1",
+              "en": "“What (mah) does the Lord your God…”: read it as “me’ah” (a hundred).",
+              "he": "מה ה׳ אלהיך וגו׳ - קרי ביה מאה."
+            },
+            {
+              "type": "text",
+              "en": "You do not need to keep count. Many of these blessings are already woven into the daily prayers, beginning with the ones you say in the morning. Each blessing is a small moment of noticing that something good came from God.",
+              "he": "אין צורך לספור. רבות מן הברכות האלה כבר שזורות בתפילות היום, החל מאלה שאומרים בבוקר. כל ברכה היא רגע קטן של שימת לב לכך שמשהו טוב בא מאת ה'."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "If every good thing in your day had a blessing attached, which moment today would you most want to mark?",
+              "promptHe": "אילו לכל דבר טוב ביום הייתה ברכה משלו, איזה רגע היום הייתם הכי רוצים לציין?"
+            },
+            {
+              "type": "practice",
+              "en": "Today, notice three moments where a blessing fits: a drink, new clothes, good news. Tell each other about them in the evening.",
+              "he": "היום, שימו לב לשלושה רגעים שברכה מתאימה להם: משקה, בגד חדש, בשורה טובה. ספרו זה לזו עליהם בערב."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "Who taught that a person should say one hundred blessings every day?",
+              "questionHe": "מי לימד שאדם צריך לברך מאה ברכות בכל יום?",
+              "options": [
+                { "en": "Rabbi Meir", "he": "רבי מאיר" },
+                { "en": "King David", "he": "דוד המלך" },
+                { "en": "Rashi", "he": "רש״י" }
+              ],
+              "answer": 0,
+              "explainEn": "The Gemara in Menachot quotes Rabbi Meir; Rashi explains how he reads the verse.",
+              "explainHe": "הגמרא במנחות מביאה את דברי רבי מאיר; רש״י מסביר כיצד הוא דורש את הפסוק."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morning-blessings-u2-body-soul",
+      "titleEn": "Body and soul",
+      "titleHe": "גוף ונשמה",
+      "lessons": [
+        {
+          "id": "morning-blessings-asher-yatzar",
+          "titleEn": "Asher Yatzar: wonder at the body",
+          "titleHe": "אשר יצר: פליאה על הגוף",
+          "minutes": 5,
+          "xp": 20,
+          "relatedPrayer": "asherYatzar",
+          "blocks": [
+            {
+              "type": "text",
+              "en": "It can be surprising at first: a blessing for after using the bathroom. But Asher Yatzar is really a blessing of wonder at how well the body works, quietly, all day, without our asking.",
+              "he": "זה יכול להפתיע בהתחלה: ברכה לאחר היציאה מבית הכיסא. אבל אשר יצר היא בעצם ברכה של פליאה על כך שהגוף פועל כל כך טוב, בשקט, כל היום, בלי שנבקש."
+            },
+            {
+              "type": "source",
+              "ref": "Siddur Ashkenaz, Weekday, Shacharit, Preparatory Prayers, Asher Yatzar",
+              "en": "Blessed are You, Lord our God, King of the universe, who formed the human being with wisdom and created within him many openings and many hollows. It is revealed and known before the throne of Your glory that if one of them were opened, or one of them were blocked, it would be impossible to survive and stand before You even for a short while. Blessed are You, Lord, who heals all flesh and does wonders.",
+              "he": "בָּרוּךְ אַתָּה ה' אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם אֲשֶׁר יָצַר אֶת־הָאָדָם בְּחָכְמָה וּבָרָא בוֹ נְקָבִים נְקָבִים חֲלוּלִים חֲלוּלִים גָּלוּי וְיָדוּעַ לִפְנֵי כִסֵּא כְבוֹדֶךָ שֶׁאִם יִפָּתֵחַ אֶחָד מֵהֶם אוֹ יִסָּתֵם אֶחָד מֵהֶם אִי אֶפְשַׁר לְהִתְקַיֵּם וְלַעֲמֹד לְפָנֶיךָ אֲפִילוּ שָׁעָה אֶחָת. בָּרוּךְ אַתָּה ה' רוֹפֵא כָל־בָּשָׂר וּמַפְלִיא לַעֲשׂוֹת."
+            },
+            {
+              "type": "source",
+              "ref": "Berakhot 60b",
+              "en": "How does it end? Rav said: “who heals the sick.” Shmuel said: Abba has made everyone sick! Rather: “who heals all flesh.” Rav Sheshet said: “who does wonders.” Rav Pappa said: Therefore let us say both: “who heals all flesh and does wonders.”",
+              "he": "מאי חתים? אמר רב: ״רופא חולים״. אמר שמואל: קא שוינהו אבא לכולי עלמא קצירי. אלא: ״רופא כל בשר״. רב ששת אמר: ״מפליא לעשות״. אמר רב פפא: הלכך נמרינהו לתרוייהו — ״רופא כל בשר ומפליא לעשות״."
+            },
+            {
+              "type": "text",
+              "en": "Shmuel’s objection is gentle and a little funny: a healthy body is not a sick one, so why call it that? The ending we say keeps both ideas. The Rema adds a beautiful reading of “does wonders”.",
+              "he": "ההשגה של שמואל עדינה ומעט משעשעת: גוף בריא אינו חולה, אז למה לקרוא לו כך? החתימה שאנו אומרים שומרת על שני הרעיונות. הרמ״א מוסיף פירוש יפה ל„מפליא לעשות”."
+            },
+            {
+              "type": "source",
+              "ref": "Shulchan Arukh, Orach Chayim 6:1",
+              "en": "Rema: One may further explain that “does wonders” refers to how He keeps a person’s spirit within him, binding something spiritual to something physical.",
+              "he": "הגה ועוד יש לפרש שמפליא לעשות במה ששומר רוח האדם בקרבו וקושר דבר רוחני בדבר גשמי."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "Which part of your body worked for you today without your noticing? What would it feel like to thank God for it?",
+              "promptHe": "איזה חלק בגוף שלכם עבד בשבילכם היום בלי שהרגשתם? איך היה מרגיש להודות עליו לה'?"
+            },
+            {
+              "type": "practice",
+              "en": "Once today, say Asher Yatzar slowly from the siddur. At “who heals all flesh and does wonders”, think of one thing your body does that you usually take for granted. The Edot HaMizrach siddur notes, citing the Ben Ish Chai, that it should be said within half an hour.",
+              "he": "פעם אחת היום, אמרו אשר יצר לאט מתוך הסידור. ב„רופא כל בשר ומפליא לעשות” חשבו על דבר אחד שהגוף שלכם עושה ושבדרך כלל מובן לכם מאליו. סידור עדות המזרח מציין, בשם הבן איש חי, לברך תוך חצי שעה."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "Why did Shmuel object to ending the blessing with “who heals the sick”?",
+              "questionHe": "מדוע התנגד שמואל לחתום את הברכה ב„רופא חולים”?",
+              "options": [
+                { "en": "It would make everyone sound sick", "he": "כך כולם נשמעים חולים" },
+                { "en": "It was too long", "he": "היא ארוכה מדי" },
+                { "en": "It belongs only in the Amidah", "he": "היא שייכת רק לתפילת העמידה" }
+              ],
+              "answer": 0,
+              "explainEn": "Shmuel said Rav “has made everyone sick”, so the ending became “who heals all flesh and does wonders”.",
+              "explainHe": "שמואל אמר שרב „שווינהו לכולי עלמא קצירי” (עשה את כולם חולים), ולכן החתימה היא „רופא כל בשר ומפליא לעשות”."
+            }
+          ]
+        },
+        {
+          "id": "morning-blessings-elokai-neshama",
+          "titleEn": "Elokai Neshama: a pure soul",
+          "titleHe": "אלוהי נשמה: נשמה טהורה",
+          "minutes": 5,
+          "xp": 20,
+          "relatedPrayer": "elokaiNeshama",
+          "blocks": [
+            {
+              "type": "text",
+              "en": "After thanking God for the body, we thank Him for the soul. In both the Ashkenazi and the Edot HaMizrach siddur, Elokai Neshama comes straight after Asher Yatzar: first the body, then the soul. The Edot HaMizrach siddur says outright to join them.",
+              "he": "אחרי שהודינו לה' על הגוף, אנו מודים לו על הנשמה. גם בסידור אשכנז וגם בסידור עדות המזרח, אלוהי נשמה בא מיד אחרי אשר יצר: קודם הגוף, אחר כך הנשמה. סידור עדות המזרח אומר במפורש לסמוך אותן זו לזו."
+            },
+            {
+              "type": "source",
+              "ref": "Siddur Ashkenaz, Weekday, Shacharit, Preparatory Prayers, Elokai Neshama",
+              "en": "My God, the soul You have given me is pure. You created it, You formed it, You breathed it into me, and You guard it within me.",
+              "he": "אֱלֹהַי נְשָׁמָה שֶׁנָּתַתָּ בִּי טְהוֹרָה הִיא אַתָּה בְרָאתָהּ אַתָּה יְצַרְתָּהּ אַתָּה נְפַחְתָּהּ בִּי וְאַתָּה מְשַׁמְּרָהּ בְּקִרְבִּי."
+            },
+            {
+              "type": "source",
+              "ref": "Berakhot 60b",
+              "en": "When one wakes up, one says: “My God, the soul You have placed within me is pure…”",
+              "he": "כי מתער אומר: ״אלהי, נשמה שנתת בי טהורה...״"
+            },
+            {
+              "type": "source",
+              "ref": "Genesis 2:7",
+              "en": "The Lord God formed the human from the dust of the ground, and breathed into his nostrils the breath of life, and the human became a living being.",
+              "he": "וַיִּיצֶר ה' אֱלֹהִים אֶת־הָאָדָם עָפָר מִן־הָאֲדָמָה וַיִּפַּח בְּאַפָּיו נִשְׁמַת חַיִּים וַיְהִי הָאָדָם לְנֶפֶשׁ חַיָּה."
+            },
+            {
+              "type": "text",
+              "en": "Notice the words: “the soul You have given me is pure.” Whatever yesterday was like, the day begins with that statement. Later the prayer repeats the words of Modeh Ani: “as long as the soul is within me, I give thanks (modeh ani) before You.”",
+              "he": "שימו לב למילים: „נשמה שנתת בי טהורה היא”. יהיה אתמול אשר יהיה, היום מתחיל באמירה הזאת. בהמשך התפילה חוזרות מילות מודה אני: „כל זמן שהנשמה בקרבי מודה אני לפניך”."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "What would change in your day if you really believed you started it pure?",
+              "promptHe": "מה היה משתנה ביום שלכם אילו באמת האמנתם שהתחלתם אותו טהורים?"
+            },
+            {
+              "type": "practice",
+              "en": "Before saying Elokai Neshama tomorrow, take three slow breaths. The verse says God “breathed” the soul into the first human; let each breath be a reminder.",
+              "he": "לפני שאתם אומרים מחר אלוהי נשמה, קחו שלוש נשימות איטיות. הפסוק אומר שה' „נפח” את הנשמה באדם הראשון; תנו לכל נשימה להזכיר זאת."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "According to the Gemara, when is Elokai Neshama said?",
+              "questionHe": "לפי הגמרא, מתי אומרים אלוהי נשמה?",
+              "options": [
+                { "en": "When one wakes up", "he": "כשמתעוררים" },
+                { "en": "Before going to sleep", "he": "לפני השינה" },
+                { "en": "After a meal", "he": "אחרי הסעודה" }
+              ],
+              "answer": 0,
+              "explainEn": "Berakhot 60b: “When one wakes up, one says: My God, the soul You have placed within me is pure.”",
+              "explainHe": "ברכות ס ע״ב: „כי מתער אומר: אלהי, נשמה שנתת בי טהורה”."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morning-blessings-u3-one-by-one",
+      "titleEn": "The morning blessings, one by one",
+      "titleHe": "ברכות השחר, אחת אחת",
+      "lessons": [
+        {
+          "id": "morning-blessings-step-by-step",
+          "titleEn": "A blessing for each step of waking",
+          "titleHe": "ברכה לכל שלב בהתעוררות",
+          "minutes": 5,
+          "xp": 20,
+          "relatedPrayer": "morningBlessings",
+          "blocks": [
+            {
+              "type": "text",
+              "en": "The Talmud pictures the morning blessings as a running commentary on getting up. Each small action of waking gets its own thank-you.",
+              "he": "התלמוד מתאר את ברכות השחר כליווי צמוד של הקימה בבוקר. כל פעולה קטנה של התעוררות מקבלת תודה משלה."
+            },
+            {
+              "type": "source",
+              "ref": "Berakhot 60b",
+              "en": "When he opens his eyes, let him say: “Blessed… who opens the eyes of the blind.” When he stretches and sits up, let him say: “Blessed… who releases the bound.” When he dresses, let him say: “Blessed… who clothes the naked.” When he stands up straight, let him say: “Blessed… who raises those bowed down.”",
+              "he": "כי פתח עיניה, לימא: ״ברוך... פוקח עורים״. כי תריץ ויתיב, לימא: ״ברוך... מתיר אסורים״. כי לביש, לימא: ״ברוך... מלביש ערומים״. כי זקיף, לימא: ״ברוך... זוקף כפופים״."
+            },
+            {
+              "type": "source",
+              "ref": "Shulchan Arukh, Orach Chayim 46:2",
+              "en": "Nowadays, because the hands are not clean, and also because of people who do not know them, the custom is to say them in order in the synagogue, and people answer amen and so fulfil their obligation.",
+              "he": "עכשיו מפני שאין הידים נקיות וגם מפני עמי הארצו׳ שאינם יודעים אותם נהגו לסדרם בבה״כ ועונין אמן אחריהם ויוצאים ידי חובתן."
+            },
+            {
+              "type": "text",
+              "en": "So today the blessings are said as a list, at home or in the synagogue. What if you did not hear a rooster, or did not get dressed yet? Here the Shulchan Aruch and the Rema differ, and it is worth asking a rabbi which way your community follows.",
+              "he": "לכן היום אומרים את הברכות ברצף, בבית או בבית הכנסת. ומה אם לא שמעתם תרנגול, או עוד לא התלבשתם? כאן השולחן ערוך והרמ״א חלוקים, וכדאי לשאול רב כיצד נוהגת הקהילה שלכם."
+            },
+            {
+              "type": "source",
+              "ref": "Shulchan Arukh, Orach Chayim 46:8",
+              "en": "All these blessings: if one was not obligated in one of them, for example he did not hear the rooster, or did not walk, or did not dress, or did not put on a belt, he says that blessing without mentioning God’s Name. Rema: Some say that even if one was not obligated in them one says them, since the blessing is not only about oneself: we bless God for creating what the world needs. And this is the custom, and it should not be changed.",
+              "he": "כל הברכות האלו אם לא נתחייב באחת מהן כגון שלא שמע קול התרנגול או שלא הלך או לא לבש או לא חגר אומר אות׳ ברכה בלא הזכרת השם: הגה וי״א דאפי׳ לא נתחייב בהן מברך אותן דאין הברכה דוקא על עצמו אלא מברכין שהקב״ה ברא צרכי העולם. וכן המנהג ואין לשנות."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "The Rema says these blessings are also about the needs of the whole world. Whose morning are you thankful for besides your own?",
+              "promptHe": "הרמ״א אומר שהברכות האלה הן גם על צורכי העולם כולו. על הבוקר של מי, מלבד שלכם, אתם מודים?"
+            },
+            {
+              "type": "practice",
+              "en": "Tomorrow, try the Talmud’s way for four blessings: think “who opens the eyes of the blind” as you open your eyes, “who releases the bound” as you sit up, “who clothes the naked” as you dress, and “who raises those bowed down” as you stand. Then say them from the siddur as usual.",
+              "he": "מחר, נסו את דרך התלמוד בארבע ברכות: חשבו „פוקח עורים” כשאתם פוקחים עיניים, „מתיר אסורים” כשאתם מתיישבים, „מלביש ערומים” כשאתם מתלבשים, ו„זוקף כפופים” כשאתם נעמדים. אחר כך אמרו אותן מתוך הסידור כרגיל."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "According to the Rema, why may one say a morning blessing even for something one did not do that day?",
+              "questionHe": "לפי הרמ״א, מדוע מברכים ברכת השחר גם על דבר שלא עשינו באותו יום?",
+              "options": [
+                { "en": "We bless God for creating what the whole world needs", "he": "מברכים את ה' על שברא את צורכי העולם כולו" },
+                { "en": "Because one will surely do it later", "he": "כי ודאי נעשה זאת מאוחר יותר" },
+                { "en": "Because the blessings have no Name of God", "he": "כי אין בברכות שם ה'" }
+              ],
+              "answer": 0,
+              "explainEn": "The Rema writes that “the blessing is not only about oneself”; we bless God for creating the world’s needs, and this is the custom.",
+              "explainHe": "הרמ״א כותב ש„אין הברכה דוקא על עצמו”, אלא מברכים שהקב״ה ברא צורכי העולם, וכן המנהג."
+            }
+          ]
+        },
+        {
+          "id": "morning-blessings-sight-and-freedom",
+          "titleEn": "Understanding, sight and freedom",
+          "titleHe": "בינה, ראייה וחירות",
+          "minutes": 5,
+          "xp": 20,
+          "relatedPrayer": "morningBlessings",
+          "blocks": [
+            {
+              "type": "text",
+              "en": "The first blessing thanks God for giving the “sechvi” understanding to tell day from night. The word comes from the Book of Job, and it is not certain what it means: it may be the heart or mind, or the rooster. The Talmud connects the blessing to hearing the rooster crow.",
+              "he": "הברכה הראשונה מודה לה' על שנתן ל„שכוי” בינה להבחין בין יום ובין לילה. המילה באה מספר איוב, ומשמעותה אינה ודאית: אולי הלב או השכל, ואולי התרנגול. התלמוד קושר את הברכה לשמיעת קול התרנגול."
+            },
+            {
+              "type": "source",
+              "ref": "Job 38:36",
+              "en": "Who put wisdom in the inward parts, or who gave understanding to the sechvi?",
+              "he": "מִי־שָׁת בַּטֻּחוֹת חׇכְמָה אוֹ מִי־נָתַן לַשֶּׂכְוִי בִינָה."
+            },
+            {
+              "type": "source",
+              "ref": "Berakhot 60b",
+              "en": "When he hears the rooster, let him say: “Blessed… who gave the rooster understanding to distinguish between day and night.”",
+              "he": "כי שמע קול תרנגולא, לימא: ״ברוך... אשר נתן לשכוי בינה להבחין בין יום ובין לילה״."
+            },
+            {
+              "type": "text",
+              "en": "Several of the next blessings use the words of a psalm. Each morning we live a small version of them: eyes that were closed open, a body that was still loosens, and we stand up straight.",
+              "he": "כמה מן הברכות הבאות משתמשות במילות מזמור בתהילים. בכל בוקר אנו חווים גרסה קטנה שלהן: עיניים שהיו עצומות נפקחות, גוף שהיה דומם משתחרר, ואנו נזקפים."
+            },
+            {
+              "type": "source",
+              "ref": "Psalms 146:7-8",
+              "en": "…the Lord sets the prisoners free. The Lord opens the eyes of the blind; the Lord raises those who are bowed down.",
+              "he": "...ה' מַתִּיר אֲסוּרִים. ה' פֹּקֵחַ עִוְרִים, ה' זֹקֵף כְּפוּפִים."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "Of sight, movement, clothing and standing tall, which would you miss most if it were gone? How does that change how you say its blessing?",
+              "promptHe": "מבין הראייה, התנועה, הלבוש והקומה הזקופה, מה היה חסר לכם יותר מכול אילו נעלם? איך זה משנה את האופן שבו אתם אומרים את ברכתו?"
+            },
+            {
+              "type": "practice",
+              "en": "Choose one of these blessings for today. Each time you notice that ability during the day (seeing something beautiful, standing up from your desk), think of its words for a moment.",
+              "he": "בחרו אחת מן הברכות האלה להיום. בכל פעם שתשימו לב ליכולת הזאת במהלך היום (כשתראו משהו יפה, כשתקומו מהשולחן), חשבו לרגע על מילותיה."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "What does the Talmud pair with the blessing “who gave the rooster understanding”?",
+              "questionHe": "למה קושר התלמוד את הברכה „אשר נתן לשכוי בינה”?",
+              "options": [
+                { "en": "Hearing the rooster crow", "he": "לשמיעת קול התרנגול" },
+                { "en": "Opening one’s eyes", "he": "לפקיחת העיניים" },
+                { "en": "Putting on shoes", "he": "לנעילת הנעליים" }
+              ],
+              "answer": 0,
+              "explainEn": "Berakhot 60b: “When he hears the rooster, let him say: who gave the rooster understanding to distinguish between day and night.”",
+              "explainHe": "ברכות ס ע״ב: „כי שמע קול תרנגולא, לימא: ...אשר נתן לשכוי בינה להבחין בין יום ובין לילה”."
+            }
+          ]
+        },
+        {
+          "id": "morning-blessings-steps-and-strength",
+          "titleEn": "Ground, steps and strength",
+          "titleHe": "קרקע, צעדים וכוח",
+          "minutes": 5,
+          "xp": 20,
+          "relatedPrayer": "morningBlessings",
+          "blocks": [
+            {
+              "type": "text",
+              "en": "The next blessings follow you out of bed and into the day: feet on the ground, walking, shoes, a belt and a head covering.",
+              "he": "הברכות הבאות מלוות אתכם מן המיטה אל תוך היום: רגליים על הקרקע, הליכה, נעליים, חגורה וכיסוי ראש."
+            },
+            {
+              "type": "source",
+              "ref": "Berakhot 60b",
+              "en": "When he puts his feet on the ground, let him say: “Blessed… who spreads the earth over the waters.” When he walks, let him say: “Blessed… who makes firm a person’s steps.” When he puts on his shoes, let him say: “Blessed… who has provided me with all I need.” When he fastens his belt, let him say: “Blessed… who girds Israel with strength.” When he spreads a cloth over his head, let him say: “Blessed… who crowns Israel with glory.”",
+              "he": "כי נחית לארעא, לימא: ״ברוך... רוקע הארץ על המים״. כי מסגי, לימא: ״ברוך... המכין מצעדי גבר״. כי סיים מסאניה, לימא: ״ברוך... שעשה לי כל צרכי״. כי אסר המייניה, לימא: ״ברוך... אוזר ישראל בגבורה״. כי פריס סודרא על רישיה, לימא: ״ברוך... עוטר ישראל בתפארה״."
+            },
+            {
+              "type": "text",
+              "en": "The Edot HaMizrach siddur notes that “who has provided me with all I need” is not said on Tisha b’Av and Yom Kippur, the days when leather shoes are not worn. One more blessing, for strength when tired, has its own history.",
+              "he": "סידור עדות המזרח מציין שבתשעה באב וביום הכיפורים אין אומרים „שעשה לי כל צרכי”, הימים שבהם אין נועלים נעלי עור. לברכה נוספת, על כוח לעייפים, יש היסטוריה משלה."
+            },
+            {
+              "type": "source",
+              "ref": "Shulchan Arukh, Orach Chayim 46:6",
+              "en": "Some have the custom to say “who gives strength to the weary”, and their view does not seem right. Rema: But it is a widespread custom among Ashkenazim to say it.",
+              "he": "יש נוהגין לברך הנותן ליעף כח ואין דבריהם נראים: הגה אך מנהג פשוט בבני אשכנזים לאומרה."
+            },
+            {
+              "type": "text",
+              "en": "Today “who gives strength to the weary” is printed in both the Ashkenazi and the Edot HaMizrach siddur in this app. Follow your siddur, and ask a rabbi if you are unsure.",
+              "he": "כיום „הנותן ליעף כח” מודפסת גם בסידור אשכנז וגם בסידור עדות המזרח שבאפליקציה. נהגו לפי הסידור שלכם, ושאלו רב אם אינכם בטוחים."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "On a tired morning, what does it mean to you to thank God for strength before you feel it?",
+              "promptHe": "בבוקר עייף, מה המשמעות בשבילכם להודות לה' על כוח עוד לפני שאתם מרגישים אותו?"
+            },
+            {
+              "type": "practice",
+              "en": "When you put on your shoes today, remember “who has provided me with all I need” and name to yourself one thing you have that you truly need.",
+              "he": "כשאתם נועלים היום נעליים, היזכרו ב„שעשה לי כל צרכי” וציינו לעצמכם דבר אחד שיש לכם ושאתם באמת צריכים."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "What does the Rema say about the blessing “who gives strength to the weary”?",
+              "questionHe": "מה אומר הרמ״א על הברכה „הנותן ליעף כח”?",
+              "options": [
+                { "en": "It is a widespread custom among Ashkenazim to say it", "he": "מנהג פשוט בבני אשכנז לאומרה" },
+                { "en": "It should only be said on fast days", "he": "אומרים אותה רק בתעניות" },
+                { "en": "It comes from the Book of Job", "he": "מקורה בספר איוב" }
+              ],
+              "answer": 0,
+              "explainEn": "The Shulchan Aruch had doubts about it, but the Rema writes that “it is a widespread custom among Ashkenazim to say it”.",
+              "explainHe": "השולחן ערוך פקפק בה, אך הרמ״א כותב ש„מנהג פשוט בבני אשכנזים לאומרה”."
+            }
+          ]
+        },
+        {
+          "id": "morning-blessings-who-we-are",
+          "titleEn": "Blessings of who we are",
+          "titleHe": "ברכות על מי שאנחנו",
+          "minutes": 5,
+          "xp": 20,
+          "relatedPrayer": "morningBlessings",
+          "blocks": [
+            {
+              "type": "text",
+              "en": "Three of the morning blessings are about identity, and they can feel hard at first, especially for a couple learning together. It helps to see what the sources actually say, and it is completely fine to bring your questions to a rabbi.",
+              "he": "שלוש מברכות השחר עוסקות בזהות, והן עלולות להרגיש קשות בהתחלה, במיוחד לזוג שלומד יחד. עוזר לראות מה המקורות אומרים באמת, וזה בסדר גמור להביא את השאלות שלכם לרב."
+            },
+            {
+              "type": "source",
+              "ref": "Shulchan Arukh, Orach Chayim 46:4",
+              "en": "One must say every day: “who has not made me a gentile”, “who has not made me a slave”, “who has not made me a woman”. Rema: Even a convert may say these, but he should not say “who has not made me a gentile”, since he was a gentile at first… And women say “who has made me according to His will”.",
+              "he": "צריך לברך בכל יום שלא עשני גוי שלא עשני עבד שלא עשני אשה: הגה ואפי׳ גר יכול לברך כן... אבל לא יאמר שלא עשני גוי שהרי היה גוי מתחלה... והנשים מברכות שעשני כרצונו."
+            },
+            {
+              "type": "source",
+              "ref": "Tur, Orach Chayim 46",
+              "en": "“Who has not made me a woman”, since she is not obligated in the positive commandments that depend on time. And women have the custom to say “who has made me according to His will”.",
+              "he": "שלא עשאני אשה שאינה חייבת במצות עשה שהזמן גרמא ונהגו הנשים לברך שעשאני כרצונו."
+            },
+            {
+              "type": "text",
+              "en": "The Tur explains these blessings as thanks for the particular mitzvot each person is given. Practice differs: the Ashkenazi siddur prints a woman’s blessing “who has made me according to His will” with God’s Name, while the Edot HaMizrach siddur says a woman says it without God’s Name and Kingship. If your own path to Judaism is still unfolding, ask a rabbi which of these blessings to say.",
+              "he": "הטור מסביר את הברכות האלה כהודיה על המצוות המיוחדות שניתנו לכל אדם. המנהגים שונים: סידור אשכנז מביא את ברכת האישה „שעשני כרצונו” בשם ומלכות, ואילו סידור עדות המזרח אומר שהאישה מברכת אותה בלי שם ומלכות. אם הדרך שלכם אל היהדות עדיין מתפתחת, שאלו רב אילו מן הברכות האלה לומר."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "What does it mean to you to thank God for the mitzvot that are yours to do, just as you are?",
+              "promptHe": "מה המשמעות בשבילכם להודות לה' על המצוות שהן שלכם לעשות, בדיוק כפי שאתם?"
+            },
+            {
+              "type": "practice",
+              "en": "Talk together, honestly and kindly, about how these blessings feel to each of you. Write down any question you want to ask a rabbi.",
+              "he": "דברו יחד, בכנות ובעדינות, על ההרגשה של כל אחד מכם עם הברכות האלה. רשמו כל שאלה שתרצו לשאול רב."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "How does the Tur explain the blessing “who has not made me a woman”?",
+              "questionHe": "כיצד מסביר הטור את הברכה „שלא עשני אשה”?",
+              "options": [
+                { "en": "Women are not obligated in time-bound positive commandments", "he": "נשים אינן חייבות במצוות עשה שהזמן גרמן" },
+                { "en": "It is a blessing for strength", "he": "זו ברכה על כוח" },
+                { "en": "It is said only on Shabbat", "he": "אומרים אותה רק בשבת" }
+              ],
+              "answer": 0,
+              "explainEn": "The Tur links it to mitzvot: “since she is not obligated in the positive commandments that depend on time”.",
+              "explainHe": "הטור קושר זאת למצוות: „שאינה חייבת במצות עשה שהזמן גרמא”."
+            }
+          ]
+        },
+        {
+          "id": "morning-blessings-removing-sleep",
+          "titleEn": "Removing sleep from my eyes",
+          "titleHe": "המעביר שינה מעיניי",
+          "minutes": 5,
+          "xp": 20,
+          "relatedPrayer": "morningBlessings",
+          "blocks": [
+            {
+              "type": "text",
+              "en": "The last morning blessing thanks God for taking away sleep, and then turns into a heartfelt request for the day ahead. The Talmud pairs it with washing your face.",
+              "he": "ברכת השחר האחרונה מודה לה' על שהוא מעביר את השינה, ואז הופכת לבקשה מן הלב על היום שלפנינו. התלמוד קושר אותה לרחיצת הפנים."
+            },
+            {
+              "type": "source",
+              "ref": "Siddur Ashkenaz, Weekday, Shacharit, Preparatory Prayers, Morning Blessings",
+              "en": "Blessed are You, Lord our God, King of the universe, who removes sleep from my eyes and slumber from my eyelids. May it be Your will… to accustom us to Your Torah and make us cling to Your commandments… and keep us far from a bad person and a bad companion.",
+              "he": "בָּרוּךְ אַתָּה ה' אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם הַמַּעֲבִיר שֵׁנָה מֵעֵינָי וּתְנוּמָה מֵעַפְעַפָּי. וִיהִי רָצוֹן מִלְּפָנֶיךָ... שֶׁתַּרְגִּילֵנוּ בְּתוֹרָתֶךָ וְדַבְּקֵנוּ בְּמִצְוֹתֶיךָ... וְהַרְחִיקֵנוּ מֵאָדָם רָע וּמֵחָבֵר רָע."
+            },
+            {
+              "type": "source",
+              "ref": "Shulchan Arukh, Orach Chayim 46:1",
+              "en": "One does not answer amen after “who removes sleep from my eyes” until the ending “who bestows kindness on His people Israel”, since it is all one blessing.",
+              "he": "ואין לענות אמן אחר המעביר שינה מעיני עד שיחתום גומל חסדים טובים לעמו ישראל שהכל ברכה אחת היא."
+            },
+            {
+              "type": "text",
+              "en": "Here is a small difference worth noticing. The Ashkenazi siddur asks in the plural: “accustom us to Your Torah”. The Edot HaMizrach siddur asks in the singular: “accustom me”. Either way, the request is for good habits and good company, which is a lovely thing for a couple to pray for.",
+              "he": "הנה הבדל קטן ששווה לשים לב אליו. סידור אשכנז מבקש בלשון רבים: „שתרגילנו בתורתך”. סידור עדות המזרח מבקש בלשון יחיד: „שתרגילני”. כך או כך, הבקשה היא להרגלים טובים ולחברה טובה, וזו בקשה יפה לזוג להתפלל עליה."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "What habit would you most like God to help you build, and who helps you be your best self?",
+              "promptHe": "איזה הרגל הייתם הכי רוצים שה' יעזור לכם לבנות, ומי עוזר לכם להיות במיטבכם?"
+            },
+            {
+              "type": "practice",
+              "en": "Tomorrow, when you wash your face, think “who removes sleep from my eyes”. Then say the whole blessing from the siddur without stopping for amen in the middle.",
+              "he": "מחר, כשאתם שוטפים פנים, חשבו „המעביר שינה מעיני”. אחר כך אמרו את הברכה כולה מתוך הסידור, בלי לעצור לאמן באמצע."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "Why is amen not answered right after “who removes sleep from my eyes”?",
+              "questionHe": "מדוע לא עונים אמן מיד אחרי „המעביר שינה מעיני”?",
+              "options": [
+                { "en": "It continues to “who bestows kindness”: it is all one blessing", "he": "היא נמשכת עד „גומל חסדים טובים”: הכול ברכה אחת" },
+                { "en": "Amen is never said in the morning", "he": "אף פעם לא אומרים אמן בבוקר" },
+                { "en": "It has no Name of God", "he": "אין בה שם ה'" }
+              ],
+              "answer": 0,
+              "explainEn": "The Shulchan Aruch says one waits until the ending “who bestows kindness on His people Israel”, “since it is all one blessing”.",
+              "explainHe": "השולחן ערוך אומר שממתינים עד החתימה „גומל חסדים טובים לעמו ישראל”, „שהכל ברכה אחת היא”."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morning-blessings-u4-torah",
+      "titleEn": "Blessings over the Torah",
+      "titleHe": "ברכות התורה",
+      "lessons": [
+        {
+          "id": "morning-blessings-torah-blessings",
+          "titleEn": "Blessing before learning",
+          "titleHe": "ברכה לפני הלימוד",
+          "minutes": 5,
+          "xp": 20,
+          "relatedPrayer": "torahBlessings",
+          "blocks": [
+            {
+              "type": "text",
+              "en": "Before learning any Torah in the day, we say blessings over it. The Talmud records a discussion of which blessing to say, and ends by keeping all of them.",
+              "he": "לפני שלומדים תורה ביום, מברכים עליה. התלמוד מביא דיון באיזו ברכה לברך, ומסיים בכך שאומרים את כולן."
+            },
+            {
+              "type": "source",
+              "ref": "Berakhot 11b",
+              "en": "What blessing does one say? Rav Yehudah said in the name of Shmuel: “…who has made us holy with His commandments and commanded us to engage in words of Torah.” … And Rav Hamnuna said: “…who chose us from all the nations and gave us His Torah. Blessed are You, Lord, who gives the Torah.” Rav Hamnuna said: This is the finest of the blessings. … Therefore let us say all of them.",
+              "he": "מאי מברך? אמר רב יהודה אמר שמואל: ״אשר קדשנו במצותיו וצונו לעסוק בדברי תורה״... ורב המנונא אמר: ״אשר בחר בנו מכל העמים ונתן לנו את תורתו. ברוך אתה ה׳ נותן התורה״. אמר רב המנונא: זו היא מעולה שבברכות... הלכך לימרינהו לכולהו."
+            },
+            {
+              "type": "source",
+              "ref": "Shulchan Arukh, Orach Chayim 47:1",
+              "en": "One must be very careful with the blessing over the Torah.",
+              "he": "ברכת התורה צריך ליזהר בה מאוד."
+            },
+            {
+              "type": "text",
+              "en": "The wording of the first blessing differs slightly: the Ashkenazi siddur says “to engage in (la’asok) words of Torah”, the Edot HaMizrach siddur “concerning (al) words of Torah”. Both siddurim follow the blessings straight away with a little Torah to learn.",
+              "he": "נוסח הברכה הראשונה שונה מעט: בסידור אשכנז „לעסוק בדברי תורה”, ובסידור עדות המזרח „על דברי תורה”. שני הסידורים ממשיכים מיד אחרי הברכות בקטע קצר של לימוד תורה."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "Rav Hamnuna called “who chose us… and gave us His Torah” the finest blessing. What does it feel like to be given the Torah as a gift?",
+              "promptHe": "רב המנונא קרא ל„אשר בחר בנו... ונתן לנו את תורתו” מעולה שבברכות. איך מרגיש לקבל את התורה כמתנה?"
+            },
+            {
+              "type": "practice",
+              "en": "Tomorrow, say the Torah blessings before your daily reading in this app, so your first learning of the day comes right after them.",
+              "he": "מחר, אמרו את ברכות התורה לפני הקריאה היומית באפליקציה, כך שהלימוד הראשון של היום יבוא מיד אחריהן."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "What did Rav Hamnuna say about the blessing “who chose us from all the nations and gave us His Torah”?",
+              "questionHe": "מה אמר רב המנונא על הברכה „אשר בחר בנו מכל העמים ונתן לנו את תורתו”?",
+              "options": [
+                { "en": "It is the finest of the blessings", "he": "זו היא מעולה שבברכות" },
+                { "en": "It should only be said on Shabbat", "he": "אומרים אותה רק בשבת" },
+                { "en": "It replaces the other blessings", "he": "היא באה במקום שאר הברכות" }
+              ],
+              "answer": 0,
+              "explainEn": "Rav Hamnuna said: “This is the finest of the blessings”, and the Gemara concludes that we say all of them.",
+              "explainHe": "רב המנונא אמר: „זו היא מעולה שבברכות”, והגמרא מסיקה שאומרים את כולן."
+            }
+          ]
+        },
+        {
+          "id": "morning-blessings-sweet-words",
+          "titleEn": "Make the words sweet",
+          "titleHe": "והערב נא",
+          "minutes": 5,
+          "xp": 20,
+          "relatedPrayer": "torahBlessings",
+          "blocks": [
+            {
+              "type": "text",
+              "en": "Between the Torah blessings is a request that learning should taste sweet, not feel like a chore. The Talmud attributes this ending to Rabbi Yochanan.",
+              "he": "בין ברכות התורה יש בקשה שהלימוד יהיה מתוק, ולא ירגיש כמו מטלה. התלמוד מייחס את הנוסח הזה לרבי יוחנן."
+            },
+            {
+              "type": "source",
+              "ref": "Berakhot 11b",
+              "en": "Rabbi Yochanan concludes it like this: “Please make the words of Your Torah sweet, Lord our God, in our mouths and in the mouths of Your people, the house of Israel, and may we and our descendants and the descendants of Your people, the house of Israel, all know Your Name and engage in Your Torah.”",
+              "he": "ורבי יוחנן מסיים בה הכי: ״הערב נא ה׳ אלהינו את דברי תורתך בפינו ובפיפיות עמך בית ישראל ונהיה אנחנו וצאצאינו וצאצאי עמך בית ישראל כלנו יודעי שמך ועוסקי תורתך״."
+            },
+            {
+              "type": "source",
+              "ref": "Siddur Ashkenaz, Weekday, Shacharit, Preparatory Prayers, Torah Blessings",
+              "en": "Please make the words of Your Torah sweet, Lord our God, in our mouths and in the mouths of Your people, the house of Israel.",
+              "he": "וְהַעֲרֶב נָא ה' אֱלֹהֵינוּ אֶת־דִּבְרֵי תוֹרָתְךָ בְּפִינוּ וּבְפִי עַמְּךָ בֵּית יִשְׂרָאֵל."
+            },
+            {
+              "type": "source",
+              "ref": "Psalms 19:11",
+              "en": "More desirable than gold, than much fine gold; sweeter than honey and the honeycomb.",
+              "he": "הַנֶּחֱמָדִים מִזָּהָב וּמִפַּז רָב וּמְתוּקִים מִדְּבַשׁ וְנֹפֶת צוּפִים."
+            },
+            {
+              "type": "text",
+              "en": "The prayer asks for sweetness “in our mouths”: learning that is spoken, shared and enjoyed. It also looks ahead to the generations after us, hoping that everyone will come to know God’s Name.",
+              "he": "התפילה מבקשת מתיקות „בפינו”: לימוד שנאמר בקול, משותף ומהנה. היא גם צופה אל הדורות שאחרינו, בתקווה שכולם יזכו לדעת את שם ה'."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "When has learning felt sweet to you? What made it so?",
+              "promptHe": "מתי הלימוד הרגיש לכם מתוק? מה גרם לכך?"
+            },
+            {
+              "type": "practice",
+              "en": "After saying the Torah blessings, read one short line of Torah aloud to each other, and share one thing you liked about it.",
+              "he": "אחרי ברכות התורה, קראו זה לזו בקול שורה אחת קצרה מן התורה, ושתפו דבר אחד שאהבתם בה."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "To whom does the Talmud attribute the words “Please make the words of Your Torah sweet”?",
+              "questionHe": "למי מייחס התלמוד את המילים „הערב נא... את דברי תורתך”?",
+              "options": [
+                { "en": "Rabbi Yochanan", "he": "רבי יוחנן" },
+                { "en": "Rabbi Meir", "he": "רבי מאיר" },
+                { "en": "Shmuel", "he": "שמואל" }
+              ],
+              "answer": 0,
+              "explainEn": "Berakhot 11b: “Rabbi Yochanan concludes it like this: Please make the words of Your Torah sweet…”",
+              "explainHe": "ברכות יא ע״ב: „ורבי יוחנן מסיים בה הכי: הערב נא...”."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
