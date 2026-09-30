@@ -135,8 +135,12 @@ describe('omerCountText', () => {
     );
   });
 
-  it('Sephardi wording uses "לָעֹמֶר"', () => {
+  it('Sephardi wording uses "לָעֹמֶר" right after the days, as in Siddur Edot HaMizrach', () => {
     expect(omerCountText(1, 'he', 'sephardi')).toBe('הַיּוֹם יוֹם אֶחָד לָעֹמֶר.');
+    expect(omerCountText(7, 'he', 'sephardi')).toBe('הַיּוֹם שִׁבְעָה יָמִים לָעֹמֶר, שֶׁהֵם שָׁבוּעַ אֶחָד.');
+    expect(omerCountText(8, 'he', 'sephardi')).toBe(
+      'הַיּוֹם שְׁמוֹנָה יָמִים לָעֹמֶר, שֶׁהֵם שָׁבוּעַ אֶחָד וְיוֹם אֶחָד.',
+    );
   });
 
   it('builds a sentence for every night in both languages', () => {

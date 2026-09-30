@@ -104,7 +104,7 @@ export const BOOKS: readonly Book[] = [
     titleHe: 'תלמוד בבלי',
     sefariaIndex: 'Berakhot',
     // English only for Berakhot (A. Cohen, 1921, public domain); see bookUnits.
-    versions: { he: 'Wikisource Talmud Bavli', en: 'Berakhot, translated by A. Cohen, 1921' },
+    versions: { he: 'Wikisource Talmud Bavli', en: 'Tractate Berakot by A. Cohen, Cambridge University Press, 1921' },
     unit: 'daf',
     source: 'sefaria',
     dafYomi: true,

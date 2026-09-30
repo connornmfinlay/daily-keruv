@@ -160,7 +160,8 @@ const enUnit = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 
 /**
  * The count sentence, e.g. "Today is 8 days, which is 1 week and 1 day, of the Omer." Hebrew
- * follows the customary wording: "בָּעֹמֶר" (Ashkenaz) or "לָעֹמֶר" (Sephardi / Edot HaMizrach).
+ * follows the customary wording (checked against Sefaria's siddurim, task 091): "בָּעֹמֶר" at the end
+ * (Siddur Ashkenaz), or "לָעֹמֶר" right after the days, before the weeks (Siddur Edot HaMizrach).
  */
 export function omerCountText(
   night: number,
@@ -175,8 +176,10 @@ export function omerCountText(
     const rest = days === 0 ? w : `${w} and ${enUnit(days, 'day', 'days')}`;
     return `Today is ${total}, which is ${rest}, of the Omer.`;
   }
-  const omer = tradition === 'sephardi' ? 'לָעֹמֶר' : 'בָּעֹמֶר';
+  const sephardi = tradition === 'sephardi';
+  const omer = sephardi ? 'לָעֹמֶר' : 'בָּעֹמֶר';
   if (weeks === 0) return `הַיּוֹם ${heDays(night)} ${omer}.`;
   const rest = days === 0 ? heWeeks(weeks) : `${heWeeks(weeks)} ${heLeftoverDays(days)}`;
+  if (sephardi) return `הַיּוֹם ${heDays(night)} ${omer}, שֶׁהֵם ${rest}.`;
   return `הַיּוֹם ${heDays(night)}, שֶׁהֵם ${rest} ${omer}.`;
 }

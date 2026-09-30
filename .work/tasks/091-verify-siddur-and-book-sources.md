@@ -1,5 +1,5 @@
 # Verify the remaining siddur and book refs against Sefaria / Wikisource
-Status: todo
+Status: done
 
 ## Goal
 Clear the rest of the "NEEDS SEFARIA" items in .work/HANDOFF.md → "Double-check batch" (this machine reaches
@@ -27,3 +27,9 @@ dump-siddur-text.mjs):
 
 ## Out of scope
 - Action marks (done in 086/089). Nikud proofreading by a native reader.
+
+- NOTE: Shekalim (21 Daf Yomi units) fails to load: not in Bavli on Sefaria; needs a verified daf->Jerusalem Talmud Shekalim mapping + Guggenheimer (CC-BY) credit. See .work/research/siddur-book-verification.md
+
+- NOTE: About credits don't list Daat Siddur Ashkenaz (PD), Singer 1915 (PD) or the Sefaria Community Translation used in Ashkenaz sections; not wrong, just missing
+
+- NOTE: Ashkenaz ASY: regular endings (Holiness of God 2, Justice 2) still show alongside HaMelech HaKadosh/HaMishpat; Omer 'practice differs' line unsourced

@@ -324,8 +324,8 @@ describe('allRequests', () => {
       raw: true,
     });
     expect(v('Hallel, Berakhah before the Hallel')).toEqual({ he: 'Daat Siddur Ashkenaz', en: metsudahEn, raw: true });
-    expect(v('Al Hamichyah')).toEqual({ he: '', en: metsudahEn, raw: true });
-    const cc0 = { he: '', en: 'Sefaria Community Translation', raw: true };
+    expect(v('Al Hamichyah')).toEqual({ he: 'Daat Siddur Ashkenaz', en: metsudahEn, raw: true });
+    const cc0 = { he: 'Daat Siddur Ashkenaz', en: 'Sefaria Community Translation', raw: true };
     expect(v('Barachot Rishonot')).toEqual(cc0);
     expect(v('Tefillat HaDerech')).toEqual(cc0);
   });

@@ -16,17 +16,16 @@ export const METSUDAH_ATTRIBUTION = {
 
 const P = 'Siddur Ashkenaz, ';
 
-/**
- * Sections whose Hebrew is only in the Daat version on Sefaria, not Metsudah (research §B/§C).
- * '' asks Sefaria for its default Hebrew, which for these nodes is Daat (PD).
- * NOTE: verify the exact Daat versionTitle and pin it here instead of ''.
- */
-const DAAT_HE = { he: '' } as const;
-/** Daat Hebrew with the Sefaria Community Translation (CC0) English (research §C). */
-const DAAT_HE_CC0_EN = { he: '', en: 'Sefaria Community Translation' } as const;
-
 /** Sefaria's title of the Daat Hebrew (Public Domain). */
 const DAAT_TITLE = 'Daat Siddur Ashkenaz';
+
+/**
+ * Sections whose Hebrew is only in the Daat version on Sefaria, not Metsudah (research §B/§C).
+ * Pinned to Daat, which Sefaria serves as their default Hebrew (checked 2026-09-30, task 091).
+ */
+const DAAT_HE = { he: DAAT_TITLE } as const;
+/** Daat Hebrew with the Sefaria Community Translation (CC0) English (research §C). */
+const DAAT_HE_CC0_EN = { he: DAAT_TITLE, en: 'Sefaria Community Translation' } as const;
 /** Metsudah's Hebrew for the Hallel psalms is filed under this longer title (CC-BY). */
 const METSUDAH_HALLEL_HE =
   'The Metsudah siddur: a new linear siddur with English translation by Avrohom Davis, 1981';
