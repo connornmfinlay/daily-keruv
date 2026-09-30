@@ -1,0 +1,738 @@
+{
+  "id": "everyday",
+  "titleEn": "Kavanah in everyday mitzvot",
+  "titleHe": "כוונה במצוות של כל יום",
+  "descriptionEn": "Bringing intention beyond prayer: into Shabbat, the food you eat and bless, the way you treat people, and the home you build.",
+  "descriptionHe": "להביא כוונה גם מעבר לתפילה: אל השבת, אל האוכל שאתם אוכלים ומברכים עליו, אל היחס לאנשים ואל הבית שאתם בונים.",
+  "units": [
+    {
+      "id": "everyday-u1-shabbat",
+      "titleEn": "Shabbat with intention",
+      "titleHe": "שבת מתוך כוונה",
+      "lessons": [
+        {
+          "id": "everyday-shabbat-zachor-shamor",
+          "titleEn": "Remember and keep",
+          "titleHe": "זכור ושמור",
+          "minutes": 5,
+          "xp": 20,
+          "blocks": [
+            {
+              "type": "text",
+              "en": "The Ten Commandments appear twice in the Torah, and the Shabbat commandment opens with a different word each time. In Exodus it says “remember”; in Deuteronomy it says “keep”.",
+              "he": "עשרת הדיברות מופיעים פעמיים בתורה, ומצוות השבת פותחת בכל פעם במילה אחרת. בספר שמות נאמר „זכור”, ובספר דברים נאמר „שמור”."
+            },
+            {
+              "type": "source",
+              "ref": "Exodus 20:8",
+              "en": "Remember the Sabbath day, to keep it holy.",
+              "he": "זכור את יום השבת לקדשו."
+            },
+            {
+              "type": "source",
+              "ref": "Deuteronomy 5:12",
+              "en": "Keep the Sabbath day, to make it holy.",
+              "he": "שמור את יום השבת לקדשו."
+            },
+            {
+              "type": "source",
+              "ref": "Shevuot 20b",
+              "en": "The Gemara teaches: “Remember” and “Keep” were said in a single utterance.",
+              "he": "הגמרא מלמדת: „״זכור״ ו״שמור״ בדיבור אחד נאמרו.”"
+            },
+            {
+              "type": "text",
+              "en": "Two sides of one day. Zachor is what we add: Kiddush, candles, special food, beautiful clothes. Shamor is what we set aside: work and weekday worries, to make space. The sages teach that God said both at once, so the doing and the resting are one gift. The Friday-night song Lecha Dodi opens with this very idea.",
+              "he": "שני צדדים של יום אחד. „זכור” הוא מה שאנחנו מוסיפים: קידוש, נרות, מאכלים מיוחדים, בגדים יפים. „שמור” הוא מה שאנחנו מניחים בצד: מלאכה ודאגות של חול, כדי לפנות מקום. חז״ל מלמדים שהקב״ה אמר את שניהם כאחד, כך שהעשייה והמנוחה הן מתנה אחת. הפיוט „לכה דודי” של ליל שבת פותח ברעיון הזה בדיוק."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "Which side of Shabbat feels closer to you right now: remembering (what you add) or keeping (what you set aside)?",
+              "promptHe": "איזה צד של השבת קרוב אליכם יותר כרגע: הזכירה (מה שאתם מוסיפים) או השמירה (מה שאתם מניחים בצד)?"
+            },
+            {
+              "type": "practice",
+              "en": "For this Shabbat, choose together one “zachor” (flowers, a favourite dish, a nice tablecloth) and one “shamor” (for example, agreeing in advance where the phones will rest until havdalah).",
+              "he": "לשבת הקרובה, בחרו יחד „זכור” אחד (פרחים, מאכל אהוב, מפה יפה) ו„שמור” אחד (למשל, להחליט מראש היכן יונחו הטלפונים עד ההבדלה)."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "In which book of the Torah does the Shabbat commandment begin with “Keep” (shamor)?",
+              "questionHe": "באיזה ספר בתורה פותחת מצוות השבת במילה „שמור”?",
+              "options": [
+                { "en": "Deuteronomy", "he": "דברים" },
+                { "en": "Exodus", "he": "שמות" },
+                { "en": "Leviticus", "he": "ויקרא" }
+              ],
+              "answer": 0,
+              "explainEn": "Deuteronomy 5:12 says “Keep the Sabbath day”; Exodus 20:8 says “Remember”. The sages teach that both were said as one.",
+              "explainHe": "בדברים ה, יב נאמר „שמור את יום השבת”, ובשמות כ, ח נאמר „זכור”. חז״ל מלמדים ששניהם נאמרו בדיבור אחד."
+            }
+          ]
+        },
+        {
+          "id": "everyday-shabbat-preparing",
+          "titleEn": "Preparing is part of Shabbat",
+          "titleHe": "ההכנה היא חלק מהשבת",
+          "minutes": 5,
+          "xp": 20,
+          "blocks": [
+            {
+              "type": "text",
+              "en": "Shabbat does not only begin at candle lighting. The Talmud describes great sages who greeted it like royalty, and who prepared for it with their own hands.",
+              "he": "השבת לא מתחילה רק בהדלקת הנרות. התלמוד מתאר חכמים גדולים שקיבלו אותה כמו מלכה, ושהתכוננו אליה במו ידיהם."
+            },
+            {
+              "type": "source",
+              "ref": "Shabbat 119a",
+              "en": "Rabbi Chanina would wrap himself in his garment and stand at sunset on Shabbat eve, and say: “Come, let us go out to greet Shabbat the queen.”",
+              "he": "רבי חנינא מיעטף וקאי אפניא דמעלי שבתא, אמר: ״בואו ונצא לקראת שבת המלכה״."
+            },
+            {
+              "type": "source",
+              "ref": "Shabbat 119a",
+              "en": "Rav Safra would singe the head of an animal for cooking. Rava would salt a fish. Rav Huna would light the lamps.",
+              "he": "רב ספרא מחריך רישא. רבא מלח שיבוטא. רב הונא מדליק שרגי."
+            },
+            {
+              "type": "text",
+              "en": "These were leading scholars who could easily have asked someone else. By doing the work themselves, they turned chores into honour for the day. Cooking, cleaning and setting the table can all be done “in honour of Shabbat”.",
+              "he": "אלה היו גדולי החכמים, שיכלו בקלות לבקש מאחרים. כשעשו את העבודה בעצמם, הם הפכו מטלות לכבוד ליום. בישול, ניקיון ועריכת השולחן יכולים כולם להיעשות „לכבוד שבת”."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "Which Friday task could you do together as if you were getting ready for a guest you love?",
+              "promptHe": "איזו מטלה של יום שישי תוכלו לעשות יחד כאילו אתם מתכוננים לאורחת אהובה?"
+            },
+            {
+              "type": "practice",
+              "en": "This Friday, choose one preparation (a dish, the table, the candles). Before you start, say “in honour of the holy Shabbat” (lichvod Shabbat kodesh). The Shabbat checklist in the Guide can help you plan.",
+              "he": "ביום שישי הקרוב, בחרו הכנה אחת (מאכל, השולחן, הנרות). לפני שמתחילים, אמרו „לכבוד שבת קודש”. רשימת ההכנות לשבת במדריך יכולה לעזור לתכנן."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "What did Rabbi Chanina call Shabbat as he went out to greet it?",
+              "questionHe": "איך כינה רבי חנינא את השבת כשיצא לקראתה?",
+              "options": [
+                { "en": "Shabbat the queen", "he": "שבת המלכה" },
+                { "en": "The seventh guest", "he": "האורח השביעי" },
+                { "en": "The king's messenger", "he": "שליח המלך" }
+              ],
+              "answer": 0,
+              "explainEn": "He said: “Come, let us go out to greet Shabbat the queen.” Welcoming Shabbat is itself part of honouring it.",
+              "explainHe": "הוא אמר: „בואו ונצא לקראת שבת המלכה”. קבלת השבת היא עצמה חלק מכבודה."
+            }
+          ]
+        },
+        {
+          "id": "everyday-shabbat-delight",
+          "titleEn": "Calling Shabbat a delight",
+          "titleHe": "וקראת לשבת עונג",
+          "minutes": 4,
+          "xp": 20,
+          "blocks": [
+            {
+              "type": "text",
+              "en": "Shabbat is not only a list of things we don't do. The prophet Isaiah calls it a delight, and the Talmud calls it a gift.",
+              "he": "השבת איננה רק רשימה של דברים שלא עושים. הנביא ישעיהו קורא לה עונג, והתלמוד קורא לה מתנה."
+            },
+            {
+              "type": "source",
+              "ref": "Isaiah 58:13",
+              "en": "…and call the Sabbath a delight, the holy day of the LORD honoured…",
+              "he": "וקראת לשבת ענג לקדוש ה' מכבד."
+            },
+            {
+              "type": "source",
+              "ref": "Shabbat 10b",
+              "en": "The Holy One, blessed be He, said to Moses: “I have a good gift in My treasure house, and Shabbat is its name, and I wish to give it to Israel. Go and tell them.”",
+              "he": "אמר לו הקדוש ברוך הוא למשה: מתנה טובה יש לי בבית גנזי ושבת שמה, ואני מבקש ליתנה לישראל, לך והודיעם."
+            },
+            {
+              "type": "text",
+              "en": "Delight on Shabbat (oneg Shabbat) is a mitzvah in its own right: good food, rest, time together, even a nap. Receiving a gift with intention means noticing it and enjoying it.",
+              "he": "עונג שבת הוא מצווה בפני עצמה: אוכל טוב, מנוחה, זמן יחד, ואפילו שינה. לקבל מתנה מתוך כוונה פירושו לשים לב אליה וליהנות ממנה."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "What is one thing that would make next Shabbat feel like a gift rather than a list of rules?",
+              "promptHe": "מה דבר אחד שיגרום לשבת הבאה להרגיש כמו מתנה ולא כמו רשימת כללים?"
+            },
+            {
+              "type": "practice",
+              "en": "Plan one small delight for this Shabbat (a favourite dessert, a walk, a book to read together) and tell each other what it is.",
+              "he": "תכננו עונג קטן אחד לשבת הזאת (קינוח אהוב, טיול, ספר לקרוא יחד) וספרו זה לזו מהו."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "everyday-u2-food",
+      "titleEn": "Food with intention",
+      "titleHe": "אכילה מתוך כוונה",
+      "lessons": [
+        {
+          "id": "everyday-food-before",
+          "titleEn": "A blessing before eating",
+          "titleHe": "ברכה לפני האכילה",
+          "minutes": 5,
+          "xp": 20,
+          "relatedPrayer": "brachot",
+          "blocks": [
+            {
+              "type": "text",
+              "en": "The Talmud notices two verses that seem to disagree: one says the whole earth belongs to God, the other says the earth was given to people. Its answer explains what a bracha does.",
+              "he": "התלמוד מבחין בשני פסוקים שנראים סותרים: האחד אומר שכל הארץ שייכת לה', והאחר אומר שהארץ ניתנה לבני אדם. התשובה שלו מסבירה מה עושה ברכה."
+            },
+            {
+              "type": "source",
+              "ref": "Berakhot 35a-35b",
+              "en": "It is written: “The earth is the LORD's, and all that is in it,” and it is written: “The heavens are the heavens of the LORD, but the earth He has given to human beings.” There is no contradiction: this is before the blessing, and that is after the blessing.",
+              "he": "כתיב ״לה' הארץ ומלואה״, וכתיב ״השמים שמים לה' והארץ נתן לבני אדם״! לא קשיא: כאן קודם ברכה, כאן לאחר ברכה."
+            },
+            {
+              "type": "text",
+              "en": "A bracha is like asking permission and saying thank you at the same time. The food was always God's; the blessing is how it passes into our hands. Different foods have different brachot, and the Siddur's brachot section lists them.",
+              "he": "ברכה היא כמו לבקש רשות ולומר תודה בבת אחת. האוכל תמיד היה של ה'; הברכה היא הדרך שבה הוא עובר לידינו. למאכלים שונים יש ברכות שונות, ופרק הברכות בסידור מפרט אותן."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "What do you eat or drink almost every day without really noticing it?",
+              "promptHe": "מה אתם אוכלים או שותים כמעט כל יום בלי לשים לב באמת?"
+            },
+            {
+              "type": "practice",
+              "en": "Before your next snack, hold it for a moment and look at it. Then say its bracha slowly, word by word, as a request and a thank-you.",
+              "he": "לפני הנשנוש הבא, החזיקו אותו לרגע והביטו בו. אחר כך אמרו את ברכתו לאט, מילה אחר מילה, כבקשה וכתודה."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "How does the Gemara resolve the two verses about who owns the earth?",
+              "questionHe": "כיצד מיישבת הגמרא את שני הפסוקים על השאלה של מי הארץ?",
+              "options": [
+                { "en": "Before the blessing it is God's; after the blessing it is given to us", "he": "לפני הברכה היא של ה', ואחרי הברכה היא ניתנת לנו" },
+                { "en": "One verse is about the Land of Israel, the other about other lands", "he": "פסוק אחד עוסק בארץ ישראל, והאחר בארצות אחרות" },
+                { "en": "One verse is about Shabbat, the other about weekdays", "he": "פסוק אחד עוסק בשבת, והאחר בימות החול" }
+              ],
+              "answer": 0,
+              "explainEn": "“This is before the blessing, and that is after the blessing”: the bracha is what makes the food ours to enjoy.",
+              "explainHe": "„כאן קודם ברכה, כאן לאחר ברכה”: הברכה היא שהופכת את האוכל לשלנו ליהנות ממנו."
+            }
+          ]
+        },
+        {
+          "id": "everyday-food-after",
+          "titleEn": "Remembering when you are full",
+          "titleHe": "לזכור כשאתם שבעים",
+          "minutes": 5,
+          "xp": 20,
+          "relatedPrayer": "boreiNefashot",
+          "blocks": [
+            {
+              "type": "text",
+              "en": "It is easy to think of God when we are hungry. The Torah warns about the moment afterwards, when we are satisfied and comfortable.",
+              "he": "קל לחשוב על ה' כשאנחנו רעבים. התורה מזהירה דווקא מן הרגע שאחרי, כשאנחנו שבעים ונוח לנו."
+            },
+            {
+              "type": "source",
+              "ref": "Deuteronomy 8:11-12",
+              "en": "Take care, lest you forget the LORD your God… lest you eat and be satisfied, and build fine houses and live in them.",
+              "he": "השמר לך פן תשכח את ה' אלהיך… פן תאכל ושבעת ובתים טבים תבנה וישבת."
+            },
+            {
+              "type": "text",
+              "en": "That is why there are blessings after eating too. Birkat HaMazon follows a meal with bread; Me'ein Shalosh follows grain foods such as cake, wine, and the fruits the Land of Israel is praised for; and Borei Nefashot follows most other foods. The words of that short blessing already appear in a Mishnah, as Rabbi Tarfon's blessing over water.",
+              "he": "לכן יש ברכות גם אחרי האכילה. ברכת המזון באה אחרי סעודה עם לחם; ברכה מעין שלוש באה אחרי מיני מזונות כמו עוגה, אחרי יין ואחרי הפירות שנשתבחה בהם ארץ ישראל; ו„בורא נפשות” באה אחרי רוב המאכלים האחרים. מילות הברכה הקצרה הזאת מופיעות כבר במשנה, כברכתו של רבי טרפון על מים."
+            },
+            {
+              "type": "source",
+              "ref": "Mishnah Berakhot 6:8",
+              "en": "One who drinks water to quench their thirst says “by whose word all things came to be.” Rabbi Tarfon says: “who creates many living beings.”",
+              "he": "השותה מים לצמאו, אומר שהכל נהיה בדברו. רבי טרפון אומר, בורא נפשות רבות."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "How do you usually feel right after a good meal? What would it take to pause there for thirty seconds?",
+              "promptHe": "איך אתם מרגישים בדרך כלל מיד אחרי ארוחה טובה? מה יעזור לכם לעצור שם לשלושים שניות?"
+            },
+            {
+              "type": "practice",
+              "en": "After your next meal or snack, don't jump up. Stay seated, say the blessing after eating from the Siddur, and think of one person who helped bring that food to you.",
+              "he": "אחרי הארוחה או הנשנוש הבא, אל תקומו מיד. הישארו לשבת, אמרו מן הסידור את הברכה שאחרי האכילה, וחשבו על אדם אחד שעזר להביא אליכם את האוכל הזה."
+            }
+          ]
+        },
+        {
+          "id": "everyday-kashrut-holiness",
+          "titleEn": "Kashrut: holiness at the table",
+          "titleHe": "כשרות: קדושה ליד השולחן",
+          "minutes": 5,
+          "xp": 20,
+          "blocks": [
+            {
+              "type": "text",
+              "en": "The Torah rarely gives reasons for the laws of kosher food, but next to them it places one word again and again: holiness.",
+              "he": "התורה כמעט אינה נותנת טעמים לדיני המאכלות, אבל לצידם היא חוזרת שוב ושוב על מילה אחת: קדושה."
+            },
+            {
+              "type": "source",
+              "ref": "Leviticus 11:44",
+              "en": "For I the LORD am your God: sanctify yourselves and be holy, for I am holy.",
+              "he": "כי אני ה' אלהיכם והתקדשתם והייתם קדשים כי קדוש אני."
+            },
+            {
+              "type": "text",
+              "en": "Kashrut turns eating into a daily moment of awareness: reading a label, asking where something comes from, choosing which dishes to use. The Ramban adds that holiness also lives inside what is permitted. A person could keep every food law and still overindulge.",
+              "he": "הכשרות הופכת את האכילה לרגע יומיומי של תשומת לב: לקרוא תווית, לשאול מאין בא דבר, לבחור באילו כלים להשתמש. הרמב״ן מוסיף שהקדושה נמצאת גם בתוך המותר. אדם יכול לשמור את כל דיני המאכלות ובכל זאת להפריז."
+            },
+            {
+              "type": "source",
+              "ref": "Ramban on Leviticus 19:2:2",
+              "en": "The Ramban warns that someone who indulges without limit in what the Torah permits “would be a base person with the Torah's permission.”",
+              "he": "הרמב״ן מזהיר שמי שמתמכר בלי גבול למה שהתורה התירה „והנה יהיה נבל ברשות התורה”."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "What would eating with holiness look like for you: not only what you eat, but how you eat it?",
+              "promptHe": "איך הייתה נראית אצלכם אכילה בקדושה: לא רק מה אתם אוכלים, אלא איך?"
+            },
+            {
+              "type": "practice",
+              "en": "At one meal today, say the bracha together and then eat the first few bites slowly and quietly, noticing the taste.",
+              "he": "בארוחה אחת היום, ברכו יחד ואחר כך אכלו את הביסים הראשונים לאט ובשקט, תוך שימת לב לטעם."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "What does Leviticus 11:44 place next to the food laws?",
+              "questionHe": "מה מופיע בויקרא יא, מד לצד דיני המאכלות?",
+              "options": [
+                { "en": "“Be holy, for I am holy”", "he": "„והייתם קדשים כי קדוש אני”" },
+                { "en": "A promise of good health", "he": "הבטחה לבריאות טובה" },
+                { "en": "A rule about how to store food", "he": "כלל על אופן שמירת המזון" }
+              ],
+              "answer": 0,
+              "explainEn": "The verse links the food laws to holiness. Later thinkers suggested other reasons too, but the Torah itself speaks of becoming holy.",
+              "explainHe": "הפסוק קושר את דיני המאכלות לקדושה. הוגים מאוחרים הציעו גם טעמים אחרים, אבל התורה עצמה מדברת על התקדשות."
+            }
+          ]
+        },
+        {
+          "id": "everyday-kashrut-waiting",
+          "titleEn": "The pause between meat and milk",
+          "titleHe": "ההפסקה בין בשר לחלב",
+          "minutes": 5,
+          "xp": 20,
+          "blocks": [
+            {
+              "type": "text",
+              "en": "One of the most noticeable parts of kashrut is waiting after meat before eating dairy. The Talmud tells how one sage compared himself to his father on this very point.",
+              "he": "אחד החלקים הבולטים בכשרות הוא ההמתנה אחרי בשר לפני אכילת חלב. התלמוד מספר כיצד חכם אחד השווה את עצמו לאביו בדיוק בעניין הזה."
+            },
+            {
+              "type": "source",
+              "ref": "Chullin 105a",
+              "en": "Mar Ukva said: In this matter I am vinegar, the son of wine, compared to my father. For my father, if he ate meat now, would not eat cheese until the same time tomorrow; whereas I do not eat it in the same meal, but at the next meal I do eat it.",
+              "he": "אמר מר עוקבא: אנא, להא מלתא, חלא בר חמרא לגבי אבא, דאילו אבא כי הוה אכיל בשרא האידנא, לא הוה אכל גבינה עד למחר עד השתא, ואילו אנא – בהא סעודתא הוא דלא אכילנא, לסעודתא אחריתא – אכילנא."
+            },
+            {
+              "type": "source",
+              "ref": "Shulchan Arukh, Yoreh De'ah 89:1",
+              "en": "One who ate meat, even of a wild animal or a bird, should not eat cheese after it until he has waited six hours.",
+              "he": "אכל בשר אפילו של חיה ועוף לא יאכל גבינה אחריו עד שישהה שש שעות."
+            },
+            {
+              "type": "text",
+              "en": "Practice differs between communities. Sephardim follow the Shulchan Aruch and wait six hours. The Rema records a custom of waiting one hour (after Birkat HaMazon), and adds that careful people wait six hours; many Ashkenazim wait six today, and some families keep other customs. Follow your family's or community's custom, and ask a rabbi if you are unsure. Whatever the length, the wait can become a small daily practice of patience: a moment of saying “not yet” on purpose.",
+              "he": "המנהג שונה מקהילה לקהילה. הספרדים נוהגים כשולחן ערוך וממתינים שש שעות. הרמ״א מביא מנהג להמתין שעה אחת (אחרי ברכת המזון), ומוסיף שהמדקדקים ממתינים שש שעות; אשכנזים רבים ממתינים היום שש שעות, ויש משפחות שנוהגות אחרת. נהגו כמנהג משפחתכם או קהילתכם, ושאלו רב אם אינכם בטוחים. יהיה משך ההמתנה אשר יהיה, היא יכולה להפוך לתרגול יומי קטן של סבלנות: רגע שבו אומרים „עוד לא” מתוך בחירה."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "Mar Ukva admired his father's higher standard without giving up on himself. How can you hold high ideals and still be gentle with yourselves?",
+              "promptHe": "מר עוקבא העריך את הרף הגבוה של אביו בלי לוותר על עצמו. כיצד תוכלו להחזיק באידיאלים גבוהים ועדיין להיות עדינים עם עצמכם?"
+            },
+            {
+              "type": "practice",
+              "en": "Next time you eat meat, note the time together, and let the wait be a quiet reminder that your kitchen, too, is a place of kavanah.",
+              "he": "בפעם הבאה שאתם אוכלים בשר, שימו לב יחד לשעה, ותנו להמתנה להיות תזכורת שקטה שגם המטבח שלכם הוא מקום של כוונה."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "How long does the Shulchan Aruch say to wait after meat before eating cheese?",
+              "questionHe": "כמה זמן אומר השולחן ערוך להמתין אחרי בשר לפני אכילת גבינה?",
+              "options": [
+                { "en": "Six hours", "he": "שש שעות" },
+                { "en": "Until the same time the next day", "he": "עד אותה שעה למחרת" },
+                { "en": "No wait at all", "he": "אין צורך להמתין כלל" }
+              ],
+              "answer": 0,
+              "explainEn": "The Shulchan Aruch says six hours. The Rema also records a one-hour custom, and families differ, so follow your custom and ask a rabbi.",
+              "explainHe": "השולחן ערוך אומר שש שעות. הרמ״א מביא גם מנהג של שעה אחת, והמשפחות נוהגות באופנים שונים, לכן נהגו כמנהגכם ושאלו רב."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "everyday-u3-people",
+      "titleEn": "Between people",
+      "titleHe": "בין אדם לחברו",
+      "lessons": [
+        {
+          "id": "everyday-people-chesed",
+          "titleEn": "Walking in God's ways",
+          "titleHe": "ללכת בדרכי ה'",
+          "minutes": 5,
+          "xp": 20,
+          "blocks": [
+            {
+              "type": "text",
+              "en": "The Torah tells us to walk after God. How can a person do that? The Talmud answers: by copying His kindness.",
+              "he": "התורה מצווה אותנו ללכת אחרי ה'. איך אדם יכול לעשות זאת? התלמוד עונה: על ידי חיקוי חסדיו."
+            },
+            {
+              "type": "source",
+              "ref": "Sotah 14a",
+              "en": "…to follow the attributes of the Holy One, blessed be He. Just as He clothes the naked… so you too, clothe the naked. The Holy One, blessed be He, visited the sick… so you too, visit the sick.",
+              "he": "להלך אחר מדותיו של הקדוש ברוך הוא: מה הוא מלביש ערומים… אף אתה הלבש ערומים. הקדוש ברוך הוא ביקר חולים… אף אתה בקר חולים."
+            },
+            {
+              "type": "text",
+              "en": "The Gemara brings each example from the Torah itself: God made garments for Adam and Eve, and appeared to Abraham as he was recovering. Kindness done with kavanah is more than being nice: it is a way of becoming a little more like God.",
+              "he": "הגמרא מביאה כל דוגמה מן התורה עצמה: ה' עשה כתנות לאדם ולאשתו, ונגלה אל אברהם כשהחלים. חסד הנעשה בכוונה הוא יותר מנחמדות: זו דרך להידמות מעט לה'."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "Who in your life is going through something hard right now? What would “visiting” them look like this week?",
+              "promptHe": "מי בחייכם עובר עכשיו תקופה קשה? איך היה נראה „ביקור” אצלו או אצלה השבוע?"
+            },
+            {
+              "type": "practice",
+              "en": "Do one act of chesed today: call someone who is ill or lonely, or give away clothes you no longer wear. Before you do it, remind each other: we are walking in His ways.",
+              "he": "עשו היום מעשה חסד אחד: התקשרו למישהו חולה או בודד, או תנו בגדים שאינכם לובשים עוד. לפני כן הזכירו זה לזו: אנחנו הולכים בדרכיו."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "According to the Gemara, how does a person “walk after God”?",
+              "questionHe": "לפי הגמרא, כיצד אדם „הולך אחרי ה'”?",
+              "options": [
+                { "en": "By imitating His kindness, such as clothing the naked and visiting the sick", "he": "על ידי חיקוי חסדיו, כמו הלבשת ערומים וביקור חולים" },
+                { "en": "By living in Jerusalem", "he": "על ידי מגורים בירושלים" },
+                { "en": "By fasting often", "he": "על ידי צומות תכופים" }
+              ],
+              "answer": 0,
+              "explainEn": "The Gemara teaches to follow God's attributes: as He clothes the naked and visits the sick, so should we.",
+              "explainHe": "הגמרא מלמדת ללכת אחר מדותיו של הקב״ה: כמו שהוא מלביש ערומים ומבקר חולים, כך גם אנחנו."
+            }
+          ]
+        },
+        {
+          "id": "everyday-people-tzedakah",
+          "titleEn": "Giving with a warm face",
+          "titleHe": "לתת בסבר פנים יפות",
+          "minutes": 5,
+          "xp": 20,
+          "blocks": [
+            {
+              "type": "text",
+              "en": "Tzedakah is usually thought of as money. The sages teach that how you give matters as much as what you give.",
+              "he": "בדרך כלל חושבים על צדקה כעל כסף. חז״ל מלמדים שהאופן שבו נותנים חשוב לא פחות ממה שנותנים."
+            },
+            {
+              "type": "source",
+              "ref": "Bava Batra 9b",
+              "en": "Whoever gives a peruta (a small coin) to a poor person is blessed with six blessings, and whoever comforts him with words is blessed with eleven blessings.",
+              "he": "כל הנותן פרוטה לעני – מתברך בשש ברכות, והמפייסו בדברים – מתברך באחת עשרה ברכות."
+            },
+            {
+              "type": "source",
+              "ref": "Mishneh Torah, Gifts to the Poor 10:4",
+              "en": "Whoever gives tzedakah to a poor person with a sour face, looking down at the ground, even if he gave him a thousand gold coins, has lost his merit. Rather, he should give with a pleasant face and with joy, and share in his sorrow.",
+              "he": "כל הנותן צדקה לעני בסבר פנים רעות ופניו כבושות בקרקע אפלו נתן לו אלף זהובים אבד זכותו והפסידה. אלא נותן לו בסבר פנים יפות ובשמחה ומתאונן עמו על צרתו."
+            },
+            {
+              "type": "text",
+              "en": "A kind word and a real look in the eye are part of the mitzvah. Many people also keep a tzedakah box at home and drop in a coin on weekdays, for example before lighting Shabbat candles on Friday.",
+              "he": "מילה טובה ומבט אמיתי בעיניים הם חלק מן המצווה. אנשים רבים גם מחזיקים קופת צדקה בבית ומכניסים אליה מטבע בימי החול, למשל לפני הדלקת נרות שבת ביום שישי."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "Think of the last time someone asked you for help. What did your face and voice say, beyond what you gave?",
+              "promptHe": "חשבו על הפעם האחרונה שמישהו ביקש מכם עזרה. מה אמרו הפנים והקול שלכם, מעבר למה שנתתם?"
+            },
+            {
+              "type": "practice",
+              "en": "Today, give something, however small, and give it warmly: look at the person, smile, and add a kind word. If you have a tzedakah box, put a coin in together.",
+              "he": "היום, תנו משהו, קטן ככל שיהיה, ותנו בחום: הביטו באדם, חייכו והוסיפו מילה טובה. אם יש לכם קופת צדקה, הכניסו אליה מטבע יחד."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "According to the Gemara, who receives more blessings?",
+              "questionHe": "לפי הגמרא, מי מתברך ביותר ברכות?",
+              "options": [
+                { "en": "One who comforts a poor person with words", "he": "מי שמפייס את העני בדברים" },
+                { "en": "One who gives the largest sum", "he": "מי שנותן את הסכום הגדול ביותר" },
+                { "en": "One who gives only once a year", "he": "מי שנותן רק פעם בשנה" }
+              ],
+              "answer": 0,
+              "explainEn": "Giving a coin brings six blessings; comforting with words brings eleven.",
+              "explainHe": "הנותן פרוטה מתברך בשש ברכות; המפייס בדברים מתברך באחת עשרה."
+            }
+          ]
+        },
+        {
+          "id": "everyday-people-speech",
+          "titleEn": "Guarding our speech",
+          "titleHe": "שמירת הלשון",
+          "minutes": 5,
+          "xp": 20,
+          "relatedPrayer": "amidahConcluding",
+          "blocks": [
+            {
+              "type": "text",
+              "en": "Words build and words hurt. The Psalms ask us to guard our tongue, and a sage of the Talmud turned that verse into a personal prayer.",
+              "he": "מילים בונות ומילים פוגעות. ספר תהלים מבקש מאיתנו לנצור את הלשון, וחכם מחכמי התלמוד הפך את הפסוק הזה לתפילה אישית."
+            },
+            {
+              "type": "source",
+              "ref": "Psalms 34:14",
+              "en": "Guard your tongue from evil, and your lips from speaking deceit.",
+              "he": "נצר לשונך מרע ושפתיך מדבר מרמה."
+            },
+            {
+              "type": "source",
+              "ref": "Berakhot 17a",
+              "en": "When Mar the son of Ravina finished his prayer, he would say: “My God, guard my tongue from evil and my lips from speaking deceit…”",
+              "he": "מר בריה דרבינא כי הוה מסיים צלותיה אמר הכי: ״אלהי, נצור לשוני מרע ושפתותי מדבר מרמה…״"
+            },
+            {
+              "type": "text",
+              "en": "His prayer became the closing passage of every Amidah, “Elokai netzor”. Right after speaking to God, we ask for help speaking well to people. Guarding speech includes avoiding lashon hara: saying negative things about others, even when they are true.",
+              "he": "תפילתו הפכה לקטע החותם של כל תפילת עמידה, „אלהי נצור”. מיד אחרי שדיברנו עם ה', אנחנו מבקשים עזרה לדבר היטב עם בני אדם. שמירת הלשון כוללת הימנעות מלשון הרע: אמירת דברים שליליים על אחרים, גם כשהם נכונים."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "When is it hardest for you to guard your speech: when you are tired, with certain people, or in certain group chats?",
+              "promptHe": "מתי הכי קשה לכם לשמור על הלשון: כשאתם עייפים, עם אנשים מסוימים, או בקבוצות צ׳אט מסוימות?"
+            },
+            {
+              "type": "practice",
+              "en": "For one day, try together not to say anything negative about someone who isn't there. Agree on a gentle word you can use to remind each other, with a smile.",
+              "he": "במשך יום אחד, נסו יחד לא לומר שום דבר שלילי על מי שאינו נוכח. הסכימו על מילה עדינה שבה תוכלו להזכיר זה לזו, בחיוך."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "Where does the prayer “Elokai netzor” at the end of the Amidah come from?",
+              "questionHe": "מאין בא הקטע „אלהי נצור” שבסוף תפילת העמידה?",
+              "options": [
+                { "en": "The personal prayer of the sage Mar the son of Ravina", "he": "תפילתו האישית של החכם מר בריה דרבינא" },
+                { "en": "The Song of the Sea", "he": "שירת הים" },
+                { "en": "The book of Isaiah", "he": "ספר ישעיהו" }
+              ],
+              "answer": 0,
+              "explainEn": "The Talmud records that Mar the son of Ravina said it when he finished praying, building on Psalms 34:14.",
+              "explainHe": "התלמוד מביא שמר בריה דרבינא היה אומר אותה בסיום תפילתו, על יסוד תהלים לד, יד."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "everyday-u4-home",
+      "titleEn": "The home as a small sanctuary",
+      "titleHe": "הבית כמקדש מעט",
+      "lessons": [
+        {
+          "id": "everyday-home-table",
+          "titleEn": "Your table as an altar",
+          "titleHe": "השולחן כמזבח",
+          "minutes": 5,
+          "xp": 20,
+          "blocks": [
+            {
+              "type": "text",
+              "en": "The phrase “mikdash me'at”, a small sanctuary, comes from Ezekiel. The Talmud applies it to synagogues and houses of study, and many later teachers applied the idea to the Jewish home as well. It starts at the table.",
+              "he": "הביטוי „מקדש מעט” בא מספר יחזקאל. התלמוד מחיל אותו על בתי כנסיות ובתי מדרשות, ומורים רבים מאוחרים יותר החילו את הרעיון גם על הבית היהודי. זה מתחיל ליד השולחן."
+            },
+            {
+              "type": "source",
+              "ref": "Berakhot 55a",
+              "en": "“One who lingers at his table,” perhaps a poor person will come and he will give him food… Rabbi Yochanan and Rabbi Elazar both said: As long as the Temple stood, the altar atoned for Israel; and now, a person's table atones for him.",
+              "he": "והמאריך על שלחנו: דלמא אתי עניא ויהיב ליה… רבי יוחנן ורבי אלעזר דאמרי תרוייהו: כל זמן שבית המקדש קיים — מזבח מכפר על ישראל, ועכשיו, שלחנו של אדם מכפר עליו."
+            },
+            {
+              "type": "source",
+              "ref": "Pirkei Avot 3:3",
+              "en": "If three have eaten at one table and have spoken words of Torah there, it is as if they had eaten from the table of the Omnipresent, blessed be He.",
+              "he": "שלשה שאכלו על שלחן אחד ואמרו עליו דברי תורה, כאלו אכלו משלחנו של מקום ברוך הוא."
+            },
+            {
+              "type": "text",
+              "en": "A table becomes holy through what happens around it: sharing food with someone in need, and sharing words of Torah. Even when it is just the two of you, one idea from the weekly parsha changes the meal.",
+              "he": "שולחן נעשה קדוש בזכות מה שקורה סביבו: שיתוף האוכל עם מי שצריך, ושיתוף בדברי תורה. גם כשאתם רק שניכם, רעיון אחד מפרשת השבוע משנה את הארוחה."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "What usually happens around your table? What would you like to happen there?",
+              "promptHe": "מה קורה בדרך כלל סביב השולחן שלכם? מה הייתם רוצים שיקרה שם?"
+            },
+            {
+              "type": "practice",
+              "en": "At one meal this week, share one short Torah thought (the Parsha card on Home is a good place to find one) before you clear the plates.",
+              "he": "בארוחה אחת השבוע, שתפו רעיון קצר אחד מן התורה (כרטיס הפרשה במסך הבית הוא מקום טוב למצוא אחד) לפני שמפנים את הצלחות."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "According to Berakhot 55a, what atones for a person now that the Temple is not standing?",
+              "questionHe": "לפי ברכות נה, א, מה מכפר על האדם עכשיו כשבית המקדש אינו קיים?",
+              "options": [
+                { "en": "His table", "he": "שולחנו" },
+                { "en": "His bookshelf", "he": "ארון הספרים שלו" },
+                { "en": "His front door", "he": "דלת ביתו" }
+              ],
+              "answer": 0,
+              "explainEn": "“Now, a person's table atones for him”: in context, a table where the poor are welcomed.",
+              "explainHe": "„ועכשיו, שלחנו של אדם מכפר עליו”: לפי ההקשר, שולחן שעניים מתקבלים אליו."
+            }
+          ]
+        },
+        {
+          "id": "everyday-home-shalom-bayit",
+          "titleEn": "Peace in the home",
+          "titleHe": "שלום בית",
+          "minutes": 4,
+          "xp": 20,
+          "blocks": [
+            {
+              "type": "text",
+              "en": "The Talmud asks: if someone can afford only one candle, should it be a Shabbat candle or a Chanukah candle? The answer shows how much weight Judaism gives to peace at home.",
+              "he": "התלמוד שואל: אם אדם יכול להשיג רק נר אחד, האם יהיה זה נר שבת או נר חנוכה? התשובה מראה כמה משקל נותנת היהדות לשלום בבית."
+            },
+            {
+              "type": "source",
+              "ref": "Shabbat 23b",
+              "en": "Rava said: It is obvious to me: between the lamp of one's home and the Chanukah lamp, the lamp of one's home takes precedence, because of peace in one's home.",
+              "he": "אמר רבא: פשיטא לי, נר ביתו ונר חנוכה — נר ביתו עדיף, משום שלום ביתו."
+            },
+            {
+              "type": "text",
+              "en": "The Shabbat light lets everyone in the house see, so no one stumbles or quarrels in the dark. Even a mitzvah as public as Chanukah gives way to it. Shalom bayit is not only the absence of arguments; it is actively looking for peace.",
+              "he": "נר השבת מאפשר לכל בני הבית לראות, כדי שאיש לא ייכשל ולא יריב בחושך. אפילו מצווה פומבית כמו נר חנוכה נדחית מפניו. שלום בית איננו רק היעדר מריבות; זו חתירה פעילה אל השלום."
+            },
+            {
+              "type": "source",
+              "ref": "Pirkei Avot 1:12",
+              "en": "Hillel says: Be of the disciples of Aaron, loving peace and pursuing peace, loving people and drawing them close to the Torah.",
+              "he": "הלל אומר, הוי מתלמידיו של אהרן, אוהב שלום ורודף שלום, אוהב את הבריות ומקרבן לתורה."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "What small things bring peace into your home, and what tends to disturb it?",
+              "promptHe": "אילו דברים קטנים מביאים שלום לבית שלכם, ומה נוטה להפריע לו?"
+            },
+            {
+              "type": "practice",
+              "en": "Today, pursue peace on purpose: be the first to say sorry for something small, or do one kind thing at home that no one asked for.",
+              "he": "היום, רדפו שלום מתוך כוונה: היו הראשונים לבקש סליחה על דבר קטן, או עשו בבית דבר טוב אחד שאיש לא ביקש."
+            }
+          ]
+        },
+        {
+          "id": "everyday-home-mezuzah",
+          "titleEn": "The mezuzah at the door",
+          "titleHe": "המזוזה שבפתח",
+          "minutes": 5,
+          "xp": 20,
+          "blocks": [
+            {
+              "type": "text",
+              "en": "The mezuzah holds the first two paragraphs of the Shema, written on parchment. The command to put it up comes from the Shema itself.",
+              "he": "במזוזה כתובות על קלף שתי הפרשיות הראשונות של קריאת שמע. הציווי לקבוע אותה בא מקריאת שמע עצמה."
+            },
+            {
+              "type": "source",
+              "ref": "Deuteronomy 6:9",
+              "en": "And write them on the doorposts of your house and on your gates.",
+              "he": "וכתבתם על מזזות ביתך ובשעריך."
+            },
+            {
+              "type": "source",
+              "ref": "Mishneh Torah, Tefillin, Mezuzah and the Torah Scroll 6:13",
+              "en": "Whenever he enters or leaves, he will encounter the unity of the Name of the Holy One, blessed be He, and remember His love, and wake from his sleep and his absorption in the vanities of the time.",
+              "he": "וכל זמן שיכנס ויצא יפגע ביחוד השם שמו של הקדוש ברוך הוא ויזכר אהבתו ויעור משנתו ושגיותיו בהבלי הזמן."
+            },
+            {
+              "type": "text",
+              "en": "For the Rambam, the mezuzah is a wake-up call at the doorway. Many people touch it as they pass and then kiss their fingers. Customs differ in how it is fixed: Sephardim usually place it upright, while Ashkenazim place it at a slant, following the Rema, who records this as a way to satisfy two opinions. When you put up mezuzot, ask a rabbi or a sofer about kosher scrolls and placement.",
+              "he": "לדעת הרמב״ם, המזוזה היא קריאת השכמה בפתח הבית. רבים נוגעים בה כשהם עוברים ומנשקים את אצבעותיהם. המנהגים שונים באופן קביעתה: הספרדים קובעים אותה בדרך כלל זקופה, והאשכנזים באלכסון, כדברי הרמ״א שמביא זאת כדרך לצאת ידי שתי הדעות. כשאתם קובעים מזוזות, שאלו רב או סופר על קלפים כשרים ועל מקום הקביעה."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "What “sleep” would you most like to be woken from as you go out into your day?",
+              "promptHe": "מאיזו „שינה” הייתם רוצים הכי הרבה להתעורר כשאתם יוצאים אל היום?"
+            },
+            {
+              "type": "practice",
+              "en": "Today, each time you leave through your front door, pause for a second at the mezuzah (or the doorpost, if you don't have one yet) and think the words “Shema Yisrael”.",
+              "he": "היום, בכל פעם שאתם יוצאים מדלת הבית, עצרו לשנייה ליד המזוזה (או ליד המשקוף, אם עדיין אין לכם) וחשבו את המילים „שמע ישראל”."
+            },
+            {
+              "type": "quiz",
+              "questionEn": "According to the Rambam, what should meeting the mezuzah do for us?",
+              "questionHe": "לפי הרמב״ם, מה אמורה המזוזה לעורר בנו כשאנו פוגשים אותה?",
+              "options": [
+                { "en": "Remind us of God's love and wake us from absorption in passing things", "he": "להזכיר לנו את אהבת ה' ולעורר אותנו משקיעה בהבלי הזמן" },
+                { "en": "Show the neighbours that the house is Jewish", "he": "להראות לשכנים שהבית יהודי" },
+                { "en": "Mark which room is the main room", "he": "לסמן איזה חדר הוא החדר המרכזי" }
+              ],
+              "answer": 0,
+              "explainEn": "The Rambam writes that on entering and leaving one meets the unity of God's Name, remembers His love and wakes from “the vanities of the time”.",
+              "explainHe": "הרמב״ם כותב שבכל כניסה ויציאה פוגעים ביחוד השם, זוכרים את אהבתו ומתעוררים מ„הבלי הזמן”."
+            }
+          ]
+        },
+        {
+          "id": "everyday-home-guests",
+          "titleEn": "An open door",
+          "titleHe": "בית פתוח",
+          "minutes": 4,
+          "xp": 20,
+          "blocks": [
+            {
+              "type": "text",
+              "en": "Abraham was speaking with God when three travellers appeared, and he asked God to wait while he ran to welcome them. From this the Talmud learns something remarkable.",
+              "he": "אברהם דיבר עם ה' כשהופיעו שלושה עוברי דרך, והוא ביקש מה' להמתין בזמן שרץ לקבל את פניהם. מכאן לומד התלמוד דבר מפליא."
+            },
+            {
+              "type": "source",
+              "ref": "Shabbat 127a",
+              "en": "Rav Yehuda said in the name of Rav: Hospitality to guests is greater than receiving the Divine Presence.",
+              "he": "אמר רב יהודה אמר רב: גדולה הכנסת אורחין מהקבלת פני שכינה."
+            },
+            {
+              "type": "source",
+              "ref": "Pirkei Avot 1:5",
+              "en": "Yose ben Yochanan of Jerusalem says: Let your house be wide open, and let the poor be members of your household.",
+              "he": "יוסי בן יוחנן איש ירושלים אומר, יהי ביתך פתוח לרוחה, ויהיו עניים בני ביתך."
+            },
+            {
+              "type": "text",
+              "en": "Hospitality with kavanah is not about a perfect meal. It is about making someone feel expected and at home, especially someone who might otherwise be alone.",
+              "he": "הכנסת אורחים מתוך כוונה איננה עניין של ארוחה מושלמת. העיקר הוא לגרום לאדם להרגיש שחיכו לו ושהוא בבית, במיוחד מי שאחרת היה נשאר לבד."
+            },
+            {
+              "type": "reflect",
+              "promptEn": "Who would feel especially welcomed by an invitation to your table?",
+              "promptHe": "מי היה מרגיש רצוי במיוחד אילו הזמנתם אותו לשולחן שלכם?"
+            },
+            {
+              "type": "practice",
+              "en": "Invite someone for a Shabbat or weekday meal this month. When they arrive, greet them at the door as Abraham did: warmly, and in person.",
+              "he": "הזמינו מישהו לארוחת שבת או לארוחה באמצע השבוע החודש. כשיגיע, קבלו את פניו בפתח כמו אברהם: בחום, ובעצמכם."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
