@@ -1,5 +1,5 @@
 # Siddur: occasion lines in the English-only layout and in Ashkenaz Me'ein Shalosh
-Status: todo
+Status: done
 
 ## Goal
 Follow-ups from task 080 (Ya'aleh V'Yavo occasion lines, src/lib/siddurVariants.ts):

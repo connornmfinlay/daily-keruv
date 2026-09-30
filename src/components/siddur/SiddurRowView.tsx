@@ -156,13 +156,20 @@ export function SegmentView({ seg, lang, styles, koren, testID, marks, leading }
   );
 }
 
-type VariantProps = { lines: VariantLine[]; styles: ResolvedTextStyle; koren: boolean; testID: string };
+type VariantProps = {
+  lines: VariantLine[];
+  styles: ResolvedTextStyle;
+  koren: boolean;
+  testID: string;
+  lang?: Lang;
+};
 
 /**
- * Hebrew split into Ya'aleh V'Yavo's occasion lines: each on its own line under a small label in
- * the UI language; today's highlighted with the insert accent, the others dimmed.
+ * Text split into Ya'aleh V'Yavo's occasion lines (Hebrew, or English in the English-only layout):
+ * each on its own line under a small label in the UI language; today's highlighted with the insert
+ * accent, the others dimmed.
  */
-export function VariantLinesView({ lines, styles, koren, testID }: VariantProps) {
+export function VariantLinesView({ lines, styles, koren, testID, lang = 'he' }: VariantProps) {
   const { theme } = useTheme();
   const { t } = useTranslation();
   const { colors, spacing, font } = theme;
@@ -171,7 +178,7 @@ export function VariantLinesView({ lines, styles, koren, testID }: VariantProps)
       {lines.map((line, i) => {
         const id = `${testID}-${i}`;
         if (!line.occasion) {
-          return <SegmentView key={i} seg={line.seg} lang="he" styles={styles} koren={koren} testID={id} />;
+          return <SegmentView key={i} seg={line.seg} lang={lang} styles={styles} koren={koren} testID={id} />;
         }
         const today = line.state === 'today';
         const name = t(`siddur.occasion.${line.occasion}`);
@@ -188,11 +195,15 @@ export function VariantLinesView({ lines, styles, koren, testID }: VariantProps)
           >
             <Text
               testID={`${id}-label`}
-              style={{ color: today ? colors.accent : colors.textMuted, fontSize: font.sm, textAlign: 'right' }}
+              style={{
+                color: today ? colors.accent : colors.textMuted,
+                fontSize: font.sm,
+                textAlign: lang === 'he' ? 'right' : 'left',
+              }}
             >
               {today ? t('siddur.occasionToday', { occasion: name }) : name}
             </Text>
-            <SegmentView seg={line.seg} lang="he" styles={styles} koren={koren} testID={`${id}-text`} />
+            <SegmentView seg={line.seg} lang={lang} styles={styles} koren={koren} testID={`${id}-text`} />
           </View>
         );
       })}
@@ -294,6 +305,9 @@ export function SiddurRowView({ row, layout, styles, wide }: RowProps) {
     </View>
   );
   else if (layout === 'he') body = he ?? en;
+  else if (layout === 'en' && row.enVariants) body = (
+    <VariantLinesView lines={row.enVariants} styles={styles} koren={koren} testID={`${row.key}-en`} lang="en" />
+  );
   else if (layout === 'en') body = en ?? he;
   else if (layout === 'sideBySide' && wide && he && en) {
     // Hebrew on the right, facing the English.

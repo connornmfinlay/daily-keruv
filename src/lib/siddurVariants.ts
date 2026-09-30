@@ -24,10 +24,13 @@ const OCCASION_PATTERNS: [YaalehOccasion, RegExp][] = [
 /** A direction rather than a label: "…אומרים:", "…מדלגין:", "…מוסיפים:". */
 const DIRECTION_RE = /אומר|מדלג|מוסיפ/;
 
-/** Sections holding Ya'aleh V'Yavo: the Amidah's Temple Service (Retzeh) and Birkat HaMazon. */
-const VARIANT_SECTIONS = new Set(['amidahTempleService', 'amidah', 'birkatHamazon']);
+/**
+ * Sections holding occasion lines: Ya'aleh V'Yavo in the Amidah's Temple Service (Retzeh) and in
+ * Birkat HaMazon, and Al HaMichyah's festival lines in Me'ein Shalosh.
+ */
+const VARIANT_SECTIONS = new Set(['amidahTempleService', 'amidah', 'birkatHamazon', 'meeinShalosh']);
 
-/** Whether a section's text is searched for Ya'aleh V'Yavo's occasion lines. */
+/** Whether a section's text is searched for occasion lines. */
 export const hasVariants = (sectionId: string) => VARIANT_SECTIONS.has(sectionId);
 
 /**
@@ -65,24 +68,29 @@ function trimRuns(runs: Run[]): Run[] {
   return out;
 }
 
-/** Split runs after the first ":" of a non-label run: [through it, the rest]. */
-function cutAfterColon(runs: Run[]): [Run[], Run[]] {
+/**
+ * Split runs at the first `ch` of a non-label run: [up to it, the rest]. A ":" stays with the
+ * head; a line break is dropped. Null when there is none.
+ */
+function cutAt(runs: Run[], ch: ':' | '\n'): [Run[], Run[]] | null {
   for (let i = 0; i < runs.length; i++) {
-    const at = runs[i].style === 'instruction' ? -1 : runs[i].text.indexOf(':');
+    const at = runs[i].style === 'instruction' ? -1 : runs[i].text.indexOf(ch);
     if (at >= 0) {
-      const head = [...runs.slice(0, i), { ...runs[i], text: runs[i].text.slice(0, at + 1) }];
+      const end = ch === ':' ? at + 1 : at;
+      const head = [...runs.slice(0, i), { ...runs[i], text: runs[i].text.slice(0, end) }];
       const tail = [{ ...runs[i], text: runs[i].text.slice(at + 1) }, ...runs.slice(i + 1)];
       return [head, tail];
     }
   }
-  return [runs, []];
+  return null;
 }
 
 /**
  * Splits prayer text at the source's occasion labels (small-print runs such as "לר"ח:") into lines:
  * the text before the first label, one line per occasion (its label removed, since the UI shows
- * its own), and, when several labels share one segment (Ashkenaz's Amidah), the text after the last
- * line's phrase (up to its ":"). Null when the segment has no occasion label.
+ * its own), and the text between and after them. Where the source breaks lines (Ashkenaz's Al
+ * HaMichyah), an occasion line ends at its line break; where several labels share one unbroken
+ * segment (Ashkenaz's Amidah), the last line ends at its ":". Null when the segment has no label.
  */
 export function splitVariants(seg: Segment | null): Omit<VariantLine, 'state'>[] | null {
   if (!seg || seg.kind !== 'text') return null;
@@ -94,13 +102,19 @@ export function splitVariants(seg: Segment | null): Omit<VariantLine, 'state'>[]
     if (occasion) parts.push({ occasion, runs: [] });
     else parts[parts.length - 1].runs.push(r);
   }
-  if (labels.length > 1) {
-    const last = parts[parts.length - 1];
-    const [line, rest] = cutAfterColon(last.runs);
-    last.runs = line;
-    parts.push({ occasion: null, runs: rest });
+  const lines: typeof parts = [];
+  for (const p of parts) {
+    const cut = p.occasion ? cutAt(trimRuns(p.runs), '\n') : null;
+    lines.push(cut ? { occasion: p.occasion, runs: cut[0] } : p);
+    if (cut) lines.push({ occasion: null, runs: cut[1] });
   }
-  return parts
+  const last = lines[lines.length - 1];
+  const cut = labels.length > 1 && last.occasion ? cutAt(last.runs, ':') : null;
+  if (cut) {
+    last.runs = cut[0];
+    lines.push({ occasion: null, runs: cut[1] });
+  }
+  return lines
     .map((p) => ({ occasion: p.occasion, runs: trimRuns(p.runs) }))
     .filter((p) => hasText(p.runs))
     .map((p) => ({ occasion: p.occasion, seg: segOf(p.runs) }));
@@ -132,6 +146,50 @@ export function variantLines(
   if (!parts) return null;
   named ??= parts.some((p) => p.occasion !== null && p.occasion === today);
   return parts.map((p) => ({ ...p, state: variantState(p.occasion, today, named) }));
+}
+
+/** The English source's own label before a line, e.g. "(on Rosh Hodesh) ". */
+const EN_LABEL_RE = /^\s*\(on [^)]*\)\s*/i;
+
+/** English as prayer text: the source italicises the day's name, which is not an instruction. */
+const asPrayerRuns = (runs: Run[]): Run[] =>
+  trimRuns(runs.map((r) => (r.style === 'instruction' ? { ...r, style: 'normal' as const } : r)));
+
+/**
+ * The English of a row whose Hebrew has occasion lines, split the same way, with the same
+ * occasions and states. Two shapes are known: one occasion per segment (Birkat HaMazon, Edot's
+ * Amidah), its "(on …)" label dropped; and the names side by side in one italic run, "Rosh
+ * Chodesh/Festival of Matzos/Festival of Sukkos" (Ashkenaz's Amidah), one per Hebrew line in order.
+ * Null otherwise (the English then shows as it is).
+ */
+export function enVariantLines(heLines: VariantLine[], en: Segment | null): VariantLine[] | null {
+  if (!en || !hasText(en.runs)) return null;
+  const occasions = heLines.filter((l) => l.occasion);
+  if (heLines.length === 1 && occasions.length === 1) {
+    const runs = en.runs.map((r, i) => (i === 0 ? { ...r, text: r.text.replace(EN_LABEL_RE, '') } : r));
+    const line = asPrayerRuns(runs);
+    return hasText(line) ? [{ ...heLines[0], seg: segOf(line) }] : null;
+  }
+  if (occasions.length < 2) return null;
+  const at = en.runs.findIndex(
+    (r) => r.style === 'instruction' && r.text.split('/').length === occasions.length,
+  );
+  if (at < 0) return null;
+  const names = en.runs[at].text.split('/');
+  const rest = en.runs.slice(at + 1).map((r) => ({ ...r }));
+  // The punctuation after the names ends each line: "Rosh Chodesh." rather than ". Remember us".
+  const punct = rest.length ? (/^[.,;:]/.exec(rest[0].text)?.[0] ?? '') : '';
+  if (punct) rest[0].text = rest[0].text.slice(1);
+  const out: VariantLine[] = [];
+  const before = trimRuns(en.runs.slice(0, at));
+  if (hasText(before)) out.push({ occasion: null, seg: segOf(before), state: 'plain' });
+  occasions.forEach((l, i) => {
+    const text = names[i].trim() + punct;
+    out.push({ ...l, seg: segOf([{ text, style: 'normal' }]) });
+  });
+  const after = trimRuns(rest);
+  if (hasText(after)) out.push({ occasion: null, seg: segOf(after), state: 'plain' });
+  return out;
 }
 
 /** Nikud-free Hebrew text of a segment, for matching. */

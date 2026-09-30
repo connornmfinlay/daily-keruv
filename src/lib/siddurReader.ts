@@ -10,6 +10,7 @@ import { evalCondition, normaliseHe } from './siddur';
 import type { Service, SiddurFlags } from './siddurFlags';
 import { asPrayerText, normalizeDivineName, parseSegment, stripNikud, withoutCommentary, type Segment } from './siddurText';
 import {
+  enVariantLines,
   hasVariants,
   unwrapVariantHtml,
   variantLines,
@@ -70,6 +71,8 @@ export type SiddurRow = {
   note?: boolean;
   /** The Hebrew split into Ya'aleh V'Yavo's occasion lines (see `withVariants`). */
   variants?: VariantLine[];
+  /** The English split the same way, when its shape is known (for the English-only layout). */
+  enVariants?: VariantLine[];
   /** Action triangles, in the order of their placeholders in `he` (see `withActionMarks`). */
   actions?: RowAction[];
 };
@@ -157,7 +160,7 @@ export function buildRows(
 
 /**
  * Rows whose Hebrew holds Ya'aleh V'Yavo's occasion lines get them as `variants`, today's
- * occasion (null: none known, all alike) highlighted. Apply after `basicRow`.
+ * occasion (null: none known, all alike) highlighted, and their English as `enVariants`. Apply after `basicRow`.
  */
 export function withVariants(
   rows: SiddurRow[],
@@ -170,7 +173,9 @@ export function withVariants(
   const named = rows.some((row) => lines(row)?.some((l) => l.state === 'today'));
   return rows.map((row) => {
     const variants = lines(row, named);
-    return variants ? { ...row, variants } : row;
+    if (!variants) return row;
+    const enVariants = enVariantLines(variants, row.en);
+    return enVariants ? { ...row, variants, enVariants } : { ...row, variants };
   });
 }
 

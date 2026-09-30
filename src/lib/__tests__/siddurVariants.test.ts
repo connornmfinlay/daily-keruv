@@ -3,13 +3,17 @@ import type { SiddurFlags } from '../siddurFlags';
 import { basicRow, buildRows, withVariants } from '../siddurReader';
 import { parseSegment, stripNikud, type Segment } from '../siddurText';
 import {
+  enVariantLines,
+  hasVariants,
   occasionOfLabel,
   splitVariants,
   unwrapVariantHtml,
   variantLines,
   yaalehAsPrayer,
 } from '../siddurVariants';
+import meein from './fixtures/meeinShalosh.json';
 import real from './fixtures/yaaleh.json';
+import realEn from './fixtures/yaalehEn.json';
 
 const he = (html: string) => parseSegment(html, 'he');
 const text = (seg: Segment) => stripNikud(seg.runs.map((r) => r.text).join(''));
@@ -96,6 +100,101 @@ describe('splitVariants and variantLines', () => {
     expect(splitVariants(he(real.edotAmida34to39[0]))).toBeNull();
     expect(splitVariants(he('<b>רְצֵה</b> יְהֹוָה'))).toBeNull();
     expect(splitVariants(null)).toBeNull();
+  });
+});
+
+describe("Me'ein Shalosh (Al HaMichyah)", () => {
+  it('splits the Ashkenaz festival lines, one per line break, keeping the text around them', () => {
+    const seg = he(meein.ashkenaz5);
+    const lines = summary(seg, 'sukkot');
+    expect(lines?.map(([o, s]) => [o, s])).toEqual([
+      [null, 'plain'],
+      ['roshChodesh', 'other'],
+      ['roshHashana', 'other'],
+      [null, 'plain'],
+      ['pesach', 'other'],
+      ['shavuot', 'other'],
+      ['sukkot', 'today'],
+      ['sheminiAtzeret', 'other'],
+      [null, 'plain'],
+    ]);
+    const t = lines!.map((l) => l[2]);
+    // Shabbat is not a weekday occasion: its line stays in the text before, with the source's label.
+    expect(t[0]).toMatch(/בשבת: ורצה והחליצנו ביום השבת הזה\.$/);
+    expect(t.slice(1, 3)).toEqual(['וזכרנו לטובה ביום ראש החדש הזה.', 'וזכרנו לטובה ביום הזכרון הזה.']);
+    expect(t[3]).toBe('ביום טוב ובחוה"מ: ושמחנו ביום');
+    expect(t.slice(4, 8)).toEqual(['חג המצות הזה,', 'חג השבועות הזה,', 'חג הסכות הזה,', 'שמיני, חג עצרת הזה,']);
+    expect(t[8]).toMatch(/^ביום \(טוב\) מקרא קדש הזה\.\nכי אתה/);
+    // Nothing of the prayer is lost: only the occasion labels are dropped.
+    const all = t.join('').replace(/\s+/g, '');
+    const source = text(seg).replace(/בר"ח:|בר"ה:|בפסח:|בשבועות:|בסוכות:|בשמיני עצרת:|\s+/g, '');
+    expect(all).toBe(source);
+  });
+
+  it('leaves the Edot lines (whole-line notes without a label) alone', () => {
+    for (const k of ['edot7', 'edot8', 'edot10', 'edot13'] as const) {
+      const html = meein[k];
+      expect(unwrapVariantHtml(html)).toBe(html);
+      expect(splitVariants(he(html))).toBeNull();
+    }
+  });
+
+  it("is searched for occasion lines, today's highlighted", () => {
+    expect(hasVariants('meeinShalosh')).toBe(true);
+    const row = { key: 'meeinShalosh-5', index: 5, he: he(meein.ashkenaz5), en: null, insert: false };
+    const [out] = withVariants([row], 'meeinShalosh', 'roshChodesh');
+    expect(out.variants?.filter((v) => v.state === 'today').map((v) => v.occasion)).toEqual(['roshChodesh']);
+    expect(out.enVariants).toBeUndefined();
+  });
+});
+
+describe('enVariantLines', () => {
+  const en = (html: string) => parseSegment(html, 'en');
+  const plain = (seg: Segment) => seg.runs.map((r) => r.text).join('');
+  const heLines = (html: string, today: Parameters<typeof variantLines>[1] = null) =>
+    variantLines(he(unwrapVariantHtml(html)), today)!;
+
+  it('splits the Ashkenaz Amidah names in order, with the text around them', () => {
+    const lines = enVariantLines(heLines(real.ashkenazTemple3, 'pesach'), en(realEn.ashkenazTemple3));
+    expect(lines?.map((l) => [l.occasion, l.state])).toEqual([
+      [null, 'plain'],
+      ['roshChodesh', 'other'],
+      ['pesach', 'today'],
+      ['sukkot', 'other'],
+      [null, 'plain'],
+    ]);
+    const t = lines!.map((l) => plain(l.seg));
+    expect(t[0]).toMatch(/^Our God and God of our fathers.*on this day of the:$/);
+    expect(t.slice(1, 4)).toEqual(['Rosh Chodesh.', 'Festival of Matzos.', 'Festival of Sukkos.']);
+    expect(t[4]).toMatch(/^Remember us Adonoy/);
+  });
+
+  it('gives one-occasion segments their line, as prayer text, without the source label', () => {
+    const cases: [string, string, string][] = [
+      [real.ashkenazBirkatHamazon38, realEn.ashkenazBirkatHamazon38, 'Rosh Chodesh'],
+      ['<small>לְפֶסַח:</small> חַג הַמַּצּוֹת הַזֶּה', realEn.ashkenazBirkatHamazon39, 'the Festival of Matzos'],
+      [real.edotAmida34to39[2], realEn.edotAmida36, 'the head of the month'],
+      [real.edotBirkatHamazon29, realEn.edotBirkatHamazon29, 'the Holiday of Matzot - On this day of Holy Convocation,'],
+    ];
+    for (const [h, e, want] of cases) {
+      const lines = enVariantLines(heLines(h), en(e));
+      expect(lines).toHaveLength(1);
+      expect(plain(lines![0].seg)).toBe(want);
+      expect(lines![0].seg.kind).toBe('text');
+      expect(lines![0].seg.runs.every((r) => r.style !== 'instruction')).toBe(true);
+    }
+  });
+
+  it('keeps the state of the Hebrew line', () => {
+    const lines = variantLines(he(real.ashkenazBirkatHamazon38), 'roshChodesh')!;
+    expect(enVariantLines(lines, en(realEn.ashkenazBirkatHamazon38))?.[0].state).toBe('today');
+  });
+
+  it('is null without English or with an unknown shape', () => {
+    const lines = heLines(real.ashkenazTemple3);
+    expect(enVariantLines(lines, null)).toBeNull();
+    expect(enVariantLines(heLines(real.ashkenazBirkatHamazon44), en(realEn.ashkenazBirkatHamazon40))).toBeNull();
+    expect(enVariantLines(lines, en('Our God… on this day of: <i>Rosh Chodesh/Matzos</i>'))).toBeNull();
   });
 });
 
