@@ -161,6 +161,29 @@ describe('withAmidahNotes', () => {
       expect(basicNotes('ashkenaz', 'shacharit', false).flat().filter((x) => typeof x === 'string')).toEqual([]);
     });
 
+    describe('the source "בלחש:" label before Baruch Shem (Edot)', () => {
+      const EDOT_SHEMA: Sample = {
+        shema: ['<small><small>בלחש:</small> בָּרוּךְ, שֵׁם כְּבוֹד מַלְכוּתוֹ, לְעוֹלָם וָעֶד:</small> '],
+      };
+      const styles = (basic: boolean) => {
+        const { sections } = build('edot', 'shacharit', EDOT_SHEMA);
+        const rows = withAmidahNotes(sections, 'edot', 'shacharit', { basic }).flat();
+        return { rows, prayer: rows.find((r) => !r.note)!.he!.runs.map((r) => r.style) };
+      };
+
+      it('is dropped when the app cue is shown (basic on)', () => {
+        const { rows, prayer } = styles(true);
+        expect(noteIds(rows)).toEqual(['shema-note-baruchShem']);
+        expect(prayer).toEqual(['normal']);
+      });
+
+      it('is kept when the app cue is not shown (basic off)', () => {
+        const { rows, prayer } = styles(false);
+        expect(noteIds(rows)).toEqual([]);
+        expect(prayer).toEqual(['instruction', 'normal']);
+      });
+    });
+
     it('keeps the lean on the arm to Ashkenaz, and every cue has a source', () => {
       const { sections } = build('edot', 'shacharit', { shema: SHEMA.shema });
       expect(noteIds(withAmidahNotes(sections, 'edot', 'shacharit', { basic: true }).flat())).toEqual([

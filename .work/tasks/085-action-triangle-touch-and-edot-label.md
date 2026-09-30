@@ -1,5 +1,5 @@
 # Siddur: bigger tap target for action triangles; tidy the Edot "בלחש:" label
-Status: todo
+Status: done
 
 ## Goal
 Follow-ups from tasks 079/082/083:

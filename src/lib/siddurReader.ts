@@ -256,6 +256,14 @@ const instruction = (text: string, source: string): Segment => ({
 const inSection = (n: AmidahNote, id: SiddurSectionId) =>
   n.sections ? n.sections.includes(id) : id.startsWith('amidah');
 
+/** The row without a leading "בלחש:" label run (the app's Baruch Shem cue replaces it). */
+function withoutQuietLabel(row: SiddurRow): SiddurRow {
+  const runs = row.he?.runs;
+  if (!row.he || !runs?.length || runs[0].style !== 'instruction') return row;
+  if (!/^\s*בלחש\s*:\s*$/.test(runs[0].text.replace(/[\u0591-\u05C7]/g, ''))) return row;
+  return { ...row, he: { ...row.he, runs: runs.slice(1) } };
+}
+
 /**
  * Adds the bundled bowing and stepping notes to a weekday service: each note goes before the
  * first matching segment of its sections (the Amidah by default), once per service. The
@@ -274,7 +282,7 @@ export function withAmidahNotes(
   return sections.map(({ id, rows }) => {
     if (!pending.some((n) => inSection(n, id))) return rows;
     const out: SiddurRow[] = [];
-    for (const row of rows) {
+    for (let row of rows) {
       const text = row.he && !row.note ? amidahMatchText(row.he.runs.map((r) => r.text).join('')) : '';
       for (const n of text ? pending.filter((p) => inSection(p, id) && text.includes(p.beforeHe)) : []) {
         pending.splice(pending.indexOf(n), 1);
@@ -286,6 +294,8 @@ export function withAmidahNotes(
           insert: false,
           note: true,
         });
+        // The cue says "quietly", so the source's own "בלחש:" label would read twice.
+        if (n.id === 'baruchShem') row = withoutQuietLabel(row);
       }
       out.push(row);
     }

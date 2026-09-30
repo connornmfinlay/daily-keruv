@@ -58,9 +58,10 @@ function Triangle({ k, marks, lang }: { k: number; marks: Marks; lang: 'he' | 'e
       accessibilityState={{ expanded: marks.open === k }}
       onPress={() => marks.onToggle(k)}
       suppressHighlighting
-      style={{ color: theme.colors.accent, fontSize: theme.font.sm, fontWeight: '400' }}
+      style={{ color: theme.colors.accent, fontSize: theme.font.md, lineHeight: theme.font.sm * 1.4, fontWeight: '400' }}
     >
-      {'\u2009▼\u00A0'}
+      {/* Tap target: padded with no-break spaces inside the pressable Text, glyph a size up, line height unchanged. */}
+      {'\u00A0\u00A0\u2009▼\u2009\u00A0\u00A0\u00A0'}
     </Text>
   );
 }
