@@ -1,5 +1,5 @@
 # Siddur: action marks, round 2 (Me'ein Shalosh, mayim acharonim, Torah reading, Birkat Kohanim, lulav)
-Status: todo
+Status: done
 
 ## Goal
 Task 083 left these unresearched (see .work/research/siddur-actions.md and the notes in
@@ -32,3 +32,5 @@ Task 083 left these unresearched (see .work/research/siddur-actions.md and the n
 
 ## Out of scope
 - Changing the mark mechanism or UI.
+
+- NOTE: Round 2 marks added (14); left out with reasons: Ashkenaz mayim acharonim (no sourced anchor), Gadlu bow (no source), standing for the reading (varies), Gomel. Lulav marks show whenever Hallel is shown, worded 'On Sukkot:'.

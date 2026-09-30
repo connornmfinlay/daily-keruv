@@ -2696,5 +2696,241 @@
       "he": "עומדים בשעת הברכה והספירה"
     },
     "source": "Shulchan Aruch OC 489:1"
+  },
+  {
+    "id": "meeinShaloshSit",
+    "nusach": "both",
+    "services": [
+      "meeinShalosh"
+    ],
+    "sections": [
+      "meeinShalosh"
+    ],
+    "anchorHe": "ברוך אתה",
+    "at": 0,
+    "occurrence": 1,
+    "action": {
+      "en": "Some say to sit for this blessing too, as for Birkat HaMazon. The Mishnah Berurah adds that after grain foods it should be said sitting",
+      "he": "יש אומרים שגם ברכה מעין שלוש אומרים בישיבה, כמו ברכת המזון. ובמשנה ברורה: אחר מיני דגן יש לברך בישיבה"
+    },
+    "source": "Shulchan Aruch OC 183:10; Mishnah Berurah 183:35"
+  },
+  {
+    "id": "mayimAcharonim",
+    "nusach": "edot",
+    "services": [
+      "birkatHamazon"
+    ],
+    "sections": [
+      "birkatHamazon"
+    ],
+    "anchorHe": "למנצח בנגינת מזמור שיר",
+    "at": 0,
+    "occurrence": 1,
+    "action": {
+      "en": "Before this, wash mayim acharonim: pour a little water over your fingers up to the second joint, fingertips pointing down. There is no blessing on this washing",
+      "he": "לפני כן נוטלים מים אחרונים: שופכים מעט מים על האצבעות עד הפרק השני, וראשי האצבעות למטה. אין מברכים על נטילה זו"
+    },
+    "source": "Shulchan Aruch OC 181:1, 181:4, 181:5, 181:7"
+  },
+  {
+    "id": "torahHagbaha",
+    "nusach": "both",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "torahReading"
+    ],
+    "anchorHe": "וזאת התורה אשר שם משה",
+    "at": 0,
+    "occurrence": 1,
+    "action": {
+      "en": "When the Torah scroll is raised: look at its writing (it is good to be close enough to read the letters), bow, and say this",
+      "he": "כשמגביהים את ספר התורה: מסתכלים בכתב (וטוב לראות את האותיות עד שיוכל לקרותן), כורעים ואומרים"
+    },
+    "source": "Shulchan Aruch OC 134:2; Mishnah Berurah 134:11"
+  },
+  {
+    "id": "torahOlehBarchu",
+    "nusach": "both",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "torahReading"
+    ],
+    "anchorHe": "ברכו את יהוה המברך",
+    "at": 0,
+    "occurrence": 1,
+    "action": {
+      "en": "If you are called up: stand, open the scroll and see the verse where the reading begins, then hold the scroll while you say the blessings",
+      "he": "העולה לתורה: עומד, פותח את הספר ורואה את הפסוק שמתחילים בו, ואוחז בספר התורה בשעת הברכה"
+    },
+    "source": "Shulchan Aruch OC 139:4, 139:11, 141:1"
+  },
+  {
+    "id": "torahOlehTurn",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "torahReading"
+    ],
+    "anchorHe": "ברוך אתה יהוה אלהינו מלך העולם אשר בחר בנו",
+    "at": 0,
+    "occurrence": 1,
+    "action": {
+      "en": "The Rema: while saying this first blessing, turn your face aside (to the left), so it does not look as if you are reading the blessing from the Torah",
+      "he": "הרמ\"א: בשעה שמברך ברכה ראשונה יהפוך פניו אל הצד (לצד שמאל), שלא יהא נראה כמברך מן התורה"
+    },
+    "source": "Shulchan Aruch OC 139:4 (Rema)"
+  },
+  {
+    "id": "torahOlehAfter",
+    "nusach": "both",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "torahReading"
+    ],
+    "anchorHe": "ברוך אתה יהוה אלהינו מלך העולם אשר נתן לנו",
+    "at": 0,
+    "occurrence": 1,
+    "action": {
+      "en": "After your portion is read, close (roll) the scroll, then say this blessing",
+      "he": "אחר שקרא, גולל את הספר ואחר כך מברך"
+    },
+    "source": "Shulchan Aruch OC 139:4"
+  },
+  {
+    "id": "birkatKohanim",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit",
+      "mincha"
+    ],
+    "sections": [
+      "amidahBirkatKohanim",
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "אלהינו ואלהי אבותינו ברכנו בברכה המשלשת",
+    "at": 0,
+    "action": {
+      "en": "In the leader's repetition. When kohanim bless the congregation: stand facing them (not behind them), listen closely and do not look at them, and answer Amen after each verse. When there are no kohanim the leader says this, and you answer \"Ken yehi ratzon\" (not Amen) after each verse",
+      "he": "בחזרת הש\"ץ. כשהכהנים מברכים: עומדים ופניהם כנגד פני הכהנים (לא מאחוריהם), מכוונים לברכה ולא מסתכלים בהם, ועונים אמן אחר כל פסוק. כשאין כהנים אומר הש\"ץ זה, ועונים \"כן יהי רצון\" (ולא אמן) אחר כל פסוק"
+    },
+    "source": "Shulchan Aruch OC 127:2, 128:13 (Rema), 128:18, 128:23, 128:24"
+  },
+  {
+    "id": "birkatKohanimFace",
+    "nusach": "edot",
+    "services": [
+      "shacharit",
+      "mincha"
+    ],
+    "sections": [
+      "amidah",
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "ברכת כהנים",
+    "at": 0,
+    "action": {
+      "en": "When the kohanim bless the congregation: stand facing them (not behind them), listen closely and do not look at them, and answer Amen after each verse",
+      "he": "כשהכהנים מברכים: עומדים ופניהם כנגד פני הכהנים (לא מאחוריהם), מכוונים לברכה ולא מסתכלים בהם, ועונים אמן אחר כל פסוק"
+    },
+    "source": "Shulchan Aruch OC 128:18, 128:23, 128:24"
+  },
+  {
+    "id": "birkatKohanimNoKohanim",
+    "nusach": "edot",
+    "services": [
+      "shacharit",
+      "mincha"
+    ],
+    "sections": [
+      "amidah",
+      "musafRoshChodesh"
+    ],
+    "anchorHe": "אלהינו ואלהי אבותינו ברכנו בברכה המשלשת",
+    "at": 0,
+    "action": {
+      "en": "When there are no kohanim the leader says this; answer \"Ken yehi ratzon\" (not Amen) after each verse",
+      "he": "כשאין כהנים אומר הש\"ץ זה, ועונים \"כן יהי רצון\" (ולא אמן) אחר כל פסוק"
+    },
+    "source": "Shulchan Aruch OC 127:2"
+  },
+  {
+    "id": "lulavHodu",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "hallel"
+    ],
+    "anchorHe": "הודו ליהוה כי טוב כי לעולם חסדו",
+    "at": 0,
+    "occurrence": 1,
+    "action": {
+      "en": "On Sukkot: holding the lulav and etrog together, wave them at \"Hodu\" (and at each \"Hodu\" the congregation answers): three times out and back in each direction, east, south, west, north, up, down. The order is a custom; follow your community",
+      "he": "בסוכות: אוחזים את הלולב והאתרוג יחד ומנענעים בהודו (ובכל הודו שעונים הקהל): שלוש הולכות והובאות לכל רוח, מזרח, דרום, מערב, צפון, מעלה, מטה. הסדר מנהג; נוהגים כמנהג המקום"
+    },
+    "source": "Shulchan Aruch OC 651:8 (with Rema), 651:9, 651:10, 651:11; Mishnah Berurah 651:47"
+  },
+  {
+    "id": "lulavHodu",
+    "nusach": "edot",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "hallel"
+    ],
+    "anchorHe": "הודו ליהוה כי טוב כי לעולם חסדו",
+    "at": 0,
+    "occurrence": 1,
+    "action": {
+      "en": "On Sukkot: holding the lulav and etrog together, wave them at \"Hodu\": three times out and back in each direction. The custom in Jerusalem, after the Arizal: south, north, east, up, down, west. Customs differ; follow your community",
+      "he": "בסוכות: אוחזים את הלולב והאתרוג יחד ומנענעים בהודו: שלוש הולכות והובאות לכל רוח. מנהג ירושלים על פי האר\"י: דרום, צפון, מזרח, מעלה, מטה, מערב. המנהגים שונים; נוהגים כמנהג המקום"
+    },
+    "source": "Shulchan Aruch OC 651:8, 651:9, 651:11; Kaf HaChayim OC 651:103"
+  },
+  {
+    "id": "lulavHoduEnd",
+    "nusach": "both",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "hallel"
+    ],
+    "anchorHe": "הודו ליהוה כי טוב כי לעולם חסדו",
+    "at": 0,
+    "withinHe": "אלי אתה ואודך",
+    "action": {
+      "en": "On Sukkot: wave the lulav again at this \"Hodu\" (twice in all, as it is said twice)",
+      "he": "בסוכות: מנענעים שוב בהודו זה (שתי פעמים, לפי שכופלים אותו)"
+    },
+    "source": "Shulchan Aruch OC 651:8"
+  },
+  {
+    "id": "lulavAna",
+    "nusach": "both",
+    "services": [
+      "shacharit"
+    ],
+    "sections": [
+      "hallel"
+    ],
+    "anchorHe": "אנא יהוה הושיעה נא",
+    "at": 0,
+    "action": {
+      "en": "On Sukkot: wave the lulav at \"Ana Hashem hoshi'a na\" (twice in all, as it is said twice)",
+      "he": "בסוכות: מנענעים באנא ה' הושיעה נא (שתי פעמים, לפי שכופלים אותו)"
+    },
+    "source": "Shulchan Aruch OC 651:8"
   }
 ]

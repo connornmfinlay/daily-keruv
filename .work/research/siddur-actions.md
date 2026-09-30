@@ -188,3 +188,52 @@ Basic-mode cues and notes (`amidahNotes.json`):
 | baruchShem: SA 61:13 | verified ("צריך לומר בשכמל"ו בחשאי") |
 | tachanunLean: SA 131:1 and the Rema | corrected: 131:1 → 131:1–2 (sitting is 131:2: "נפילת אפים מיושב ולא מעומד") |
 | osehShalom: SA 123:1–2 | verified |
+
+## Round 2 (task 089)
+Checked 2026-09-30 the same way (text dump + `scripts/sefaria-text.mjs`, `scripts/sefaria-search.mjs`). The
+Hebrew relied on is quoted (Maginei Eretz SA, Lemberg 1893; MB "On Your Way"; Kaf HaChayim, Jerusalem 1910–33).
+Placements are pinned in `siddurActions.test.ts` ("task 089").
+
+| Action | Nusach | Anchor (row) | Source | Type | Status |
+|---|---|---|---|---|---|
+| Some say sit for Me'ein Shalosh; after grain foods, sit | A, E | ברוך אתה, occurrence 1 (A 1, E 2; before the occasion lines) | SA 183:10; MB 183:35 | H ("some say") | added |
+| Mayim acharonim: fingers to the second joint, tips down, no blessing | E | למנצח בנגינת מזמור שיר (row 3, right after the note "יטול מים אחרונים, ויאמר") | SA 181:1, 4, 5, 7 | H | added |
+| Mayim acharonim | A | – | – | – | left out: the text opens with conditional psalms (Al Naharot / Shir HaMaalot) and the zimun; where to wash among them was not found in a source, so no anchor |
+| Hagbaha: look at the writing (close enough to read), bow, say "Vezot haTorah" | A, E | וזאת התורה אשר שם משה (A 35, after the reading; E 9, before it) | SA 134:2 (with Rema: Ashkenaz after the reading); MB 134:11 | H | added |
+| The oleh: stand, see the verse, hold the scroll during the blessings | A, E | ברכו את יהוה המברך in torahReading (A 17, E 12) | SA 139:4, 139:11, 141:1 | H | added |
+| The oleh turns his face aside (to the left) during the first blessing | A | ברוך אתה … אשר בחר בנו in torahReading (21) | Rema 139:4 | Rema (Ashkenaz) | added |
+| The oleh rolls the scroll closed, then says the after-blessing | A, E | ברוך אתה … אשר נתן לנו in torahReading (A 23, E 18) | SA 139:4 | H | added |
+| Bow at "Gadlu" / "Romemu … vehishtachavu" | A, E | – | none found (SA 134:2 Rema and MB 134:13 mention Gadlu, but no bow) | – | left out |
+| Standing while the scroll is taken out / during the reading | A, E | – | not checked (Yoreh De'ah 282; Rema 146:4 "some are strict") | – | left out: practice varies |
+| Birkat HaGomel (standing etc.) | A | – | not researched | – | left out: not in the task |
+| Birkat Kohanim: face the kohanim, not behind them, don't look at them, answer Amen per verse; without kohanim answer "Ken yehi ratzon" | A | אלהינו ואלהי אבותינו ברכנו בברכה המשלשת (amidahBirkatKohanim 3, Musaf 54) | SA 127:2; 128:13 (Rema); 128:18, 23, 24 | H | added (Ashkenaz Mincha prints it as a note: no mark) |
+| Same (kohanim part) | E | ברכת כהנים (the title row: Shacharit and Mincha amidah 51, Musaf 22; the rest is printed as notes) | SA 128:18, 23, 24 | H | added |
+| Without kohanim: answer "Ken yehi ratzon" | E | אלהינו ואלהי אבותינו ברכנו בברכה המשלשת (amidah 60, Musaf 31) | SA 127:2 | H | added (the siddur's notes also say it) |
+| Lulav at the first Hodu: together with the etrog, 3× out and back, E S W N up down; the congregation at each Hodu | A | הודו ליהוה כי טוב כי לעולם חסדו, occurrence 1 (hallel 8) | SA 651:8 with Rema, 651:9–11; MB 651:47 | H; order a custom | added (the congregation's Hodu responses are notes: no mark) |
+| Same, Jerusalem/Arizal order S N E up down W | E | same (hallel 15) | SA 651:8, 9, 11; Kaf HaChayim 651:103 | C | added |
+| Lulav at the doubled final Hodu | A, E | same within אלי אתה ואודך (A 20, two marks; E 23, the repeat is an instruction) | SA 651:8 | H | added |
+| Lulav at "Ana Hashem hoshi'a na", twice | A, E | אנא יהוה הושיעה נא (A 16 and 17; E 21, twice) | SA 651:8 | H | added |
+| Lulav blessing, "Ana … hatzlicha na", details of the waves (MB 651:37) | A, E | – | – | – | left out: no blessing in these Hallel texts; kept short |
+
+Hebrew relied on:
+- SA 183:10: "יש אומרי' שגם ברכ' מעין שלש צריך לאמרה מיושב". MB 183:35: "ולפ"ז בחמשת מיני דגן עכ"פ לכ"ע צריך
+  להיות דוקא ברכה אחרונה שלהם בישיבה".
+- SA 181:1 "מים אחרונים חובה"; 181:4 "אין צריך ליטול אלא עד פרק שני של אצבעות"; 181:5 "צריך שישפיל ראשי אצבעותיו
+  למטה"; 181:7 "אין מברכין שום ברכה על מים האחרונים"; 181:10 "יש שאין נוהגין ליטול מים אחרונים" (not an Edot practice
+  concern here, so not in the text).
+- SA 134:2: "מראה פני כתיבת ס"ת לעם … שמצוה על כל אנשים ונשים לראות הכתב ולכרוע ולומר וזאת התורה … הגה ונהגו לעשות כן
+  אחר שקראו בתורה". MB 134:11: "וטוב שיראה האותיות עד שיהיה יכול לקרותם".
+- SA 139:4: "ופותח הספר קודם שיברך ורואה הפסוק שצריך להתחיל בו ואח"כ יברך ולאחר שקרא גולל ומברך: הגה ובשעה שמברך
+  ברכה ראשונה יהפוך פניו אל הצד שלא יהא נראה כמברך מן התורה … ונראה לי שיהפוך פניו לצד שמאלו". 139:11: "הקורא בתורה
+  צריך לאחוז בספר תורה בשעת ברכה". 141:1: "צריך לקרות מעומד".
+- SA 127:2: "אם אין שם כהנים אומר ש"ץ אלהינו ואלהי אבותינו ברכנו … ואין הצבור עונין אחריו אמן אלא כן יהי רצון".
+  128:13 (Rema): "עד שיסיימו פסוק ראשון ואז עונים הצבור אמן וכן אחר פסוק ב' וכן אחר פסוק ג'". 128:18: "ואין הצבור עונים
+  אמן עד שתכלה ברכה מפי הכהנים". 128:23: "והעם יכוונו לברכה ויהיו פניהם כנגד פני הכהנים ולא יסתכלו בהם" (and "יהיו
+  עיניהם כלפי מטה כמו שעומד בתפלה"). 128:24: "עם שאחורי הכהנים אינם בכלל ברכה".
+  Note: "eyes down" in 128:23 is said of the kohanim ("לא יביטו … אלא יהיו עיניהם כלפי מטה"); for the people it says
+  "ולא יסתכלו בהם", so the marks say only "do not look at them" (no "eyes down" for the congregation).
+- SA 651:8: "ינענע בשעה שמברך וכן ינענע בהודו לה' פעם אחת [ומנענים בכל הודו שיאמרו] … ובהודו לה' שבסוף שכופלים אותו
+  שליח צבור והצבור מנענעין שני פעמים וכן באנא ה' הושיעה נא מנענעין שני פעמים לפי שכופלים אותו". 651:9: "וינענע שם
+  שלשה פעמים בהולכה ושלשה פעמים בהובאה … וכן לכל צד מארבע צדדין ומעלה ומטה". 651:10: "יקיף דרך ימין בנענעו מזרח דרום
+  מערב צפון". 651:11: "צריך לחבר האתרוג ללולב בשעת נענועו". MB 651:47: "כן הוא המנהג הפשוט במדינותינו … ואח"כ למעלה
+  ואח"כ למטה". Kaf HaChayim 651:103: "ובעיר קדשנו ירושת"ו נהגו להקיף דרום צפון מזרח מעלה מטה מערב כמ"ש הרב הקדוש האר"י ז"ל".

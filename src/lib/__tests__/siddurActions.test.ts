@@ -376,7 +376,10 @@ describe('action marks in every service (task 083)', () => {
       'baruchShemQuiet@kriatShemaAlHamita-10: ברוך',
     ]);
     expect(all('ashkenaz', 'birkatHamazon')).toEqual(['birkatHamazonSit@birkatHamazon-22: ברוך']);
-    expect(all('edot', 'birkatHamazon')).toEqual(['birkatHamazonSit@birkatHamazon-16: ברוך']);
+    expect(all('edot', 'birkatHamazon')).toEqual([
+      'mayimAcharonim@birkatHamazon-3: למנצח',
+      'birkatHamazonSit@birkatHamazon-16: ברוך',
+    ]);
     expect(all('ashkenaz', 'brachotFood')).toEqual([2, 3, 4, 5, 6, 7].map((n) => `foodRightHand@brachot-${n}: ברוך`));
     // Not the after-blessing (13) or Shehecheyanu (21).
     expect(all('edot', 'brachotFood')).toEqual([3, 5, 7, 9, 11, 15, 17, 19].map((n) => `foodRightHand@brachot-${n}: ברוך`));
@@ -407,6 +410,59 @@ describe('action marks in every service (task 083)', () => {
     expect(only(placed('edot', 'maariv'), /^omerStand$/)).toEqual(['omerStand@sefiratHaomer-4: ברוך']);
     expect(all('ashkenaz', 'tefilatHaderech')).toEqual(['tefilatHaderech@tefilatHaderech-1: יהי']);
     expect(all('edot', 'tefilatHaderech')).toEqual(['tefilatHaderech@tefilatHaderech-3: יהי']);
+  });
+
+  it('marks Me\'ein Shalosh, mayim acharonim, the Torah reading, Birkat Kohanim and the lulav (task 089)', () => {
+    const all = (n: Nusach, s: ServiceId) => only(placed(n, s), /^(?!kaddish-)/);
+    expect(all('ashkenaz', 'meeinShalosh')).toEqual(['meeinShaloshSit@meeinShalosh-1: ברוך']);
+    expect(all('edot', 'meeinShalosh')).toEqual(['meeinShaloshSit@meeinShalosh-2: ברוך']);
+    // Mayim acharonim (Edot only: its note says to wash, then say Lamnatzeach) is checked with the other services.
+    // Ashkenaz raises the scroll after the reading, Edot before; the morning Torah blessings stay unmarked.
+    const torah = /^torah(Hagbaha|Oleh)/;
+    expect(only(placed('ashkenaz', 'shacharit'), torah)).toEqual([
+      'torahOlehBarchu@torahReading-17: ברכו',
+      'torahOlehTurn@torahReading-21: ברוך',
+      'torahOlehAfter@torahReading-23: ברוך',
+      'torahHagbaha@torahReading-35: וזאת',
+    ]);
+    expect(only(placed('edot', 'shacharit'), torah)).toEqual([
+      'torahHagbaha@torahReading-9: וזאת',
+      'torahOlehBarchu@torahReading-12: ברכו',
+      'torahOlehAfter@torahReading-18: ברוך',
+    ]);
+    // Birkat Kohanim: Ashkenaz Mincha prints it as a note, so no mark there.
+    const kohanim = /^birkatKohanim/;
+    expect(only(placed('ashkenaz', 'shacharit'), kohanim)).toEqual([
+      'birkatKohanim@amidahBirkatKohanim-3: אלהינו',
+      'birkatKohanim@musafRoshChodesh-54: אלהינו',
+    ]);
+    expect(only(placed('ashkenaz', 'mincha'), kohanim)).toEqual([]);
+    expect(only(placed('edot', 'shacharit'), kohanim)).toEqual([
+      'birkatKohanimFace@amidah-51: ברכת',
+      'birkatKohanimNoKohanim@amidah-60: אלהינו',
+      'birkatKohanimFace@musafRoshChodesh-22: ברכת',
+      'birkatKohanimNoKohanim@musafRoshChodesh-31: אלהינו',
+    ]);
+    expect(only(placed('edot', 'mincha'), kohanim)).toEqual([
+      'birkatKohanimFace@amidah-51: ברכת',
+      'birkatKohanimNoKohanim@amidah-60: אלהינו',
+    ]);
+    // Lulav: the first Hodu, each Ana hoshi'a na, and the doubled Hodu at the end (Edot prints the
+    // repeats as instructions, which are not marked; nor are the Ashkenaz congregation's Hodu notes).
+    const lulav = /^lulav/;
+    expect(only(placed('ashkenaz', 'shacharit'), lulav)).toEqual([
+      'lulavHodu@hallel-8: הודו',
+      'lulavAna@hallel-16: אנא',
+      'lulavAna@hallel-17: אנא',
+      'lulavHoduEnd@hallel-20: הודו',
+      'lulavHoduEnd@hallel-20: הודו',
+    ]);
+    expect(only(placed('edot', 'shacharit'), lulav)).toEqual([
+      'lulavHodu@hallel-15: הודו',
+      'lulavAna@hallel-21: אנא',
+      'lulavAna@hallel-21: אנא',
+      'lulavHoduEnd@hallel-23: הודו',
+    ]);
   });
 
   it('finds the same words without nikud in every service', () => {
