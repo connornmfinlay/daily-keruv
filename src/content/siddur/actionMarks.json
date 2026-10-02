@@ -240,6 +240,90 @@
     "source": "Shulchan Aruch OC 113:7; Ben Ish Chai, Beshalach 6"
   },
   {
+    "id": "selachLanu-chatanu",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv"
+    ],
+    "sections": [
+      "amidahForgiveness"
+    ],
+    "anchorHe": "סלח לנו אבינו כי חטאנו",
+    "at": 4,
+    "occurrence": 1,
+    "action": {
+      "en": "Strike your fist over your heart (a custom; not on days without Tachanun)",
+      "he": "מכים באגרוף על הלב (מנהג; לא בימים שאין אומרים בהם תחנון)"
+    },
+    "source": "Ta'amei HaMinhagim 401:2 (citing Kuntres Iyun Tefillah): the custom is to strike the chest with the fist at \"Selach lanu… ki chatanu\", but not on days when Tachanun is not said",
+    "when": "tachanunDay"
+  },
+  {
+    "id": "selachLanu-pashanu",
+    "nusach": "ashkenaz",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv"
+    ],
+    "sections": [
+      "amidahForgiveness"
+    ],
+    "anchorHe": "מחל לנו מלכנו כי פשענו",
+    "at": 4,
+    "occurrence": 1,
+    "action": {
+      "en": "Strike your fist over your heart (a custom; not on days without Tachanun)",
+      "he": "מכים באגרוף על הלב (מנהג; לא בימים שאין אומרים בהם תחנון)"
+    },
+    "source": "Ta'amei HaMinhagim 401:2 (citing Kuntres Iyun Tefillah): the custom is to strike the chest with the fist at \"Selach lanu… ki chatanu\", but not on days when Tachanun is not said",
+    "when": "tachanunDay"
+  },
+  {
+    "id": "selachLanu-chatanu",
+    "nusach": "edot",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv"
+    ],
+    "sections": [
+      "amidah"
+    ],
+    "anchorHe": "סלח לנו אבינו כי חטאנו",
+    "at": 4,
+    "occurrence": 1,
+    "action": {
+      "en": "Strike your fist over your heart (a custom; not on days without Tachanun)",
+      "he": "מכים באגרוף על הלב (מנהג; לא בימים שאין אומרים בהם תחנון)"
+    },
+    "source": "Ta'amei HaMinhagim 401:2 (citing Kuntres Iyun Tefillah): the custom is to strike the chest with the fist at \"Selach lanu… ki chatanu\", but not on days when Tachanun is not said",
+    "when": "tachanunDay"
+  },
+  {
+    "id": "selachLanu-pashanu",
+    "nusach": "edot",
+    "services": [
+      "shacharit",
+      "mincha",
+      "maariv"
+    ],
+    "sections": [
+      "amidah"
+    ],
+    "anchorHe": "מחול לנו מלכנו כי פשענו",
+    "at": 4,
+    "occurrence": 1,
+    "action": {
+      "en": "Strike your fist over your heart (a custom; not on days without Tachanun)",
+      "he": "מכים באגרוף על הלב (מנהג; לא בימים שאין אומרים בהם תחנון)"
+    },
+    "source": "Ta'amei HaMinhagim 401:2 (citing Kuntres Iyun Tefillah): the custom is to strike the chest with the fist at \"Selach lanu… ki chatanu\", but not on days when Tachanun is not said",
+    "when": "tachanunDay"
+  },
+  {
     "id": "hatovShimcha-baruch",
     "nusach": "ashkenaz",
     "services": [

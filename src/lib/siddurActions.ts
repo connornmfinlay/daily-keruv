@@ -24,13 +24,13 @@ export type ActionMark = {
   /** Only in segments that also contain these words. */
   withinHe?: string;
   /** Only on days when this holds (see `ActionDay`); every day when absent. */
-  when?: 'sukkot';
+  when?: 'sukkot' | 'tachanunDay';
   action: ActionText;
   source: string;
 };
 
 /** Today's calendar facts for marks with a `when` condition (from `SiddurFlags`). */
-export type ActionDay = { sukkot?: boolean };
+export type ActionDay = { sukkot?: boolean; tachanunDay?: boolean };
 
 /** A triangle in a row: `action` in both languages and its source. */
 export type RowAction = { id: string; action: ActionText; source: string };

@@ -1,5 +1,5 @@
 import { Loc } from '../calendar';
-import { getSiddurFlags, Service, Tradition } from '../siddurFlags';
+import { getSiddurFlags, Service, tachanunDay, Tradition } from '../siddurFlags';
 
 const JERUSALEM: Loc = {
   latitude: 31.778,
@@ -255,5 +255,27 @@ describe("yomTovThisWeek (Motza'ei Shabbat before a weekday Yom Tov, Rema OC 295
     expect(flags('2026-10-02', 'shacharit').sukkot).toBe(true); // 21, Hoshana Rabba
     expect(flags('2026-10-03', 'shacharit').sukkot).toBe(false); // 22, Shemini Atzeret
     expect(flags('2026-10-11', 'shacharit').sukkot).toBe(false); // Rosh Chodesh
+  });
+});
+
+describe('tachanunDay', () => {
+  /** `tachanunDay` for `service` on civil day `ymd` in Jerusalem (Maariv = that evening). */
+  const day = (ymd: string, service: Service) => {
+    const at = new Date(`${ymd}T00:00:00Z`).getTime() + HOURS[JERUSALEM.timeZone][service as 'shacharit'] * 3600 * 1000;
+    return tachanunDay(new Date(at), JERUSALEM, service);
+  };
+
+  it('follows Tachanun by day, and at Maariv the coming day, never on Motza\'ei Shabbat', () => {
+    // An ordinary Tuesday (23 Cheshvan 5787).
+    expect(['shacharit', 'mincha', 'maariv'].map((s) => day('2026-11-03', s as Service))).toEqual([true, true, true]);
+    // Motza'ei Shabbat, then Sunday morning.
+    expect(day('2026-11-07', 'maariv')).toBe(false);
+    expect(day('2026-11-08', 'shacharit')).toBe(true);
+    // Before Rosh Chodesh Kislev (30 Cheshvan and 1 Kislev): Mincha and the evening go without.
+    expect(day('2026-11-09', 'mincha')).toBe(false);
+    expect(day('2026-11-09', 'maariv')).toBe(false);
+    expect(day('2026-11-10', 'shacharit')).toBe(false);
+    // The evening of 1 Kislev, going into 2 Kislev.
+    expect(day('2026-11-11', 'maariv')).toBe(true);
   });
 });

@@ -26,9 +26,9 @@ function rowsFor(nusach: Nusach, service: ServiceId, nikud = true) {
 }
 
 /** `id@row: next word` for every triangle, in row order. */
-function placed(nusach: Nusach, service: ServiceId, nikud = true, sukkot = false): string[] {
+function placed(nusach: Nusach, service: ServiceId, nikud = true, sukkot = false, tachanunDay = false): string[] {
   const out: string[] = [];
-  for (const rows of withActionMarks(rowsFor(nusach, service, nikud), nusach, service, undefined, { sukkot })) {
+  for (const rows of withActionMarks(rowsFor(nusach, service, nikud), nusach, service, undefined, { sukkot, tachanunDay })) {
     for (const row of rows as SiddurRow[]) {
       if (!row.actions || !row.he) continue;
       const pieces = splitActionMarks(row.he.runs.map((r) => r.text).join(''));
@@ -468,6 +468,25 @@ describe('action marks in every service (task 083)', () => {
   it('places the lulav marks only on Sukkot', () => {
     for (const n of ['ashkenaz', 'edot'] as Nusach[]) {
       expect(only(placed(n, 'shacharit'), /^lulav/)).toEqual([]);
+    }
+  });
+
+  it('marks chatanu and pashanu in Selach Lanu, only on days when Tachanun is said', () => {
+    const selach = /^selachLanu/;
+    for (const s of ['shacharit', 'mincha', 'maariv'] as ServiceId[]) {
+      expect(only(placed('ashkenaz', s, true, false, true), selach)).toEqual([
+        'selachLanu-chatanu@amidahForgiveness-1: חטאנו',
+        'selachLanu-pashanu@amidahForgiveness-1: פשענו',
+      ]);
+      expect(only(placed('ashkenaz', s), selach)).toEqual([]);
+      expect(only(placed('edot', s), selach)).toEqual([]);
+    }
+    const edot = { shacharit: 13, mincha: 12, maariv: 13 } as const;
+    for (const [s, n] of Object.entries(edot)) {
+      expect(only(placed('edot', s as ServiceId, true, false, true), selach)).toEqual([
+        `selachLanu-chatanu@amidah-${n}: חטאנו`,
+        `selachLanu-pashanu@amidah-${n}: פשענו`,
+      ]);
     }
   });
 

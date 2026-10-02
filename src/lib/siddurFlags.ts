@@ -348,6 +348,17 @@ function yomTovInWeek(sunday: HDate, israel: boolean): boolean {
   return false;
 }
 
+/**
+ * Whether today counts as a Tachanun day for customs tied to it (e.g. striking the chest at
+ * "Selach lanu", not done "whenever Tachanun is not said": Ta'amei HaMinhagim 401:2). Maariv has
+ * no Tachanun, so there it is the coming day's, and never on Motza'ei Shabbat.
+ */
+export function tachanunDay(date: Date, loc: Loc, service: Service): boolean {
+  const hd = hebrewDayFor(date, loc, service);
+  if (service !== 'maariv') return tachanun(hd, loc.israel, service);
+  return !motzaeiShabbat(date, loc, service) && tachanun(hd, loc.israel, 'shacharit');
+}
+
 export function getSiddurFlags(
   date: Date,
   loc: Loc,
