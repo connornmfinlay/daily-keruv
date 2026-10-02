@@ -1,6 +1,6 @@
 import { resolveService, type ResolvedSection } from '../siddur';
 import type { SiddurFlags } from '../siddurFlags';
-import { basicRow, buildRows, flagsService, flattenText, segmentRange, specialToday, type SiddurRow } from '../siddurReader';
+import { basicRow, buildRows, flagsService, flattenText, segmentRange, specialToday, withRepetition, type SiddurRow } from '../siddurReader';
 import type { Segment } from '../siddurText';
 import samples from './fixtures/siddur-rule-samples.json';
 
@@ -193,27 +193,71 @@ describe('Edot Shema and Kaddish in basic mode (real Sefaria segments, no Englis
   });
 });
 
-describe('Modim DeRabbanan (real Sefaria segments)', () => {
+describe('withRepetition (real Sefaria segments)', () => {
   const SAMPLES = samples as unknown as Record<string, string[]>;
-  /** Segment numbers of each Amidah section marked as the repetition's, with `start` first. */
-  const marked = (nusach: 'ashkenaz' | 'edot', service: 'shacharit' | 'mincha' | 'maariv') =>
+  /** Each Amidah section's rows set apart, as `segment:kind`, with `<` on the first and `>` on the last. */
+  const marked = (nusach: 'ashkenaz' | 'edot', service: 'shacharit' | 'mincha' | 'maariv', f: SiddurFlags = plain) =>
     Object.fromEntries(
-      resolveService(nusach, service, plain, TUE)
-        .filter((r) => SAMPLES[r.section.ref])
-        .map((r) => [r.section.id, buildRows({ he: SAMPLES[r.section.ref], en: [] }, r, { nikud: true, kabbalisticName: false })])
-        .map(([id, rows]) => [id, (rows as SiddurRow[]).filter((x) => x.repetition).map((x) => `${x.index}:${x.repetition}${x.repetitionEnd ? ':end' : ''}`)])
+      resolveService(nusach, service, f, TUE)
+        .filter((r) => r.include && SAMPLES[r.section.ref])
+        .map((r) => {
+          const rows = withRepetition(
+            buildRows({ he: SAMPLES[r.section.ref], en: [] }, r, { nikud: true, kabbalisticName: false }),
+            r.section.id,
+          );
+          const tag = (x: SiddurRow) => `${x.repetitionStart ? '<' : ''}${x.index}:${x.repetition}${x.repetitionEnd ? '>' : ''}`;
+          return [r.section.id, rows.filter((x) => x.repetition).map(tag)];
+        })
         .filter(([, v]) => v.length),
     );
 
-  it('marks its note and text in the Ashkenaz Thanksgiving, not in Maariv (no repetition)', () => {
-    expect(marked('ashkenaz', 'shacharit')).toEqual({ amidahThanksgiving: ['3:start', '4:rest:end'] });
-    expect(marked('ashkenaz', 'mincha')).toEqual({ amidahThanksgiving: ['3:start', '4:rest:end'] });
+  it('sets apart Modim DeRabbanan in the Ashkenaz Thanksgiving, not in Maariv (no repetition)', () => {
+    expect(marked('ashkenaz', 'shacharit')).toEqual({ amidahThanksgiving: ['<3:modim', '4:modim>'] });
+    expect(marked('ashkenaz', 'mincha')).toEqual({ amidahThanksgiving: ['<3:modim', '4:modim>'] });
     expect(marked('ashkenaz', 'maariv')).toEqual({});
   });
 
-  it('marks its heading, note and text in Edot, not the Birkat Kohanim note after it', () => {
-    expect(marked('edot', 'shacharit')).toEqual({ amidah: ['43:start', '44:rest', '45:rest:end'] });
-    expect(marked('edot', 'mincha')).toEqual({ amidah: ['45:start:end'] });
+  it('sets apart Kedushah, Modim DeRabbanan and Birkat Kohanim (Mincha: on a fast) in Edot', () => {
+    /** Birkat Kohanim's segments `from`-`to` (the plain weekday hides none of them). */
+    const bk = (from: number, to: number) =>
+      Array.from({ length: to - from + 1 }, (_, i) => {
+        const n = from + i;
+        return `${n === from ? '<' : ''}${n}:birkatKohanim${n === to ? '>' : ''}`;
+      });
+    const kedushah = ['<7:kedushah', '8:kedushah', '9:kedushah>'];
+    expect(marked('edot', 'shacharit')).toEqual({ amidah: [...kedushah, '<43:modim', '44:modim', '45:modim>', ...bk(51, 65)] });
+    expect(marked('edot', 'mincha')).toEqual({ amidah: ['<7:kedushah', '8:kedushah>', '<45:modim>'] });
+    const fast = { ...plain, aneinu: true, fastDay: 'tevet' as const };
+    expect(marked('edot', 'mincha', fast)).toEqual({ amidah: ['<7:kedushah', '8:kedushah>', '<45:modim>', ...bk(51, 63)] });
     expect(marked('edot', 'maariv')).toEqual({});
+  });
+
+  it('marks the Ashkenaz Kedushah section as one block', () => {
+    const r = resolveService('ashkenaz', 'mincha', plain, TUE).find((x) => x.section.id === 'amidahKedushah')!;
+    const rows = withRepetition(
+      buildRows(
+        { he: ['<small>קהל וחזן:</small>', '<b>נְקַדֵּשׁ</b> אֶת־שִׁמְךָ בָּעוֹלָם', '<b>קָדוֹשׁ קָדוֹשׁ קָדוֹשׁ</b>'], en: [] },
+        r,
+        { nikud: true, kabbalisticName: false },
+      ),
+      r.section.id,
+    );
+    expect(rows.map((x) => `${x.repetitionStart ? '<' : ''}${x.repetition}${x.repetitionEnd ? '>' : ''}`)).toEqual([
+      '<kedushah',
+      'kedushah',
+      'kedushah>',
+    ]);
+  });
+
+  it('marks a whole Ashkenaz Birkat Kohanim section as one block', () => {
+    const r = resolveService('ashkenaz', 'shacharit', plain, TUE).find((x) => x.section.id === 'amidahBirkatKohanim')!;
+    const rows = withRepetition(
+      buildRows({ he: ['<small>שליח ציבור:</small>', 'יְבָרֶכְךָ יְהֹוָה וְיִשְׁמְרֶךָ:'], en: [] }, r, { nikud: true, kabbalisticName: false }),
+      r.section.id,
+    );
+    expect(rows.map((x) => [x.repetition, !!x.repetitionStart, !!x.repetitionEnd])).toEqual([
+      ['birkatKohanim', true, false],
+      ['birkatKohanim', false, true],
+    ]);
   });
 });

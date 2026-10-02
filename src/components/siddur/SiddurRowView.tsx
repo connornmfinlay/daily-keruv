@@ -338,21 +338,22 @@ export function SiddurRowView({ row, layout, styles, wide }: RowProps) {
         borderColor: row.repetition ? colors.primary : colors.accent,
         // Modim DeRabbanan: a tinted block set apart from the silent Amidah's Modim above it.
         ...(row.repetition ? { backgroundColor: colors.surface } : {}),
-        ...(row.repetition === 'start' ? { marginTop: spacing.md } : {}),
+        ...(row.repetitionStart ? { marginTop: spacing.md } : {}),
       }}
     >
-      {row.repetition === 'start' ? (
+      {row.repetition && row.repetitionStart ? (
         <Text testID={`${row.key}-repetition-label`} style={[styles.instruction, direction(ui), { color: colors.primary }]}>
-          {t('siddur.repetitionOnly')}
+          {t(`siddur.repetition.${row.repetition}.start`)}
         </Text>
       ) : null}
-      {row.insert ? (
+      {/* A repetition passage carries its own label, so no "added today" on each of its rows. */}
+      {row.insert && !row.repetition ? (
         <Text style={{ color: colors.accent, fontSize: theme.font.sm }}>{t(row.insertLabel ?? 'siddur.addedToday')}</Text>
       ) : null}
       {body}
-      {row.repetitionEnd ? (
+      {row.repetition && row.repetitionEnd ? (
         <Text testID={`${row.key}-repetition-end`} style={[styles.instruction, direction(ui), { color: colors.primary, marginTop: spacing.sm }]}>
-          {t('siddur.repetitionEnd')}
+          {t(`siddur.repetition.${row.repetition}.end`)}
         </Text>
       ) : null}
       {shown ? (

@@ -182,11 +182,12 @@ describe('Edot Amidah rules on real Sefaria segments', () => {
       73,
       ...range(74, 106),
     ]);
-    expect(all('mincha')).toEqual([14, 15, 16, 20, 21, 27, 28, 32, 33, 36, 37, 38, 39, 40, 47, 48, 49, ...range(73, 107)]);
+    // Mincha 51-63: Birkat Kohanim, said only at a late Mincha on a public fast.
+    expect(all('mincha')).toEqual([14, 15, 16, 20, 21, 27, 28, 32, 33, 36, 37, 38, 39, 40, 47, 48, 49, ...range(51, 63), ...range(73, 107)]);
     expect(all('maariv')).toEqual([18, 19, 27, 28, 31, 32, 33, 34, 35, 41, 42, 43, ...range(53, 61)]);
   });
 
-  it('keeps Birkat Kohanim and private-fast notes, and gates seasonal passages', () => {
+  it('keeps Birkat Kohanim (Mincha: on a fast) and private-fast notes, and gates seasonal passages', () => {
     const summerHidden = (s: ServiceId) => hidden('edot', s, summer);
     // Shacharit/Mincha 60: "אלהינו ואלהי אבותינו, ברכנו בברכה המשלשת". Shacharit 101/104 and Mincha
     // 100/103: "אבינו מלכנו חננו ועננו". Arvit 60: the Kedushah. Mincha 69-70: notes on a private fast.
@@ -194,7 +195,10 @@ describe('Edot Amidah rules on real Sefaria segments', () => {
     const mincha = Object.values(summerHidden('mincha')).flat();
     const maariv = Object.values(summerHidden('maariv')).flat();
     expect(shacharit).not.toContain(60);
-    for (const n of [60, 69, 70]) expect(mincha).not.toContain(n);
+    for (const n of [69, 70]) expect(mincha).not.toContain(n);
+    expect(mincha).toContain(60);
+    const fastMincha = hidden('edot', 'mincha', { ...summer, aneinu: true, fastDay: 'tevet' })['Weekday Mincha, Amida'];
+    for (const n of [51, 52, 60, 63]) expect(fastMincha).not.toContain(n);
     expect(maariv).toContain(60);
     const tenDays = hidden('edot', 'mincha', { ...summer, aseretYemeiTeshuva: true });
     for (const n of [100, 103]) expect(tenDays['Weekday Mincha, Amida']).not.toContain(n);
@@ -222,7 +226,7 @@ describe('Edot Amidah rules on real Sefaria segments', () => {
     expect(shown({ ...summer, yaalehVeyavo: true })).toBe(false);
   });
 
-  it("Mincha: Aneinu on fast days, Nachem and its ending only on Tisha B'Av, the late-Mincha note always", () => {
+  it("Mincha: Aneinu on fast days, Nachem and its ending only on Tisha B'Av, the late-Mincha note on fasts", () => {
     const mincha = (f: SiddurFlags) => hidden('edot', 'mincha', f)['Weekday Mincha, Amida'] ?? [];
     const he = SAMPLES['Siddur Edot HaMizrach, Weekday Mincha, Amida'];
     expect(normaliseHe(he[26])).toContain('נחם');
@@ -231,7 +235,8 @@ describe('Edot Amidah rules on real Sefaria segments', () => {
     expect(normaliseHe(he[51])).toContain('מנחה קטנה');
     const fast = { ...summer, aneinu: true, fastDay: 'tammuz' as const };
     const av = { ...fast, fastDay: 'av' as const };
-    for (const f of [summer, fast, av]) expect(mincha(f)).not.toContain(52);
+    expect(mincha(summer)).toContain(52);
+    for (const f of [fast, av]) expect(mincha(f)).not.toContain(52);
     expect(mincha(summer)).toEqual(expect.arrayContaining([14, 15, 16, 27, 28, 32, 33]));
     expect(mincha(summer)).not.toContain(29);
     expect(mincha(fast)).toEqual(expect.arrayContaining([27, 28]));
@@ -239,7 +244,7 @@ describe('Edot Amidah rules on real Sefaria segments', () => {
     expect(mincha(av)).toContain(29);
     for (const n of [14, 15, 16, 27, 28, 32, 33]) expect(mincha(av)).not.toContain(n);
     const r = resolveService('edot', 'mincha', av, 2).find((x) => x.section.id === 'amidah')!;
-    expect(r.isInsert!(52, he[51])).toBe(false);
+    expect(r.isInsert!(52, he[51])).toBe(true);
     expect(r.isInsert!(27, he[26])).toBe(true);
   });
 

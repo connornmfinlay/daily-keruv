@@ -57,6 +57,9 @@ export function specialToday(c: Condition | undefined, flags: SiddurFlags, weekd
   return !!c.any?.some((a) => specialToday(a, flags, weekday));
 }
 
+/** Passages of the Amidah said only during the chazan's repetition. */
+export type RepetitionKind = 'kedushah' | 'modim' | 'birkatKohanim';
+
 export type SiddurRow = {
   key: string;
   /** 1-based segment number within the section. */
@@ -69,9 +72,11 @@ export type SiddurRow = {
   insertLabel?: string;
   /** A bundled instruction (e.g. when to bow in the Amidah), not part of the source text. */
   note?: boolean;
-  /** Part of Modim DeRabbanan, said only during the chazan's repetition; `start` on its first row. */
-  repetition?: 'start' | 'rest';
-  /** The last row of Modim DeRabbanan, after which the silent Amidah goes on. */
+  /** Part of a passage said only during the chazan's repetition (see `withRepetition`). */
+  repetition?: RepetitionKind;
+  /** The first row of that passage, which carries its label. */
+  repetitionStart?: boolean;
+  /** The last row of that passage, after which the silent Amidah goes on. */
   repetitionEnd?: boolean;
   /** The Hebrew split into Ya'aleh V'Yavo's occasion lines (see `withVariants`). */
   variants?: VariantLine[];
@@ -159,8 +164,7 @@ export function buildRows(
       insert: resolved.isInsert?.(n, heHtml) ?? false,
     });
   }
-  const out = variants ? yaalehAsPrayer(rows) : rows;
-  return resolved.section.id.startsWith('amidah') ? withRepetition(out) : out;
+  return variants ? yaalehAsPrayer(rows) : rows;
 }
 
 /**
@@ -172,13 +176,43 @@ function isModimDerabbanan(he: string): boolean {
   return ['אלהי כל בשר', 'שליח צבור למודים', 'כשהחזן אומר מודים', 'מודים דרבנן'].some((m) => he.includes(m));
 }
 
-/** Marks Modim DeRabbanan's rows so they stand apart from the Modim said in the silent Amidah. */
-export function withRepetition(rows: SiddurRow[]): SiddurRow[] {
-  const hits = rows.map((row) => !!row.he && isModimDerabbanan(normaliseHe(plainText(row.he))));
+/** Sections that are wholly the repetition's (Ashkenaz). */
+const REPETITION_SECTIONS: Partial<Record<SiddurSectionId, RepetitionKind>> = {
+  amidahKedushah: 'kedushah',
+  amidahBirkatKohanim: 'birkatKohanim',
+};
+
+/** Inline passages (Edot): from the row that opens one up to the row that ends it. */
+const REPETITION_SPANS: { kind: RepetitionKind; opens: (he: string) => boolean; ends: (he: string) => boolean }[] = [
+  // The heading "קדושה" (Mincha adds the note "בחזרת הש"ץ אומרים") to "אתה קדוש".
+  { kind: 'kedushah', opens: (he) => he === 'קדושה' || he.startsWith('קדושה בחזרת'), ends: (he) => he.startsWith('אתה קדוש') },
+  { kind: 'birkatKohanim', opens: (he) => he === 'ברכת כהנים', ends: (he) => he.startsWith('שים שלום') },
+];
+
+/**
+ * Marks the passages said only during the chazan's repetition so they stand apart from the
+ * silent Amidah: Kedushah, Modim DeRabbanan and Birkat Kohanim. Apply after `basicRow`, so the
+ * label sits on a row that is shown.
+ */
+export function withRepetition(rows: SiddurRow[], sectionId: SiddurSectionId): SiddurRow[] {
+  if (!sectionId.startsWith('amidah')) return rows;
+  const whole = REPETITION_SECTIONS[sectionId];
+  let span: RepetitionKind | undefined;
+  const kinds = rows.map((row): RepetitionKind | undefined => {
+    if (whole) return whole;
+    if (!row.he) return span;
+    const he = normaliseHe(plainText(row.he));
+    if (span && REPETITION_SPANS.some((x) => x.kind === span && x.ends(he))) span = undefined;
+    span = REPETITION_SPANS.find((x) => x.opens(he))?.kind ?? span;
+    return span ?? (isModimDerabbanan(he) ? 'modim' : undefined);
+  });
   return rows.map((row, i) => {
-    if (!hits[i]) return row;
-    const out: SiddurRow = { ...row, repetition: hits[i - 1] ? 'rest' : 'start' };
-    return hits[i + 1] ? out : { ...out, repetitionEnd: true };
+    const kind = kinds[i];
+    if (!kind) return row;
+    const out: SiddurRow = { ...row, repetition: kind };
+    if (kinds[i - 1] !== kind) out.repetitionStart = true;
+    if (kinds[i + 1] !== kind) out.repetitionEnd = true;
+    return out;
   });
 }
 

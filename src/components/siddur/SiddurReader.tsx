@@ -7,7 +7,7 @@ import { dayIn, type Loc } from '../../lib/calendar';
 import { TEMPLE_MOUNT } from '../../lib/jerusalem';
 import type { Service } from '../../lib/progress';
 import { resolveService, type ResolvedSection, type ServiceId, type SiddurSectionId } from '../../lib/siddur';
-import { getSiddurFlags } from '../../lib/siddurFlags';
+import { getSiddurFlags, tachanunDay } from '../../lib/siddurFlags';
 import { withActionMarks } from '../../lib/siddurActions';
 import { formatRefuahNames } from '../../lib/refuah';
 import { basicInstructions } from '../../lib/textStyle';
@@ -18,6 +18,7 @@ import {
   specialToday,
   withAmidahNotes,
   withRefuahNames,
+  withRepetition,
   withVariants,
   type ReaderRow,
   type SiddurRow,
@@ -76,6 +77,7 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
     () => getSiddurFlags(now, loc, tradition, flagsService(service)),
     [now, loc, tradition, service],
   );
+  const isTachanunDay = useMemo(() => tachanunDay(now, loc, flagsService(service)), [now, loc, service]);
   const resolved = useMemo(
     () => resolveService(nusach, service, flags, weekday).filter((r) => r.include),
     [nusach, service, flags, weekday],
@@ -99,7 +101,9 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
       resolved.map((r) => {
         const text = texts[r.section.ref];
         const all = text ? buildRows(text, r, { nikud, kabbalisticName }) : [];
-        const shown = basic ? all.map(basicRow).filter((x): x is SiddurRow => x !== null) : all;
+        const kept = basic ? all.map(basicRow).filter((x): x is SiddurRow => x !== null) : all;
+        // Modim DeRabbanan and Birkat Kohanim, set apart as the chazan's repetition only.
+        const shown = withRepetition(kept, r.section.id);
         // Ya'aleh V'Yavo's occasion lines, today's highlighted.
         const rows = withVariants(shown, r.section.id, flags.yaalehOccasion);
         return { id: r.section.id, rows };
@@ -117,7 +121,7 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
     );
     // Triangles at the words where you bow, stand straight or rise.
     const rows = actionMarkers
-      ? withActionMarks(resolved.map((r, i) => ({ id: r.section.id, rows: named[i] })), nusach, service, undefined, { sukkot: flags.sukkot })
+      ? withActionMarks(resolved.map((r, i) => ({ id: r.section.id, rows: named[i] })), nusach, service, undefined, { sukkot: flags.sukkot, tachanunDay: isTachanunDay })
       : named;
     return resolved.map((r, i) => {
       const intro: Item[] = hasSectionKavanah(r.section.id, kavanahNotes)
@@ -135,7 +139,7 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
         ],
       };
     });
-  }, [resolved, texts, flags, weekday, nikud, kabbalisticName, basic, kavanahNotes, nusach, service, refuahNames, actionMarkers]);
+  }, [resolved, texts, flags, weekday, nikud, kabbalisticName, basic, kavanahNotes, nusach, service, refuahNames, actionMarkers, isTachanunDay]);
 
   // The section a jump is heading for, retried once if its rows are not laid out yet.
   const jump = useRef<{ sectionIndex: number; retried: boolean } | null>(null);

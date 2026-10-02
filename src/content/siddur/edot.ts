@@ -244,6 +244,9 @@ const mincha: SiddurSection[] = [
     // Tisha B'Av only.
     { matchHe: ['בתשעה באב', 'ברוך אתה יהוה, מנחם ציון'], when: { fastDay: 'av' } },
     { matchHe: 'ברוך אתה יהוה, בונה ירושלים', when: NOT_TISHA_BAV },
+    // Birkat Kohanim (51-63, heading to the chazan's "Elokeinu") only at a late Mincha on a public
+    // fast, as the source's own note (52) says.
+    { segment: 51, to: 63, when: { fastDay: true } },
     {
       segment: 73,
       to: 105,
