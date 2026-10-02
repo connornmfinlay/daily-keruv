@@ -182,20 +182,37 @@ const REPETITION_SECTIONS: Partial<Record<SiddurSectionId, RepetitionKind>> = {
   amidahBirkatKohanim: 'birkatKohanim',
 };
 
-/** Inline passages (Edot): from the row that opens one up to the row that ends it. */
-const REPETITION_SPANS: { kind: RepetitionKind; opens: (he: string) => boolean; ends: (he: string) => boolean }[] = [
-  // The heading "קדושה" (Mincha adds the note "בחזרת הש"ץ אומרים") to "אתה קדוש".
-  { kind: 'kedushah', opens: (he) => he === 'קדושה' || he.startsWith('קדושה בחזרת'), ends: (he) => he.startsWith('אתה קדוש') },
-  { kind: 'birkatKohanim', opens: (he) => he === 'ברכת כהנים', ends: (he) => he.startsWith('שים שלום') },
+/** Inline passages (Edot, and both Rosh Chodesh Musafs): from the row that opens one up to the row that ends it. */
+const REPETITION_SPANS: {
+  kind: RepetitionKind;
+  opens: (he: string, sectionId: SiddurSectionId) => boolean;
+  ends: (he: string) => boolean;
+}[] = [
+  // The heading "קדושה" (Edot Mincha adds the note "בחזרת הש"ץ אומרים"), the Ashkenaz Musaf note
+  // "בחזרת הש"ץ אומרים כאן קדושה" (on weekdays the same note ends Divine Might, before the Kedushah
+  // section), or the Edot Musaf's Keter, up to "אתה קדוש".
+  {
+    kind: 'kedushah',
+    opens: (he, id) =>
+      he === 'קדושה' ||
+      he.startsWith('קדושה בחזרת') ||
+      he.startsWith('כתר יתנו') ||
+      (id === 'musafRoshChodesh' && he.startsWith('בחזרת הש"ץ אומרים כאן קדושה')),
+    ends: (he) => he.startsWith('אתה קדוש'),
+  },
+  { kind: 'birkatKohanim', opens: (he) => he.replace(/:$/, '') === 'ברכת כהנים', ends: (he) => he.startsWith('שים שלום') },
 ];
+
+/** Sections that hold an Amidah said aloud again by the chazan. */
+const hasRepetition = (id: SiddurSectionId) => id.startsWith('amidah') || id === 'musafRoshChodesh';
 
 /**
  * Marks the passages said only during the chazan's repetition so they stand apart from the
- * silent Amidah: Kedushah, Modim DeRabbanan and Birkat Kohanim. Apply after `basicRow`, so the
- * label sits on a row that is shown.
+ * silent Amidah (weekday and Rosh Chodesh Musaf): Kedushah, Modim DeRabbanan and Birkat Kohanim.
+ * Apply after `basicRow`, so the label sits on a row that is shown.
  */
 export function withRepetition(rows: SiddurRow[], sectionId: SiddurSectionId): SiddurRow[] {
-  if (!sectionId.startsWith('amidah')) return rows;
+  if (!hasRepetition(sectionId)) return rows;
   const whole = REPETITION_SECTIONS[sectionId];
   let span: RepetitionKind | undefined;
   const kinds = rows.map((row): RepetitionKind | undefined => {
@@ -203,7 +220,7 @@ export function withRepetition(rows: SiddurRow[], sectionId: SiddurSectionId): S
     if (!row.he) return span;
     const he = normaliseHe(plainText(row.he));
     if (span && REPETITION_SPANS.some((x) => x.kind === span && x.ends(he))) span = undefined;
-    span = REPETITION_SPANS.find((x) => x.opens(he))?.kind ?? span;
+    span = REPETITION_SPANS.find((x) => x.opens(he, sectionId))?.kind ?? span;
     return span ?? (isModimDerabbanan(he) ? 'modim' : undefined);
   });
   return rows.map((row, i) => {

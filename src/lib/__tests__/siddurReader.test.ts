@@ -2,6 +2,7 @@ import { resolveService, type ResolvedSection } from '../siddur';
 import type { SiddurFlags } from '../siddurFlags';
 import { basicRow, buildRows, flagsService, flattenText, segmentRange, specialToday, withRepetition, type SiddurRow } from '../siddurReader';
 import type { Segment } from '../siddurText';
+import musafSamples from './fixtures/siddur-musaf-samples.json';
 import samples from './fixtures/siddur-rule-samples.json';
 
 const plain: SiddurFlags = {
@@ -247,6 +248,32 @@ describe('withRepetition (real Sefaria segments)', () => {
       'kedushah',
       'kedushah>',
     ]);
+  });
+
+  it('sets apart Kedushah, Modim DeRabbanan and Birkat Kohanim in the Rosh Chodesh Musaf', () => {
+    const rc = { ...plain, roshChodesh: true, yaalehVeyavo: true, tachanun: false };
+    const musaf = (nusach: 'ashkenaz' | 'edot') => {
+      const r = resolveService(nusach, 'shacharit', rc, TUE).find((x) => x.section.id === 'musafRoshChodesh')!;
+      const rows = withRepetition(
+        buildRows({ he: musafSamples[nusach], en: [] }, r, { nikud: true, kabbalisticName: false }),
+        r.section.id,
+      );
+      return rows.filter((x) => x.repetition).map((x) => `${x.repetitionStart ? '<' : ''}${x.index}:${x.repetition}${x.repetitionEnd ? '>' : ''}`);
+    };
+    const span = (from: number, to: number, kind: string, skip: number[] = []) =>
+      Array.from({ length: to - from + 1 }, (_, i) => from + i)
+        .filter((n) => !skip.includes(n))
+        .map((n) => `${n === from ? '<' : ''}${n}:${kind}${n === to ? '>' : ''}`);
+    // Ashkenaz (Daat): the note "בחזרת הש"ץ אומרים כאן קדושה" (13) up to "אתה קדוש" (24); 20, 23,
+    // 38 and 70 are empty segments.
+    expect(musaf('ashkenaz')).toEqual([
+      ...span(13, 22, 'kedushah', [20]),
+      '<39:modim',
+      '40:modim>',
+      ...span(52, 71, 'birkatKohanim', [70]),
+    ]);
+    // Edot: Keter (8), Modim DeRabbanan (17), and Birkat Kohanim from its heading (22) to Sim Shalom.
+    expect(musaf('edot')).toEqual(['<8:kedushah>', '<17:modim>', ...span(22, 34, 'birkatKohanim')]);
   });
 
   it('marks a whole Ashkenaz Birkat Kohanim section as one block', () => {
