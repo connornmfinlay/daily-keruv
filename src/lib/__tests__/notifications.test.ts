@@ -223,3 +223,46 @@ describe('omer reminder', () => {
     expect(eveningDays(plan, 'Asia/Jerusalem')).toEqual(['2026-05-20']);
   });
 });
+
+describe('havdalah reminder', () => {
+  const only = (offsetMinutes = 0): NotificationPrefs => ({
+    reminders: defaultPrefs()
+      .reminders.filter((r) => r.kind === 'havdalah')
+      .map((r) => ({ ...r, at: { type: 'zman' as const, zman: 'tzeit' as const, offsetMinutes } })),
+    quietHours: null,
+  });
+
+  it('fires as each Shabbat ends, with Maariv first and then Havdalah', () => {
+    const plan = planNotifications(only(), SUN_11_OCT, 14, JERUSALEM, OPTS);
+    const windows = getRestWindows(SUN_11_OCT, new Date('2026-10-24T21:00:00Z'), JERUSALEM, OPTS);
+    expect(plan.map((n) => n.fireAt)).toEqual(windows.map((w) => w.end));
+    expect(plan.map((n) => n.titleKey)).toEqual(['havdalah.shabbat', 'havdalah.shabbat']);
+    // Minutes after Shabbat ends, as set in Reminders.
+    expect(planNotifications(only(5), SUN_11_OCT, 14, JERUSALEM, OPTS).map((n) => n.fireAt)).toEqual(
+      windows.map((w) => new Date(w.end.getTime() + 5 * MIN)),
+    );
+  });
+
+  it('after a Shabbat + Yom Tov window ending on Yom Tov: wine only', () => {
+    // NY: Shabbat 3 Oct 2026 (Shemini Atzeret) and Simchat Torah, Sunday 4 Oct.
+    const plan = planNotifications(only(), new Date('2026-09-30T04:00:00Z'), 7, NEW_YORK, OPTS);
+    expect(plan.map((n) => n.titleKey)).toEqual(['havdalah.yomTov']);
+    expect(plan[0].fireAt.toISOString().startsWith('2026-10-04')).toBe(true);
+  });
+
+  it('after Yom Kippur: a flame lit before it and no spices, with the custom on Shabbat', () => {
+    // Monday 21 Sep 2026, and Shabbat 12 Oct 2024.
+    const weekday = planNotifications(only(), new Date('2026-09-20T21:00:00Z'), 1, JERUSALEM, OPTS);
+    expect(weekday.map((n) => n.titleKey)).toEqual(['havdalah.yomKippur']);
+    const shabbat = planNotifications(only(), new Date('2024-10-11T21:00:00Z'), 1, JERUSALEM, OPTS);
+    expect(shabbat.map((n) => n.titleKey)).toEqual(['havdalah.yomKippurShabbat']);
+  });
+
+  it("when Tisha B'Av begins as Shabbat ends: the flame that night, the cup after the fast", () => {
+    // 9 Av 5785 fell on Shabbat 2 Aug 2025, so the fast was on Sunday 3 Aug.
+    const plan = planNotifications(only(), new Date('2025-08-01T21:00:00Z'), 3, JERUSALEM, OPTS);
+    expect(plan.map((n) => n.titleKey)).toEqual(['havdalah.tishaBav', 'havdalah.afterTishaBav']);
+    const tzeit = getZmanim(new Date('2025-08-03T09:00:00Z'), JERUSALEM).tzeit!;
+    expect(plan[1].fireAt).toEqual(tzeit);
+  });
+});

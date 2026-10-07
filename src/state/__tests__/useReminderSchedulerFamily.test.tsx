@@ -8,6 +8,7 @@ import { useReminderScheduler } from '../useReminderScheduler';
 
 jest.mock('../../services/scheduler', () => ({
   RECAP_ROUTE: '/recap',
+  NOTIFICATION_ROUTES: ['/recap', '/siddur/maariv', '/siddur/havdalah'],
   rescheduleNotifications: jest.fn(() => Promise.resolve(0)),
 }));
 jest.mock('expo-notifications', () => ({ useLastNotificationResponse: () => null }));

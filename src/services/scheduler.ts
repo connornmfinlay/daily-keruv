@@ -19,6 +19,16 @@ import type { RestOpts } from '../lib/shabbat';
 export const MAX_SCHEDULED = 60;
 /** Route carried in the pre-Shabbat notification's `data`, opened when it is tapped. */
 export const RECAP_ROUTE = '/recap';
+/** The Havdalah reminder opens Maariv, which ends with Havdalah at home after Shabbat... */
+export const MAARIV_ROUTE = '/siddur/maariv';
+/** ...or, after a weekday Yom Tov or Yom Kippur and after Tisha B'Av, the Havdalah page. */
+export const HAVDALAH_ROUTE = '/siddur/havdalah';
+
+/** Routes a tapped notification may open. */
+export const NOTIFICATION_ROUTES: readonly string[] = [RECAP_ROUTE, MAARIV_ROUTE, HAVDALAH_ROUTE];
+
+/** Saturday-night Havdalah reminders, whose Maariv ends with Havdalah (or, before Tisha B'Av, without it). */
+const SATURDAY_NIGHT = new Set(['havdalah.shabbat', 'havdalah.yomKippurShabbat', 'havdalah.tishaBav']);
 /** How many days ahead to schedule; re-run on each app open to roll forward. */
 export const PLAN_DAYS = 7;
 
@@ -142,6 +152,9 @@ async function run({
         body: t(item.titleKey ?? `notifications.${item.kind}`, bodyParams(item.params, lang)),
         // The pre-Shabbat reminder opens the weekly recap when tapped.
         ...(item.kind === 'preShabbat' ? { data: { route: RECAP_ROUTE } } : {}),
+        ...(item.kind === 'havdalah'
+          ? { data: { route: SATURDAY_NIGHT.has(item.titleKey ?? '') ? MAARIV_ROUTE : HAVDALAH_ROUTE } }
+          : {}),
       },
       trigger: {
         type: Notifications.SchedulableTriggerInputTypes.DATE,

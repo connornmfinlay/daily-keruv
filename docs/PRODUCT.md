@@ -74,6 +74,12 @@ Kavanah, Guide).
   quiet hours). Prayer reminders can be tied to zmanim (e.g. "30 min before sunset
   for Mincha"). **No notifications on Shabbat or Yom Tov**; work out the window locally
   from candle lighting to havdalah for the user's location.
+  **Havdalah reminder (added 2026-10-07):** when Shabbat or Yom Tov ends, a reminder of the order:
+  Maariv first (with Atah Chonantanu), then Havdalah, worded for the day (after Yom Tov: wine only;
+  after Yom Kippur: a flame lit before it, no spices; when Tisha B'Av begins: the flame only, and the
+  cup after the fast). Sources: SA OC 294:1, 296:1, 491:1, 556:1, 624:3-4. On Saturday night the
+  siddur's Maariv ends with "Havdalah at home, after Maariv" (not when Tisha B'Av begins), and the
+  reminder opens it.
 - **Books for bite-sized reading (first set):**
   - Talmud (Bavli; Daf Yomi-style option)
   - **Midrash (Rabbah, Tanchuma) and Orot (Rav Kook) removed (decided 2026-09-28):** they didn't work.

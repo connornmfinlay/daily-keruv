@@ -105,6 +105,9 @@ const amidah = (ref: string, enSegments: number | undefined, extra: SegmentRule[
 
 const TACHANUN = { tachanun: true } as const;
 
+/** Havdalah at home: its own page, and the end of Arvit after Shabbat. */
+const HAVDALAH_REF = 'Havdalah, Havdala';
+
 const W = 'Weekday Shacharit, ';
 const RC = 'Rosh Hodesh, ';
 const ON_RC = { roshChodesh: true } as const;
@@ -285,6 +288,12 @@ const maariv: SiddurSection[] = [
     when: { omer: true },
   }),
   s('aleinu', 'Aleinu', 'עלינו', 'Weekday Arvit, Alenu', { enSegments: 3 }),
+  // After Maariv, Havdalah over the cup at home (SA OC 294:1, 296:1). Not when Tisha B'Av begins:
+  // the cup then waits for the end of the fast (556:1).
+  s('havdalah', 'Havdalah at home, after Maariv', 'הבדלה בבית, אחרי ערבית', HAVDALAH_REF, {
+    enSegments: 16,
+    when: { motzaeiShabbat: true, ...NOT_TISHA_BAV },
+  }),
 ];
 
 export const EDOT: SiddurContent = {
@@ -325,7 +334,7 @@ export const EDOT: SiddurContent = {
       ),
     ],
     // The English stops before the after-blessing (checked 2026-09-29).
-    havdalah: [s('havdalah', 'Havdalah', 'הבדלה', 'Havdalah, Havdala', { enSegments: 16 })],
+    havdalah: [s('havdalah', 'Havdalah', 'הבדלה', HAVDALAH_REF, { enSegments: 16 })],
     birkatHalevana: [s('birkatHalevana', 'Kiddush Levana', 'ברכת הלבנה', 'Blessing of the Moon')],
     chanukahLights: [
       s(

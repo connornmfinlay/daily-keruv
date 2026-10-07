@@ -71,6 +71,9 @@ describe('rescheduleNotifications', () => {
     expect(first.content.title).toBe('t:notifications.appName');
     expect(first.content.body).toMatch(/^t:notifications\./);
     expect(requests.some((r) => r.content.body === 't:notifications.preShabbatRule')).toBe(true);
+    // Tapping the Havdalah reminder opens Maariv, which ends with Havdalah at home.
+    const havdalah = requests.find((r) => r.content.body === 't:havdalah.shabbat');
+    expect(havdalah?.content.data).toEqual({ route: '/siddur/maariv' });
   });
 
   it(`caps the number scheduled at ${MAX_SCHEDULED}`, async () => {

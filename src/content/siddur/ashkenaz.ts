@@ -35,6 +35,9 @@ const VESHINANTAM_HE = 'Siddur Veshinantam ';
 
 const ASY = { aseretYemeiTeshuva: true } as const;
 
+/** Havdalah at home (Daat Hebrew, CC0 English): its own page, and the end of Maariv after Shabbat. */
+const HAVDALAH_REF = 'Shabbat, Havdalah';
+
 /** Any day but Tisha B'Av: Condition has no negation, so list the other fasts. */
 const NOT_TISHA_BAV = {
   any: [{ fastDay: false }, { fastDay: 'gedaliah' }, { fastDay: 'tevet' }, { fastDay: 'esther' }, { fastDay: 'tammuz' }],
@@ -452,6 +455,12 @@ const maariv: SiddurSection[] = [
   s('ledavid', 'LeDavid (Psalm 27)', 'לדוד ה׳ אורי', 'Weekday, Maariv, LeDavid', {
     when: { ledavid: true },
   }),
+  // After Maariv, Havdalah over the cup at home (SA OC 294:1, 296:1). Not when Tisha B'Av begins:
+  // the cup then waits for the end of the fast (556:1).
+  s('havdalah', 'Havdalah at home, after Maariv', 'הבדלה בבית, אחרי ערבית', HAVDALAH_REF, {
+    versions: DAAT_HE_CC0_EN,
+    when: { motzaeiShabbat: true, ...NOT_TISHA_BAV },
+  }),
 ];
 
 export const ASHKENAZ: SiddurContent = {
@@ -516,14 +525,7 @@ export const ASHKENAZ: SiddurContent = {
         { hebrewOnly: true, versions: { he: 'Daat Siddur Ashkenaz' } },
       ),
     ],
-    havdalah: [
-      s('havdalah', 'Havdalah', 'הבדלה', 'Shabbat, Havdalah', {
-        versions: {
-          he: 'Daat Siddur Ashkenaz',
-          en: 'Sefaria Community Translation',
-        },
-      }),
-    ],
+    havdalah: [s('havdalah', 'Havdalah', 'הבדלה', HAVDALAH_REF, { versions: DAAT_HE_CC0_EN })],
     birkatHalevana: [
       s('birkatHalevana', 'Kiddush Levana', 'קידוש לבנה', 'Weekday, Maariv, Birkat HaLevana'),
     ],

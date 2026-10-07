@@ -112,7 +112,7 @@ it('keeps the requested Ashkenaz sequence and Omer before Alenu in both nusachim
   ]);
   const maariv = ids('ashkenaz', 'maariv');
   expect(maariv.slice(0, 3)).toEqual(['vehuRachum', 'barchu', 'shema']);
-  expect(maariv.slice(-7)).toEqual([
+  expect(maariv.slice(-8)).toEqual([
     'kaddishShalem',
     'viyehiNoam',
     'veyitenLekha',
@@ -120,6 +120,8 @@ it('keeps the requested Ashkenaz sequence and Omer before Alenu in both nusachim
     'aleinu',
     'mournersKaddish',
     'ledavid',
+    // Havdalah at home, after Maariv on Saturday night.
+    'havdalah',
   ]);
   for (const nusach of ['ashkenaz', 'edot'] as const) {
     const order = ids(nusach, 'maariv');

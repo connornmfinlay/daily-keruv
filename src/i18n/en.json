@@ -477,6 +477,14 @@
     "preShabbatRule": "Shabbat is almost here! Tap for a look at your week. A reminder: opening the app on Shabbat or Yom Tov resets your joint streak, so it's best left closed until havdalah.",
     "custom": "A gentle reminder from Daily Keruv."
   },
+  "havdalah": {
+    "shabbat": "Shavua tov! Shabbat is over. Daven Maariv first, with Atah Chonantanu in the Amidah, then make Havdalah at home over wine, spices and a flame. It's best not to eat until after Havdalah.",
+    "yomTov": "Yom Tov is over. Daven Maariv first, with Atah Chonantanu in the Amidah, then make Havdalah at home over wine alone: after Yom Tov there are no spices or flame.",
+    "yomKippur": "Yom Kippur is over. May you be sealed for good! Daven Maariv first, with Atah Chonantanu in the Amidah, then make Havdalah at home over wine and a flame lit before Yom Kippur, without spices, and break your fast.",
+    "yomKippurShabbat": "Yom Kippur is over. May you be sealed for good! Daven Maariv first, with Atah Chonantanu in the Amidah, then make Havdalah at home over wine and a flame lit before Yom Kippur, and break your fast. As it was also Shabbat, some add spices and some don't: follow your community.",
+    "tishaBav": "Shabbat is over and Tisha B'Av begins. Daven Maariv with Atah Chonantanu in the Amidah. Tonight say only the blessing over the flame (Borei me'orei ha'esh); Havdalah over wine waits until the fast ends tomorrow night.",
+    "afterTishaBav": "The fast is over. Make Havdalah over wine now, before you eat, without spices or a flame."
+  },
   "reminders": {
     "title": "Reminders",
     "shabbatNote": "Nothing is sent on Shabbat or Yom Tov, from candle lighting to havdalah where you are.",
@@ -489,6 +497,7 @@
       "kavanah": "Kavanah lesson",
       "mitzvah": "Mitzvah of the day",
       "preShabbat": "Weekly recap before Shabbat and Yom Tov",
+      "havdalah": "When Shabbat and Yom Tov end",
       "custom": "Custom reminder"
     },
     "days": "Days",
@@ -519,6 +528,8 @@
     "offset": "Minutes after the zman (negative for before)",
     "beforeCandleLighting": "Minutes before candle lighting",
     "preShabbatHint": "Sent on the day before Shabbat or Yom Tov, a few hours before candle lighting by default. It opens your weekly recap, with a reminder that opening the app on Shabbat or Yom Tov resets the joint streak.",
+    "havdalahHint": "Sent when Shabbat or Yom Tov ends where you are, as a reminder of the order: Maariv first, then Havdalah. The wording follows the day: after Yom Tov, after Yom Kippur, or when Tisha B'Av begins.",
+    "afterHavdalah": "Minutes after Shabbat ends",
     "invalidTime": "Enter a time as HH:MM, e.g. 07:30.",
     "invalidMinutes": "Enter a whole number of minutes.",
     "zmanim": {
@@ -739,6 +750,7 @@
     "footnote": "Footnote",
     "sectionPending": "This section will appear once it is downloaded.",
     "jumpToAmidah": "Jump to Amidah",
+    "showEarlier": "↑ Show the earlier prayers",
     "sections": "Sections",
     "unknownService": "This prayer was not found.",
     "kavanah": {

@@ -1,11 +1,11 @@
 import * as Notifications from 'expo-notifications';
-import { useRouter } from 'expo-router';
+import { useRouter, type Href } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 
 import i18n from '../i18n';
 import { privateReminders as buildPrivateReminders } from '../lib/familyPurity';
-import { RECAP_ROUTE, rescheduleNotifications } from '../services/scheduler';
+import { NOTIFICATION_ROUTES, rescheduleNotifications } from '../services/scheduler';
 import { useFamilyPurity } from './familyPurity';
 import { useNotificationPrefs } from './notifications';
 import { usePersonalDates } from './personalDates';
@@ -108,7 +108,7 @@ export function useReminderScheduler(active: boolean): void {
   ]);
 }
 
-/** Opens the weekly recap when the pre-Shabbat notification is tapped (once per tap). */
+/** Opens a notification's route when it is tapped (once per tap): the recap, or Maariv after Shabbat. */
 function useOpenRecapFromNotification(active: boolean): void {
   const router = useRouter();
   const response = Notifications.useLastNotificationResponse();
@@ -116,6 +116,7 @@ function useOpenRecapFromNotification(active: boolean): void {
   useEffect(() => {
     if (!active || !response || handled.current === response) return;
     handled.current = response;
-    if (response.notification.request.content.data?.route === RECAP_ROUTE) router.push(RECAP_ROUTE);
+    const route = response.notification.request.content.data?.route;
+    if (typeof route === 'string' && NOTIFICATION_ROUTES.includes(route)) router.push(route as Href);
   }, [active, response, router]);
 }

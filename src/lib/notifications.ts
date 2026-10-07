@@ -23,6 +23,7 @@ export type ReminderKind =
   | 'kavanah'
   | 'mitzvah'
   | 'preShabbat'
+  | 'havdalah'
   | 'omer'
   | 'holidayPrep'
   | 'fastEve'
@@ -37,7 +38,7 @@ export type ReminderKind =
 /**
  * When a reminder fires. For `preShabbat` a `zman` time is relative to candle lighting
  * (the start of the rest window) and its `zman` key is ignored; a `clock` time fires at
- * that time on the erev day.
+ * that time on the erev day. For `havdalah` it is minutes after the rest window ends.
  */
 export type ReminderTime =
   | { type: 'clock'; hhmm: string }
@@ -118,6 +119,15 @@ export function defaultPrefs(): NotificationPrefs {
         at: { type: 'zman', zman: 'sunset', offsetMinutes: PRE_SHABBAT_OFFSET_MIN },
         // Invites a look at the recap and explains that opening the app on Shabbat / Yom Tov loses the streak.
         titleKey: 'notifications.preShabbatRule',
+      },
+      {
+        id: 'havdalah',
+        kind: 'havdalah',
+        enabled: true,
+        days: ALL_DAYS,
+        // When Shabbat or Yom Tov ends: Maariv first, then Havdalah (the zman key is ignored).
+        at: { type: 'zman', zman: 'tzeit', offsetMinutes: 0 },
+        titleKey: 'havdalah.shabbat',
       },
       {
         id: 'omer',
@@ -286,6 +296,25 @@ function preShabbatFire(reminder: Reminder, window: RestWindow, loc: Loc): Date 
 }
 
 /**
+ * How a rest window ends, for the Havdalah reminder: Havdalah is said in Maariv and then over a
+ * cup (SA OC 294:1, 296:1). After Shabbat with wine, spices and a flame; after Yom Tov with wine
+ * only (491:1); after Yom Kippur with wine and a flame, no spices (624:3-4, and on Shabbat
+ * practice varies: Mishnah Berurah 624:5). When Tisha B'Av begins as Shabbat ends, only the flame
+ * that night and the cup after the fast (556:1).
+ */
+function havdalahKey(window: RestWindow, loc: Loc): string {
+  const last = dayOf(window.end, loc.timeZone);
+  const fastOn = (d: CivilDay) => fastDaysBetween(d, d, loc.israel).map((f) => f.id);
+  const shabbat = weekday(last) === 6;
+  if (fastOn(last).includes('yom-kippur')) return shabbat ? 'havdalah.yomKippurShabbat' : 'havdalah.yomKippur';
+  if (shabbat && fastOn(shiftDay(last, 1)).includes('tisha-bav')) return 'havdalah.tishaBav';
+  return shabbat ? 'havdalah.shabbat' : 'havdalah.yomTov';
+}
+
+/** Minutes after the rest window ends that the Havdalah reminder fires (never before it ends). */
+const havdalahDelay = (reminder: Reminder) => (reminder.at.type === 'zman' ? Math.max(0, reminder.at.offsetMinutes) : 0);
+
+/**
  * Concrete notifications for the `days` civil days (in `loc.timeZone`) starting with the
  * day containing `from`, at or after `from`, sorted by time. Anything inside a Shabbat /
  * Yom Tov window or quiet hours is dropped. `preShabbat` fires once per rest window.
@@ -365,6 +394,19 @@ export function planNotifications(
         push(reminder, preShabbatFire(reminder, w, loc), {
           ...(w.kind === 'yomtov' ? { titleKey: 'holidayReminders.preYomTovRule' } : {}),
         });
+      }
+      continue;
+    }
+    if (reminder.kind === 'havdalah') {
+      const delay = havdalahDelay(reminder) * MIN_MS;
+      for (const w of windows) {
+        push(reminder, new Date(w.end.getTime() + delay), { titleKey: havdalahKey(w, loc) });
+      }
+      // Tisha B'Av after Shabbat: the Havdalah over the cup waits for the end of the fast.
+      for (const fast of fastDaysBetween(firstDay, lastDay, loc.israel)) {
+        if (fast.id !== 'tisha-bav' || weekday(fast.day) !== 0) continue;
+        const ends = zmanOn(fast.day, 'tzeit', loc);
+        if (ends) push(reminder, new Date(ends.getTime() + delay), { titleKey: 'havdalah.afterTishaBav' });
       }
       continue;
     }

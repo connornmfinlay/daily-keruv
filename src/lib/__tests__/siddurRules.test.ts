@@ -302,3 +302,23 @@ describe('Song of the Day shows only today\'s psalm', () => {
     expect(kept('edot', EDOT_RC, 'songOfTheDayRoshChodesh', rc, 5)).toEqual([1, 12, 13, 15, 16, 17, 18, 19]);
   });
 });
+
+describe('Havdalah at home after Maariv', () => {
+  const ids = (nusach: Nusach, f: SiddurFlags) =>
+    resolveService(nusach, 'maariv', f, 6)
+      .filter((r) => r.include)
+      .map((r) => r.section.id);
+
+  it.each(['ashkenaz', 'edot'] as Nusach[])('%s: ends Maariv after Shabbat, not on weekdays or before Tisha B\'Av', (nusach) => {
+    const saturdayNight = { ...summer, motzaeiShabbat: true };
+    expect(ids(nusach, saturdayNight).at(-1)).toBe('havdalah');
+    expect(ids(nusach, summer)).not.toContain('havdalah');
+    // Tisha B'Av begins as Shabbat ends: the cup waits for the end of the fast.
+    expect(ids(nusach, { ...saturdayNight, fastDay: 'av' })).not.toContain('havdalah');
+    // The same text as the Havdalah page.
+    const page = siddurContent(nusach).services.havdalah[0];
+    const inMaariv = siddurContent(nusach).services.maariv.find((x) => x.id === 'havdalah')!;
+    expect(inMaariv.ref).toBe(page.ref);
+    expect(inMaariv.titleEn).toBe('Havdalah at home, after Maariv');
+  });
+});

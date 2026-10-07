@@ -118,6 +118,24 @@ function TimePicker({ reminder }: { reminder: Reminder }) {
   const at = reminder.at;
   const preShabbat = reminder.kind === 'preShabbat';
 
+  // Havdalah follows the end of Shabbat / Yom Tov: only how many minutes after it.
+  if (reminder.kind === 'havdalah') {
+    return (
+      <ValidatedField
+        key={`${reminder.id}-after`}
+        label={t('reminders.afterHavdalah')}
+        testID={`${reminder.id}-offset`}
+        initial={String(at.type === 'zman' ? at.offsetMinutes : 0)}
+        error={t('reminders.invalidMinutes')}
+        parse={(text) => {
+          const n = parseMinutes(text);
+          return n !== null && n >= 0;
+        }}
+        onValid={(text) => setTime(reminder.id, { type: 'zman', zman: 'tzeit', offsetMinutes: parseMinutes(text) ?? 0 })}
+      />
+    );
+  }
+
   const modes: Option<ReminderTime['type']>[] = [
     { value: 'clock', label: t('reminders.mode.clock') },
     {
@@ -229,13 +247,15 @@ function ReminderRow({ reminder }: { reminder: Reminder }) {
       </View>
       {reminder.enabled ? (
         <>
-          {reminder.kind === 'preShabbat' || reminder.kind === 'omer' || holiday ? (
+          {reminder.kind === 'preShabbat' || reminder.kind === 'havdalah' || reminder.kind === 'omer' || holiday ? (
             <Text style={{ color: theme.colors.textMuted, fontSize: theme.font.sm }}>
               {reminder.kind === 'omer'
                 ? t('omer.reminderHint')
                 : holiday
                   ? t(`holidayReminders.hint.${reminder.kind}`)
-                  : t('reminders.preShabbatHint')}
+                  : reminder.kind === 'havdalah'
+                    ? t('reminders.havdalahHint')
+                    : t('reminders.preShabbatHint')}
             </Text>
           ) : (
             <DayPicker reminder={reminder} />
