@@ -77,8 +77,9 @@ Kavanah, Guide).
   **Havdalah reminder (added 2026-10-07):** when Shabbat or Yom Tov ends, a reminder of the order:
   Maariv first (with Atah Chonantanu), then Havdalah, worded for the day (after Yom Tov: wine only;
   after Yom Kippur: a flame lit before it, no spices; when Tisha B'Av begins: the flame only, and the
-  cup after the fast). Sources: SA OC 294:1, 296:1, 491:1, 556:1, 624:3-4. On Saturday night the
-  siddur's Maariv ends with "Havdalah at home, after Maariv" (not when Tisha B'Av begins), and the
+  cup after the fast). Sources: SA OC 294:1, 296:1, 491:1, 556:1, 624:3-4. After Shabbat and after
+  Yom Tov the siddur's Maariv ends with "Havdalah at home, after Maariv" (not when Yom Tov or Tisha
+  B'Av begins; after Yom Tov without spices or flame, after Yom Kippur without spices), and the
   reminder opens it.
 - **Books for bite-sized reading (first set):**
   - Talmud (Bavli; Daf Yomi-style option)

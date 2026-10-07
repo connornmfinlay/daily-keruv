@@ -24,6 +24,7 @@ const plain: SiddurFlags = {
   sukkot: false,
   fastDay: null,
   motzaeiShabbat: false,
+  motzaeiYomTov: null,
   yomTovThisWeek: false,
 };
 const TUE = 2;

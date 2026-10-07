@@ -56,6 +56,7 @@ describe('getSiddurFlags', () => {
       sukkot: false,
       fastDay: null,
       motzaeiShabbat: false,
+      motzaeiYomTov: null,
       yomTovThisWeek: false,
     });
     expect(flags('2026-11-03', 'mincha').tachanun).toBe(true);
@@ -277,5 +278,23 @@ describe('tachanunDay', () => {
     expect(day('2026-11-10', 'shacharit')).toBe(false);
     // The evening of 1 Kislev, going into 2 Kislev.
     expect(day('2026-11-11', 'maariv')).toBe(true);
+  });
+});
+
+describe('motzaeiYomTov', () => {
+  it('is set at Maariv after a Yom Tov ends into a weekday or Chol HaMoed, not into Yom Tov or Shabbat', () => {
+    // Yom Kippur 5787: Monday 21 Sep 2026.
+    expect(flags('2026-09-21', 'maariv').motzaeiYomTov).toBe('yomKippur');
+    expect(flags('2026-09-21', 'mincha').motzaeiYomTov).toBeNull();
+    // Rosh Hashana 5787 (Sat-Sun 12-13 Sep): its first night leads into the second day.
+    expect(flags('2026-09-12', 'maariv').motzaeiYomTov).toBeNull();
+    expect(flags('2026-09-13', 'maariv').motzaeiYomTov).toBe('yomTov');
+    // Sukkot's first day in Israel (Sat 26 Sep 2026) ends into Chol HaMoed, and is also Motza'ei Shabbat.
+    expect(flags('2026-09-26', 'maariv')).toMatchObject({ motzaeiYomTov: 'yomTov', motzaeiShabbat: true });
+    // Outside Israel the first day leads into the second.
+    expect(flags('2026-09-26', 'maariv', NEW_YORK).motzaeiYomTov).toBeNull();
+    expect(flags('2026-09-27', 'maariv', NEW_YORK).motzaeiYomTov).toBe('yomTov');
+    // An ordinary weekday.
+    expect(flags('2026-11-03', 'maariv').motzaeiYomTov).toBeNull();
   });
 });

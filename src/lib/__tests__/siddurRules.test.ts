@@ -25,6 +25,7 @@ const summer: SiddurFlags = {
   sukkot: false,
   fastDay: null,
   motzaeiShabbat: false,
+  motzaeiYomTov: null,
   yomTovThisWeek: false,
 };
 const winter: SiddurFlags = {
@@ -38,7 +39,7 @@ function hidden(nusach: Nusach, service: ServiceId, f: SiddurFlags): Record<stri
   const out: Record<string, number[]> = {};
   for (const r of resolveService(nusach, service, f, 2)) {
     const he = SAMPLES[r.section.ref];
-    if (!he || !r.segmentFilter) continue;
+    if (!he || !r.segmentFilter || !r.include) continue;
     const gone = he.map((h, i) => (r.segmentFilter!(i + 1, h) ? 0 : i + 1)).filter(Boolean);
     if (gone.length)
       out[
@@ -308,6 +309,42 @@ describe('Havdalah at home after Maariv', () => {
     resolveService(nusach, 'maariv', f, 6)
       .filter((r) => r.include)
       .map((r) => r.section.id);
+
+  /** Segments of the Maariv Havdalah hidden on a night, from the real Sefaria text. */
+  const hiddenHavdalah = (nusach: Nusach, f: SiddurFlags) => {
+    const r = resolveService(nusach, 'maariv', f, 0).find((x) => x.section.id === 'havdalah')!;
+    const he = SAMPLES[r.section.ref];
+    return he.map((h, i) => (r.segmentFilter!(i + 1, h) ? 0 : i + 1)).filter(Boolean);
+  };
+  const afterYomTov = { ...summer, motzaeiYomTov: 'yomTov' as const };
+  const afterYomKippur = { ...summer, motzaeiYomTov: 'yomKippur' as const };
+
+  it.each(['ashkenaz', 'edot'] as Nusach[])('%s: ends Maariv after Yom Tov and Yom Kippur too', (nusach) => {
+    expect(ids(nusach, afterYomTov).at(-1)).toBe('havdalah');
+    expect(ids(nusach, afterYomKippur).at(-1)).toBe('havdalah');
+    // Not on a Saturday night that begins Yom Tov.
+    expect(ids(nusach, { ...summer, motzaeiShabbat: true, isRestDay: true })).not.toContain('havdalah');
+  });
+
+  it('after Shabbat all of it; after Yom Tov wine alone; after Yom Kippur wine and a flame', () => {
+    const he = (nusach: Nusach, n: number) =>
+      normaliseHe(SAMPLES[siddurContent(nusach).services.havdalah[0].ref][n - 1]);
+    // Ashkenaz (Daat): 13 spices, 15 flame.
+    expect(he('ashkenaz', 13)).toContain('בשמים');
+    expect(he('ashkenaz', 15)).toContain('מאורי האש');
+    expect(hiddenHavdalah('ashkenaz', { ...summer, motzaeiShabbat: true })).toEqual([]);
+    expect(hiddenHavdalah('ashkenaz', afterYomTov)).toEqual([13, 15]);
+    expect(hiddenHavdalah('ashkenaz', afterYomKippur)).toEqual([13]);
+    // Edot: 12 spices, 13-14 the flame (its instruction and blessing).
+    expect(he('edot', 12)).toContain('בשמים');
+    expect(he('edot', 14)).toContain('מאורי האש');
+    expect(hiddenHavdalah('edot', { ...summer, motzaeiShabbat: true })).toEqual([]);
+    expect(hiddenHavdalah('edot', afterYomTov)).toEqual([12, 13, 14]);
+    expect(hiddenHavdalah('edot', afterYomKippur)).toEqual([12]);
+    // Part of the text on those nights, not "added today".
+    const r = resolveService('ashkenaz', 'maariv', { ...summer, motzaeiShabbat: true }, 6).find((x) => x.section.id === 'havdalah')!;
+    expect(r.isInsert!(13, '')).toBe(false);
+  });
 
   it.each(['ashkenaz', 'edot'] as Nusach[])('%s: ends Maariv after Shabbat, not on weekdays or before Tisha B\'Av', (nusach) => {
     const saturdayNight = { ...summer, motzaeiShabbat: true };

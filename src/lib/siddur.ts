@@ -173,6 +173,9 @@ export type Condition = {
   aseretYemeiTeshuva?: boolean;
   aneinu?: boolean;
   motzaeiShabbat?: boolean;
+  motzaeiYomTov?: boolean | NonNullable<SiddurFlags['motzaeiYomTov']>;
+  /** Shabbat or Yom Tov (at Maariv: the coming day). */
+  isRestDay?: boolean;
   yomTovThisWeek?: boolean;
   roshChodesh?: boolean;
   cholHamoed?: boolean;
@@ -195,9 +198,14 @@ export type Condition = {
  *   `matchHe` (tags and nikud are ignored). `notHe` vetoes the match when found anywhere
  *   in the segment, e.g. a segment that offers both the summer and winter wording inline.
  */
-export type SegmentRule =
+/**
+ * Hides segments when `when` does not hold; when it holds they are today's inserts, unless `quiet`
+ * (part of the text on the days it is said at all, e.g. the spices in Havdalah after Shabbat).
+ */
+export type SegmentRule = (
   | { segment: number; to?: number; when: Condition }
-  | { matchHe: string | string[]; notHe?: string | string[]; when: Condition };
+  | { matchHe: string | string[]; notHe?: string | string[]; when: Condition }
+) & { quiet?: boolean };
 
 export type SiddurSection = {
   id: SiddurSectionId;
@@ -283,6 +291,8 @@ export function evalCondition(c: Condition | undefined, f: SiddurFlags, weekday:
     boolMatches(c.aseretYemeiTeshuva, f.aseretYemeiTeshuva) &&
     boolMatches(c.aneinu, f.aneinu) &&
     boolMatches(c.motzaeiShabbat, f.motzaeiShabbat) &&
+    nullableMatches(c.motzaeiYomTov, f.motzaeiYomTov) &&
+    boolMatches(c.isRestDay, f.isRestDay) &&
     boolMatches(c.yomTovThisWeek, f.yomTovThisWeek) &&
     boolMatches(c.roshChodesh, f.roshChodesh) &&
     boolMatches(c.cholHamoed, f.cholHamoed) &&
@@ -350,7 +360,7 @@ export function resolveService(
     if (!rules?.length) return { section, include };
     const segmentFilter = (i: number, heText: string) =>
       !rules.some((r) => ruleMatches(r, i, heText) && !evalCondition(r.when, flags, weekday));
-    const isInsert = (i: number, heText: string) => rules.some((r) => ruleMatches(r, i, heText));
+    const isInsert = (i: number, heText: string) => rules.some((r) => !r.quiet && ruleMatches(r, i, heText));
     return { section, include, segmentFilter, isInsert };
   });
 }

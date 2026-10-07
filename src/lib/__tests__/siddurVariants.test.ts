@@ -228,6 +228,7 @@ describe("buildRows with Ya'aleh V'Yavo", () => {
     sukkot: false,
     fastDay: null,
     motzaeiShabbat: false,
+    motzaeiYomTov: null,
     yomTovThisWeek: false,
   };
   const TUE = 2;

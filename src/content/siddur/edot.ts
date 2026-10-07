@@ -288,11 +288,17 @@ const maariv: SiddurSection[] = [
     when: { omer: true },
   }),
   s('aleinu', 'Aleinu', 'עלינו', 'Weekday Arvit, Alenu', { enSegments: 3 }),
-  // After Maariv, Havdalah over the cup at home (SA OC 294:1, 296:1). Not when Tisha B'Av begins:
-  // the cup then waits for the end of the fast (556:1).
+  // After Arvit, Havdalah over the cup at home (SA OC 294:1, 296:1), after Shabbat, except when Yom
+  // Tov or Tisha B'Av begins (the cup waits for the end of the fast: 556:1), and after Yom Tov.
   s('havdalah', 'Havdalah at home, after Maariv', 'הבדלה בבית, אחרי ערבית', HAVDALAH_REF, {
     enSegments: 16,
-    when: { motzaeiShabbat: true, ...NOT_TISHA_BAV },
+    when: { any: [{ motzaeiShabbat: true, isRestDay: false, ...NOT_TISHA_BAV }, { motzaeiYomTov: true }] },
+    // 12 spices, 13-14 the flame: after Yom Tov, wine alone (491:1); after Yom Kippur, with a
+    // flame (624:3-4). The source's own note (11) says the same.
+    segmentRules: [
+      { segment: 12, when: { motzaeiShabbat: true }, quiet: true },
+      { segment: 13, to: 14, when: { any: [{ motzaeiShabbat: true }, { motzaeiYomTov: 'yomKippur' }] }, quiet: true },
+    ],
   }),
 ];
 

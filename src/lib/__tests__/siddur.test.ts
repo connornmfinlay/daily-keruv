@@ -39,6 +39,7 @@ const plain: SiddurFlags = {
   sukkot: false,
   fastDay: null,
   motzaeiShabbat: false,
+  motzaeiYomTov: null,
   yomTovThisWeek: false,
 };
 const flags = (over: Partial<SiddurFlags> = {}): SiddurFlags => ({

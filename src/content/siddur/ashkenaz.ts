@@ -43,6 +43,20 @@ const NOT_TISHA_BAV = {
   any: [{ fastDay: false }, { fastDay: 'gedaliah' }, { fastDay: 'tevet' }, { fastDay: 'esther' }, { fastDay: 'tammuz' }],
 } as const satisfies Condition;
 
+/**
+ * Havdalah at home ends Maariv after Shabbat, except when Yom Tov begins or Tisha B'Av begins (the
+ * cup waits for the end of the fast: SA OC 556:1), and after a Yom Tov that ends into a weekday or
+ * Chol HaMoed.
+ */
+const AFTER_SHABBAT_OR_YOM_TOV = {
+  any: [{ motzaeiShabbat: true, isRestDay: false, ...NOT_TISHA_BAV }, { motzaeiYomTov: true }],
+} as const satisfies Condition;
+
+/** After Yom Tov, Havdalah is over wine alone (SA OC 491:1); after Yom Kippur, with a flame (624:3-4). */
+const SPICES_OR_FLAME = {
+  any: [{ motzaeiShabbat: true }, { motzaeiYomTov: 'yomKippur' }],
+} as const satisfies Condition;
+
 /** Full refs of the leaves `names` under the parent node `base` (Sefaria serves only leaves). */
 const leaves = (base: string, names: string[]): string[] => names.map((n) => `${P}${base}, ${n}`);
 
@@ -455,11 +469,15 @@ const maariv: SiddurSection[] = [
   s('ledavid', 'LeDavid (Psalm 27)', 'לדוד ה׳ אורי', 'Weekday, Maariv, LeDavid', {
     when: { ledavid: true },
   }),
-  // After Maariv, Havdalah over the cup at home (SA OC 294:1, 296:1). Not when Tisha B'Av begins:
-  // the cup then waits for the end of the fast (556:1).
+  // After Maariv, Havdalah over the cup at home (SA OC 294:1, 296:1), after Shabbat and after Yom Tov.
   s('havdalah', 'Havdalah at home, after Maariv', 'הבדלה בבית, אחרי ערבית', HAVDALAH_REF, {
     versions: DAAT_HE_CC0_EN,
-    when: { motzaeiShabbat: true, ...NOT_TISHA_BAV },
+    when: AFTER_SHABBAT_OR_YOM_TOV,
+    // Daat segments: 13 spices, 15 flame (10, 12, 14, 16 are empty).
+    segmentRules: [
+      { segment: 13, when: { motzaeiShabbat: true }, quiet: true },
+      { segment: 15, when: SPICES_OR_FLAME, quiet: true },
+    ],
   }),
 ];
 

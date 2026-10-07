@@ -45,6 +45,11 @@ export type SiddurFlags = {
   /** Saturday after nightfall, including Sunday before dawn, for Maariv only. */
   motzaeiShabbat: boolean;
   /**
+   * Maariv after a Yom Tov day ends (from nightfall to dawn) into a weekday or Chol HaMoed, not
+   * into Shabbat or another Yom Tov day: which kind, for Havdalah (SA OC 491:1, 624:3-4).
+   */
+  motzaeiYomTov: 'yomTov' | 'yomKippur' | null;
+  /**
    * Motza'ei Shabbat when a Yom Tov day (Israel or diaspora per location) falls between
    * Sunday and Friday of the coming week: Ashkenazim then skip Viyehi Noam (Rema OC 295:1).
    */
@@ -340,6 +345,19 @@ function motzaeiShabbat(date: Date, loc: Loc, service: Service): boolean {
   );
 }
 
+function motzaeiYomTov(date: Date, loc: Loc, service: Service): SiddurFlags['motzaeiYomTov'] {
+  if (service !== 'maariv') return null;
+  const civil = new HDate(dayIn(date, loc.timeZone));
+  const z = getZmanim(date, loc);
+  // The day that has just ended, as for `motzaeiShabbat`.
+  const ended =
+    z.tzeit !== null && date >= z.tzeit ? civil : z.alotHaShachar !== null && date < z.alotHaShachar ? civil.prev() : null;
+  if (!ended || !isYomTov(ended, loc.israel)) return null;
+  const next = ended.next();
+  if (isYomTov(next, loc.israel) || isShabbat(next)) return null;
+  return ended.getMonth() === TISHREI && ended.getDate() === 10 ? 'yomKippur' : 'yomTov';
+}
+
 /** A Yom Tov day on any of the six days from `sunday` (the Hebrew day after Shabbat). */
 function yomTovInWeek(sunday: HDate, israel: boolean): boolean {
   for (let k = 0; k < 6; k++) {
@@ -385,6 +403,7 @@ export function getSiddurFlags(
     aseretYemeiTeshuva: m === TISHREI && d <= 10,
     aneinu: aneinu(hd, tradition, service),
     motzaeiShabbat: motzaei,
+    motzaeiYomTov: motzaeiYomTov(date, loc, service),
     // On Motza'ei Shabbat the service's Hebrew day is already Sunday.
     yomTovThisWeek: motzaei && yomTovInWeek(hd, israel),
     omerDay: omerDay(hd),
