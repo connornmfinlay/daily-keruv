@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View, type TextStyle } from 'react-native';
 
@@ -257,7 +257,7 @@ function NoteRowView({ row, layout, styles }: Omit<RowProps, 'wide'>) {
 }
 
 /** A segment's Hebrew and/or English in the chosen layout; today's inserts get a gold marker. */
-export function SiddurRowView({ row, layout, styles, wide }: RowProps) {
+function RowView({ row, layout, styles, wide }: RowProps) {
   const { theme } = useTheme();
   const { t, i18n } = useTranslation();
   const { spacing, colors } = theme;
@@ -368,3 +368,6 @@ export function SiddurRowView({ row, layout, styles, wide }: RowProps) {
     </View>
   );
 }
+
+/** Memoised: rows are heavy text, and the list re-renders them while scrolling. */
+export const SiddurRowView = memo(RowView);

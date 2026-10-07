@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Platform } from 'react-native';
 
 import { layoutFor, resolveTextStyle, type ReaderContext, type TextLayout, type ResolvedTextStyle, type TextStylePrefs } from '../lib/textStyle';
@@ -28,18 +28,22 @@ export function useReadingStyle(context: ReaderContext = 'books'): ReadingStyle 
   const instructions = useTextStyle((s) => s.instructions);
   const kavanahNotes = useTextStyle((s) => s.kavanahNotes);
   const actionMarkers = useTextStyle((s) => s.actionMarkers);
-  const prefs: TextStylePrefs = {
-    hebrewFont,
-    englishFont,
-    fontScale,
-    lineSpacing,
-    layouts,
-    nikud,
-    kabbalisticName,
-    instructions,
-    kavanahNotes,
-    actionMarkers,
-  };
+  // Stable objects, so the readers' memoised rows re-render only when a setting changes.
+  const prefs: TextStylePrefs = useMemo(
+    () => ({
+      hebrewFont,
+      englishFont,
+      fontScale,
+      lineSpacing,
+      layouts,
+      nikud,
+      kabbalisticName,
+      instructions,
+      kavanahNotes,
+      actionMarkers,
+    }),
+    [hebrewFont, englishFont, fontScale, lineSpacing, layouts, nikud, kabbalisticName, instructions, kavanahNotes, actionMarkers],
+  );
   const [status, setStatus] = useState<{ font: string; value: FontStatus } | null>(null);
 
   useEffect(() => {
@@ -53,9 +57,9 @@ export function useReadingStyle(context: ReaderContext = 'books'): ReadingStyle 
   }, [hebrewFont]);
 
   const fontStatus = status?.font === hebrewFont ? status.value : 'loading';
-  const styles = resolveTextStyle(prefs, theme, {
-    hebrewFontReady: fontStatus === 'ready',
-    platform: Platform.OS,
-  });
+  const styles = useMemo(
+    () => resolveTextStyle(prefs, theme, { hebrewFontReady: fontStatus === 'ready', platform: Platform.OS }),
+    [prefs, theme, fontStatus],
+  );
   return { prefs, layout: layoutFor(prefs, context), styles, fontStatus };
 }

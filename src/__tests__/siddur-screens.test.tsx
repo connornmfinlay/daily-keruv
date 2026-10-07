@@ -137,6 +137,25 @@ describe('Siddur', () => {
     expect(screen.getByTestId('jump-to-amidah')).toBeTruthy();
   });
 
+  it('jumps by starting the list at the section, and puts the earlier prayers back on request', async () => {
+    await renderReader();
+    expect(screen.getByTestId('section-modehAni')).toBeTruthy();
+    expect(screen.queryByTestId('show-earlier')).toBeNull();
+    await fireEvent.press(screen.getByTestId('jump-to-amidah'));
+    expect(screen.queryByTestId('section-modehAni')).toBeNull();
+    expect(screen.getByTestId('section-amidah')).toBeTruthy();
+    expect(screen.getByTestId('amidah-1-en')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('show-earlier'));
+    expect(screen.getByTestId('section-modehAni')).toBeTruthy();
+    expect(screen.getByTestId('section-amidah')).toBeTruthy();
+    expect(screen.queryByTestId('show-earlier')).toBeNull();
+    // Any section's button, earlier or later, starts the list there.
+    await fireEvent.press(screen.getByTestId('jump-shema'));
+    expect(screen.queryByTestId('section-amidah')).toBeTruthy();
+    expect(screen.queryByTestId('section-modehAni')).toBeNull();
+    expect(screen.getByTestId('section-shema')).toBeTruthy();
+  });
+
   it.each(['he', 'en', 'sideBySide', 'interlinear', 'koren'] as const)('renders the %s layout', async (layout) => {
     useTextStyle.setState({ layouts: { siddur: layout, tanakh: layout, books: layout } });
     await renderReader();

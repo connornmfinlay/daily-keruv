@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
-import { useMemo, useRef } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, SectionList, Text, useWindowDimensions, View } from 'react-native';
+import { Platform, Pressable, ScrollView, SectionList, Text, useWindowDimensions, View } from 'react-native';
 
 import { dayIn, type Loc } from '../../lib/calendar';
 import { TEMPLE_MOUNT } from '../../lib/jerusalem';
@@ -39,6 +39,7 @@ const FALLBACK_LOC: Loc = { ...TEMPLE_MOUNT, timeZone: 'Asia/Jerusalem', israel:
 
 /** Wide enough for Hebrew and English side by side. */
 const WIDE_DP = 600;
+
 
 type Pending = { key: string; pending: true };
 /** The kavanah note, lesson links and compass shown above a section's text. */
@@ -141,12 +142,16 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
     });
   }, [resolved, texts, flags, weekday, nikud, kabbalisticName, basic, kavanahNotes, nusach, service, refuahNames, actionMarkers, isTachanunDay]);
 
-  // The section a jump is heading for, retried once if its rows are not laid out yet.
-  const jump = useRef<{ sectionIndex: number; retried: boolean } | null>(null);
+  // Jumping to a section starts the list at it: a virtualised list cannot scroll reliably to rows
+  // it has not laid out yet, but the top of a fresh list is always right. `jumps` remounts the list
+  // at the top; "Show the earlier prayers" puts back what comes before without moving the view.
+  const [from, setFrom] = useState(0);
+  const [jumps, setJumps] = useState(0);
   const jumpTo = (sectionIndex: number) => {
-    jump.current = { sectionIndex, retried: false };
-    listRef.current?.scrollToLocation({ sectionIndex, itemIndex: 0, viewOffset: 0 });
+    setFrom(sectionIndex);
+    setJumps((n) => n + 1);
   };
+  const shown = useMemo(() => sections.slice(from), [sections, from]);
   const amidahIndex = sections.findIndex((s) => s.key === 'amidah');
   const prayer = PRAYER_SERVICES.find((s) => s === service);
   const title = (r: ResolvedSection) => (lang === 'he' ? r.section.titleHe : r.section.titleEn);
@@ -194,25 +199,34 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
         ))}
       </ScrollView>
       <SectionList<Item, ReaderSection>
+        testID="siddur-list"
         ref={listRef}
-        sections={sections}
+        key={jumps}
+        sections={shown}
         keyExtractor={(item) => item.key}
         stickySectionHeadersEnabled
         initialNumToRender={initialNumToRender}
-        onScrollToIndexFailed={({ index, averageItemLength }) => {
-          listRef.current
-            ?.getScrollResponder()
-            ?.scrollTo({ y: index * averageItemLength, animated: false });
-          const target = jump.current;
-          if (!target || target.retried) return;
-          target.retried = true;
-          setTimeout(
-            () => listRef.current?.scrollToLocation({ sectionIndex: target.sectionIndex, itemIndex: 0 }),
-            250,
-          );
-        }}
+        // Keeps the view in place when the earlier prayers are put back above it.
+        maintainVisibleContentPosition={{ minIndexForVisible: 0 }}
+        // Heavy text rows: render in small batches and keep fewer screens mounted, so fast
+        // scrolling stays smooth.
+        windowSize={11}
+        maxToRenderPerBatch={6}
+        removeClippedSubviews={Platform.OS === 'android'}
         ListHeaderComponent={
           <View style={{ padding: spacing.md, gap: spacing.sm }}>
+            {from > 0 ? (
+              <Pressable
+                testID="show-earlier"
+                accessibilityRole="button"
+                onPress={() => setFrom(0)}
+                style={[chip, { alignSelf: 'center' }]}
+              >
+                <Text style={{ color: colors.primary, fontSize: font.sm, fontWeight: '600' }}>
+                  {t('siddur.showEarlier')}
+                </Text>
+              </Pressable>
+            ) : null}
             {download.status !== 'complete' || download.lastError ? <DownloadBanner {...download} /> : null}
             {location ? null : (
               <Text style={{ color: colors.textMuted, fontSize: font.sm }}>{t('siddur.noLocation')}</Text>
