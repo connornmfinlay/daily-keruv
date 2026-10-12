@@ -1,7 +1,7 @@
 import * as Notifications from 'expo-notifications';
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { AppState } from 'react-native';
+import { AppState, Platform } from 'react-native';
 
 import i18n from '../i18n';
 import { privateReminders as buildPrivateReminders } from '../lib/familyPurity';
@@ -108,10 +108,14 @@ export function useReminderScheduler(active: boolean): void {
   ]);
 }
 
+// expo-notifications has no notification responses on web (it throws), so use a stand-in there.
+const useLastNotificationResponse =
+  Platform.OS === 'web' ? () => null : Notifications.useLastNotificationResponse;
+
 /** Opens the weekly recap when the pre-Shabbat notification is tapped (once per tap). */
 function useOpenRecapFromNotification(active: boolean): void {
   const router = useRouter();
-  const response = Notifications.useLastNotificationResponse();
+  const response = useLastNotificationResponse();
   const handled = useRef<unknown>(null);
   useEffect(() => {
     if (!active || !response || handled.current === response) return;
