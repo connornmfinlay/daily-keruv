@@ -3,7 +3,7 @@
 For the next orchestrator (Claude). Read this after `docs/PRODUCT.md` (the product brief, source of truth) and `AGENTS.md` (workflow). Delete or update this file once you have acted on it.
 
 ## Where things stand
-- Branch: **`claude/sleepy-maxwell-yxx1lo`** (the cloud session's branch; development continues here). `claude/eager-volta-9vva92` (the local Sefaria work) was fast-forwarded into it on 2026-09-28, so the two are the same up to `8b99592`. **Not merged to `main`**, which is still the initial agent-structure commit. The user tests from this branch with Expo Go (`npm install && npx expo start`).
+- Branch: **`claude/sleepy-maxwell-yxx1lo`** (the cloud session's branch; development continues here). `claude/eager-volta-9vva92` (the local Sefaria work) was fast-forwarded into it on 2026-09-28, so the two are the same up to `8b99592`. **Not merged to `main`**, which is still the initial agent-structure commit. The user runs it on iPhone with a free Apple ID via `npm run iphone` (see `docs/IPHONE.md`); Expo Go via `npm run iphone:go`.
 - Stack: Expo SDK 57, expo-router, TypeScript strict, zustand + AsyncStorage, i18next, @hebcal/core, react-native-svg, expo-file-system. `scripts/check.sh` passes (757 tests).
 - Mode: `.work/mode` = `claude-all` (dev = Claude `dev` agent, reviewer = headless Claude via `scripts/review.sh NNN`). Codex is not installed in the cloud container.
 

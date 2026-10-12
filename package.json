@@ -10,7 +10,10 @@
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "test": "jest"
+    "test": "jest",
+    "iphone": "bash scripts/iphone.sh release",
+    "iphone:dev": "bash scripts/iphone.sh dev",
+    "iphone:go": "bash scripts/iphone.sh go"
   },
   "jest": {
     "testTimeout": 30000,

@@ -234,6 +234,10 @@ Kavanah, Guide).
 - Calendar, zmanim and parsha: `@hebcal/core`, calculated on-device.
 - i18n: i18next + react-i18next, en/he string files, RTL for Hebrew.
 - Bundled content: small bilingual JSON in `src/content/`.
+- **Running on iPhone (free Apple ID + Mac, decided 2026-10-12):** `docs/IPHONE.md` and
+  `npm run iphone` (Xcode Release build via `expo run:ios`; 7-day free signing). No paid Apple
+  Developer account, so no EAS Build/TestFlight. Keep the iOS entitlements free-team compatible
+  (no push entitlement; see `plugins/`).
 - Add Expo-managed deps with `npx expo install <pkg>` (prefix `EXPO_OFFLINE=1` if the Expo API is unreachable). Route-free tests go in `src/__tests__/` (files under `app/` become routes).
 
 ## Status
