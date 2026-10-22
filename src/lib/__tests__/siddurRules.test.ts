@@ -13,6 +13,8 @@ const summer: SiddurFlags = {
   hallel: null,
   hallelBracha: false,
   tachanun: true,
+  lamenatzeach: true,
+  avinuMalkeinu: false,
   rainPhrase: 'moridHatal',
   rainRequest: 'tenBeracha',
   aseretYemeiTeshuva: false,
@@ -201,7 +203,7 @@ describe('Edot Amidah rules on real Sefaria segments', () => {
     const fastMincha = hidden('edot', 'mincha', { ...summer, aneinu: true, fastDay: 'tevet' })['Weekday Mincha, Amida'];
     for (const n of [51, 52, 60, 63]) expect(fastMincha).not.toContain(n);
     expect(maariv).toContain(60);
-    const tenDays = hidden('edot', 'mincha', { ...summer, aseretYemeiTeshuva: true });
+    const tenDays = hidden('edot', 'mincha', { ...summer, aseretYemeiTeshuva: true, avinuMalkeinu: true });
     for (const n of [100, 103]) expect(tenDays['Weekday Mincha, Amida']).not.toContain(n);
     const saturdayNight = hidden('edot', 'maariv', { ...summer, motzaeiShabbat: true });
     expect(saturdayNight['Weekday Arvit, Amidah']).not.toContain(60);

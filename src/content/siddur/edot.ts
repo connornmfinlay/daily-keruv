@@ -177,7 +177,7 @@ const shacharit: SiddurSection[] = [
     {
       segment: 74,
       to: 106,
-      when: { aseretYemeiTeshuva: true, tachanun: true },
+      when: { avinuMalkeinu: true },
     },
   ]),
   s('hallel', 'Hallel', 'הלל', RC + 'Hallel', {
@@ -195,7 +195,12 @@ const shacharit: SiddurSection[] = [
       any: [{ weekdays: [1, 4] }, { yaalehVeyavo: true }, { alHanissim: true }],
     },
   }),
-  s('ashrei', 'Ashrei', 'אשרי', W + 'Ashrei', { enSegments: 4 }),
+  s('ashrei', 'Ashrei', 'אשרי', W + 'Ashrei', {
+    enSegments: 4,
+    // Lamenatze'ach (6), after the source's note (5) "on a day without Tachanun skip Lamenatze'ach"
+    // (Kaf HaChaim 131:37).
+    segmentRules: [{ segment: 5, to: 6, when: { lamenatzeach: true }, quiet: true }],
+  }),
   // On Rosh Chodesh the `Rosh Hodesh` node's closing prayers replace the ordinary ones, in
   // that node's order: Uva LeSion, Song of the Day, Mussaf, Barchi Nafshi, Kaveh, Incense, Alenu.
   s('uvaLetzion', "U'va LeTzion", 'ובא לציון', W + 'Uva LeSion', {
@@ -253,7 +258,7 @@ const mincha: SiddurSection[] = [
     {
       segment: 73,
       to: 105,
-      when: { aseretYemeiTeshuva: true, tachanun: true },
+      when: { avinuMalkeinu: true },
     },
     { segment: 106, to: 107, when: { tachanun: false } },
   ]),

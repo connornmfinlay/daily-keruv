@@ -7,7 +7,8 @@ import { dayIn, type Loc } from '../../lib/calendar';
 import { TEMPLE_MOUNT } from '../../lib/jerusalem';
 import type { Service } from '../../lib/progress';
 import { resolveService, type ResolvedSection, type ServiceId, type SiddurSectionId } from '../../lib/siddur';
-import { getSiddurFlags, tachanunDay } from '../../lib/siddurFlags';
+import { getSiddurFlags, tachanunDay, tachanunReason } from '../../lib/siddurFlags';
+import { tachanunNote, withTachanunNote } from '../../lib/tachanun';
 import { withActionMarks } from '../../lib/siddurActions';
 import { formatRefuahNames } from '../../lib/refuah';
 import { basicInstructions } from '../../lib/textStyle';
@@ -88,7 +89,17 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
     () => getSiddurFlags(now, loc, tradition, flagsService(service)),
     [now, loc, tradition, service],
   );
-  const isTachanunDay = useMemo(() => tachanunDay(now, loc, flagsService(service)), [now, loc, service]);
+  const isTachanunDay = useMemo(
+    () => tachanunDay(now, loc, tradition, flagsService(service)),
+    [now, loc, tradition, service],
+  );
+  // Why there is no Tachanun today, or when else it is skipped: both languages, for the layouts.
+  const tachanunText = useMemo(() => {
+    const note = tachanunNote(tachanunReason(now, loc, tradition, flagsService(service)));
+    const line = (lng: 'en' | 'he') =>
+      t(note.key, { lng, reason: note.reasonKey ? t(note.reasonKey, { lng }) : '' });
+    return { en: line('en'), he: line('he'), source: note.source };
+  }, [now, loc, tradition, service, t]);
   const resolved = useMemo(
     () => resolveService(nusach, service, flags, weekday).filter((r) => r.include),
     [nusach, service, flags, weekday],
@@ -123,8 +134,15 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
       service,
       { basic },
     );
-    const named = withRefuahNames(
+    // One line where Tachanun is, or would be.
+    const withNote = withTachanunNote(
       resolved.map((r, i) => ({ id: r.section.id, rows: noted[i] })),
+      nusach,
+      service,
+      tachanunText,
+    );
+    const named = withRefuahNames(
+      resolved.map((r, i) => ({ id: r.section.id, rows: withNote[i] })),
       nusach,
       service,
       refuahNames,
@@ -150,7 +168,7 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
         ],
       };
     });
-  }, [resolved, texts, flags, weekday, nikud, kabbalisticName, basic, kavanahNotes, nusach, service, refuahNames, actionMarkers, isTachanunDay]);
+  }, [resolved, texts, flags, weekday, nikud, kabbalisticName, basic, kavanahNotes, nusach, service, refuahNames, actionMarkers, isTachanunDay, tachanunText]);
 
   // Jumping to a section starts the list at it: a virtualised list cannot scroll reliably to rows
   // it has not laid out yet, but the top of a fresh list is always right. `jumps` remounts the list

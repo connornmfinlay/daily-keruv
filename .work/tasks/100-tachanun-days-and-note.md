@@ -1,5 +1,5 @@
 # Siddur: Tachanun only on the right days, with a note saying why
-Status: todo
+Status: done
 
 ## Goal
 User request (2026-10-22): "add a note and make sure that tachanun is only displayed on days that it is supposed to be displayed". Audit the Tachanun calendar against sources for both traditions, fix what is wrong, and show a short note in the siddur where Tachanun would be.
@@ -36,3 +36,15 @@ User request (2026-10-22): "add a note and make sure that tachanun is only displ
 
 ## Out of scope
 - Other siddur changes.
+
+- NOTE: verify Tachanun days against sources (checked on Sefaria 2026-10-22): SA OC 131:4 (mourner, chatan, brit), 131:6-7 + Rema (RC, Chanukah, Tu B'Av, Tu BiShvat, Purim, Lag BaOmer, Erev RH/YK, Nisan, Tisha B'Av, YK-Sukkot, Sivan), 267:1 (Erev Shabbat Mincha), 429:2, 552:12, 559:4, 581:3, 604:2, 693:3, 697:1; MB 131:32-36, 493:9; Kaf HaChaim 131:98, 101, 107.
+
+- NOTE: verify customs that vary (common custom followed): Sivan to 12 Sivan both traditions (Rema 494:3 says to 8 Sivan); no Tachanun to end of Tishrei both (many Ashkenazim resume after Isru Chag); Pesach Sheni omitted both, Mincha of 13 Iyar said by Ashkenazim (no MB source, luach custom) but omitted by Sephardim (Kaf HaChaim 131:101 general rule).
+
+- NOTE: verify Lamenatzeach: Ashkenaz omitted on RC, Chanukah, Purim/Shushan Purim, 14-15 Adar I, Erev Pesach, Chol HaMoed (no explicit MB source found; universal siddur rubric), Erev YK, Tisha B'Av (MB 131:35, Rema 429:2, 559:4, 604:2, 693:3, SA 697:1); Isru Chag not omitted (some do). Edot: tied to Tachanun (Kaf HaChaim 131:37, 602:12, and the source's own note in Weekday Shacharit, Ashrei seg 5).
+
+- NOTE: verify Avinu Malkeinu: Ashkenaz now also at Shacharit on public fasts (source rubric in Avinu Malkenu seg 1), and at Shacharit of Erev YK on a Friday (Rema 604:2); Edot unchanged (Ten Days with Tachanun); Sephardi Erev YK custom (Kaf HaChaim 604:25) not checked further.
+
+- NOTE: verify Yom HaAtzmaut and Yom Yerushalayim are not modelled (communities differ); the siddur note says so and suggests asking a rabbi. House of mourning, chatan and brit are not modelled either.
+- NOTE: verify: Mincha of 8 Tishrei now says Tachanun (before this task it was omitted), per MB 131:33 / Kaf HaChaim 131:101.
+- NOTE (orchestrator): Edot Ashrei segments 5-6 checked live on 2026-10-22: 5 = the source's instruction "on a day without Tachanun skip Lamenatzeach", 6 = Lamenatzeach.

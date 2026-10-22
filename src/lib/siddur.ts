@@ -168,6 +168,8 @@ export type Condition = {
   hallel?: boolean | 'full' | 'partial';
   hallelBracha?: boolean;
   tachanun?: boolean;
+  lamenatzeach?: boolean;
+  avinuMalkeinu?: boolean;
   rainPhrase?: SiddurFlags['rainPhrase'];
   rainRequest?: SiddurFlags['rainRequest'];
   aseretYemeiTeshuva?: boolean;
@@ -286,6 +288,8 @@ export function evalCondition(c: Condition | undefined, f: SiddurFlags, weekday:
     nullableMatches(c.hallel, f.hallel) &&
     boolMatches(c.hallelBracha, f.hallelBracha) &&
     boolMatches(c.tachanun, f.tachanun) &&
+    boolMatches(c.lamenatzeach, f.lamenatzeach) &&
+    boolMatches(c.avinuMalkeinu, f.avinuMalkeinu) &&
     (c.rainPhrase === undefined || c.rainPhrase === f.rainPhrase) &&
     (c.rainRequest === undefined || c.rainRequest === f.rainRequest) &&
     boolMatches(c.aseretYemeiTeshuva, f.aseretYemeiTeshuva) &&

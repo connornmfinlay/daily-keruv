@@ -216,6 +216,8 @@ describe("buildRows with Ya'aleh V'Yavo", () => {
     hallel: 'partial',
     hallelBracha: false,
     tachanun: false,
+    lamenatzeach: false,
+    avinuMalkeinu: false,
     rainPhrase: 'moridHatal',
     rainRequest: 'tenBeracha',
     aseretYemeiTeshuva: false,
