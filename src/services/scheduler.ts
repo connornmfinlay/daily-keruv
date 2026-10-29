@@ -1,6 +1,8 @@
 // Schedules the planned reminders as local notifications on the device.
 // Everything is calculated locally; nothing is sent to a server.
 import * as Notifications from 'expo-notifications';
+// Named: eslint's import/namespace can't see SDK 58's enums through the namespace import.
+import { AndroidImportance, AndroidNotificationVisibility } from 'expo-notifications';
 import { Platform } from 'react-native';
 
 import type { Lang, Loc } from '../lib/calendar';
@@ -71,14 +73,14 @@ async function ensurePermission(t: RescheduleInput['t'], withPrivate: boolean): 
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync('reminders', {
       name: t('notifications.channel'),
-      importance: Notifications.AndroidImportance.DEFAULT,
+      importance: AndroidImportance.DEFAULT,
     });
     if (withPrivate) {
       // Hidden from the lock screen. The channel name is neutral too.
       await Notifications.setNotificationChannelAsync('private', {
         name: t('fp.notification.channel'),
-        importance: Notifications.AndroidImportance.DEFAULT,
-        lockscreenVisibility: Notifications.AndroidNotificationVisibility.SECRET,
+        importance: AndroidImportance.DEFAULT,
+        lockscreenVisibility: AndroidNotificationVisibility.SECRET,
       });
     }
   }

@@ -84,7 +84,7 @@ describe('FriendsScreen', () => {
 
   it('shows my code and shares it', async () => {
     const s = mockService();
-    const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: 'sharedAction' });
+    const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: 'sharedAction', activityType: undefined });
     await render(<FriendsScreen />);
     await fireEvent.press(screen.getByTestId('friends-show-code'));
     expect(s.createInvite).toHaveBeenCalled();

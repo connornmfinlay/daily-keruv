@@ -308,7 +308,7 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
             )}
           </View>
         }
-        ListFooterComponent={prayer ? <PrayedButton service={prayer} /> : null}
+        ListFooterComponent={prayer ? <PrayedButton service={prayer} /> : undefined}
         renderSectionHeader={({ section }) => (
           <View
             testID={`section-${section.key}`}
