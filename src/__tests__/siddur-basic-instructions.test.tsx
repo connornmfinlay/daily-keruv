@@ -70,7 +70,7 @@ const initialStyle = useTextStyle.getState();
 
 async function renderReader(siddur: TextLayout, instructions: InstructionsMode, kavanahNotes = true) {
   useTextStyle.setState({ layouts: { ...initialStyle.layouts, siddur }, instructions, kavanahNotes });
-  await render(<SiddurReader service="shacharit" now={NOW} initialNumToRender={1000} />);
+  await render(<SiddurReader service="shacharit" now={NOW} initialSections={1000} />);
   await waitFor(() => expect(screen.queryByText(/will appear once it is downloaded/)).toBeNull());
 }
 

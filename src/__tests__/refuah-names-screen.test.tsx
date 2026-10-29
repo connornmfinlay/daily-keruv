@@ -54,7 +54,7 @@ const initialNames = useRefuahNames.getState();
 const initialStyle = useTextStyle.getState();
 
 async function renderReader() {
-  await render(<SiddurReader service="shacharit" now={ORDINARY} initialNumToRender={1000} />);
+  await render(<SiddurReader service="shacharit" now={ORDINARY} initialSections={1000} />);
   await waitFor(() => expect(screen.queryByText(/will appear once it is downloaded/)).toBeNull());
 }
 

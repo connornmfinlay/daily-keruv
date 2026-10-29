@@ -53,7 +53,7 @@ const ROSH_CHODESH = new Date('2026-10-12T06:00:00Z'); // 1 Cheshvan 5787, 09:00
 const ORDINARY = new Date('2026-10-20T06:00:00Z');
 const initialStyle = useTextStyle.getState();
 
-const reader = (now: Date) => <SiddurReader service="shacharit" now={now} initialNumToRender={1000} />;
+const reader = (now: Date) => <SiddurReader service="shacharit" now={now} initialSections={1000} />;
 
 /** Sections render once their text is read from the store. */
 async function textsLoaded() {
@@ -144,45 +144,6 @@ describe('Siddur', () => {
       expect(chip).toHaveStyle({ minHeight: 40, justifyContent: 'center' });
       expect(chip.props.hitSlop).toBe(6);
     }
-  });
-
-  it('jumps by starting the list at the section, and puts the earlier prayers back on request', async () => {
-    await renderReader();
-    expect(screen.getByTestId('section-modehAni')).toBeTruthy();
-    expect(screen.queryByTestId('show-earlier')).toBeNull();
-    await fireEvent.press(screen.getByTestId('jump-to-amidah'));
-    expect(screen.queryByTestId('section-modehAni')).toBeNull();
-    expect(screen.getByTestId('section-amidah')).toBeTruthy();
-    expect(screen.getByTestId('amidah-1-en')).toBeTruthy();
-    await fireEvent.press(screen.getByTestId('show-earlier'));
-    expect(await screen.findByTestId('section-modehAni')).toBeTruthy();
-    expect(screen.getByTestId('section-amidah')).toBeTruthy();
-    expect(screen.queryByTestId('show-earlier')).toBeNull();
-    // Any section's button, earlier or later, starts the list there.
-    await fireEvent.press(screen.getByTestId('jump-shema'));
-    expect(screen.queryByTestId('section-amidah')).toBeTruthy();
-    expect(screen.queryByTestId('section-modehAni')).toBeNull();
-    expect(screen.getByTestId('section-shema')).toBeTruthy();
-  });
-
-  // Left on, the native list anchors to the pinned section header and pulls the view back.
-  it('keeps the view in place only while the earlier prayers are put back', async () => {
-    await renderReader();
-    // Read on the native scroll view, where VirtualizedList adds 1 to the reader's
-    // minIndexForVisible (0) to skip the list header.
-    const anchor = () => screen.getByTestId('siddur-list').props.maintainVisibleContentPosition;
-    expect(anchor()).toBeUndefined();
-    await fireEvent.press(screen.getByTestId('jump-to-amidah'));
-    expect(anchor()).toBeUndefined();
-    await fireEvent.press(screen.getByTestId('show-earlier'));
-    // The anchor (the first cell after the list header) is set before the sections go back in.
-    expect(anchor()).toEqual({ minIndexForVisible: 1 });
-    expect(await screen.findByTestId('section-modehAni')).toBeTruthy();
-    expect(anchor()).toEqual({ minIndexForVisible: 1 });
-    // Scrolling on turns it off again.
-    await fireEvent(screen.getByTestId('siddur-list'), 'scrollBeginDrag');
-    expect(anchor()).toBeUndefined();
-    expect(screen.getByTestId('section-modehAni')).toBeTruthy();
   });
 
   it('keeps row keys when more texts arrive, and the no-location note in the list header', async () => {

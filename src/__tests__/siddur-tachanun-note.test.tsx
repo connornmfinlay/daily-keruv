@@ -30,7 +30,7 @@ const initialStyle = useTextStyle.getState();
 
 async function renderReader(service: ServiceId, now: Date, layout: TextLayout = 'interlinear') {
   useTextStyle.setState({ layouts: { ...initialStyle.layouts, siddur: layout } });
-  await render(<SiddurReader service={service} now={now} initialNumToRender={1000} />);
+  await render(<SiddurReader service={service} now={now} initialSections={1000} />);
   await waitFor(() => expect(screen.queryByText(/will appear once it is downloaded/)).toBeNull());
 }
 

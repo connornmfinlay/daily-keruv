@@ -51,7 +51,7 @@ const initialProgress = useProgress.getState();
 const initialStreak = useStreak.getState();
 
 async function renderReader(service: ServiceId) {
-  const view = await render(<SiddurReader service={service} now={NOW} initialNumToRender={1000} />);
+  const view = await render(<SiddurReader service={service} now={NOW} initialSections={1000} />);
   await waitFor(() => expect(screen.queryByText(/will appear once it is downloaded/)).toBeNull());
   return view;
 }

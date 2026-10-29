@@ -65,7 +65,7 @@ const ORDINARY = new Date('2026-10-20T06:00:00Z');
 const initialStyle = useTextStyle.getState();
 
 async function renderReader(now: Date, service: ServiceId = 'shacharit') {
-  await render(<SiddurReader service={service} now={now} initialNumToRender={1000} />);
+  await render(<SiddurReader service={service} now={now} initialSections={1000} />);
   await waitFor(() => expect(screen.queryByText(/will appear once it is downloaded/)).toBeNull());
 }
 

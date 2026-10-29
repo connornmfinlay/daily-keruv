@@ -1,12 +1,21 @@
-import { useRouter } from 'expo-router';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform, Pressable, ScrollView, SectionList, Text, useWindowDimensions, View } from 'react-native';
+import {
+  Pressable,
+  ScrollView,
+  Text,
+  useWindowDimensions,
+  View,
+  type LayoutChangeEvent,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+  type ScrollViewInstance,
+} from 'react-native';
 
 import { dayIn, type Loc } from '../../lib/calendar';
 import { TEMPLE_MOUNT } from '../../lib/jerusalem';
 import type { Service } from '../../lib/progress';
-import { resolveService, type ResolvedSection, type ServiceId, type SiddurSectionId } from '../../lib/siddur';
+import { resolveService, type ResolvedSection, type ServiceId } from '../../lib/siddur';
 import { getSiddurFlags, tachanunDay, tachanunReason } from '../../lib/siddurFlags';
 import { tachanunNote, withTachanunNote } from '../../lib/tachanun';
 import { withActionMarks } from '../../lib/siddurActions';
@@ -21,7 +30,6 @@ import {
   withRefuahNames,
   withRepetition,
   withVariants,
-  type ReaderRow,
   type SiddurRow,
 } from '../../lib/siddurReader';
 import { useRefuahNames } from '../../state/refuahNames';
@@ -31,8 +39,9 @@ import { useTheme } from '../../theme/ThemeProvider';
 import { useReadingStyle } from '../useReadingStyle';
 import { DownloadBanner } from './DownloadBanner';
 import { PrayedButton } from './PrayedButton';
-import { hasSectionKavanah, SectionKavanah } from './SectionKavanah';
-import { SiddurRowView } from './SiddurRowView';
+import { ReaderSectionView, SectionHeader, type Item, type ReaderSection } from './ReaderSectionView';
+import { hasSectionKavanah } from './SectionKavanah';
+import { nearEnd, NEAR_END_SCREENS, pinnedSection, useProgressiveSections } from './useProgressiveSections';
 import { useSectionTexts } from './useSectionTexts';
 
 /** Until a location is chosen, work out today's inserts for Jerusalem. */
@@ -48,28 +57,18 @@ const CHIP_HIT_SLOP = 6;
 /** Wide enough for Hebrew and English side by side. */
 const WIDE_DP = 600;
 
-
-type Pending = { key: string; pending: true };
-/** The kavanah note, lesson links and compass shown above a section's text. */
-type Intro = { key: string; intro: SiddurSectionId };
-type Item = ReaderRow | Pending | Intro;
-
-/** Anchor to the first cell (not the list header) while the earlier prayers are put back. */
-const ANCHOR = { minIndexForVisible: 0 } as const;
-
 /** Services that can be marked as davened (XP and the joint streak). */
 const PRAYER_SERVICES: readonly Service[] = ['shacharit', 'mincha', 'maariv'];
-type ReaderSection = { key: string; resolved: ResolvedSection; special: boolean; data: Item[] };
 
 type Props = {
   service: ServiceId;
   now: Date;
-  /** Rows rendered before scrolling (tests render everything). */
-  initialNumToRender?: number;
+  /** Sections mounted before scrolling (tests mount everything). */
+  initialSections?: number;
 };
 
 /** A weekday service with today's inserts, in the user's text style and layout. */
-export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
+export function SiddurReader({ service, now, initialSections }: Props) {
   const { theme } = useTheme();
   const { t } = useTranslation();
   const { colors, spacing, font, radius } = theme;
@@ -81,8 +80,7 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
   const download = useSiddurDownload();
   const { prefs, layout, styles } = useReadingStyle('siddur');
   const wide = useWindowDimensions().width >= WIDE_DP;
-  const listRef = useRef<SectionList<Item, ReaderSection>>(null);
-  const router = useRouter();
+  const listRef = useRef<ScrollViewInstance>(null);
 
   const weekday = dayIn(now, loc.timeZone).getDay();
   const flags = useMemo(
@@ -170,38 +168,65 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
     });
   }, [resolved, texts, flags, weekday, nikud, kabbalisticName, basic, kavanahNotes, nusach, service, refuahNames, actionMarkers, isTachanunDay, tachanunText]);
 
-  // Jumping to a section starts the list at it: a virtualised list cannot scroll reliably to rows
-  // it has not laid out yet, but the top of a fresh list is always right. `jumps` remounts the list
-  // at the top; "Show the earlier prayers" puts back what comes before without moving the view.
-  const [from, setFrom] = useState(0);
-  const [jumps, setJumps] = useState(0);
-  // Keeping the view in place (maintainVisibleContentPosition) is on only while the earlier
-  // prayers are put back. Left on, the native list anchors to the pinned section header, whose
-  // position is re-committed while scrolling, and pulls the view back to an earlier place.
-  const [anchored, setAnchored] = useState(false);
-  const frame = useRef<number | null>(null);
-  const cancelFrame = () => {
-    if (frame.current !== null) cancelAnimationFrame(frame.current);
-    frame.current = null;
-  };
-  useEffect(() => cancelFrame, []);
+  // A plain ScrollView, not a virtualised list: RN's list sizes the spacers above the viewport
+  // from an average row height, so with rows from one line to a long blessing the content under the
+  // reader moved and the render window flipped back and forth by itself (task 101). Sections are
+  // mounted progressively and never unmounted.
+  const { mounted, done, more, ensure } = useProgressiveSections(sections.length, initialSections);
+  const shown = useMemo(() => sections.slice(0, mounted), [sections, mounted]);
+  // Each section's top in the scroll content, from its own layout.
+  const offsets = useRef(new Map<string, number>());
+  const viewport = useRef(0);
+  const pendingJump = useRef<string | null>(null);
+  // The section whose title is pinned above the text once its own heading has scrolled away.
+  const [current, setCurrent] = useState<string | null>(null);
+  // The bar's own height, so it gets out of the way of the next heading.
+  const barHeight = useRef(0);
+  const onSectionLayout = useCallback((key: string, y: number) => {
+    offsets.current.set(key, y);
+    if (pendingJump.current === key) {
+      pendingJump.current = null;
+      listRef.current?.scrollTo({ y, animated: false });
+    }
+  }, []);
   const jumpTo = (sectionIndex: number) => {
-    cancelFrame();
-    setAnchored(false);
-    setFrom(sectionIndex);
-    setJumps((n) => n + 1);
+    const key = sections[sectionIndex].key;
+    const y = offsets.current.get(key);
+    if (sectionIndex < mounted && y !== undefined) {
+      pendingJump.current = null;
+      listRef.current?.scrollTo({ y, animated: false });
+    } else {
+      // Mount the sections up to it first; it scrolls there once laid out.
+      pendingJump.current = key;
+    }
+    ensure(sectionIndex);
   };
-  // Insert the earlier sections a frame after setting the anchor: the native list reads it
-  // before mounting a change, so set in the same commit it would not hold the view.
-  const showEarlier = () => {
-    setAnchored(true);
-    cancelFrame();
-    frame.current = requestAnimationFrame(() => {
-      frame.current = null;
-      setFrom(0);
-    });
+  const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const { contentOffset, layoutMeasurement, contentSize } = e.nativeEvent;
+    const y = contentOffset.y;
+    if (nearEnd({ offset: y, viewport: layoutMeasurement.height, content: contentSize.height })) more();
+    const pinned = pinnedSection(
+      shown.map((s) => offsets.current.get(s.key)),
+      y,
+      barHeight.current,
+    );
+    setCurrent(pinned === null ? null : shown[pinned].key);
   };
-  const shown = useMemo(() => sections.slice(from), [sections, from]);
+  // Fill the first screens even before the reader scrolls. Checked on both events, since either the
+  // content size or the scroll view's own layout can arrive first.
+  const contentHeight = useRef(0);
+  const fillScreens = () => {
+    if (viewport.current > 0 && contentHeight.current < viewport.current * (1 + NEAR_END_SCREENS)) more();
+  };
+  const onContentSizeChange = (_w: number, h: number) => {
+    contentHeight.current = h;
+    fillScreens();
+  };
+  const onListLayout = (e: LayoutChangeEvent) => {
+    viewport.current = e.nativeEvent.layout.height;
+    fillScreens();
+  };
+  const currentSection = current ? shown.find((s) => s.key === current) : undefined;
   const amidahIndex = sections.findIndex((s) => s.key === 'amidah');
   const prayer = PRAYER_SERVICES.find((s) => s === service);
   // Opening the siddur re-checks the download (downloading, then complete at once): show the
@@ -270,104 +295,50 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
           <DownloadBanner {...download} />
         </View>
       ) : null}
-      <SectionList<Item, ReaderSection>
-        testID="siddur-list"
-        ref={listRef}
-        key={jumps}
-        sections={shown}
-        keyExtractor={(item) => item.key}
-        stickySectionHeadersEnabled
-        initialNumToRender={initialNumToRender}
-        // Keeps the view in place when the earlier prayers are put back above it, until the
-        // reader scrolls on.
-        maintainVisibleContentPosition={anchored ? ANCHOR : undefined}
-        onScrollBeginDrag={anchored && from === 0 ? () => setAnchored(false) : undefined}
-        // Heavy text rows: render in small batches and keep fewer screens mounted, so fast
-        // scrolling stays smooth.
-        windowSize={11}
-        maxToRenderPerBatch={6}
-        removeClippedSubviews={Platform.OS === 'android'}
-        ListHeaderComponent={
+      <View style={{ flex: 1 }}>
+        <ScrollView
+          testID="siddur-list"
+          ref={listRef}
+          onScroll={onScroll}
+          scrollEventThrottle={32}
+          onLayout={onListLayout}
+          onContentSizeChange={onContentSizeChange}
+        >
           <View style={{ padding: spacing.md, gap: spacing.sm }}>
-            {from > 0 ? (
-              <Pressable
-                testID="show-earlier"
-                accessibilityRole="button"
-                onPress={showEarlier}
-                style={[chip, { alignSelf: 'center' }]}
-              >
-                <Text style={{ color: colors.primary, fontSize: font.sm, fontWeight: '600' }}>
-                  {t('siddur.showEarlier')}
-                </Text>
-              </Pressable>
-            ) : null}
             {location ? null : (
               <Text testID="siddur-no-location" style={{ color: colors.textMuted, fontSize: font.sm }}>
                 {t('siddur.noLocation')}
               </Text>
             )}
           </View>
-        }
-        ListFooterComponent={prayer ? <PrayedButton service={prayer} /> : undefined}
-        renderSectionHeader={({ section }) => (
+          {shown.map((s) => (
+            <ReaderSectionView
+              key={s.key}
+              section={s}
+              layout={layout}
+              styles={styles}
+              lang={lang}
+              wide={wide}
+              kavanahNotes={kavanahNotes}
+              onLayout={onSectionLayout}
+            />
+          ))}
+          {done && prayer ? <PrayedButton service={prayer} /> : null}
+        </ScrollView>
+        {/* Over the text, not in it: the pinned title never changes the content's height. */}
+        {currentSection ? (
           <View
-            testID={`section-${section.key}`}
-            style={{
-              paddingHorizontal: spacing.md,
-              paddingVertical: spacing.sm,
-              backgroundColor: colors.background,
-              borderBottomWidth: 1,
-              borderColor: colors.border,
-              borderStartWidth: section.special ? 3 : 0,
-              borderStartColor: colors.accent,
+            testID="siddur-current-section"
+            pointerEvents="none"
+            onLayout={(e) => {
+              barHeight.current = e.nativeEvent.layout.height;
             }}
+            style={{ position: 'absolute', top: 0, start: 0, end: 0 }}
           >
-            <Text style={[styles.heading, { textAlign: 'center' }]}>
-              {title(section.resolved)}
-            </Text>
-            {section.special ? (
-              <Text style={{ color: colors.accent, fontSize: font.sm, textAlign: 'center' }}>
-                {t('siddur.addedToday')}
-              </Text>
-            ) : null}
-            {section.resolved.section.hebrewOnly && layout !== 'he' ? (
-              <Text
-                testID={`section-${section.key}-no-english`}
-                style={{ color: colors.textMuted, fontSize: font.sm, textAlign: 'center' }}
-              >
-                {t('siddur.noEnglish')}
-              </Text>
-            ) : null}
+            <SectionHeader section={currentSection} layout={layout} styles={styles} lang={lang} idPrefix="current-section" />
           </View>
-        )}
-        renderItem={({ item }) =>
-          'intro' in item ? (
-            <SectionKavanah id={item.intro} lang={lang} notes={kavanahNotes} />
-          ) : 'refuahLink' in item ? (
-            <Text
-              testID={`refuah-link-${item.refuahLink}`}
-              accessibilityRole="link"
-              onPress={() => router.push('/refuah-names')}
-              style={{
-                color: colors.primary,
-                fontSize: font.sm,
-                fontWeight: '600',
-                paddingHorizontal: spacing.md,
-                paddingVertical: spacing.xs,
-                textAlign: 'center',
-              }}
-            >
-              {t(item.refuahLink === 'add' ? 'refuah.addLink' : 'refuah.editLink')}
-            </Text>
-          ) : 'pending' in item ? (
-            <Text style={{ color: colors.textMuted, fontSize: font.sm, padding: spacing.md }}>
-              {t('siddur.sectionPending')}
-            </Text>
-          ) : (
-            <SiddurRowView row={item} layout={layout} styles={styles} wide={wide} />
-          )
-        }
-      />
+        ) : null}
+      </View>
     </View>
   );
 }
