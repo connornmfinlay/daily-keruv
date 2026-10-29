@@ -44,6 +44,8 @@ describe('getSiddurFlags', () => {
       hallel: null,
       hallelBracha: false,
       tachanun: true,
+      lamenatzeach: true,
+      avinuMalkeinu: false,
       rainPhrase: 'mashivHaruach',
       rainRequest: 'tenTalUmatar',
       aseretYemeiTeshuva: false,
@@ -263,7 +265,7 @@ describe('tachanunDay', () => {
   /** `tachanunDay` for `service` on civil day `ymd` in Jerusalem (Maariv = that evening). */
   const day = (ymd: string, service: Service) => {
     const at = new Date(`${ymd}T00:00:00Z`).getTime() + HOURS[JERUSALEM.timeZone][service as 'shacharit'] * 3600 * 1000;
-    return tachanunDay(new Date(at), JERUSALEM, service);
+    return tachanunDay(new Date(at), JERUSALEM, 'ashkenazi', service);
   };
 
   it('follows Tachanun by day, and at Maariv the coming day, never on Motza\'ei Shabbat', () => {

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react';
-import { AccessibilityInfo, type LayoutChangeEvent, type ScrollView } from 'react-native';
+import { AccessibilityInfo, type LayoutChangeEvent, type ScrollViewInstance } from 'react-native';
 
 /** Space left above the target so it sits near the top, not flush against it. */
 const MARGIN = 16;
@@ -11,7 +11,7 @@ const MARGIN = 16;
  * It scrolls again whenever the layout changes (text loading late) until the user drags.
  */
 export function useFocusScroll(active: boolean) {
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
   const bodyY = useRef<number | null>(null);
   const focusY = useRef<number | null>(null);
   const lastY = useRef<number | null>(null);

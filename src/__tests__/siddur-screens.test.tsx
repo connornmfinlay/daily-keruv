@@ -2,7 +2,7 @@ import { HDate, months } from '@hebcal/core';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react-native';
 
 import { ServiceList } from '../components/siddur/ServiceList';
-import { SiddurReader } from '../components/siddur/SiddurReader';
+import { BANNER_DELAY_MS, SiddurReader } from '../components/siddur/SiddurReader';
 import { loadSection } from '../components/siddur/useSectionTexts';
 import { setLanguage } from '../i18n';
 import { getNextPrayer } from '../lib/calendar';
@@ -137,6 +137,15 @@ describe('Siddur', () => {
     expect(screen.getByTestId('jump-to-amidah')).toBeTruthy();
   });
 
+  it('gives the section buttons a comfortable touch target', async () => {
+    await renderReader();
+    for (const id of ['jump-to-amidah', 'jump-shema']) {
+      const chip = screen.getByTestId(id);
+      expect(chip).toHaveStyle({ minHeight: 40, justifyContent: 'center' });
+      expect(chip.props.hitSlop).toBe(6);
+    }
+  });
+
   it('jumps by starting the list at the section, and puts the earlier prayers back on request', async () => {
     await renderReader();
     expect(screen.getByTestId('section-modehAni')).toBeTruthy();
@@ -146,7 +155,7 @@ describe('Siddur', () => {
     expect(screen.getByTestId('section-amidah')).toBeTruthy();
     expect(screen.getByTestId('amidah-1-en')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('show-earlier'));
-    expect(screen.getByTestId('section-modehAni')).toBeTruthy();
+    expect(await screen.findByTestId('section-modehAni')).toBeTruthy();
     expect(screen.getByTestId('section-amidah')).toBeTruthy();
     expect(screen.queryByTestId('show-earlier')).toBeNull();
     // Any section's button, earlier or later, starts the list there.
@@ -154,6 +163,87 @@ describe('Siddur', () => {
     expect(screen.queryByTestId('section-amidah')).toBeTruthy();
     expect(screen.queryByTestId('section-modehAni')).toBeNull();
     expect(screen.getByTestId('section-shema')).toBeTruthy();
+  });
+
+  // Left on, the native list anchors to the pinned section header and pulls the view back.
+  it('keeps the view in place only while the earlier prayers are put back', async () => {
+    await renderReader();
+    // Read on the native scroll view, where VirtualizedList adds 1 to the reader's
+    // minIndexForVisible (0) to skip the list header.
+    const anchor = () => screen.getByTestId('siddur-list').props.maintainVisibleContentPosition;
+    expect(anchor()).toBeUndefined();
+    await fireEvent.press(screen.getByTestId('jump-to-amidah'));
+    expect(anchor()).toBeUndefined();
+    await fireEvent.press(screen.getByTestId('show-earlier'));
+    // The anchor (the first cell after the list header) is set before the sections go back in.
+    expect(anchor()).toEqual({ minIndexForVisible: 1 });
+    expect(await screen.findByTestId('section-modehAni')).toBeTruthy();
+    expect(anchor()).toEqual({ minIndexForVisible: 1 });
+    // Scrolling on turns it off again.
+    await fireEvent(screen.getByTestId('siddur-list'), 'scrollBeginDrag');
+    expect(anchor()).toBeUndefined();
+    expect(screen.getByTestId('section-modehAni')).toBeTruthy();
+  });
+
+  it('keeps row keys when more texts arrive, and the no-location note in the list header', async () => {
+    /** testIDs of the rendered rows, in order (each row's testIDs start with its key). */
+    const rowIds = () => {
+      const ids: string[] = [];
+      const walk = (n: unknown): void => {
+        if (!n || typeof n !== 'object') return;
+        if (Array.isArray(n)) return n.forEach(walk);
+        const node = n as { props?: { testID?: string }; children?: unknown };
+        const id = node.props?.testID;
+        if (id && /-(he|en)$/.test(id)) ids.push(id);
+        walk(node.children);
+      };
+      walk(screen.toJSON());
+      return ids;
+    };
+    // The Amidah's first blessing is still downloading at first.
+    let stored = false;
+    mockStore.has.mockImplementation(
+      async (...args: unknown[]) => stored || !(args[0] as { ref: string }).ref.endsWith('Patriarchs'),
+    );
+    useSettings.setState({ location: null });
+    try {
+      await render(reader(ORDINARY));
+      await waitFor(() => expect(screen.getByTestId('modehAni-1-he')).toBeTruthy());
+      expect(screen.getAllByText(/will appear once it is downloaded/)).toHaveLength(1);
+      // The no-location note scrolls away with the list header; the download banner never sits in it.
+      expect(within(screen.getByTestId('siddur-list')).getByTestId('siddur-no-location')).toHaveTextContent(/location/i);
+      expect(within(screen.getByTestId('siddur-list')).queryByTestId('siddur-download')).toBeNull();
+      const before = rowIds();
+      stored = true;
+      await act(async () => useSiddur.setState({ progress: { done: 999, total: 999 } }));
+      await textsLoaded();
+      const after = rowIds();
+      expect(after.some((id) => id.startsWith('amidah-'))).toBe(true);
+      // Only the arrived section changes (its bowing note moves back into it from the next one).
+      const others = (ids: string[]) => ids.filter((id) => !id.startsWith('amidah-') && !id.includes('-note-avot-'));
+      expect(others(after)).toEqual(others(before));
+    } finally {
+      mockStore.has.mockImplementation(async () => true);
+    }
+  });
+
+  it('shows the download banner above the list only once the download stays unfinished', async () => {
+    await renderReader();
+    // Opening re-checks the download: a quick downloading -> complete never shows the banner.
+    await act(async () => useSiddur.setState({ status: 'downloading' }));
+    await act(async () => useSiddur.setState({ status: 'complete' }));
+    await act(() => new Promise((r) => setTimeout(r, BANNER_DELAY_MS + 100)));
+    expect(screen.queryByTestId('siddur-download')).toBeNull();
+    expect(screen.queryByTestId('siddur-status')).toBeNull();
+    // A download that stays unfinished shows it, in the slot above the list.
+    await act(async () => useSiddur.setState({ status: 'partial' }));
+    expect(screen.queryByTestId('siddur-download')).toBeNull();
+    await waitFor(() =>
+      expect(within(screen.getByTestId('siddur-status')).getByTestId('siddur-download')).toBeTruthy(),
+    );
+    expect(within(screen.getByTestId('siddur-list')).queryByTestId('siddur-download')).toBeNull();
+    await act(async () => useSiddur.setState({ status: 'complete' }));
+    expect(screen.queryByTestId('siddur-download')).toBeNull();
   });
 
   it.each(['he', 'en', 'sideBySide', 'interlinear', 'koren'] as const)('renders the %s layout', async (layout) => {

@@ -720,6 +720,30 @@
     },
     "noLocation": "Set your location in Settings so today's inserts match where you are.",
     "addedToday": "Added today",
+    "tachanunNote": {
+      "said": "Tachanun is skipped in a house of mourning, when a chatan in his week of celebration is present, or at a brit milah, and communities differ on Yom HaAtzmaut and Yom Yerushalayim: ask your rabbi.",
+      "today": "No Tachanun today: {{reason}}.",
+      "tonight": "No Tachanun at this Mincha: {{reason}} begins tonight.",
+      "reasons": {
+        "shabbat": "Shabbat",
+        "yomTov": "Yom Tov",
+        "roshChodesh": "Rosh Chodesh",
+        "cholHamoed": "Chol HaMoed",
+        "chanukah": "Chanukah",
+        "purim": "Purim",
+        "purimKatan": "Purim Katan",
+        "tishaBav": "Tisha B'Av",
+        "erevRoshHashana": "Erev Rosh Hashana",
+        "erevYomKippur": "Erev Yom Kippur",
+        "nisan": "the month of Nisan",
+        "pesachSheni": "Pesach Sheni",
+        "lagBaOmer": "Lag BaOmer",
+        "sivan": "the festive days around Shavuot",
+        "tuBav": "Tu B'Av",
+        "tuBishvat": "Tu BiShvat",
+        "tishrei": "the festive days after Yom Kippur"
+      }
+    },
     "repetition": {
       "kedushah": {
         "start": "Kedushah: said only during the chazan's repetition, with the congregation answering",

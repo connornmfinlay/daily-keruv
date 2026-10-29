@@ -149,7 +149,7 @@ describe('JournalScreen', () => {
   });
 
   it('exports plain text through the share sheet, only when asked', async () => {
-    const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: 'sharedAction' });
+    const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: 'sharedAction', activityType: undefined });
     useJournal.getState().add({ date: '2026-09-01', kind: 'mitzvah', refId: 'm1', text: 'for me' });
     await render(<JournalScreen />);
     expect(share).not.toHaveBeenCalled();

@@ -5,6 +5,8 @@
 // - Purim is 14 Adar everywhere; Shushan Purim in walled cities (Jerusalem) is not modelled.
 // - Modern Israeli days (Yom HaAtzmaut, Yom Yerushalayim) are not modelled: Hallel and
 //   Tachanun customs for them vary widely between communities.
+// - Tachanun in a house of mourning, with a chatan or at a brit milah (SA OC 131:4) is not
+//   modelled: the siddur's note mentions it.
 import { HDate, months } from '@hebcal/core';
 import { dayIn, getZmanim, Loc } from './calendar';
 
@@ -33,7 +35,12 @@ export type SiddurFlags = {
    * partial Hallel; Sephardim say none over partial Hallel (Shulchan Aruch OC 422:2).
    */
   hallelBracha: boolean;
+  /** Tachanun at this Shacharit or Mincha (see `dayReasons` for the days it is not said). */
   tachanun: boolean;
+  /** Lamenatze'ach (Psalm 20) at Shacharit: for Ashkenazim its own list of days (MB 131:35). */
+  lamenatzeach: boolean;
+  /** Avinu Malkeinu at Shacharit or Mincha: the Ten Days, and for Ashkenazim public fasts. */
+  avinuMalkeinu: boolean;
   /**
    * Second bracha of the Amidah. null = no insert: Nusach Ashkenaz outside Israel
    * omits Morid HaTal in summer, whereas Sephardim (and Ashkenazim in Israel) say it.
@@ -224,40 +231,168 @@ function omerDay(hd: HDate): number | null {
 }
 
 /**
- * Days that are themselves festive, so Tachanun is omitted on them and at the preceding
- * Mincha. Sivan 1–12 is the common Ashkenazi custom (Shavuot's tashlumin); some
- * communities stop after Isru Chag (8 Sivan, or 9 outside Israel). Tachanun on Pesach
- * Sheni's eve Mincha also varies; we follow the task's "day before" rule.
+ * Why Tachanun (nefilat apayim and what goes with it) is left out on a day. Each key is a day on
+ * which it is not said; the sources are at `dayReasons`.
  */
-function isFestiveForTachanun(hd: HDate, israel: boolean): boolean {
+export type TachanunReasonKey =
+  | 'shabbat'
+  | 'yomTov'
+  | 'roshChodesh'
+  | 'cholHamoed'
+  | 'chanukah'
+  | 'purim'
+  | 'purimKatan'
+  | 'tishaBav'
+  | 'erevRoshHashana'
+  | 'erevYomKippur'
+  | 'nisan'
+  | 'pesachSheni'
+  | 'lagBaOmer'
+  | 'sivan'
+  | 'tuBav'
+  | 'tuBishvat'
+  | 'tishrei';
+
+/** `today`: the day itself omits it; `tonight`: at Mincha, because of the day beginning tonight. */
+export type TachanunReason = { when: 'today' | 'tonight'; reason: TachanunReasonKey };
+
+/**
+ * The reasons a day has no Tachanun, the most telling first. The same in both traditions; they
+ * differ only at the Mincha before (see `affectsMinchaBefore`). Yom HaAtzmaut and Yom
+ * Yerushalayim are not modelled, since communities differ.
+ */
+function dayReasons(hd: HDate, israel: boolean): TachanunReasonKey[] {
   const d = hd.getDate();
   const m = hd.getMonth();
-  return (
+  const out: TachanunReasonKey[] = [];
+  const add = (on: boolean, key: TachanunReasonKey) => {
+    if (on) out.push(key);
+  };
+  add(isShabbat(hd), 'shabbat');
+  add(isYomTov(hd, israel), 'yomTov');
+  // Rosh Chodesh and Chanukah (SA OC 131:6).
+  add(isRoshChodesh(hd), 'roshChodesh');
+  add(isCholHamoed(hd, israel), 'cholHamoed');
+  add(chanukahDay(hd) !== null, 'chanukah');
+  // Purim and Shushan Purim, both days (Rema OC 131:6, MB 131:33; SA OC 693:3).
+  add(isPurim(hd) || isShushanPurim(hd), 'purim');
+  // 14-15 Adar I in a leap year (SA OC 697:1).
+  add(isPurimKatan(hd), 'purimKatan');
+  // Tisha B'Av is called a mo'ed (SA OC 559:4, 131:7).
+  add(isTishaBav(hd), 'tishaBav');
+  // Erev Rosh Hashana, even at Shacharit, though the Selichot before dawn have nefilat apayim
+  // (Rema OC 131:6, 581:3). Erev Yom Kippur (SA OC 604:2, Rema 131:6).
+  add(m === ELUL && d === 29, 'erevRoshHashana');
+  add(m === TISHREI && d === 9, 'erevYomKippur');
+  // All of Nisan (SA OC 429:2, Rema 131:7).
+  add(m === NISAN, 'nisan');
+  // Pesach Sheni (Kaf HaChaim 131:98, citing Knesset HaGedolah; the common Ashkenazi custom too,
+  // though some Ashkenazim say it) and Lag BaOmer (Rema OC 131:6, 493:2).
+  add(m === IYYAR && d === 14, 'pesachSheni');
+  add(m === IYYAR && d === 18, 'lagBaOmer');
+  // From Rosh Chodesh Sivan to after Shavuot (Rema OC 131:7; Rema 494:3 has to 8 Sivan). The
+  // common custom runs to 12 Sivan, the six days after Shavuot (MB 131:36; Kaf HaChaim 131:107,
+  // for Sephardim: to 12 Sivan inclusive).
+  add(m === SIVAN && d <= 12, 'sivan');
+  // Tu B'Av and Tu BiShvat (SA OC 131:6).
+  add(m === AV && d === 15, 'tuBav');
+  add(m === SHVAT && d === 15, 'tuBishvat');
+  // From Yom Kippur to Sukkot (Rema OC 131:7), and by the common custom to the end of Tishrei
+  // (Kaf HaChaim 131:98 for Sephardim, "even in Israel"; many Ashkenazim too, while others say it
+  // again after Isru Chag).
+  add(m === TISHREI && d >= 11, 'tishrei');
+  return out;
+}
+
+/**
+ * Whether a day without Tachanun also takes it out of the Mincha before. As a rule it does (MB
+ * 131:32-35, Tu B'Av and Tu BiShvat included; Kaf HaChaim 131:100-101: every day without nefilat
+ * apayim, not at the Mincha before it either). Not before Erev Rosh Hashana or Erev Yom Kippur
+ * (MB 131:33; Kaf HaChaim 131:101). Pesach Sheni: Sephardim omit it at the Mincha before, by Kaf
+ * HaChaim's rule; Ashkenazim commonly say it then, the day itself being a lighter custom.
+ */
+function affectsMinchaBefore(key: TachanunReasonKey, tradition: Tradition): boolean {
+  if (key === 'erevRoshHashana' || key === 'erevYomKippur') return false;
+  if (key === 'pesachSheni') return tradition === 'sephardi';
+  return true;
+}
+
+function tachanunOmission(
+  hd: HDate,
+  israel: boolean,
+  tradition: Tradition,
+  service: Service,
+): TachanunReason | null {
+  const today = dayReasons(hd, israel)[0];
+  if (today) return { when: 'today', reason: today };
+  if (service !== 'mincha') return null;
+  // The Mincha before Shabbat (SA OC 267:1), Yom Tov, Rosh Chodesh (SA OC 131:6) and the rest,
+  // and before Tisha B'Av (SA OC 552:12).
+  const tonight = dayReasons(hd.next(), israel).find((k) => affectsMinchaBefore(k, tradition));
+  return tonight ? { when: 'tonight', reason: tonight } : null;
+}
+
+function tachanun(hd: HDate, israel: boolean, tradition: Tradition, service: Service): boolean {
+  if (service !== 'shacharit' && service !== 'mincha') return false;
+  return tachanunOmission(hd, israel, tradition, service) === null;
+}
+
+/**
+ * Why there is no Tachanun at this Shacharit or Mincha; null when it is said, and at Maariv and
+ * Birkat Hamazon, which have none.
+ */
+export function tachanunReason(
+  date: Date,
+  loc: Loc,
+  tradition: Tradition,
+  service: Service,
+): TachanunReason | null {
+  if (service !== 'shacharit' && service !== 'mincha') return null;
+  return tachanunOmission(hebrewDayFor(date, loc, service), loc.israel, tradition, service);
+}
+
+/**
+ * Lamenatze'ach (Psalm 20) at Shacharit. Ashkenazim say it on most days without Tachanun too, and
+ * leave it out only on Rosh Chodesh, Chanukah, Purim, Erev Pesach, Erev Yom Kippur and Tisha B'Av
+ * (MB 131:35; Rema OC 429:2, 604:2, 559:4, 693:3), 14-15 Adar I (SA OC 697:1) and Chol HaMoed
+ * (a day with Musaf, like Rosh Chodesh). Some also leave it out on Isru Chag; not modelled.
+ * Sephardim leave it out whenever Tachanun is not said (Kaf HaChaim 131:37, 602:12; the Edot
+ * source's own instruction).
+ */
+function lamenatzeach(hd: HDate, israel: boolean, tradition: Tradition, service: Service): boolean {
+  if (service !== 'shacharit') return false;
+  if (tradition === 'sephardi') return tachanun(hd, israel, tradition, service);
+  const d = hd.getDate();
+  const m = hd.getMonth();
+  return !(
     isShabbat(hd) ||
     isYomTov(hd, israel) ||
     isRoshChodesh(hd) ||
-    m === NISAN ||
+    isCholHamoed(hd, israel) ||
     chanukahDay(hd) !== null ||
-    (m === SHVAT && d === 15) || // Tu BiShvat
     isPurim(hd) ||
     isShushanPurim(hd) ||
     isPurimKatan(hd) ||
-    (m === IYYAR && (d === 14 || d === 18)) || // Pesach Sheni, Lag BaOmer
-    (m === SIVAN && d <= 12) ||
-    isTishaBav(hd) ||
-    (m === AV && d === 15) || // Tu B'Av
-    (m === TISHREI && d >= 9) // Erev Yom Kippur to end of Tishrei
+    (m === NISAN && d === 14) ||
+    (m === TISHREI && d === 9) ||
+    isTishaBav(hd)
   );
 }
 
-function tachanun(hd: HDate, israel: boolean, service: Service): boolean {
-  if (service === 'maariv' || service === 'birkatHamazon') return false;
-  // Erev Rosh Hashana omits Tachanun itself, but is not festive enough to affect the
-  // preceding Mincha.
-  if (hd.getMonth() === ELUL && hd.getDate() === 29) return false;
-  if (isFestiveForTachanun(hd, israel)) return false;
-  if (service === 'mincha' && isFestiveForTachanun(hd.next(), israel)) return false;
-  return true;
+/**
+ * Avinu Malkeinu after the Amidah at Shacharit and Mincha, only when Tachanun is said: the Ten Days
+ * of Repentance (Rema OC 602:1) and, for Ashkenazim, public fasts (the Ashkenaz source's own
+ * note). Ashkenazim also say it at Shacharit of Erev Yom Kippur on a Friday, since Yom Kippur on
+ * Shabbat omits it (Rema OC 604:2). The Edot source has it in the Ten Days only.
+ */
+function avinuMalkeinu(hd: HDate, israel: boolean, tradition: Tradition, service: Service): boolean {
+  if (service !== 'shacharit' && service !== 'mincha') return false;
+  const d = hd.getDate();
+  const m = hd.getMonth();
+  const ashkenazi = tradition === 'ashkenazi';
+  if (ashkenazi && service === 'shacharit' && m === TISHREI && d === 9 && hd.getDay() === 5) return true;
+  if (!tachanun(hd, israel, tradition, service)) return false;
+  return (m === TISHREI && d <= 10) || (ashkenazi && isPublicFast(hd));
 }
 
 function hallel(
@@ -371,10 +506,10 @@ function yomTovInWeek(sunday: HDate, israel: boolean): boolean {
  * "Selach lanu", not done "whenever Tachanun is not said": Ta'amei HaMinhagim 401:2). Maariv has
  * no Tachanun, so there it is the coming day's, and never on Motza'ei Shabbat.
  */
-export function tachanunDay(date: Date, loc: Loc, service: Service): boolean {
+export function tachanunDay(date: Date, loc: Loc, tradition: Tradition, service: Service): boolean {
   const hd = hebrewDayFor(date, loc, service);
-  if (service !== 'maariv') return tachanun(hd, loc.israel, service);
-  return !motzaeiShabbat(date, loc, service) && tachanun(hd, loc.israel, 'shacharit');
+  if (service !== 'maariv') return tachanun(hd, loc.israel, tradition, service);
+  return !motzaeiShabbat(date, loc, service) && tachanun(hd, loc.israel, tradition, 'shacharit');
 }
 
 export function getSiddurFlags(
@@ -397,7 +532,9 @@ export function getSiddurFlags(
     alHanissim: chanukahDay(hd) !== null ? 'chanukah' : isPurim(hd) ? 'purim' : null,
     hallel: hallelKind,
     hallelBracha: hallelKind === 'full' || (hallelKind === 'partial' && tradition === 'ashkenazi'),
-    tachanun: tachanun(hd, israel, service),
+    tachanun: tachanun(hd, israel, tradition, service),
+    lamenatzeach: lamenatzeach(hd, israel, tradition, service),
+    avinuMalkeinu: avinuMalkeinu(hd, israel, tradition, service),
     rainPhrase: rainPhrase(hd, tradition, israel, service),
     rainRequest: rainRequest(hd, israel),
     aseretYemeiTeshuva: m === TISHREI && d <= 10,

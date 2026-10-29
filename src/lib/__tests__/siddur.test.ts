@@ -27,6 +27,8 @@ const plain: SiddurFlags = {
   hallel: null,
   hallelBracha: false,
   tachanun: true,
+  lamenatzeach: true,
+  avinuMalkeinu: false,
   rainPhrase: 'moridHatal',
   rainRequest: 'tenBeracha',
   aseretYemeiTeshuva: false,
@@ -260,7 +262,7 @@ describe('Edot inserts by heading match', () => {
       'edot',
       'shacharit',
       'amidah',
-      flags({ aseretYemeiTeshuva: true }),
+      flags({ aseretYemeiTeshuva: true, avinuMalkeinu: true }),
     ).segmentFilter!;
     expect(asy(80, 'אָבִינוּ מַלְכֵּנוּ')).toBe(true);
   });
@@ -337,7 +339,7 @@ describe('Shacharit order', () => {
     resolveService(n, 'shacharit', f, weekday)
       .filter((r) => r.include)
       .map((r) => r.section.id);
-  const rc = flags({ roshChodesh: true, yaalehVeyavo: true, hallel: 'partial', tachanun: false });
+  const rc = flags({ roshChodesh: true, yaalehVeyavo: true, hallel: 'partial', tachanun: false, lamenatzeach: false });
 
   it.each(NUSACHIM)('%s: starts with Modeh Ani and includes Tallit and Tefillin', (n) => {
     const all = siddurContent(n).services.shacharit.map((s) => s.id);
@@ -433,9 +435,11 @@ describe('Shacharit order', () => {
     }
   });
 
-  it('Ashkenaz: Lamenatze\'ach with Tachanun, LeDavid in its season, the rest always', () => {
+  it('Ashkenaz: Lamenatze\'ach on its own days, LeDavid in its season, the rest always', () => {
     expect(find('ashkenaz', 'shacharit', 'lamenatzeach').include).toBe(true);
     expect(find('ashkenaz', 'shacharit', 'lamenatzeach', rc).include).toBe(false);
+    // Not Tachanun's days: said on Lag BaOmer, for example (MB 131:35).
+    expect(find('ashkenaz', 'shacharit', 'lamenatzeach', flags({ tachanun: false })).include).toBe(true);
     expect(find('ashkenaz', 'shacharit', 'ledavid').include).toBe(false);
     expect(find('ashkenaz', 'shacharit', 'ledavid', flags({ ledavid: true })).include).toBe(true);
     expect(ids('ashkenaz').slice(-6)).toEqual([

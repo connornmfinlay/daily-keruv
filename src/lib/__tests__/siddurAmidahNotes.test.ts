@@ -9,6 +9,8 @@ const plain: SiddurFlags = {
   hallel: null,
   hallelBracha: false,
   tachanun: true,
+  lamenatzeach: true,
+  avinuMalkeinu: false,
   rainPhrase: 'moridHatal',
   rainRequest: 'tenBeracha',
   aseretYemeiTeshuva: false,

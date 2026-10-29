@@ -271,7 +271,8 @@ const shacharit: SiddurSection[] = [
     when: { hallel: true },
   }),
   s('avinuMalkeinu', 'Avinu Malkeinu', 'אבינו מלכנו', 'Weekday, Shacharit, Post Amidah, Avinu Malkenu', {
-    when: { ...ASY, ...TACHANUN },
+    // Ten Days and public fasts, when Tachanun is said; Friday Erev Yom Kippur (see `avinuMalkeinu`).
+    when: { avinuMalkeinu: true },
   }),
   s(
     'vidui',
@@ -342,7 +343,8 @@ const shacharit: SiddurSection[] = [
     },
   }),
   s('ashrei', 'Ashrei', 'אשרי', CONCL + 'Ashrei'),
-  s('lamenatzeach', "Lamenatze'ach (Psalm 20)", 'למנצח', CONCL + "Lamenatze'ach", { when: TACHANUN }),
+  // Its own days, not Tachanun's: said on Lag BaOmer or Tu B'Av, omitted on Erev Pesach (MB 131:35).
+  s('lamenatzeach', "Lamenatze'ach (Psalm 20)", 'למנצח', CONCL + "Lamenatze'ach", { when: { lamenatzeach: true } }),
   s('uvaLetzion', "U'va LeTzion", 'ובא לציון', CONCL + 'Uva Letzion'),
   // Half Kaddish, then the Rosh Chodesh Musaf Amidah (Daat Hebrew only on Sefaria).
   s('musafRoshChodesh', 'Musaf for Rosh Chodesh', 'מוסף לראש חודש', RC_MUSAF, {
@@ -398,7 +400,7 @@ const mincha: SiddurSection[] = [
     'אבינו מלכנו',
     'Weekday, Minchah, Post Amidah, Avinu Malkenu',
     {
-      when: { tachanun: true, any: [ASY, { fastDay: true }] },
+      when: { avinuMalkeinu: true },
     },
   ),
   // The Minchah Vidui and 13 Middot node has no text (live check 2026-09-29).

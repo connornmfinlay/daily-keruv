@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, Pressable, ScrollView, SectionList, Text, useWindowDimensions, View } from 'react-native';
 
@@ -7,7 +7,8 @@ import { dayIn, type Loc } from '../../lib/calendar';
 import { TEMPLE_MOUNT } from '../../lib/jerusalem';
 import type { Service } from '../../lib/progress';
 import { resolveService, type ResolvedSection, type ServiceId, type SiddurSectionId } from '../../lib/siddur';
-import { getSiddurFlags, tachanunDay } from '../../lib/siddurFlags';
+import { getSiddurFlags, tachanunDay, tachanunReason } from '../../lib/siddurFlags';
+import { tachanunNote, withTachanunNote } from '../../lib/tachanun';
 import { withActionMarks } from '../../lib/siddurActions';
 import { formatRefuahNames } from '../../lib/refuah';
 import { basicInstructions } from '../../lib/textStyle';
@@ -37,6 +38,13 @@ import { useSectionTexts } from './useSectionTexts';
 /** Until a location is chosen, work out today's inserts for Jerusalem. */
 const FALLBACK_LOC: Loc = { ...TEMPLE_MOUNT, timeZone: 'Asia/Jerusalem', israel: true };
 
+/** How long the download must stay unfinished before its banner shows. */
+export const BANNER_DELAY_MS = 300;
+
+/** Section chips: a comfortable touch target. */
+const CHIP_MIN_HEIGHT = 40;
+const CHIP_HIT_SLOP = 6;
+
 /** Wide enough for Hebrew and English side by side. */
 const WIDE_DP = 600;
 
@@ -45,6 +53,9 @@ type Pending = { key: string; pending: true };
 /** The kavanah note, lesson links and compass shown above a section's text. */
 type Intro = { key: string; intro: SiddurSectionId };
 type Item = ReaderRow | Pending | Intro;
+
+/** Anchor to the first cell (not the list header) while the earlier prayers are put back. */
+const ANCHOR = { minIndexForVisible: 0 } as const;
 
 /** Services that can be marked as davened (XP and the joint streak). */
 const PRAYER_SERVICES: readonly Service[] = ['shacharit', 'mincha', 'maariv'];
@@ -78,7 +89,17 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
     () => getSiddurFlags(now, loc, tradition, flagsService(service)),
     [now, loc, tradition, service],
   );
-  const isTachanunDay = useMemo(() => tachanunDay(now, loc, flagsService(service)), [now, loc, service]);
+  const isTachanunDay = useMemo(
+    () => tachanunDay(now, loc, tradition, flagsService(service)),
+    [now, loc, tradition, service],
+  );
+  // Why there is no Tachanun today, or when else it is skipped: both languages, for the layouts.
+  const tachanunText = useMemo(() => {
+    const note = tachanunNote(tachanunReason(now, loc, tradition, flagsService(service)));
+    const line = (lng: 'en' | 'he') =>
+      t(note.key, { lng, reason: note.reasonKey ? t(note.reasonKey, { lng }) : '' });
+    return { en: line('en'), he: line('he'), source: note.source };
+  }, [now, loc, tradition, service, t]);
   const resolved = useMemo(
     () => resolveService(nusach, service, flags, weekday).filter((r) => r.include),
     [nusach, service, flags, weekday],
@@ -113,8 +134,15 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
       service,
       { basic },
     );
-    const named = withRefuahNames(
+    // One line where Tachanun is, or would be.
+    const withNote = withTachanunNote(
       resolved.map((r, i) => ({ id: r.section.id, rows: noted[i] })),
+      nusach,
+      service,
+      tachanunText,
+    );
+    const named = withRefuahNames(
+      resolved.map((r, i) => ({ id: r.section.id, rows: withNote[i] })),
       nusach,
       service,
       refuahNames,
@@ -140,24 +168,60 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
         ],
       };
     });
-  }, [resolved, texts, flags, weekday, nikud, kabbalisticName, basic, kavanahNotes, nusach, service, refuahNames, actionMarkers, isTachanunDay]);
+  }, [resolved, texts, flags, weekday, nikud, kabbalisticName, basic, kavanahNotes, nusach, service, refuahNames, actionMarkers, isTachanunDay, tachanunText]);
 
   // Jumping to a section starts the list at it: a virtualised list cannot scroll reliably to rows
   // it has not laid out yet, but the top of a fresh list is always right. `jumps` remounts the list
   // at the top; "Show the earlier prayers" puts back what comes before without moving the view.
   const [from, setFrom] = useState(0);
   const [jumps, setJumps] = useState(0);
+  // Keeping the view in place (maintainVisibleContentPosition) is on only while the earlier
+  // prayers are put back. Left on, the native list anchors to the pinned section header, whose
+  // position is re-committed while scrolling, and pulls the view back to an earlier place.
+  const [anchored, setAnchored] = useState(false);
+  const frame = useRef<number | null>(null);
+  const cancelFrame = () => {
+    if (frame.current !== null) cancelAnimationFrame(frame.current);
+    frame.current = null;
+  };
+  useEffect(() => cancelFrame, []);
   const jumpTo = (sectionIndex: number) => {
+    cancelFrame();
+    setAnchored(false);
     setFrom(sectionIndex);
     setJumps((n) => n + 1);
+  };
+  // Insert the earlier sections a frame after setting the anchor: the native list reads it
+  // before mounting a change, so set in the same commit it would not hold the view.
+  const showEarlier = () => {
+    setAnchored(true);
+    cancelFrame();
+    frame.current = requestAnimationFrame(() => {
+      frame.current = null;
+      setFrom(0);
+    });
   };
   const shown = useMemo(() => sections.slice(from), [sections, from]);
   const amidahIndex = sections.findIndex((s) => s.key === 'amidah');
   const prayer = PRAYER_SERVICES.find((s) => s === service);
+  // Opening the siddur re-checks the download (downloading, then complete at once): show the
+  // banner only once it has been needed for a moment, so it does not flash and move the list.
+  const needsBanner = download.status !== 'complete' || !!download.lastError;
+  const [bannerDue, setBannerDue] = useState(false);
+  if (!needsBanner && bannerDue) setBannerDue(false);
+  useEffect(() => {
+    if (!needsBanner) return;
+    const id = setTimeout(() => setBannerDue(true), BANNER_DELAY_MS);
+    return () => clearTimeout(id);
+  }, [needsBanner]);
+  const banner = needsBanner && bannerDue;
   const title = (r: ResolvedSection) => (lang === 'he' ? r.section.titleHe : r.section.titleEn);
 
+  // A little taller than the text, with a margin of touch around it, so it is easy to press.
   const chip = {
-    paddingVertical: spacing.xs,
+    minHeight: CHIP_MIN_HEIGHT,
+    justifyContent: 'center',
+    paddingVertical: spacing.sm,
     paddingHorizontal: spacing.md,
     borderRadius: radius.pill,
     borderWidth: 1,
@@ -177,6 +241,7 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
         {amidahIndex >= 0 ? (
           <Pressable
             testID="jump-to-amidah"
+            hitSlop={CHIP_HIT_SLOP}
             accessibilityRole="button"
             onPress={() => jumpTo(amidahIndex)}
             style={[chip, { borderColor: colors.accent, backgroundColor: colors.surfaceAlt }]}
@@ -190,6 +255,7 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
           <Pressable
             key={s.key}
             testID={`jump-${s.key}`}
+            hitSlop={CHIP_HIT_SLOP}
             accessibilityRole="button"
             onPress={() => jumpTo(i)}
             style={chip}
@@ -198,6 +264,12 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
           </Pressable>
         ))}
       </ScrollView>
+      {/* Outside the list, so its header keeps one height while the download progresses. */}
+      {banner ? (
+        <View testID="siddur-status" style={{ padding: spacing.md }}>
+          <DownloadBanner {...download} />
+        </View>
+      ) : null}
       <SectionList<Item, ReaderSection>
         testID="siddur-list"
         ref={listRef}
@@ -206,8 +278,10 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
         keyExtractor={(item) => item.key}
         stickySectionHeadersEnabled
         initialNumToRender={initialNumToRender}
-        // Keeps the view in place when the earlier prayers are put back above it.
-        maintainVisibleContentPosition={{ minIndexForVisible: 0 }}
+        // Keeps the view in place when the earlier prayers are put back above it, until the
+        // reader scrolls on.
+        maintainVisibleContentPosition={anchored ? ANCHOR : undefined}
+        onScrollBeginDrag={anchored && from === 0 ? () => setAnchored(false) : undefined}
         // Heavy text rows: render in small batches and keep fewer screens mounted, so fast
         // scrolling stays smooth.
         windowSize={11}
@@ -219,7 +293,7 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
               <Pressable
                 testID="show-earlier"
                 accessibilityRole="button"
-                onPress={() => setFrom(0)}
+                onPress={showEarlier}
                 style={[chip, { alignSelf: 'center' }]}
               >
                 <Text style={{ color: colors.primary, fontSize: font.sm, fontWeight: '600' }}>
@@ -227,13 +301,14 @@ export function SiddurReader({ service, now, initialNumToRender = 12 }: Props) {
                 </Text>
               </Pressable>
             ) : null}
-            {download.status !== 'complete' || download.lastError ? <DownloadBanner {...download} /> : null}
             {location ? null : (
-              <Text style={{ color: colors.textMuted, fontSize: font.sm }}>{t('siddur.noLocation')}</Text>
+              <Text testID="siddur-no-location" style={{ color: colors.textMuted, fontSize: font.sm }}>
+                {t('siddur.noLocation')}
+              </Text>
             )}
           </View>
         }
-        ListFooterComponent={prayer ? <PrayedButton service={prayer} /> : null}
+        ListFooterComponent={prayer ? <PrayedButton service={prayer} /> : undefined}
         renderSectionHeader={({ section }) => (
           <View
             testID={`section-${section.key}`}

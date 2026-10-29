@@ -8,6 +8,9 @@ import { getTextStore } from '../../state/textStore';
 
 export type SectionText = { he: string[]; en: string[] };
 
+/** One empty map, so a nusach switch does not hand the reader a new object every render. */
+const NONE: Record<string, SectionText> = {};
+
 /**
  * A section's text from the store, only if it is already stored (never fetches: the siddur
  * download fetches). A segment ref ("X 5") whose node was downloaded instead is sliced from it.
@@ -59,7 +62,7 @@ export function useSectionTexts(
     nusach,
     byRef: {},
   });
-  const byRef = texts.nusach === nusach ? texts.byRef : {};
+  const byRef = texts.nusach === nusach ? texts.byRef : NONE;
   const missing = sections.filter((s) => !byRef[s.ref]);
   const missingKey = missing.map((s) => s.ref).join('\n');
 

@@ -55,7 +55,7 @@ describe('PartnerScreen', () => {
 
   it('invites: shows the code large and shares it with the system share sheet', async () => {
     const sync = mockSync();
-    const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: 'sharedAction' });
+    const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: 'sharedAction', activityType: undefined });
     await render(<PartnerScreen />);
     expect(sync.syncNow).toHaveBeenCalled();
     await fireEvent.press(screen.getByTestId('partner-invite'));
