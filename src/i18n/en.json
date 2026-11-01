@@ -867,6 +867,28 @@
     "prev": "Previous",
     "next": "Next"
   },
+  "torah": {
+    "title": "Torah feed",
+    "card": "Swipe through the Five Books of Moses, one verse at a time.",
+    "open": "Start swiping",
+    "modeContinue": "From where I left off",
+    "modeParsha": "This week's parsha",
+    "parshaOf": "Parashat {{name}}",
+    "swipeHint": "Swipe up for the next verse",
+    "back": "Back to {{label}}",
+    "loading": "Loading…",
+    "noParsha": "This Shabbat a holiday reading replaces the weekly parsha. Switch to \"From where I left off\" to keep learning.",
+    "endParsha": "You've finished Parashat {{name}}",
+    "endTorah": "You've reached the end of the Torah. Mazal tov!",
+    "toContinue": "Continue the Torah from where I left off",
+    "insights": "Insights",
+    "insightTitle": "About {{label}}",
+    "aiLabel": "Written by AI (Claude) as a study aid. It may contain mistakes: check it against the text and the commentaries, and ask a rabbi about practice.",
+    "englishOnly": "These insights are in English for now.",
+    "whatHappens": "What happens",
+    "worthNoticing": "Worth noticing",
+    "close": "Close"
+  },
   "mitzvot": {
     "title": "Mitzvot",
     "card": "Browse all the mitzvot by topic.",

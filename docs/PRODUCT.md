@@ -227,6 +227,15 @@ Kavanah, Guide).
   plus Tanakh as a daily bite-sized book. In every Learn book the user can highlight words or phrases
   (long-press to start, tap to end; gold, blue or green) and attach a note; a "My notes" list in Learn.
   Notes stay on the device; each note can optionally be shared with the partner (synced via Supabase).
+- **Torah feed (added 2026-11-01, tasks 102–104):** a reels-style section in the Learn tab for learning the Five
+  Books of Moses: **one verse per full-screen card**, swiped vertically. Two orders with a switch: continue from
+  where you left off (Genesis 1:1 to the end of Deuteronomy) or this week's parsha (range from hebcal's leyning).
+  Text: the same verified Sefaria versions as Tanakh study (Miqra according to the Masorah; JPS 1917). Swiping past
+  a chapter's last verse marks the chapter read (XP and streak, like Tanakh study). On each card, **commentaries on
+  tap**: Rashi plus other classic commentators (Ramban, Sforno, Ibn Ezra), freely licensed versions only, credited
+  in About. **AI insights (task 104, decided 2026-11-01):** an "Insights" button on each card opens a page for its
+  chapter, clearly labelled as AI-written. Generated ahead of time (one per chapter, 187) and bundled, so there is
+  no API key, server or network call. Paraphrase only, no quotes, no halachic rulings. English for now.
 - **Names and friends (added 2026-09-29, tasks 070–075):** each person sets a display name (stored in
   Supabase) so the partner and friends see it. Besides the partner you can add **friends** by invite code.
   Friends can see notes you share with them (partner, all friends, or chosen friends), exchange the same gentle

@@ -116,6 +116,18 @@ export default function LearnScreen() {
         </Pressable>
       </Card>
 
+      <Card title={t('torah.title')} testID="learn-torah">
+        <CardText muted>{t('torah.card')}</CardText>
+        <Pressable
+          testID="learn-torah-open"
+          accessibilityRole="button"
+          onPress={() => router.push('/torah')}
+          style={[pillStyle, { backgroundColor: colors.primary }]}
+        >
+          <Text style={{ color: colors.primaryText, fontWeight: '700', fontSize: theme.font.md }}>{t('torah.open')}</Text>
+        </Pressable>
+      </Card>
+
       <Card title={t('tanakh.title')} testID="learn-tanakh">
         <CardText muted>{t('tanakh.card')}</CardText>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: theme.spacing.sm }}>
